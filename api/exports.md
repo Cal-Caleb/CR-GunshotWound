@@ -423,7 +423,7 @@ Terminates a specific active effect (p2) for a entity (p1) using GSW's Hardkill 
 \
 This will <mark style="color:red;">not</mark> reset movement clipset (drunk/injured walk), or reset statebags.\
 \
-The active effect must be defined by [effect-ids.md](../info/effect-ids.md "mention").
+The active effect must be defined by [effect-ids.md](../types-and-ids/effect-ids.md "mention").
 
 
 
@@ -879,7 +879,7 @@ Terminates a specific active effect (p2) for a entity (p1) using GSW's Hardkill 
 \
 This will <mark style="color:red;">not</mark> reset movement clipset (drunk/injured walk), or reset statebags.\
 \
-The active effect must be defined by [effect-ids.md](../info/effect-ids.md "mention").
+The active effect must be defined by [effect-ids.md](../types-and-ids/effect-ids.md "mention").
 
 
 

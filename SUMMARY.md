@@ -2,11 +2,14 @@
 
 * [📃 Latest Changelog (0.9.4)](README.md)
 
-## 📓 Info
-
-* [Effect Ids](info/effect-ids.md)
-
 ## 📎 API
 
 * [🍏 Internal API](api/internal-api.md)
 * [⚙ Exports](api/exports.md)
+
+## 📓 Types & IDs
+
+* [Weapon Data](types-and-ids/weapon-data.md)
+* [Bone Data](types-and-ids/bone-data.md)
+* [Bleed Data](types-and-ids/bleed-data.md)
+* [Effect Ids](types-and-ids/effect-ids.md)
