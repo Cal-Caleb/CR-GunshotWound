@@ -7,3 +7,4 @@ coverY: 0
 
 # 🍏 Internal API
 
+## Functions in Effects/
