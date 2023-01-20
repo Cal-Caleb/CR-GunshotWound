@@ -25,7 +25,7 @@ DoBlackoutToPed(targetEntity, weaponData, boneData, hitId)
 {% endcode %}
 
 _**Arguments**_\
-[`targetEntity`](#user-content-fn-1)[^1]`,`[`weaponData`](#user-content-fn-2)[^2]`,`[`boneData`](#user-content-fn-3)[^3]`,`[`hitId`](#user-content-fn-4)[^4]\
+[`targetEntity`](#user-content-fn-1)[^1]`,weaponData,`[`boneData`](#user-content-fn-2)[^2]`,hitId`\
 \
 _**Description**_\
 Triggers the effect "Blackout" against the target entity.\
@@ -48,7 +48,7 @@ DoBleedoutToPed(targetEntity, weaponData, boneData, drawBlood, localizedHitCoord
 {% endcode %}
 
 _**Arguments**_\
-[`targetEntity`](#user-content-fn-5)[^5]`,`[`weaponData`](#user-content-fn-6)[^6]`,`[`boneData`](#user-content-fn-7)[^7]`,`[`drawBlood`](#user-content-fn-8)[^8]`,`[`localizedHitCoords`](#user-content-fn-9)[^9]`,`[`hitId`](#user-content-fn-10)[^10]\
+[`targetEntity`](#user-content-fn-3)[^3]`,weaponData,`[`boneData`](#user-content-fn-4)[^4]`,drawBlood,`[`localizedHitCoords`](#user-content-fn-5)[^5]`,hitId`\
 \
 _**Description**_\
 Triggers the effect "Bleedout" against the target entity.\
@@ -68,7 +68,7 @@ local bloodLevel = GetEntityBloodLevels(entity)
 
 _**Arguments**_
 
-[`entity`](#user-content-fn-11)[^11]\
+\`\`[`entity`](#user-content-fn-6)[^6]\
 \
 _**Description**_\
 Returns the blood levels as a int for a entity.\
@@ -138,7 +138,7 @@ ClearEntityBleedingWounds(entity)
 
 _**Arguments**_
 
-``[`entity`](#user-content-fn-12)[^12]\
+`entity`\
 \
 _**Description**_\
 Clears all bleeding wounds of an entity, stopping the effect for the entity.\
@@ -158,7 +158,7 @@ ClearEntityBleedingWound(entity)
 
 _**Arguments**_
 
-[`entity`](#user-content-fn-13)[^13]\
+\`\`[`entity`](#user-content-fn-7)[^7]\
 \
 _**Description**_\
 Clears a single bleeding wound of a entity, either slowing blood loss, or ending blood loss.\
@@ -181,7 +181,7 @@ DoBoneFractureToPed(targetEntity, weaponData, boneData, hitId)
 {% endcode %}
 
 _**Arguments**_\
-[`targetEntity`](#user-content-fn-14)[^14]`,`[`weaponData`](#user-content-fn-15)[^15]`,`[`boneData`](#user-content-fn-16)[^16]`,`[`hitId`](#user-content-fn-17)[^17]\
+`targetEntity,`[`weaponData`](#user-content-fn-8)[^8]`,boneData,`[`hitId`](#user-content-fn-9)[^9]\
 \
 _**Description**_\
 Triggers the effect "Bone Fracture" against the target entity.\
@@ -205,7 +205,7 @@ DoConcussionToPed(targetEntity, weaponData, hitId)
 {% endcode %}
 
 _**Arguments**_\
-[`targetEntity`](#user-content-fn-18)[^18]`,`[`weaponData`](#user-content-fn-19)[^19]`,`[`hitId`](#user-content-fn-20)[^20]\
+`targetEntity,`[`weaponData`](#user-content-fn-10)[^10]`,hitId`\
 \
 _**Description**_\
 Triggers the effect "Concussion" against the target entity.\
@@ -228,7 +228,7 @@ DoDamageToPed(targetEntity, weaponData, boneData, distance, armorData, armorActi
 {% endcode %}
 
 _**Arguments**_\
-[`targetEntity`](#user-content-fn-21)[^21]`,`[`weaponData`](#user-content-fn-22)[^22]`,`[`boneData`](#user-content-fn-23)[^23]`,` [`distance`](#user-content-fn-24)[^24]`,` [`armorData`](#user-content-fn-25)[^25]`,` [`armorActive`](#user-content-fn-26)[^26]`,`[`hitId`](#user-content-fn-27)[^27]\
+[`targetEntity`](#user-content-fn-11)[^11]`,weaponData,`[`boneData`](#user-content-fn-12)[^12]`,` `distance,` [`armorData`](#user-content-fn-13)[^13]`,` `armorActive,`[`hitId`](#user-content-fn-14)[^14]\
 \
 _**Description**_\
 Triggers the effect "Damage" against the target entity.\
@@ -251,7 +251,7 @@ DoParalyzationToPed(targetEntity, weaponData, nil, hitCoords, hitId)
 {% endcode %}
 
 _**Arguments**_\
-[`targetEntity`](#user-content-fn-28)[^28]`,`[`weaponData`](#user-content-fn-29)[^29]`,`[`hitCoords`](#user-content-fn-30)[^30]`,`[`hitId`](#user-content-fn-31)[^31]\
+`targetEntity,`[`weaponData`](#user-content-fn-15)[^15]`,hitCoords,`[`hitId`](#user-content-fn-16)[^16]\
 \
 _**Description**_\
 Triggers the effect "Paralyzation" against the target entity.\
@@ -274,7 +274,7 @@ DoRagdollToPed(targetEntity, weaponData, boneData, armorData, armorActive, hitId
 {% endcode %}
 
 _**Arguments**_\
-[`targetEntity`](#user-content-fn-32)[^32]`,`[`weaponData`](#user-content-fn-33)[^33]`,`[`boneData`](#user-content-fn-34)[^34]`,` [`armorData`](#user-content-fn-35)[^35]`,` [`armorActive`](#user-content-fn-36)[^36]`,`[`hitId`](#user-content-fn-37)[^37]\
+`targetEntity,`[`weaponData`](#user-content-fn-17)[^17]`,boneData,` [`armorData`](#user-content-fn-18)[^18]`,` `armorActive,`[`hitId`](#user-content-fn-19)[^19]\
 \
 _**Description**_\
 Triggers the effect "Ragdoll" against the target entity.\
@@ -297,7 +297,7 @@ DoShockToPed(targetEntity, weaponData, nil, hitId)
 {% endcode %}
 
 _**Arguments**_\
-[`targetEntity`](#user-content-fn-38)[^38]`,`[`weaponData`](#user-content-fn-39)[^39]`,`[`hitId`](#user-content-fn-40)[^40]\
+`targetEntity,`[`weaponData`](#user-content-fn-20)[^20]`,hitId`\
 \
 _**Description**_\
 Triggers the effect "Shock" against the target entity.\
@@ -320,7 +320,7 @@ DoTBIToPed(targetEntity, weaponData, boneData, hitId)
 {% endcode %}
 
 _**Arguments**_\
-[`targetEntity`](#user-content-fn-41)[^41]`,`[`weaponData`](#user-content-fn-42)[^42]`,`[`boneData`](#user-content-fn-43)[^43]`,`[`hitId`](#user-content-fn-44)[^44]\
+[`targetEntity`](#user-content-fn-21)[^21]`,weaponData,`[`boneData`](#user-content-fn-22)[^22]`,hitId`\
 \
 _**Description**_\
 Triggers the effect "TBI" against the target entity.\
@@ -343,7 +343,7 @@ TriggerTunnelVision(targetEntity, weaponIndex, boneGroup, hitId)
 {% endcode %}
 
 _**Arguments**_\
-[`targetEntity`](#user-content-fn-45)[^45]`,`[`weaponIndex`](#user-content-fn-46)[^46]`,`[`boneGroup`](#user-content-fn-47)[^47]`,`[`hitId`](#user-content-fn-48)[^48]\
+[`targetEntity`](#user-content-fn-23)[^23]`,weaponIndex,`[`boneGroup`](#user-content-fn-24)[^24]`,hitId`\
 \
 _**Description**_\
 Triggers the effect "TunnelVision" against the target entity.\
@@ -370,7 +370,7 @@ HardKillEffects(targetEntity)
 {% endcode %}
 
 _**Arguments**_\
-[`targetEntity`](#user-content-fn-49)[^49]\
+[`targetEntity`](#user-content-fn-25)[^25]\
 \
 _**Description**_\
 Terminates all active effects on the entity.\
@@ -391,7 +391,7 @@ SetIndividualHardkill(targetEntity, effectId)
 {% endcode %}
 
 _**Arguments**_\
-[`targetEntity`](#user-content-fn-50)[^50]`,`[`effectId`](#user-content-fn-51)[^51]\
+`targetEntity,`[`effectId`](#user-content-fn-26)[^26]\
 \
 _**Description**_\
 Terminates a specific effect on the entity.\
@@ -412,7 +412,7 @@ SearchThreads(targetEntity, effectId)
 {% endcode %}
 
 _**Arguments**_\
-[`targetEntity`](#user-content-fn-52)[^52]`,`[`effectId`](#user-content-fn-53)[^53]\
+`targetEntity,`[`effectId`](#user-content-fn-27)[^27]\
 \
 _**Description**_\
 Used to terminate effect threads.\
@@ -433,7 +433,7 @@ InsertThread(targetEntity, effectId, threadId)
 {% endcode %}
 
 _**Arguments**_\
-[`targetEntity`](#user-content-fn-54)[^54]`,`[`effectId`](#user-content-fn-55)[^55]`,`[`threadId`](#user-content-fn-56)[^56]\
+`targetEntity,`[`effectId`](#user-content-fn-28)[^28]`,threadId`\
 \
 _**Description**_\
 Used to register threads from <mark style="color:red;">**((REF CRTHREAD))**</mark> to HardKills memory.\
@@ -476,7 +476,7 @@ local ped = GetNearestPed(referenceEntity, shouldBeDead)
 {% endcode %}
 
 _**Arguments**_\
-referenceEntity[^57] , shouldBeDead[^58]\
+referenceEntity[^29] , shouldBeDead\
 \
 _**Description**_\
 Returns the nearest entity to a reference entity. This entity must be within "NPMinDist" (under Config) from the reference entity.\
@@ -499,7 +499,7 @@ local ped = GetNearestPedToCoords(ignoredPed, referenceCoords, shouldBeDead)
 {% endcode %}
 
 _**Arguments**_\
-ignoredPed[^59] , [referenceCoords ](#user-content-fn-60)[^60], shouldBeDead[^61]\
+ignoredPed[^30] , referenceCoords , shouldBeDead[^31]\
 \
 _**Description**_\
 Returns the nearest entity to the reference coords. This entity must be within "NPMinDist" (under Config) from the reference coords.\
@@ -539,7 +539,7 @@ local boneGroupData = LookupBoneGroup(boneGroup)
 {% endcode %}
 
 _**Arguments**_\
-boneGroup[^62]\
+boneGroup\
 \
 _**Description**_\
 Returns the data defiend under "BoneIndexerGroup" (in Config) for the bone group.\
@@ -560,7 +560,7 @@ local weaponIndexData = LookupWeaponIndex(weaponIndex)
 {% endcode %}
 
 _**Arguments**_\
-weaponIndex[^63]\
+weaponIndex[^32]\
 \
 _**Description**_\
 Returns the data defiend under "WeaponIndexerGroup" (in Config) for the weapon index.\
@@ -603,7 +603,7 @@ local netId = NetIdFromEntity(entity)
 {% endcode %}
 
 _**Arguments**_\
-entity[^64]\
+entity\
 \
 _**Description**_\
 Returns the NetId for a entity.\
@@ -623,7 +623,7 @@ local entity = NetEntityFromId(netId)
 {% endcode %}
 
 _**Arguments**_\
-netId[^65]\
+netId[^33]\
 \
 _**Description**_\
 Returns the entity for a netId.\
@@ -642,7 +642,7 @@ local coords = GetGroundCoordsAtEntity(entity)
 {% endcode %}
 
 _**Arguments**_\
-entity[^66]\
+entity\
 \
 _**Description**_\
 Returns the ground coords for a entity, or the entities coords if native failed.\
@@ -661,7 +661,7 @@ SetPedWalkStyle(entity, animation)
 {% endcode %}
 
 _**Arguments**_\
-entity[^67] , animation[^68]\
+entity[^34] , animation\
 \
 _**Description**_\
 Loads and sets the entities movement clipset.\
@@ -682,7 +682,7 @@ SetPlayerDrunkShake(entity, intensity)
 {% endcode %}
 
 _**Arguments**_\
-entity[^69] , intensity[^70]\
+entity[^35] , intensity[^36]\
 \
 _**Description**_\
 Sets the players screen shake to drunk.\
@@ -702,7 +702,7 @@ SetPedChancedRagdoll(entity, chance, timings)
 {% endcode %}
 
 _**Arguments**_\
-entity[^71] , [chance ](#user-content-fn-72)[^72], timings[^73]\
+entity[^37] , [chance ](#user-content-fn-38)[^38], timings[^39]\
 \
 _**Description**_\
 Sets the entity to have a chance and random durationed ragdoll.\
@@ -744,7 +744,7 @@ local locString = Localize("{A} should use the localization table.", {
 
 \
 _**Arguments**_\
-[string ](#user-content-fn-74)[^74], [keys ](#user-content-fn-75)[^75], values[^76]\
+[string ](#user-content-fn-40)[^40], [keys ](#user-content-fn-41)[^41], values[^42]\
 \
 _**Description**_\
 Localizes a string of text, or replaces multiple values.\
@@ -768,7 +768,7 @@ local locString = Localization(15, {"You/Them"}, {19})
 
 \
 _**Arguments**_\
-localizationTableKey[^77] , [keys ](#user-content-fn-78)[^78], values[^79]\
+localizationTableKey[^43] , [keys ](#user-content-fn-44)[^44], values[^45]\
 \
 _**Description**_\
 Localizes a string of text, or replaces multiple values. While like [#localize](internal-api.md#localize "mention"), this one will not accept a string input, but rather a integer to point to localization table inside of the Config file.\
@@ -794,7 +794,7 @@ NLOCAL(15, {"You/Them"}, {19})
 
 \
 _**Arguments**_\
-[localizationTableKey ](#user-content-fn-80)[^80], [keys ](#user-content-fn-81)[^81], values[^82]\
+[localizationTableKey ](#user-content-fn-46)[^46], [keys ](#user-content-fn-47)[^47], values[^48]\
 \
 _**Description**_\
 Localizes a string of text, or replaces multiple values, and sends it to CF\_NOTIFY(). While like [#localize](internal-api.md#localize "mention") and [#localization](internal-api.md#localization "mention"), this one will not return any value, but directly notify the client. Additionally, keys and values may be nil.\
@@ -820,7 +820,7 @@ print(weaponInfo.Hash, weaponInfo.Index)
 \
 _**Arguments**_\
 [weaponHash\
-](#user-content-fn-83)[^83]\
+](#user-content-fn-49)[^49]\
 _**Description**_\
 Returns the hash, and the weapon group index.\
 \
@@ -841,7 +841,7 @@ local weaponData = GetWeaponData(weaponHash, weaponInfo)
 
 \
 _**Arguments**_\
-[weaponHash ](#user-content-fn-84)[^84], weaponInfo[^85]\
+[weaponHash ](#user-content-fn-50)[^50], weaponInfo[^51]\
 \
 _**Description**_\
 Returns the [weapon-data.md](../types-and-ids/weapon-data.md "mention") of a weapon hash.\
@@ -863,7 +863,7 @@ local boneData = GetBoneData(boneIndexNumber)
 
 \
 _**Arguments**_\
-boneIndexNumber[^86]\
+boneIndexNumber[^52]\
 \
 _**Description**_\
 Returns the [bone-data.md](../types-and-ids/bone-data.md "mention") of a bone index.\
@@ -887,7 +887,7 @@ local helmet = armorData.Helmet
 
 \
 _**Arguments**_\
-entity[^87]\
+entity[^53]\
 \
 _**Description**_\
 Returns the [armor-data.md](../types-and-ids/armor-data.md "mention") of a entity.\
@@ -909,7 +909,7 @@ local vehicleData = RequestVehicle(vehicleModelHash)
 
 \
 _**Arguments**_\
-vehicleModelHash[^88]\
+vehicleModelHash[^54]\
 \
 _**Description**_\
 Returns the data from Datasets/StandaloneSpecific/Vehicles.lua for the specific model hash.\
@@ -971,7 +971,7 @@ ColoredPrint("Warning", "yellow")
 
 \
 _**Arguments**_\
-string[^89] , color[^90]\
+string[^55] , color[^56]\
 \
 _**Description**_\
 Prints a colored string to the console.\
@@ -993,7 +993,7 @@ SetPedPersistent(entity)
 
 \
 _**Arguments**_\
-entity[^91]\
+entity[^57]\
 \
 _**Description**_\
 Sets the entity to be persistent on onesync servers.\
@@ -1030,7 +1030,7 @@ local tableLength = GetNITableCount(stringKeyedTable)
 
 \
 _**Arguments**_\
-table[^92]\
+table[^58]\
 \
 _**Description**_\
 Returns the length of a string keyed table.\
@@ -1040,232 +1040,199 @@ Client sided function. Not threaded.
 {% endtab %}
 {% endtabs %}
 
-[^1]: The Target Entity must be owned by client triggering the function. You can use <mark style="color:red;">**((TBA))**</mark> to check for this condition.
-
-[^2]: [weapon-data.md](../types-and-ids/weapon-data.md "mention")\
-    Alternatively, if you wish to pass dummy/custom data, this functions wants `wepData.Blackout.Times[boneGroup]`.
-
-[^3]: [bone-data.md](../types-and-ids/bone-data.md "mention")
-
-    Alternatively, if you wish to pass dummy/custom data, this functions wants `dummy.BoneTable.BoneGroup = 3`
-
-    The value assigned to bone group must be in the weapon data blackout times array if your using custom/dummy weapon data.
-
-[^4]: <mark style="color:red;">**((TBA))**</mark>
-
-[^5]: The Target Entity must be owned by client triggering the function. You can use <mark style="color:red;">**((TBA))**</mark> to check for this condition.
-
-[^6]: [weapon-data.md](../types-and-ids/weapon-data.md "mention")
-
-[^7]: [bone-data.md](../types-and-ids/bone-data.md "mention")
-
-[^8]: A <mark style="color:blue;">true</mark> or <mark style="color:red;">false</mark> value, toggling if blood should be drawn on the ground.
-
-[^9]: <mark style="color:red;">**((TBA))**</mark>\
-    Alternatively, this can be nil.
-
-[^10]: <mark style="color:red;">**((TBA))**</mark>
-
-[^11]: The entity you want to get blood levels for.\
-    The client does not need to own this entity.
-
-[^12]: The entity you want to clear the wounds for.\
-    The client does not need to own this entity.
-
-[^13]: The entity you want to clear the wound for.\
-    The client does not need to own this entity.
-
-[^14]: The Target Entity must be owned by client triggering the function. You can use <mark style="color:red;">**((TBA))**</mark> to check for this condition.
-
-[^15]: [weapon-data.md](../types-and-ids/weapon-data.md "mention")\
-    Alternatively, if you wish to pass dummy/custom data, this functions wants `wepData.BoneFracture.Times[boneGroup]`.
-
-[^16]: [bone-data.md](../types-and-ids/bone-data.md "mention")
+1. [weapon-data.md](../types-and-ids/weapon-data.md "mention")\
+   Alternatively, if you wish to pass dummy/custom data, this functions wants `wepData.Blackout.Times[boneGroup]`.
+2. <mark style="color:red;">**((TBA))**</mark>
+3. [weapon-data.md](../types-and-ids/weapon-data.md "mention")
+4. A <mark style="color:blue;">true</mark> or <mark style="color:red;">false</mark> value, toggling if blood should be drawn on the ground.
+5. <mark style="color:red;">**((TBA))**</mark>
+6. The entity you want to get blood levels for.\
+   The client does not need to own this entity.
+7. The Target Entity must be owned by client triggering the function. You can use <mark style="color:red;">**((TBA))**</mark> to check for this condition.
+8.  [bone-data.md](../types-and-ids/bone-data.md "mention")
 
     Alternatively, if you wish to pass dummy/custom data, this functions wants `dummy.BoneTable.BoneGroup = 3`
 
     The value assigned to bone group must be in the weapon data blackout times array if your using custom/dummy weapon data.
-
-[^17]: <mark style="color:red;">**((TBA))**</mark>
-
-[^18]: The Target Entity must be owned by client triggering the function. You can use <mark style="color:red;">**((TBA))**</mark> to check for this condition.
-
-[^19]: [weapon-data.md](../types-and-ids/weapon-data.md "mention")\
-    Alternatively, if you wish to pass dummy/custom data, this functions wants `wepData.BoneFracture.Times[boneGroup]`.
-
-[^20]: <mark style="color:red;">**((TBA))**</mark>
-
-[^21]: The Target Entity must be owned by client triggering the function. You can use <mark style="color:red;">**((TBA))**</mark> to check for this condition.
-
-[^22]: [weapon-data.md](../types-and-ids/weapon-data.md "mention")\
+9. The Target Entity must be owned by client triggering the function. You can use <mark style="color:red;">**((TBA))**</mark> to check for this condition.
+10. <mark style="color:red;">**((TBA))**</mark>
+11. [weapon-data.md](../types-and-ids/weapon-data.md "mention")\
     Alternatively, if you wish to pass dummy/custom data, this functions wants `wepData.Damage.Damages[boneGroup]` and `wepData.Damage.DamageFalloffMulti`.
-
-[^23]: [bone-data.md](../types-and-ids/bone-data.md "mention")
-
-    Alternatively, if you wish to pass dummy/custom data, this functions wants `dummy.BoneTable.BoneGroup = 3`
-
-    The value assigned to bone group must be in the weapon data blackout times array if your using custom/dummy weapon data.
-
-[^24]: The distance between the shooter and the victim. Used in Damage Falloff calculations.\
+12. The distance between the shooter and the victim. Used in Damage Falloff calculations.\
     \
     May be nil if you don't pass damage falloff.\
     Or you may get the distance using ((REF)).
-
-[^25]: [armor-data.md](../types-and-ids/armor-data.md "mention")\
-    Alternatively, if you want to use custom/dummy data, this function wants `"armorData.DamageMultiplier"`.
-
-[^26]: If the hit was to the armor. This can be retrieved by using [#getarmordata](internal-api.md#getarmordata "mention").
-
-[^27]: <mark style="color:red;">**((TBA))**</mark>
-
-[^28]: The Target Entity must be owned by client triggering the function. You can use <mark style="color:red;">**((TBA))**</mark> to check for this condition.
-
-[^29]: [weapon-data.md](../types-and-ids/weapon-data.md "mention")\
-    Alternatively, if you wish to pass dummy/custom data, this functions wants `wepData.Paralyzation.DeepPenetration`.
-
-[^30]: Hit coords localized to the entity.\
+13. If the hit was to the armor. This can be retrieved by using <mark style="color:red;">**((TBA))**</mark>.
+14. The Target Entity must be owned by client triggering the function. You can use <mark style="color:red;">**((TBA))**</mark> to check for this condition.
+15. Hit coords localized to the entity.\
     Can be grabbed using ((REF)), or alternatively 0,0,0.\
     \
     Used to determine if the hit is on the spine.
+16. The Target Entity must be owned by client triggering the function. You can use <mark style="color:red;">**((TBA))**</mark> to check for this condition.
+17. [bone-data.md](../types-and-ids/bone-data.md "mention")
 
-[^31]: <mark style="color:red;">**((TBA))**</mark>
+    Alternatively, if you wish to pass dummy/custom data, this functions wants `dummy.BoneTable.BoneGroup = 3`
 
-[^32]: The Target Entity must be owned by client triggering the function. You can use <mark style="color:red;">**((TBA))**</mark> to check for this condition.
+    The value assigned to bone group must be in the weapon data blackout times array if your using custom/dummy weapon data.
+18. If the hit was to the armor. This can be retrieved by using ((REF)).
+19. The Target Entity must be owned by client triggering the function. You can use <mark style="color:red;">**((TBA))**</mark> to check for this condition.
+20. <mark style="color:red;">**((TBA))**</mark>
+21. [weapon-data.md](../types-and-ids/weapon-data.md "mention")\
+    Alternatively, if you wish to pass dummy/custom data, this functions wants `wepData.TBI.Tomes[boneGroup]`.
+22. <mark style="color:red;">**((TBA))**</mark>
+23. WeaponIndex can be fetched using ((REF)).
+24. <mark style="color:red;">**((TBA))**</mark>
+25. The Target Entity does not need to be owned by the client triggering the function.
+26. The Target Entity does not need to be owned by the client triggering the function.
+27. The Target Entity does not need to be owned by the client triggering the function.
+28. ((REF CRTHREAD))
+29. If the entity you want should be deceased or not.\
+    Will default to false if nil.
+30. Coords to start our search from.
+31. BoneGroup is under [bone-data.md](../types-and-ids/bone-data.md "mention").
+32. Entity to get the NetId from.
+33. Entity to get the coords from.
+34. [https://docs.fivem.net/natives/?\_0xAF8A94EDE7712BEF](https://docs.fivem.net/natives/?\_0xAF8A94EDE7712BEF)
 
-[^33]: [weapon-data.md](../types-and-ids/weapon-data.md "mention")\
+[^1]: The Target Entity must be owned by client triggering the function. You can use <mark style="color:red;">**((TBA))**</mark> to check for this condition.
+
+[^2]: [bone-data.md](../types-and-ids/bone-data.md "mention")
+
+    Alternatively, if you wish to pass dummy/custom data, this functions wants `dummy.BoneTable.BoneGroup = 3`
+
+    The value assigned to bone group must be in the weapon data blackout times array if your using custom/dummy weapon data.
+
+[^3]: The Target Entity must be owned by client triggering the function. You can use <mark style="color:red;">**((TBA))**</mark> to check for this condition.
+
+[^4]: [bone-data.md](../types-and-ids/bone-data.md "mention")
+
+[^5]: <mark style="color:red;">**((TBA))**</mark>\
+    Alternatively, this can be nil.
+
+[^6]: The entity you want to get blood levels for.\
+    The client does not need to own this entity.
+
+[^7]: The entity you want to get blood levels for.\
+    The client does not need to own this entity.
+
+[^8]: [weapon-data.md](../types-and-ids/weapon-data.md "mention")\
+    Alternatively, if you wish to pass dummy/custom data, this functions wants `wepData.BoneFracture.Times[boneGroup]`.
+
+[^9]: <mark style="color:red;">**((TBA))**</mark>
+
+[^10]: [weapon-data.md](../types-and-ids/weapon-data.md "mention")\
+    Alternatively, if you wish to pass dummy/custom data, this functions wants `wepData.BoneFracture.Times[boneGroup]`.
+
+[^11]: The Target Entity must be owned by client triggering the function. You can use <mark style="color:red;">**((TBA))**</mark> to check for this condition.
+
+[^12]: [bone-data.md](../types-and-ids/bone-data.md "mention")
+
+    Alternatively, if you wish to pass dummy/custom data, this functions wants `dummy.BoneTable.BoneGroup = 3`
+
+    The value assigned to bone group must be in the weapon data blackout times array if your using custom/dummy weapon data.
+
+[^13]: [armor-data.md](../types-and-ids/armor-data.md "mention")\
+    Alternatively, if you want to use custom/dummy data, this function wants `"armorData.DamageMultiplier"`.
+
+[^14]: <mark style="color:red;">**((TBA))**</mark>
+
+[^15]: [weapon-data.md](../types-and-ids/weapon-data.md "mention")\
+    Alternatively, if you wish to pass dummy/custom data, this functions wants `wepData.Paralyzation.DeepPenetration`.
+
+[^16]: <mark style="color:red;">**((TBA))**</mark>
+
+[^17]: [weapon-data.md](../types-and-ids/weapon-data.md "mention")\
     Alternatively, if you wish to pass dummy/custom data, this functions wants `wepData.Ragdoll.Times[boneGroup]`.
 
-[^34]: [bone-data.md](../types-and-ids/bone-data.md "mention")
-
-    Alternatively, if you wish to pass dummy/custom data, this functions wants `dummy.BoneTable.BoneGroup = 3`
-
-    The value assigned to bone group must be in the weapon data blackout times array if your using custom/dummy weapon data.
-
-[^35]: [armor-data.md](../types-and-ids/armor-data.md "mention")\
+[^18]: [armor-data.md](../types-and-ids/armor-data.md "mention")\
     Alternatively, if you want to use custom/dummy data, this function wants `armorData.RagdollTimeMultiplier`.
 
-[^36]: If the hit was to the armor. This can be retrieved by using [#getarmordata](internal-api.md#getarmordata "mention").
+[^19]: <mark style="color:red;">**((TBA))**</mark>
 
-[^37]: <mark style="color:red;">**((TBA))**</mark>
-
-[^38]: The Target Entity must be owned by client triggering the function. You can use <mark style="color:red;">**((TBA))**</mark> to check for this condition.
-
-[^39]: [weapon-data.md](../types-and-ids/weapon-data.md "mention")\
+[^20]: [weapon-data.md](../types-and-ids/weapon-data.md "mention")\
     Alternatively, if you wish to pass dummy/custom data, this functions wants `wepData.Shock.Intensity`.
 
-[^40]: <mark style="color:red;">**((TBA))**</mark>
+[^21]: The Target Entity must be owned by client triggering the function. You can use <mark style="color:red;">**((TBA))**</mark> to check for this condition.
 
-[^41]: The Target Entity must be owned by client triggering the function. You can use <mark style="color:red;">**((TBA))**</mark> to check for this condition.
-
-[^42]: [weapon-data.md](../types-and-ids/weapon-data.md "mention")\
-    Alternatively, if you wish to pass dummy/custom data, this functions wants `wepData.TBI.Times[boneGroup]`.
-
-[^43]: [bone-data.md](../types-and-ids/bone-data.md "mention")
+[^22]: [bone-data.md](../types-and-ids/bone-data.md "mention")
 
     Alternatively, if you wish to pass dummy/custom data, this functions wants `dummy.BoneTable.BoneGroup = 3`
 
     The value assigned to bone group must be in the weapon data blackout times array if your using custom/dummy weapon data.
 
-[^44]: <mark style="color:red;">**((TBA))**</mark>
+[^23]: The Target Entity must be owned by client triggering the function. You can use <mark style="color:red;">**((TBA))**</mark> to check for this condition.
 
-[^45]: The Target Entity must be owned by client triggering the function. You can use <mark style="color:red;">**((TBA))**</mark> to check for this condition.
+[^24]: BoneGroup is under [bone-data.md](../types-and-ids/bone-data.md "mention").
 
-[^46]: WeaponIndex can be fetched using [#getweaponinfo](internal-api.md#getweaponinfo "mention").
+[^25]: The Target Entity does not need to be owned by the client triggering the function.
 
-[^47]: BoneGroup is under [bone-data.md](../types-and-ids/bone-data.md "mention").
+[^26]: [effect-ids.md](../types-and-ids/effect-ids.md "mention")
 
-[^48]: <mark style="color:red;">**((TBA))**</mark>
-
-[^49]: The Target Entity does not need to be owned by the client triggering the function.
-
-[^50]: The Target Entity does not need to be owned by the client triggering the function.
-
-[^51]: [effect-ids.md](../types-and-ids/effect-ids.md "mention")
-
-[^52]: The Target Entity does not need to be owned by the client triggering the function.
-
-[^53]: [effect-ids.md](../types-and-ids/effect-ids.md "mention")\
+[^27]: [effect-ids.md](../types-and-ids/effect-ids.md "mention")\
     Alternatively it can be 255 as a wildcard for all effects.
 
-[^54]: The Target Entity does not need to be owned by the client triggering the function.
-
-[^55]: [effect-ids.md](../types-and-ids/effect-ids.md "mention")\
+[^28]: [effect-ids.md](../types-and-ids/effect-ids.md "mention")\
     Alternatively it can be 255 as a wildcard for all effects.
 
-[^56]: <mark style="color:red;">((REF CRTHREAD))</mark>
+[^29]: Entity who's coords were using as a starting point for the search.
 
-[^57]: Entity who's coords were using as a starting point for the search.
-
-[^58]: If the entity you want should be deceased or not.\
-    Will default to false if nil.
-
-[^59]: This is a ped to skip over in search.\
+[^30]: This is a ped to skip over in search.\
     May be nil.
 
-[^60]: Coords to start our search from.
-
-[^61]: If the entity you want should be deceased or not.\
+[^31]: If the entity you want should be deceased or not.\
     Will default to false if nil.
 
-[^62]: BoneGroup is under [bone-data.md](../types-and-ids/bone-data.md "mention").
+[^32]: WeaponIndex can be fetched using ((REF)).
 
-[^63]: WeaponIndex can be fetched using ((REF)).
+[^33]: [#netidfromentity](internal-api.md#netidfromentity "mention")
 
-[^64]: Entity to get the NetId from.
+[^34]: Entity to get the coords from.
 
-[^65]: [#netidfromentity](internal-api.md#netidfromentity "mention")
+[^35]: Entity to get the coords from.
 
-[^66]: Entity to get the coords from.
+[^36]: Float value for the intensity of the screen shake.
 
-[^67]: Entity to get the coords from.
+[^37]: Entity to get the coords from.
 
-[^68]: [https://docs.fivem.net/natives/?\_0xAF8A94EDE7712BEF](https://docs.fivem.net/natives/?\_0xAF8A94EDE7712BEF)
-
-[^69]: Entity to get the coords from.
-
-[^70]: Float value for the intensity of the screen shake.
-
-[^71]: Entity to get the coords from.
-
-[^72]: Integer chance of the ragdoll happening.\
+[^38]: Integer chance of the ragdoll happening.\
     Internal code prases it as a 1 in X chance.
 
-[^73]: {Min, Max} table for duration of the ragdoll.\
+[^39]: {Min, Max} table for duration of the ragdoll.\
     Time is in miliseconds.
 
-[^74]: String of text to work on.
+[^40]: String of text to work on.
 
-[^75]: A table of key terms to replace with values.
+[^41]: A table of key terms to replace with values.
 
-[^76]: Table of values to replace keys with.
+[^42]: Table of values to replace keys with.
 
-[^77]: Integer pointing to string position inside of the localization table in Config.
+[^43]: Integer pointing to string position inside of the localization table in Config.
 
-[^78]: A table of key terms to replace with values.
+[^44]: A table of key terms to replace with values.
 
-[^79]: Table of values to replace keys with.
+[^45]: Table of values to replace keys with.
 
-[^80]: Integer pointing to string position inside of the localization table in Config.
+[^46]: Integer pointing to string position inside of the localization table in Config.
 
-[^81]: A table of key terms to replace with values.
+[^47]: A table of key terms to replace with values.
 
-[^82]: Table of values to replace keys with.
+[^48]: Table of values to replace keys with.
 
-[^83]: Hashkey of a valid weapon, or damage.
+[^49]: Hashkey of a valid weapon, or damage.
 
-[^84]: Hashkey of a valid weapon, or damage.
+[^50]: Hashkey of a valid weapon, or damage.
 
-[^85]: [#getweaponinfo](internal-api.md#getweaponinfo "mention")
+[^51]: [#getweaponinfo](internal-api.md#getweaponinfo "mention")
 
-[^86]: [https://docs.fivem.net/natives/?\_0xFB71170B7E76ACBA](https://docs.fivem.net/natives/?\_0xFB71170B7E76ACBA)
+[^52]: [https://docs.fivem.net/natives/?\_0xFB71170B7E76ACBA](https://docs.fivem.net/natives/?\_0xFB71170B7E76ACBA)
 
-[^87]: The entity to get the data on.
+[^53]: The entity to get the data on.
 
-[^88]: [https://docs.fivem.net/natives/?\_0x9F47B058362C84B5](https://docs.fivem.net/natives/?\_0x9F47B058362C84B5)
+[^54]: [https://docs.fivem.net/natives/?\_0x9F47B058362C84B5](https://docs.fivem.net/natives/?\_0x9F47B058362C84B5)
 
-[^89]: The string to print
+[^55]: The string to print
 
-[^90]: Must be a color from the following list:\
+[^56]: Must be a color from the following list:\
     "red"\
     "green"\
     "yellow"\
@@ -1276,6 +1243,6 @@ Client sided function. Not threaded.
     "dark\_red"\
     "dark\_purple"
 
-[^91]: Entity to set persistent.
+[^57]: Entity to set persistent.
 
-[^92]: The table in count the length of.
+[^58]: The table in count the length of.
