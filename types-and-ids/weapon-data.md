@@ -1,6 +1,6 @@
 # Weapon Data
 
-You can get weapon data for a specific hash by using ((REF)).\
+You can get weapon data for a specific hash by using [#getweapondata](../api/internal-api.md#getweapondata "mention").\
 \
 Weapon Data originates from the Weapons Dataset (under Datasets/).\
 Certain weapon groups may have additional sections, or removed sections.

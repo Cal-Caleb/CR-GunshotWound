@@ -456,8 +456,8 @@ _**Arguments**_\
 [`targetEntity`](#user-content-fn-54)[^54]`,`[`effectId`](#user-content-fn-55)[^55]`,`[`threadId`](#user-content-fn-56)[^56]\
 \
 _**Description**_\
-Used to register threads from ((REF CRTHREAD)) to HardKills memory.\
-This is automatically done when a new ((REF CRTHREAD)) is created.\
+Used to register threads from <mark style="color:red;">**((REF CRTHREAD))**</mark> to HardKills memory.\
+This is automatically done when a new <mark style="color:red;">**((REF CRTHREAD))**</mark> is created.\
 \
 _**Function Info**_\
 Client sided function. Not threaded.\
@@ -1064,7 +1064,7 @@ Client sided function. Not threaded.
 
 
 
-[^1]: The Target Entity must be owned by client triggering the function. You can use ((REF)) to check for this condition.
+[^1]: The Target Entity must be owned by client triggering the function. You can use <mark style="color:red;">**((TBA))**</mark> to check for this condition.
 
 [^2]: [weapon-data.md](../types-and-ids/weapon-data.md "mention")\
     Alternatively, if you wish to pass dummy/custom data, this functions wants `wepData.Blackout.Times[boneGroup]`.
@@ -1075,9 +1075,9 @@ Client sided function. Not threaded.
 
     The value assigned to bone group must be in the weapon data blackout times array if your using custom/dummy weapon data.
 
-[^4]: ((REF))
+[^4]: <mark style="color:red;">**((TBA))**</mark>
 
-[^5]: The Target Entity must be owned by client triggering the function. You can use ((REF)) to check for this condition.
+[^5]: The Target Entity must be owned by client triggering the function. You can use <mark style="color:red;">**((TBA))**</mark> to check for this condition.
 
 [^6]: [weapon-data.md](../types-and-ids/weapon-data.md "mention")
 
@@ -1085,10 +1085,10 @@ Client sided function. Not threaded.
 
 [^8]: A <mark style="color:blue;">true</mark> or <mark style="color:red;">false</mark> value, toggling if blood should be drawn on the ground.
 
-[^9]: ((REF))\
+[^9]: <mark style="color:red;">**((TBA))**</mark>\
     Alternatively, this can be nil.
 
-[^10]: ((REF)) ((FILL))
+[^10]: <mark style="color:red;">**((TBA))**</mark>
 
 [^11]: The entity you want to get blood levels for.\
     The client does not need to own this entity.
@@ -1099,7 +1099,7 @@ Client sided function. Not threaded.
 [^13]: The entity you want to get blood levels for.\
     The client does not need to own this entity.
 
-[^14]: The Target Entity must be owned by client triggering the function. You can use ((REF)) to check for this condition.
+[^14]: The Target Entity must be owned by client triggering the function. You can use <mark style="color:red;">**((TBA))**</mark> to check for this condition.
 
 [^15]: [weapon-data.md](../types-and-ids/weapon-data.md "mention")\
     Alternatively, if you wish to pass dummy/custom data, this functions wants `wepData.BoneFracture.Times[boneGroup]`.
@@ -1110,16 +1110,16 @@ Client sided function. Not threaded.
 
     The value assigned to bone group must be in the weapon data blackout times array if your using custom/dummy weapon data.
 
-[^17]: ((REF))
+[^17]: <mark style="color:red;">**((TBA))**</mark>
 
-[^18]: The Target Entity must be owned by client triggering the function. You can use ((REF)) to check for this condition.
+[^18]: The Target Entity must be owned by client triggering the function. You can use <mark style="color:red;">**((TBA))**</mark> to check for this condition.
 
 [^19]: [weapon-data.md](../types-and-ids/weapon-data.md "mention")\
     Alternatively, if you wish to pass dummy/custom data, this functions wants `wepData.BoneFracture.Times[boneGroup]`.
 
-[^20]: ((REF))
+[^20]: <mark style="color:red;">**((TBA))**</mark>
 
-[^21]: The Target Entity must be owned by client triggering the function. You can use ((REF)) to check for this condition.
+[^21]: The Target Entity must be owned by client triggering the function. You can use <mark style="color:red;">**((TBA))**</mark> to check for this condition.
 
 [^22]: [weapon-data.md](../types-and-ids/weapon-data.md "mention")\
     Alternatively, if you wish to pass dummy/custom data, this functions wants `wepData.Damage.Damages[boneGroup]` and `wepData.Damage.DamageFalloffMulti`.
@@ -1138,12 +1138,11 @@ Client sided function. Not threaded.
 [^25]: [armor-data.md](../types-and-ids/armor-data.md "mention")\
     Alternatively, if you want to use custom/dummy data, this function wants `"armorData.DamageMultiplier"`.
 
-[^26]: If the hit was to the armor. This can be retrieved by using ((REF)).
+[^26]: If the hit was to the armor. This can be retrieved by using <mark style="color:red;">**((TBA))**</mark>.
 
-[^27]: ((REF))\
-    Alternatively, this may be nil.
+[^27]: <mark style="color:red;">**((TBA))**</mark>
 
-[^28]: The Target Entity must be owned by client triggering the function. You can use ((REF)) to check for this condition.
+[^28]: The Target Entity must be owned by client triggering the function. You can use <mark style="color:red;">**((TBA))**</mark> to check for this condition.
 
 [^29]: [weapon-data.md](../types-and-ids/weapon-data.md "mention")\
     Alternatively, if you wish to pass dummy/custom data, this functions wants `wepData.Paralyzation.DeepPenetration`.
@@ -1153,10 +1152,9 @@ Client sided function. Not threaded.
     \
     Used to determine if the hit is on the spine.
 
-[^31]: ((REF))\
-    Alternatively, this may be nil.
+[^31]: <mark style="color:red;">**((TBA))**</mark>
 
-[^32]: The Target Entity must be owned by client triggering the function. You can use ((REF)) to check for this condition.
+[^32]: The Target Entity must be owned by client triggering the function. You can use <mark style="color:red;">**((TBA))**</mark> to check for this condition.
 
 [^33]: [weapon-data.md](../types-and-ids/weapon-data.md "mention")\
     Alternatively, if you wish to pass dummy/custom data, this functions wants `wepData.Ragdoll.Times[boneGroup]`.
@@ -1172,18 +1170,16 @@ Client sided function. Not threaded.
 
 [^36]: If the hit was to the armor. This can be retrieved by using ((REF)).
 
-[^37]: ((REF))\
-    Alternatively, this may be nil.
+[^37]: <mark style="color:red;">**((TBA))**</mark>
 
-[^38]: The Target Entity must be owned by client triggering the function. You can use ((REF)) to check for this condition.
+[^38]: The Target Entity must be owned by client triggering the function. You can use <mark style="color:red;">**((TBA))**</mark> to check for this condition.
 
 [^39]: [weapon-data.md](../types-and-ids/weapon-data.md "mention")\
     Alternatively, if you wish to pass dummy/custom data, this functions wants `wepData.Shock.Intensity`.
 
-[^40]: ((REF))\
-    Alternatively, this may be nil.
+[^40]: <mark style="color:red;">**((TBA))**</mark>
 
-[^41]: The Target Entity must be owned by client triggering the function. You can use ((REF)) to check for this condition.
+[^41]: The Target Entity must be owned by client triggering the function. You can use <mark style="color:red;">**((TBA))**</mark> to check for this condition.
 
 [^42]: [weapon-data.md](../types-and-ids/weapon-data.md "mention")\
     Alternatively, if you wish to pass dummy/custom data, this functions wants `wepData.TBI.Tomes[boneGroup]`.
@@ -1194,17 +1190,15 @@ Client sided function. Not threaded.
 
     The value assigned to bone group must be in the weapon data blackout times array if your using custom/dummy weapon data.
 
-[^44]: ((REF))\
-    Alternatively, this may be nil.
+[^44]: <mark style="color:red;">**((TBA))**</mark>
 
-[^45]: The Target Entity must be owned by client triggering the function. You can use ((REF)) to check for this condition.
+[^45]: The Target Entity must be owned by client triggering the function. You can use <mark style="color:red;">**((TBA))**</mark> to check for this condition.
 
 [^46]: WeaponIndex can be fetched using ((REF)).
 
 [^47]: BoneGroup is under [bone-data.md](../types-and-ids/bone-data.md "mention").
 
-[^48]: ((REF))\
-    Alternatively, this may be nil.
+[^48]: <mark style="color:red;">**((TBA))**</mark>
 
 [^49]: The Target Entity does not need to be owned by the client triggering the function.
 
