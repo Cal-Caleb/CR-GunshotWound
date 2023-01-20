@@ -1,6 +1,6 @@
 # Bleed Data
 
-You can get bleed data by [#getbleedingentities](../api/internal-api.md#getbleedingentities "mention") and indexing by the ((REF TO NETIDFROMENTITY).\
+You can get bleed data by [#getbleedingentities](../api/internal-api.md#getbleedingentities "mention") and indexing by the [#netidfromentity](../api/internal-api.md#netidfromentity "mention").\
 \
 Some data is adding notes due to it being internal wrappers, and unimportant.
 
