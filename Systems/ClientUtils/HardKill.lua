@@ -41,7 +41,7 @@ function SearchThreads(ped, sId)
                 Threads[pNet][i] = nil
             end
 
-            i = i + 1;
+            --i = i + 1;
         end
     end
 end

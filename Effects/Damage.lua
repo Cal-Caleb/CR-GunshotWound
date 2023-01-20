@@ -4,7 +4,7 @@ local function CalculateDamageAmount(wepData, boneGroup, distance, armorData, ar
     local weaponDamage = wepData.Damage.Damages[boneGroup]
 
     -- ARMOR --
-    if armorActive == true and boneGroup == 0 then
+    if armorActive == true then
         local Multiplier = 1.0
 
         if armorData.DamageMultiplier ~= nil then Multiplier = armorData.DamageMultiplier end

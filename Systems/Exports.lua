@@ -170,7 +170,7 @@ end)
 
     If you don't do this, upon death, effects will last.
 ]]
-exports("CRGSW_DeathReset", function(p1)
+exports("DeathReset", function(p1)
     HardKillEffects(p1)
     ResetPedMovementClipset(p1, 0.0)
     FreshStateBag(p1)
