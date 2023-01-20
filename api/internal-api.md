@@ -8,6 +8,8 @@ coverY: 0
 
 # 🍏 Internal API
 
+#### <mark style="color:red;">**This section is unfinished, please be patient.**</mark>
+
 ## Functions in Effects/
 
 ### Blackout.lua
@@ -32,8 +34,6 @@ _**Function Info**_\
 Client sided function. Not immediately threaded after call.
 {% endtab %}
 {% endtabs %}
-
-
 
 ### Bleedout.lua
 
@@ -68,7 +68,7 @@ local bloodLevel = GetEntityBloodLevels(entity)
 
 _**Arguments**_
 
-``[`entity`](#user-content-fn-11)[^11]\
+[`entity`](#user-content-fn-11)[^11]\
 \
 _**Description**_\
 Returns the blood levels as a int for a entity.\
@@ -141,7 +141,7 @@ _**Arguments**_
 ``[`entity`](#user-content-fn-12)[^12]\
 \
 _**Description**_\
-Clears all bleeding wounds of a entity, stopping the effect for the entity.\
+Clears all bleeding wounds of an entity, stopping the effect for the entity.\
 \
 _**Function Info**_\
 Client sided function. Not threaded at all.
@@ -158,7 +158,7 @@ ClearEntityBleedingWound(entity)
 
 _**Arguments**_
 
-``[`entity`](#user-content-fn-13)[^13]\
+[`entity`](#user-content-fn-13)[^13]\
 \
 _**Description**_\
 Clears a single bleeding wound of a entity, either slowing blood loss, or ending blood loss.\
@@ -167,8 +167,6 @@ _**Function Info**_\
 Client sided function. Not threaded at all.
 {% endtab %}
 {% endtabs %}
-
-
 
 ### BoneFracture.lua
 
@@ -194,8 +192,6 @@ This effect only effects players.
 {% endtab %}
 {% endtabs %}
 
-
-
 ### Concussion.lua
 
 {% tabs %}
@@ -218,8 +214,6 @@ _**Function Info**_\
 Client sided function. Not immediately threaded after call.
 {% endtab %}
 {% endtabs %}
-
-
 
 ### Damage.lua
 
@@ -244,8 +238,6 @@ Client sided function. Not immediately threaded after call.
 {% endtab %}
 {% endtabs %}
 
-
-
 ### Paralyzation.lua
 
 {% tabs %}
@@ -268,8 +260,6 @@ _**Function Info**_\
 Client sided function. Not immediately threaded after call.
 {% endtab %}
 {% endtabs %}
-
-
 
 ### Ragdoll.lua
 
@@ -294,8 +284,6 @@ Client sided function. Not immediately threaded after call.
 {% endtab %}
 {% endtabs %}
 
-
-
 ### Shock.lua
 
 {% tabs %}
@@ -318,8 +306,6 @@ _**Function Info**_\
 Client sided function. Not immediately threaded after call.
 {% endtab %}
 {% endtabs %}
-
-
 
 ### TBI.lua
 
@@ -344,8 +330,6 @@ Client sided function. Not immediately threaded after call.
 {% endtab %}
 {% endtabs %}
 
-
-
 ### TunnelVision.lua
 
 {% tabs %}
@@ -368,10 +352,6 @@ _**Function Info**_\
 Client sided function. Not immediately threaded after call.
 {% endtab %}
 {% endtabs %}
-
-
-
-
 
 ## Functions in Systems/
 
@@ -482,8 +462,6 @@ Client sided function. Not threaded.\
 <mark style="color:red;">**This method is depreceated. Though in use, is due to be removed.**</mark>
 {% endtab %}
 {% endtabs %}
-
-
 
 ### MiscFunctions.lua
 
@@ -724,7 +702,7 @@ SetPedChancedRagdoll(entity, chance, timings)
 {% endcode %}
 
 _**Arguments**_\
-entity[^71] , chance[^72] , timings[^73]\
+entity[^71] , [chance ](#user-content-fn-72)[^72], timings[^73]\
 \
 _**Description**_\
 Sets the entity to have a chance and random durationed ragdoll.\
@@ -816,7 +794,7 @@ NLOCAL(15, {"You/Them"}, {19})
 
 \
 _**Arguments**_\
-localizationTableKey[^80] , [keys ](#user-content-fn-81)[^81], values[^82]\
+[localizationTableKey ](#user-content-fn-80)[^80], [keys ](#user-content-fn-81)[^81], values[^82]\
 \
 _**Description**_\
 Localizes a string of text, or replaces multiple values, and sends it to CF\_NOTIFY(). While like [#localize](internal-api.md#localize "mention") and [#localization](internal-api.md#localization "mention"), this one will not return any value, but directly notify the client. Additionally, keys and values may be nil.\
@@ -863,7 +841,7 @@ local weaponData = GetWeaponData(weaponHash, weaponInfo)
 
 \
 _**Arguments**_\
-weaponHash[^84] , weaponInfo[^85]\
+[weaponHash ](#user-content-fn-84)[^84], weaponInfo[^85]\
 \
 _**Description**_\
 Returns the [weapon-data.md](../types-and-ids/weapon-data.md "mention") of a weapon hash.\
@@ -993,7 +971,7 @@ ColoredPrint("Warning", "yellow")
 
 \
 _**Arguments**_\
-[string ](#user-content-fn-89)[^89], color[^90]\
+string[^89] , color[^90]\
 \
 _**Description**_\
 Prints a colored string to the console.\
@@ -1062,8 +1040,6 @@ Client sided function. Not threaded.
 {% endtab %}
 {% endtabs %}
 
-
-
 [^1]: The Target Entity must be owned by client triggering the function. You can use <mark style="color:red;">**((TBA))**</mark> to check for this condition.
 
 [^2]: [weapon-data.md](../types-and-ids/weapon-data.md "mention")\
@@ -1093,10 +1069,10 @@ Client sided function. Not threaded.
 [^11]: The entity you want to get blood levels for.\
     The client does not need to own this entity.
 
-[^12]: The entity you want to get blood levels for.\
+[^12]: The entity you want to clear the wounds for.\
     The client does not need to own this entity.
 
-[^13]: The entity you want to get blood levels for.\
+[^13]: The entity you want to clear the wound for.\
     The client does not need to own this entity.
 
 [^14]: The Target Entity must be owned by client triggering the function. You can use <mark style="color:red;">**((TBA))**</mark> to check for this condition.
@@ -1138,7 +1114,7 @@ Client sided function. Not threaded.
 [^25]: [armor-data.md](../types-and-ids/armor-data.md "mention")\
     Alternatively, if you want to use custom/dummy data, this function wants `"armorData.DamageMultiplier"`.
 
-[^26]: If the hit was to the armor. This can be retrieved by using <mark style="color:red;">**((TBA))**</mark>.
+[^26]: If the hit was to the armor. This can be retrieved by using [#getarmordata](internal-api.md#getarmordata "mention").
 
 [^27]: <mark style="color:red;">**((TBA))**</mark>
 
@@ -1168,7 +1144,7 @@ Client sided function. Not threaded.
 [^35]: [armor-data.md](../types-and-ids/armor-data.md "mention")\
     Alternatively, if you want to use custom/dummy data, this function wants `armorData.RagdollTimeMultiplier`.
 
-[^36]: If the hit was to the armor. This can be retrieved by using ((REF)).
+[^36]: If the hit was to the armor. This can be retrieved by using [#getarmordata](internal-api.md#getarmordata "mention").
 
 [^37]: <mark style="color:red;">**((TBA))**</mark>
 
@@ -1182,7 +1158,7 @@ Client sided function. Not threaded.
 [^41]: The Target Entity must be owned by client triggering the function. You can use <mark style="color:red;">**((TBA))**</mark> to check for this condition.
 
 [^42]: [weapon-data.md](../types-and-ids/weapon-data.md "mention")\
-    Alternatively, if you wish to pass dummy/custom data, this functions wants `wepData.TBI.Tomes[boneGroup]`.
+    Alternatively, if you wish to pass dummy/custom data, this functions wants `wepData.TBI.Times[boneGroup]`.
 
 [^43]: [bone-data.md](../types-and-ids/bone-data.md "mention")
 
@@ -1194,7 +1170,7 @@ Client sided function. Not threaded.
 
 [^45]: The Target Entity must be owned by client triggering the function. You can use <mark style="color:red;">**((TBA))**</mark> to check for this condition.
 
-[^46]: WeaponIndex can be fetched using ((REF)).
+[^46]: WeaponIndex can be fetched using [#getweaponinfo](internal-api.md#getweaponinfo "mention").
 
 [^47]: BoneGroup is under [bone-data.md](../types-and-ids/bone-data.md "mention").
 
@@ -1216,7 +1192,7 @@ Client sided function. Not threaded.
 [^55]: [effect-ids.md](../types-and-ids/effect-ids.md "mention")\
     Alternatively it can be 255 as a wildcard for all effects.
 
-[^56]: ((REF CRTHREAD))
+[^56]: <mark style="color:red;">((REF CRTHREAD))</mark>
 
 [^57]: Entity who's coords were using as a starting point for the search.
 
@@ -1287,7 +1263,7 @@ Client sided function. Not threaded.
 
 [^88]: [https://docs.fivem.net/natives/?\_0x9F47B058362C84B5](https://docs.fivem.net/natives/?\_0x9F47B058362C84B5)
 
-[^89]: 
+[^89]: The string to print
 
 [^90]: Must be a color from the following list:\
     "red"\
