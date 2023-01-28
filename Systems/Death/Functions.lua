@@ -9,7 +9,7 @@ local function CRGSWDSRevivalFunct(ped, typ, dead)
     if dead then
         Coords = __config.ODRespawnCoords
 
-        OnDeath()
+        OnDeath(typ)
     else
         local eCoords = GetEntityCoords(ped)
         Coords = vector3(eCoords[1], eCoords[2], (eCoords[3] + __config.ARHeightAdditor))

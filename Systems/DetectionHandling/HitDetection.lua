@@ -164,10 +164,29 @@ function InitHit(victimPed, weaponUsed, shootingDistance, usePlayerHandler, iFou
             ["Used_Cache_BoneData"] = bd_used_cache,
         })
 
+        Networking:NewHit({
+            ["Victim_Entity"] = victimPed,
+            ["Victim_Statebag"] = victimState,
+            ["Weapon_UsedHash"] = weaponUsed,
+            ["Weapon_Distance"] = shootingDistance,
+            ["Impact_Found"] = iFound,
+            ["Impact_Coords"] = localizedHitCoords,
+            ["Impact_Bone"] = hitBone,
+            ["Data_WeaponInfo"] = weaponInfo,
+            ["Data_WeaponData"] = weaponData,
+            ["Data_BoneData"] = boneData,
+            ["Data_ArmorData"] = armorData,
+            ["Used_Cache_WeaponInfo"] = wi_used_cache,
+            ["Used_Cache_WeaponData"] = wd_used_cache,
+            ["Used_Cache_BoneData"] = bd_used_cache,
+        })
+
         -- Init Handler with Data
         InitHandler(registryData, weaponInfo, weaponData, boneData, localizedHitCoords, armorData, HitId)
     else
         Log:hm("Terminated Hit due to Net Overflow", __loghdr, 1)
+
+        Networking:NetworkOverflow()
     end
 end
 

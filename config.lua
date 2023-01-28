@@ -1,6 +1,7 @@
 Config = {
     Debug = true,                                                       -- If True, it will enable the saving of Debug Jsons.
     Framework = true,                                                   -- Enable QBCore Support.
+    Analytics = true,                                                   -- Enable Analytics. This will send anonymous data to CR/GSW Servers. Your public server ip will be sent to CR/GSW Servers.
     Effects = {
         Blackout = {
             BlackoutTimeMultiplier = 1000,                              -- 1000 Default, Lower = Less Time, Higher = More Time.

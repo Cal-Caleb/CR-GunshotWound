@@ -3,8 +3,9 @@
 
     Added by Request of James C.
 ]]
+local qbo = nil
 if Config.Framework then
-    local qbo = exports['qb-core']:GetCoreObject()
+    qbo = exports['qb-core']:GetCoreObject()
 end
 
 function CF_NOTIFY(NOTIFYMSG)
