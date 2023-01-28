@@ -1,26 +1,32 @@
-# 📃 Latest Changelog (0.9.4)
+# 📃 Latest Changelog (9.4.0)
 
 ## **Additions**
 
 > New File to have conditional revival\
-> First iteration of documentation
+> First iteration of documentation\
+> Added Server Analytics
 
 ## **Changes**
 
 > Decrypted Keymappings (under Systems/ClientUtils)\
 > Fixed a duplicate entry in exports\
 > Fixed a bug with armor damage\
-> Fixed a bug with thread termination
+> Fixed a bug with thread termination\
+> Fixed a bug with improper structuring\
+> Fixed a bug with improper function calls
 
 ## Files to Update
 
 {% tabs %}
 {% tab title="To Replace" %}
 * Systems/Death/Functions.lua
+* Systems/Death/UE\_OnDeath.lua
 * Systems/ClientUtils/Keymappings.lua
 * Systems/ClientUtils/HardKill.lua
 * Systems/Exports.lua
+* Systems/ConfigurableFunctions.lua
 * Effects/Damage.lua
+* Config.lua <--- Config.Analytics
 {% endtab %}
 
 {% tab title="New Files" %}

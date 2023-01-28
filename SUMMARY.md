@@ -1,6 +1,6 @@
 # Table of contents
 
-* [📃 Latest Changelog (0.9.4)](README.md)
+* [📃 Latest Changelog (9.4.0)](README.md)
 
 ## 📎 API
 
