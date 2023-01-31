@@ -3,11 +3,11 @@
 ## **Additions**
 
 > New File to have conditional revival\
-> First iteration of documentation\
-> Added Server Analytics
+> First iteration of documentation ([Link Here](https://gswdocs.calebsrealism.com))
 
 ## **Changes**
 
+> Added configuration item for feature to be introduced in 9.5.0\
 > Decrypted Keymappings (under Systems/ClientUtils)\
 > Fixed a duplicate entry in exports\
 > Fixed a bug with armor damage\
