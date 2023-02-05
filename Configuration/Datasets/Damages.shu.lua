@@ -2,6 +2,8 @@
 
 Damages = {
     [`WEAPON_PISTOL`] = {
+        -- Wound Type
+        Wound = "9MM-GSW",
 
         -- Damage Hash Flags
         Flags = {

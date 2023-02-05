@@ -1,4 +1,22 @@
 ---@diagnostic disable: undefined-doc-name
+
+
+---Get the Attack Angle between 2 Entities
+---@param damagedEntity Entity
+---@param perpetratorEntity Entity
+---@param impactCoords vector3
+---@param localizedHitCoords vector3
+---@return number AngleOfAttack
+local function GetAngleOfAttack(damagedEntity, perpetratorEntity, impactCoords, localizedHitCoords)
+    local damagedEntityPos = GetEntityCoords(damagedEntity)
+    local attackVector = math.normalize(impactCoords - damagedEntityPos)
+
+    local forwardVector = GetEntityForwardVector(damagedEntity)
+    local angleOfAttack = math.dot(attackVector, forwardVector)
+
+    return angleOfAttack
+end
+
 ---Gets the Distance between 2 entities using vector math.
 ---@param p1 Entity Entity #1
 ---@param p2 Entity Entity #2
@@ -15,7 +33,7 @@ end
 ---Returns if the entity is a valid perpetrator
 ---@param p1 Entity Entity
 ---@return boolean valid
-local function GetIsPerpetratorValid(p1)
+local function GetIsDamagedEntityValid(p1)
     local isAPlayer = IsPedAPlayer(p1)
     local playerPed = PlayerPedId()
 
@@ -41,11 +59,19 @@ function NewHit(damagedEntity, perpetratorEntity, damageHash)
     if damageHash == 0 or damageHash == nil then
         error("Corrupted Weapon Hash Utilized.") end
 
-    -- Get and Verify perpetratorEntity
-    local isPerpetratorValid = GetIsPerpetratorValid(damagedEntity)
+    -- Verify damagedEntity
+    if not DoesEntityExist(damagedEntity) then warn("Entity doesn't exist.") return end
 
-    if not isPerpetratorValid then
+    local isDamagedEntityValid = GetIsDamagedEntityValid(damagedEntity)
+
+    if not isDamagedEntityValid then
         warn("Ped belongs to another player.")
+        return
+    end
+
+    -- Verify perpetratorEntity
+    if not DoesEntityExist(perpetratorEntity) or IsEntityDead(perpetratorEntity) then
+        warn("Entity doesn't exist or is dead.")
         return
     end
 
@@ -57,39 +83,48 @@ function NewHit(damagedEntity, perpetratorEntity, damageHash)
     -- Get Hit Bone
     local _, hitBone = GetPedLastDamageBone(damagedEntity)
 
-    -- Setup Wound Data --
-    local woundData = {
+    -- Setup Hit Data --
+    local hitData = {
+        -- General Data
         Entity = damagedEntity,
         Distance = GetDistanceBetweenEntities(perpetratorEntity, damagedEntity),
         LocalHitCoords = nil,
+        AngelOfAttack = nil,
+        TimeOfHit = GetGameTimer(),
 
+        -- Data Sets
         DamageData = Damages[damageHash],
+        WoundData = nil,
         BoneData = nil,
         ArmorData = nil,
     }
 
     -- Check Datasets arent Nil --
-    if woundData.DamageData == nil then
+    if hitData.DamageData == nil then
         error("Damage Data for Hash " .. damageHash .. " does not exist.")
     end
-    if woundData.BoneData == nil then
+    if hitData.BoneData == nil then
         error("Bone Data for Hash " .. hitBone .. " does not exist.")
     end
 
-        -- Get and Verify Impact Coords
-        local impactFound, impactCoords = GetPedLastWeaponImpactCoord(perpetratorEntity)
+    -- Get and Verify Impact Coords
+    local impactFound, impactCoords = GetPedLastWeaponImpactCoord(perpetratorEntity)
 
-        if Damages[damageHash].Flags.HasImpact then
-            if impactFound then
-                woundData.LocalHitCoords = GetOffsetFromEntityGivenWorldCoords(damagedEntity, impactCoords[1], impactCoords[2], impactCoords[3])
-            else
-                warn("Unable to find impact coords for this hit. Defaulting to (0.0, 0.0, -0.06)")
-                woundData.LocalHitCoords = vector3(0.0, 0.0, -0.06)
-            end
+    if Damages[damageHash].Flags.HasImpact then
+        if impactFound then
+            hitData.LocalHitCoords = GetOffsetFromEntityGivenWorldCoords(damagedEntity, impactCoords[1], impactCoords[2], impactCoords[3])
+            hitData.AngelOfAttack = GetAngleOfAttack(damagedEntity, perpetratorEntity, impactCoords, hitData.LocalHitCoords)
+        else
+            warn("Unable to find impact coords for this hit. Defaulting to (0.0, 0.0, -0.06)")
+            hitData.LocalHitCoords = vector3(0.0, 0.0, -0.06)
         end
+    end
+
+    -- Get Wound Data
+    hitData.WoundData = Wounds[hitData.DamageData.Wound]
 
     -- Sent Hit to Handler
-    InitHandler(woundData)
+    InitHandler(hitData)
 end
 
 AddEventHandler('gameEventTriggered', function (name, args)

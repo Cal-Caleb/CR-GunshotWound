@@ -111,7 +111,8 @@
         "SaveResourceFile",
         "GetCurrentServerEndpoint",
         "PerformHttpRequest",
-        "LoadResourceFile"
+        "LoadResourceFile",
+        "GetEntityForwardVector"
     ],
     "Lua.diagnostics.disable": [
         "unreachable-code"
