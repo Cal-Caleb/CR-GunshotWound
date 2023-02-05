@@ -1,4 +1,4 @@
-local __config = Config.Systems.BloodTrail
+local configRemovalTime = Config.BloodTrails.removal_time
 
 RegisterNetEvent('CR-GunshotWound_BloodTrails_Call', function(table)
     for _,v in pairs(table) do
@@ -10,7 +10,7 @@ RegisterNetEvent('CR-GunshotWound_BloodTrails_Call', function(table)
             0.0, 1.0, 0.0, -- UNKNOWN // THANKS FORUMS FOR WHAT VALUES WORK
             GetRandomFloatInRange(0.1, 0.5), GetRandomFloatInRange(0.1, 0.5), -- WIDTH, HEIGHT
             0.3, 0.0, 0.0, 1.0, -- RGBA
-            __config.RemovalTime, -- TIMEOUT
+            configRemovalTime, -- TIMEOUT
             0, 0, 0 -- UNKNOWN // THANKS FORUMS FOR WHAT VALUES WORK
         )
     end

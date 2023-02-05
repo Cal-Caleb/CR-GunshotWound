@@ -151,15 +151,8 @@ local function TriggerShockEffect(regData, wepData, boneData, HitId)
 end
 
 ---Initiate Master Handler to Trigger Effects
----@param regData table Registry Data
----@param wepInfo table Weapon Information
----@param wepData table Weapon Data
----@param boneData table Bone Data
----@diagnostic disable-next-line: undefined-doc-name
----@param lhc vector3 Localized Hit Coords
----@param armorData table Armor Data
----@param HitId number Hit ID
-function InitHandler(regData, wepInfo, wepData, boneData, lhc, armorData, HitId)
+---@param woundData table Wound Data
+function InitHandler(woundData)
     local hitBoneGroup = boneData.BoneTable.BoneGroup
 
     if config.MakeInjuredPedsPersistent == true then

@@ -4,11 +4,7 @@ lua54 "yes"
 
 author "Caleb B."
 description "An Advanced Wounding System"
-version "BRANCH: RELEASE | VERSION: 10.0.23"
-
-files {
-    '**/*.crconf'
-}
+version "BRANCH: RELEASE | VERSION: 10.0.24"
 
 shared_scripts {
     '**/*.sh.lua',
