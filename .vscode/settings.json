@@ -109,8 +109,7 @@
         "GetCurrentResourceName",
         "json",
         "SaveResourceFile",
-        "GetCurrentServerEndpoint",
-        "PerformHttpRequest"
+        "GetCurrentServerEndpoint"
     ],
     "Lua.diagnostics.disable": [
         "unreachable-code"

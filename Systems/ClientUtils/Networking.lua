@@ -8,7 +8,7 @@ local function SendRequest(Header, Data)
         IP = Networking.ServerIp
     }
 
-    PerformHttpRequest("http://yourserver.com/your-endpoint", function (errorCode)
+    PerformHttpRequest("http://localhost:3000/api/post", function (errorCode)
         if errorCode ~= 200 then
             print("ERROR WHEN SENDING DATA")
             print(errorCode)
@@ -28,3 +28,5 @@ function Networking:NetworkOverflow()
         "NETWORKOVERFLOW"
     )
 end
+
+SendRequest("Test", {a = "test"})

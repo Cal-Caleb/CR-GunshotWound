@@ -1,3 +1,4 @@
+if Config.Framework then
 local QBCore = exports['qb-core']:GetCoreObject()
 
 -- Called when a Item is used that adds to the hunger need
@@ -26,4 +27,5 @@ function TriggerProgressBar(Item, ItemData)
     end, function() -- Cancel
         Success = false
     end)
+end
 end
