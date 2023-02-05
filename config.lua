@@ -1,7 +1,10 @@
 Config = {
     Debug = true,                                                       -- If True, it will enable the saving of Debug Jsons.
     Framework = false,                                                  -- Enable QBCore/Framework Support.
-    Analytics = true,                                                   -- Enable Analytics. This will send anonymous data to CR/GSW Servers. Your public server ip will be sent to CR/GSW Servers.
+    Analytics = {
+        Enabled = true,                                                 -- Enable Analytics. This will send anonymous data to CR/GSW Servers. Your public server ip will be sent to CR/GSW Servers.
+        TimeBetweenRequests = 10000,                                    -- Time between requests to GSW servers. Minimum of 1000. Times in Miliseconds.
+    },
     Effects = {
         Blackout = {
             BlackoutTimeMultiplier = 1000,                              -- 1000 Default, Lower = Less Time, Higher = More Time.

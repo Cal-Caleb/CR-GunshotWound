@@ -164,29 +164,30 @@ function InitHit(victimPed, weaponUsed, shootingDistance, usePlayerHandler, iFou
             ["Used_Cache_BoneData"] = bd_used_cache,
         })
 
-        --[[Networking:NewHit({
-            ["Victim_Entity"] = victimPed,
-            ["Victim_Statebag"] = victimState,
-            ["Weapon_UsedHash"] = weaponUsed,
-            ["Weapon_Distance"] = shootingDistance,
-            ["Impact_Found"] = iFound,
-            ["Impact_Coords"] = localizedHitCoords,
-            ["Impact_Bone"] = hitBone,
-            ["Data_WeaponInfo"] = weaponInfo,
-            ["Data_WeaponData"] = weaponData,
-            ["Data_BoneData"] = boneData,
-            ["Data_ArmorData"] = armorData,
-            ["Used_Cache_WeaponInfo"] = wi_used_cache,
-            ["Used_Cache_WeaponData"] = wd_used_cache,
-            ["Used_Cache_BoneData"] = bd_used_cache,
-        })]]
+        Networking:Hit({
+            ["HitID"] = HitId,
+            ["Victim_Entity"] = victimPed or -255,
+            ["Victim_Statebag"] = victimState or -255,
+            ["Weapon_UsedHash"] = weaponUsed or -255,
+            ["Weapon_Distance"] = shootingDistance or -255,
+            ["Impact_Found"] = iFound or -255,
+            ["Impact_Coords"] = localizedHitCoords or -255,
+            ["Impact_Bone"] = hitBone or -255,
+            ["Data_WeaponInfo"] = weaponInfo or -255,
+            ["Data_WeaponData"] = weaponData or -255,
+            ["Data_BoneData"] = boneData or -255,
+            ["Data_ArmorData"] = armorData or -255,
+            ["Used_Cache_WeaponInfo"] = wi_used_cache or -255,
+            ["Used_Cache_WeaponData"] = wd_used_cache or -255,
+            ["Used_Cache_BoneData"] = bd_used_cache or -255,
+        })
 
         -- Init Handler with Data
         InitHandler(registryData, weaponInfo, weaponData, boneData, localizedHitCoords, armorData, HitId)
     else
         Log:hm("Terminated Hit due to Net Overflow", __loghdr, 1)
 
-        --Networking:NetworkOverflow()
+        Networking:NetworkOverflow(weaponInfo)
     end
 end
 

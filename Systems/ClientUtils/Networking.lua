@@ -1,5 +1,6 @@
 Networking = {}
 Networking.ServerIp = GetCurrentServerEndpoint()
+Networking.Storage = {}
 
 local function SendRequest(Header, Data)
     local data_json = {
@@ -8,25 +9,33 @@ local function SendRequest(Header, Data)
         IP = Networking.ServerIp
     }
 
-    PerformHttpRequest("http://localhost:3000/api/post", function (errorCode)
-        if errorCode ~= 200 then
-            print("ERROR WHEN SENDING DATA")
-            print(errorCode)
-        end
-    end, "POST", data_json, {["Content-Type"] = "application/json"})
+    Networking.Storage[#Networking.Storage+1] = data_json
 end
 
-function Networking:NewHit(Data)
+function Networking:Hit(Data)
     SendRequest(
-        "NEWHIT",
+        "HIT",
         Data
     )
 end
 
-function Networking:NetworkOverflow()
+function Networking:NetworkOverflow(Data)
     SendRequest(
-        "NETWORKOVERFLOW"
+        "NETOVFL",
+        Data
     )
 end
 
 SendRequest("Test", {a = "test"})
+
+Citizen.CreateThread(function()
+    while true do
+        Wait(5000)
+
+        if #Networking.Storage > 0 then
+            TriggerServerEvent("CR:NET:API:REQ", Networking.Storage)
+
+            Networking.Storage = {}
+        end
+    end
+end)
