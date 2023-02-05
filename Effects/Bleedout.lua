@@ -294,7 +294,7 @@ end, {}, 1000, "Effect-Bleedout-ST", {nil, 1})
 
 -- Effect Natives
 function GetEntityBloodLevels(entity)
-    return Entity(entity).state.BloodLevels
+    return Entity(entity).state.BloodLevels or Config.Effects.Bleedout.StartingBloodAmount
 end
 
 function GetPendingDecals()

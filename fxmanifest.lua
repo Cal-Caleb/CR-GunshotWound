@@ -4,7 +4,7 @@ lua54 "yes"
 
 author "Caleb B."
 description "GSWV9"
-version "BRANCH: RELEASE | VERSION: 9.5.21"
+version "BRANCH: RELEASE | VERSION: 9.5.22"
 
 ui_page "Systems/Medical_Standalone/mmHTML/mMenu.html"
 files {
