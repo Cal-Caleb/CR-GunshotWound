@@ -112,7 +112,15 @@
         "GetCurrentServerEndpoint",
         "PerformHttpRequest",
         "LoadResourceFile",
-        "GetEntityForwardVector"
+        "GetEntityForwardVector",
+        "NetworkSetFriendlyFireOption",
+        "SetEntityProofs",
+        "ApplyForceToEntity",
+        "SetPedConfigFlag",
+        "IsPedFatallyInjured",
+        "DoScreenFadeIn",
+        "GetScreenCoordFromWorldCoord",
+        "DrawBox"
     ],
     "Lua.diagnostics.disable": [
         "unreachable-code"

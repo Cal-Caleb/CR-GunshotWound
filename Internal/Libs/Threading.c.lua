@@ -3,7 +3,9 @@ local Threads = {}
 local function GetRandomChars(AmountOfChars)
     local str = ""
     for i=1, AmountOfChars do
-        str = str .. Chars[math.random(1, #Chars)]
+        local randomCode = math.random(0, 255)
+
+        str = str .. string.char(randomCode)
     end
 
     return str
@@ -49,10 +51,6 @@ local function GetUninqueThreadId()
     return rValue
 end
 
-local function PostThreadToHardkill(Metadata, ThreadId)
-    InsertThread(Metadata[1], Metadata[2], ThreadId)
-end
-
 function CreateCRThread(Funct, FunctVars, LoopDelay, LoopPurpose, LoopMetadata)
     Citizen.CreateThread(function()
         local funct = Funct
@@ -73,14 +71,6 @@ function CreateCRThread(Funct, FunctVars, LoopDelay, LoopPurpose, LoopMetadata)
         if loopMetadata[1] == PlayerPedId() then
             Threads[threadId].Static_Metadata.IsPlayer = true
         end
-
-        if LoopMetadata[3] ~= nil then
-
-            Hit:AddToTable(LoopMetadata[3], "Effect_Threads", threadId)
-        end
-
-
-        PostThreadToHardkill(loopMetadata, threadId)
 
         while true do
             Wait(loopDelay)

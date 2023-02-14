@@ -1,35 +1,42 @@
-local __config = Config.Effects.Blackout
-local __logh = "Effect-Blackout"
+local eConfig = Config.Effects.Blackout
 
-local function CalculateBlackoutTime(wepData, boneGroup)
-    local w_Time = wepData.Blackout.Times[boneGroup] * __config.BlackoutTimeMultiplier
+local function CalculateBlackoutTime(woundData, boneGroupId)
+    local woundTimings = woundData.Times[boneGroupId]
+    local blackoutTime = math.random(woundTimings[1] * (60* 1000), woundTimings[2] * (60 * 1000))
 
-    Log:hm("Duration: " .. w_Time, __logh, 3)
-
-    return w_Time
+    return blackoutTime
 end
 
-function DoBlackoutToPed(p1, p2, p3, HitId)
-    local EndTime = CalculateBlackoutTime(p2, p3.BoneTable.BoneGroup)
+function DoBlackoutToPed(p1, p2, p3)
+    local effectDuration = CalculateBlackoutTime(p2, p3)
+
+    DoScreenFadeIn(500)
+    Wait(500)
+
+    print("Blackout Effect Duration: " .. effectDuration .. " ms")
 
     CreateCRThread(function(Vars)
-        SetPedToRagdoll(Vars.ped, 20000, 20000, 0, true, true, true)
+        SetPedToRagdoll(Vars.ped, Vars.duration, Vars.duration, 0, true, true, true)
 
         if Vars.ped == PlayerPedId() then
-            DrawRect(0.0, 0.0, 2.0, 2.0, 0, 0, 0, 255)
-            if __config.DisableControls then
+            if eConfig.ScreenOverlay then
+                local RGB = eConfig.ScreenOverlay.RGBA
+
+                DrawRect(0.0, 0.0, 5.0, 5.0, RGB[1], RGB[2], RGB[3], RGB[4])
+            end
+            if eConfig.ShouldDisableControls then
                 DisableAllControlActions(0)
             end
-            if __config.AuditoryEffects == true then
+            if eConfig.ShouldHaveAuditoryEffects then
                 SetAudioSpecialEffectMode(2)
             end
         end
 
-        if GetGameTimer() >= Vars.endTime then return "Max Duration Reached." end
+        if GetGameTimer() >= Vars.duration then return "Max Duration Reached." end
     end,
     {
         ped = p1,
-        endTime = EndTime
+        duration = effectDuration
     },
-    0, "Effect-Blackout", {p1, 0, HitId})
+    0, "Effect-Blackout", {p1, 0})
 end

@@ -3,11 +3,9 @@
 
 ---Get the Attack Angle between 2 Entities
 ---@param damagedEntity Entity
----@param perpetratorEntity Entity
 ---@param impactCoords vector3
----@param localizedHitCoords vector3
 ---@return number AngleOfAttack
-local function GetAngleOfAttack(damagedEntity, perpetratorEntity, impactCoords, localizedHitCoords)
+local function GetAngleOfAttack(damagedEntity, impactCoords)
     local damagedEntityPos = GetEntityCoords(damagedEntity)
     local attackVector = math.normalize(impactCoords - damagedEntityPos)
 
@@ -65,7 +63,7 @@ function NewHit(damagedEntity, perpetratorEntity, damageHash)
     local isDamagedEntityValid = GetIsDamagedEntityValid(damagedEntity)
 
     if not isDamagedEntityValid then
-        warn("Ped belongs to another player.")
+        warn("Ped belongs to another player, or isn't a ped.")
         return
     end
 
@@ -80,9 +78,6 @@ function NewHit(damagedEntity, perpetratorEntity, damageHash)
         -- Statebag Service
     end
 
-    -- Get Hit Bone
-    local _, hitBone = GetPedLastDamageBone(damagedEntity)
-
     -- Setup Hit Data --
     local hitData = {
         -- General Data
@@ -95,7 +90,6 @@ function NewHit(damagedEntity, perpetratorEntity, damageHash)
         -- Data Sets
         DamageData = Damages[damageHash],
         WoundData = nil,
-        BoneData = nil,
         ArmorData = nil,
     }
 
@@ -103,28 +97,26 @@ function NewHit(damagedEntity, perpetratorEntity, damageHash)
     if hitData.DamageData == nil then
         error("Damage Data for Hash " .. damageHash .. " does not exist.")
     end
-    if hitData.BoneData == nil then
-        error("Bone Data for Hash " .. hitBone .. " does not exist.")
-    end
 
     -- Get and Verify Impact Coords
     local impactFound, impactCoords = GetPedLastWeaponImpactCoord(perpetratorEntity)
 
     if Damages[damageHash].Flags.HasImpact then
-        if impactFound then
+        if impactFound == 1 then
             hitData.LocalHitCoords = GetOffsetFromEntityGivenWorldCoords(damagedEntity, impactCoords[1], impactCoords[2], impactCoords[3])
-            hitData.AngelOfAttack = GetAngleOfAttack(damagedEntity, perpetratorEntity, impactCoords, hitData.LocalHitCoords)
+            hitData.AngelOfAttack = GetAngleOfAttack(damagedEntity, impactCoords)
         else
-            warn("Unable to find impact coords for this hit. Defaulting to (0.0, 0.0, -0.06)")
-            hitData.LocalHitCoords = vector3(0.0, 0.0, -0.06)
+            error("Unable to locate impact coords.")
         end
     end
+
+    print(impactCoords)
 
     -- Get Wound Data
     hitData.WoundData = Wounds[hitData.DamageData.Wound]
 
     -- Sent Hit to Handler
-    InitHandler(hitData)
+    InitWoundHandler(hitData)
 end
 
 AddEventHandler('gameEventTriggered', function (name, args)
@@ -144,5 +136,28 @@ AddEventHandler('gameEventTriggered', function (name, args)
         end
 
         NewHit(damagedEntity, shooterPed, damageHash)
+    end
+end)
+
+-- Debug
+function DrawWoundZone(entity)
+    local woundZone = WoundZones["Head-All"]
+    if not woundZone then return end
+
+    local entityPos = GetEntityCoords(entity)
+    local worldMin = entityPos + woundZone.Min
+    local worldMax = entityPos + woundZone.Max
+    local screenMin = GetScreenCoordFromWorldCoord(worldMin.x, worldMin.y, worldMin.z)
+    local screenMax = GetScreenCoordFromWorldCoord(worldMax.x, worldMax.y, worldMax.z)
+
+    if screenMin and screenMax then
+        DrawBox(screenMin, screenMax, 255, 0, 0, 100)
+    end
+end
+
+Citizen.CreateThread(function()
+    while true do
+        Wait(0)
+        DrawWoundZone(PlayerPedId())
     end
 end)
