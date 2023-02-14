@@ -73,10 +73,8 @@ function NewHit(damagedEntity, perpetratorEntity, damageHash)
         return
     end
 
-    -- Check State Bags --
-    if not Entity(damagedEntity).state.GSW then
-        -- Statebag Service
-    end
+    -- Get Hit Bone
+    local _, hitBone = GetPedLastDamageBone(damagedEntity)
 
     -- Setup Hit Data --
     local hitData = {
@@ -90,6 +88,8 @@ function NewHit(damagedEntity, perpetratorEntity, damageHash)
         -- Data Sets
         DamageData = Damages[damageHash],
         WoundData = nil,
+        BoneGroup = Bones[hitBone].BoneGroup,
+        BoneData = BoneGroups[Bones[hitBone].BoneGroup],
         ArmorData = nil,
     }
 
@@ -97,20 +97,24 @@ function NewHit(damagedEntity, perpetratorEntity, damageHash)
     if hitData.DamageData == nil then
         error("Damage Data for Hash " .. damageHash .. " does not exist.")
     end
+    if hitData.BoneData == nil then
+        error("Bone Data for Hash " .. hitBone .. " does not exist.")
+    end
 
     -- Get and Verify Impact Coords
     local impactFound, impactCoords = GetPedLastWeaponImpactCoord(perpetratorEntity)
 
     if Damages[damageHash].Flags.HasImpact then
-        if impactFound == 1 then
+        if impactFound then
             hitData.LocalHitCoords = GetOffsetFromEntityGivenWorldCoords(damagedEntity, impactCoords[1], impactCoords[2], impactCoords[3])
             hitData.AngelOfAttack = GetAngleOfAttack(damagedEntity, impactCoords)
         else
-            error("Unable to locate impact coords.")
+            warn("Unable to find impact coords for this hit. Defaulting to (0.0, 0.0, -0.06)")
+            hitData.LocalHitCoords = vector3(0.0, 0.0, -0.06)
         end
     end
 
-    print(impactCoords)
+    print(hitBone)
 
     -- Get Wound Data
     hitData.WoundData = Wounds[hitData.DamageData.Wound]
@@ -136,28 +140,5 @@ AddEventHandler('gameEventTriggered', function (name, args)
         end
 
         NewHit(damagedEntity, shooterPed, damageHash)
-    end
-end)
-
--- Debug
-function DrawWoundZone(entity)
-    local woundZone = WoundZones["Head-All"]
-    if not woundZone then return end
-
-    local entityPos = GetEntityCoords(entity)
-    local worldMin = entityPos + woundZone.Min
-    local worldMax = entityPos + woundZone.Max
-    local screenMin = GetScreenCoordFromWorldCoord(worldMin.x, worldMin.y, worldMin.z)
-    local screenMax = GetScreenCoordFromWorldCoord(worldMax.x, worldMax.y, worldMax.z)
-
-    if screenMin and screenMax then
-        DrawBox(screenMin, screenMax, 255, 0, 0, 100)
-    end
-end
-
-Citizen.CreateThread(function()
-    while true do
-        Wait(0)
-        DrawWoundZone(PlayerPedId())
     end
 end)

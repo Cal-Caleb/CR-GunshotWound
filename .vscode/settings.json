@@ -15,7 +15,6 @@
         "IsEntityDead",
         "ApplyDamageToPed",
         "TriggerServerEvent",
-        "Entity",
         "RequestAnimSet",
         "HasAnimSetLoaded",
         "SetPedMovementClipset",
@@ -120,7 +119,9 @@
         "IsPedFatallyInjured",
         "DoScreenFadeIn",
         "GetScreenCoordFromWorldCoord",
-        "DrawBox"
+        "DrawBox",
+        "GetEntityRotation",
+        "GetEntityMatrix"
     ],
     "Lua.diagnostics.disable": [
         "unreachable-code"

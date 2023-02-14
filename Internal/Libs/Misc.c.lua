@@ -1,7 +1,6 @@
 local fConfig = Config.Misc
 
-Citizen.CreateThread(function()
-    Wait(1000)
+CLib:onReady(function()
     while true do
         Wait(5000)
         if fConfig.DisableDefaultWeaponDamage then
@@ -16,7 +15,7 @@ Citizen.CreateThread(function()
     end
 end)
 
-Citizen.CreateThread(function()
+CLib:onReady(function()
     StopGameplayCamShaking(false)
     ResetPedMovementClipset(PlayerPedId(), 0.0)
     AnimpostfxStop('Dont_tazeme_bro')

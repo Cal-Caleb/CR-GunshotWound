@@ -13,12 +13,10 @@ shared_scripts {
 client_scripts {
     '**/*.c.lua',
     '**/*.cu.lua',
-    '**/*.cas.lua'
 }
 server_scripts {
     '**/*.s.lua',
     '**/*.su.lua',
-    '**/*.cas.lua'
 }
 escrow_ignore {
     '**/*.cu.lua',
