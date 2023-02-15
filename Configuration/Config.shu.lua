@@ -6,6 +6,12 @@ Config = {
         core_export = "GetCoreObject"
     },
 
+    -- System Settings
+    System = {
+        DebugMode = true,
+        MinimumPedInteractionDistance = 2.0
+    },
+
     -- Blood Trail Settings
     BloodTrails = {
         on = true,

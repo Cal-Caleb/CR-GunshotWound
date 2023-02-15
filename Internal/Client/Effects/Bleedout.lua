@@ -1,7 +1,5 @@
 local BEConfig = Config.Effects.Bleedout
-local __loghdr = "EFfect-Bleedout"
 local TBleedingEntities = {}
-local TParticles = {}
 local TPendingDecals = {}
 
 ---Gets Hole Delay Between TBleedingEntities and the Amount to bleed.
@@ -9,18 +7,19 @@ local TPendingDecals = {}
 ---@param BoneGroup integer
 ---@return integer Delay
 ---@return integer Amount
+---@return boolean IsArtery
 local function GetHoleInformation(WoundData, BoneGroup)
     local WoundBleedData = WoundData.Normal[BoneGroup]
     local WoundBleedAmount = WoundBleedData[1]
     local WoundBleedDelay = WoundBleedData[2]
+    local WoundIsArtery = false
 
     if WoundData.ArterialOdds and WoundData.ArtieralDivider and math.random(1, WoundData.ArterialOdds) == 1 then
         WoundBleedDelay = math.floor(WoundBleedDelay / WoundData.ArtieralDivider)
-
-        print("Is Artery")
+        WoundIsArtery = true
     end
 
-    return WoundBleedDelay, WoundBleedAmount
+    return WoundBleedDelay, WoundBleedAmount, WoundIsArtery
 end
 
 ---Creates a New Bleeding Wound Entry
@@ -32,8 +31,14 @@ end
 ---@diagnostic disable-next-line: undefined-doc-name
 ---@param VPos vector3
 local function CreateNewBleedingWound(BleedingEntity, WData, BoneGroup, DrawDecals, VPos)
-    local BDelay, BAmount = GetHoleInformation(WData, BoneGroup)
+    local BDelay, BAmount, WIsArtery = GetHoleInformation(WData, BoneGroup)
     local BENet = NetIDFromEntity(BleedingEntity)
+
+    if WIsArtery then
+        IncrementState(BleedingEntity, "ArteryBleeds")
+    else
+        IncrementState(BleedingEntity, "NormalBleeds")
+    end
 
     TBleedingEntities[BENet] = TBleedingEntities[BENet] or {
         Amount = BEConfig.DefaultBloodLevels,
@@ -109,7 +114,7 @@ local function CreateNewBleedingWound(BleedingEntity, WData, BoneGroup, DrawDeca
         Internal        = {0, 0}, -- Includes Internal Timer & TParticles Ensure.
     }
 end
-function DoBleedoutToPed(ped, wepData, boneGroup, drawBlood, lhc) CreateNewBleedingWound(ped, wepData, boneGroup, drawBlood, lhc) end
+function DoBleedoutToPed(ped, woundData, boneGroup, drawBlood, lhc) CreateNewBleedingWound(ped, woundData, boneGroup, drawBlood, lhc) end
 
 
 
@@ -122,6 +127,12 @@ CLib:onReady(function()
         Wait(0)
         for EntityNet, EBleed in pairs(TBleedingEntities) do                                --< Go threw TBleedingEntities.
             if EBleed == nil then goto TerminationSkip end                                  --< Skip if Nil
+
+            if not DoesEntityExist(NetEntityFromId(EntityNet)) then
+                TBleedingEntities[EntityNet] = nil
+                warn("Entity " .. EntityNet .. " stopped existing.")
+                goto TerminationSkip
+            end
 
             Wait(BEConfig.EntityFrequency)                                                  --< Delay per Entity Net to Smooth out Usage.
 
@@ -158,7 +169,6 @@ CLib:onReady(function()
 
                         goto TerminationSkip                                                --< Skip the rest of this Entities Wounds
                     end
-                    --Log:hm("Finished No Blood Check.", __loghdr, 3)
 
                     -- Low Blood Effects
                     for EId, EData in pairs(EBleed.Effects) do
@@ -232,6 +242,12 @@ CLib:onReady(function()
                                 if not IsEntityDead(ped) then
                                     ApplyDamageToPed(ped, 999, false)
                                 end
+
+                                TBleedingEntities[EntityNet] = nil
+
+                                warn("Entity " .. EntityNet .. " ran out of blood.")
+
+                                goto TerminationSkip
                             end
                         end
                     end
@@ -256,18 +272,6 @@ CreateCRThread(function()
     TriggerServerEvent("CR-GunshotWound_BloodTrails_Caller", ToDraw)
 
     ResetPendingDecals()
-
-    -- Sync Blood Levels
-    local ToSet = GetBleedingEntities()
-
-    for EntityNet, EBleed in pairs(ToSet) do
-        local BAmount = EBleed.Amount
-        local Ent = NetEntityFromID(EntityNet)
-
-        if DoesEntityExist(Ent) then
-            SetState(Ent, "eblBloodLevels", BAmount)
-        end
-    end
 end, {}, 1000, "Effect-Bleedout-ST", {nil, 1})
 
 
@@ -277,7 +281,13 @@ end, {}, 1000, "Effect-Bleedout-ST", {nil, 1})
 
 -- Effect Natives
 function GetEntityBloodLevels(entity)
-    return GetState(entity, "BloodLevels", BEConfig.DefaultBloodLevels)
+    local EntityData = GetBleedingEntities()[NetIdFromEntity(entity)]
+
+    if EntityData then
+        return EntityData.Amount
+    else
+        return BEConfig.DefaultBloodLevels
+    end
 end
 
 function GetPendingDecals()

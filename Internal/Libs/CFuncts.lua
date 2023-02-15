@@ -8,7 +8,7 @@
 ---@return Entity
 function GetNearestPed(referenceEntity, shouldBeDead)
     local pCoords = GetEntityCoords(referenceEntity)
-    local minDist = Config.Systems.MFunct.NPMinDist
+    local minDist = Config.System.MinimumPedInteractionDistance
     local rPed = nil
 
     shouldBeDead = shouldBeDead or false
@@ -38,7 +38,7 @@ end
 ---@return Entity
 function GetNearestPedToCoords(ignoredPed, referenceCoords, shouldBeDead)
     local pCoords = referenceCoords or GetEntityCoords(ignoredPed)
-    local minDist = Config.Systems.MFunct.NPMinDist
+    local minDist = Config.System.MinimumPedInteractionDistance
     local rPed = nil
 
     shouldBeDead = shouldBeDead or false

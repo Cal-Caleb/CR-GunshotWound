@@ -76,6 +76,14 @@ function NewHit(damagedEntity, perpetratorEntity, damageHash)
     -- Get Hit Bone
     local _, hitBone = GetPedLastDamageBone(damagedEntity)
 
+    -- Explict Bone Data check to avoid errors
+    if Bones[hitBone] == nil then
+        error("Bone " .. hitBone .. " is unknown to the Bones Dataset")
+    end
+    if BoneGroups[Bones[hitBone].BoneGroup] == nil then
+        error("Bone Group " .. Bones[hitBone].BoneGroup .. " is unknown to the BoneGroups Dataset")
+    end
+
     -- Setup Hit Data --
     local hitData = {
         -- General Data
@@ -114,8 +122,6 @@ function NewHit(damagedEntity, perpetratorEntity, damageHash)
         end
     end
 
-    print(hitBone)
-
     -- Get Wound Data
     hitData.WoundData = Wounds[hitData.DamageData.Wound]
 
@@ -140,5 +146,27 @@ AddEventHandler('gameEventTriggered', function (name, args)
         end
 
         NewHit(damagedEntity, shooterPed, damageHash)
+    end
+end)
+
+CLib:onReady(function()
+    while true do
+        Wait(0)
+
+        for _,v in pairs(GetGamePool("CPed")) do
+            if IsPedShooting(v) then
+                local found, coords = GetPedLastWeaponImpactCoord(v)
+
+                if found then
+                    local dPed = GetNearestPedToCoords(v, coords, true)
+                    local _, weapon = GetCurrentPedWeapon(v)
+
+                    if dPed ~= nil then
+                        NewHit(dPed, v, weapon)
+                        Wait(GetWeaponTimeBetweenShots(weapon))
+                    end
+                end
+            end
+        end
     end
 end)

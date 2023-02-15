@@ -121,7 +121,24 @@
         "GetScreenCoordFromWorldCoord",
         "DrawBox",
         "GetEntityRotation",
-        "GetEntityMatrix"
+        "GetEntityMatrix",
+        "World3dToScreen2d",
+        "GetGameplayCamCoords",
+        "GetDistanceBetweenCoords",
+        "SetTextScale",
+        "GetGameplayCamFov",
+        "SetTextProportional",
+        "SetTextFont",
+        "SetTextColour",
+        "SetTextDropshadow",
+        "SetTextEdge",
+        "SetTextDropShadow",
+        "SetTextOutline",
+        "SetTextEntry",
+        "SetTextCentre",
+        "DrawText",
+        "AddTextComponentString",
+        "AddTextEntry"
     ],
     "Lua.diagnostics.disable": [
         "unreachable-code"

@@ -2,7 +2,7 @@ local configRemovalTime = Config.BloodTrails.removal_time
 
 RegisterNetEvent('CR-GunshotWound_BloodTrails_Call', function(table)
     for _,v in pairs(table) do
-        local coords = v.Coords
+        local coords = v
         AddDecal(
             1110,
             coords[1], coords[2], coords[3], -- X,Y,Z

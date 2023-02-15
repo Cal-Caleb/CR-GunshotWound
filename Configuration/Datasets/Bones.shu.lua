@@ -9,7 +9,7 @@
     6 for Hands
     7 for Upper Legs
     8 for Lower Legs
-    9 for Uknown
+    9 for Unknown
 
     you may change these, or add new ones.
 ]]
