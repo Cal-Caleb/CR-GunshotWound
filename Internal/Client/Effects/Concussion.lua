@@ -1,17 +1,12 @@
-local __config = Config.Effects.Concussion
-local __logh = "Effect-Concussion"
-
-local function CalculateConcussionTime(wepData)
-    local w_Time = math.random(wepData.Concussion.Times.MinimumTime, wepData.Concussion.Times.MaximumTime) * 1000
-
-    Log:hm("Duration: " .. w_Time, __logh, 3)
+local function CalculateConcussionTime(WoundData, BoneGroup)
+    local times = WoundData.Times[BoneGroup]
+    local w_Time = math.random(times[1], times[2]) * (68 * 1000)
 
     return w_Time
 end
 
-function DoConcussionToPed(p1, p2, HitId)
-    local wepData = p2
-    local ConcussionTime = CalculateConcussionTime(wepData)
+function DoConcussionToPed(p1, WoundData, BoneGroup)
+    local ConcussionTime = CalculateConcussionTime(WoundData, BoneGroup)
     local EndTime = GetGameTimer() + ConcussionTime
 
     local anim = 'move_m@injured'
@@ -49,6 +44,6 @@ function DoConcussionToPed(p1, p2, HitId)
         ped = p1,
         endTime = EndTime
     },
-    __config.RThreadDelay, "Effect-Concussion", {p1, 3, HitId})
+    1000, "Effect-Concussion", {p1, 3})
 end
 -----------------------------------------------------------------

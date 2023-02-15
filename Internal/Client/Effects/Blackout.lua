@@ -18,7 +18,7 @@ function DoBlackoutToPed(p1, p2, p3)
     Wait(500)
 
     CreateCRThread(function(Vars)
-        SetPedToRagdoll(Vars.ped, Vars.duration, Vars.duration, 0, true, true, true)
+        SetPedToRagdoll(Vars.ped, 1000, 1000, 0, true, true, true)
 
         if Vars.ped == PlayerPedId() then
             if eConfig.ScreenOverlay then

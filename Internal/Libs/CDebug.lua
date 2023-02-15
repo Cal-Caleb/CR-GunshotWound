@@ -117,6 +117,11 @@ end
 local debugDisplaying = false
 
 Citizen.CreateThread(function()
+    AddTextEntry("entityDebug", [[
+        -- ENTITY DATA --
+        Is Dead: ~a~
+    ]])
+
     AddTextEntry("blackoutDebug", [[
         -- BLACKOUT DATA --
         Is Blackedout: ~a~
@@ -157,7 +162,6 @@ local function DrawDebugText(textEntry, x, y, z, inputs)
 
         for _,str in pairs(inputs) do
             AddTextComponentString(str)
-            print("adding: " .. str)
         end
 
         DrawText(_x,_y)
@@ -174,26 +178,43 @@ local function StartDebugDisplay()
             for _, entity in pairs(GetGamePool("CPed")) do
                 local coords = GetEntityCoords(entity)
 
+                -- ENTITY DEBUG
+                local entityDrawCoords = vector3(coords[1], coords[2], coords[3] + 2.0)
+                local entityIsDead
+
+                if IsEntityDead(entity) then
+                    entityIsDead = "yes"
+                else
+                    entityIsDead = "no"
+                end
+
+                DrawDebugText("entityDebug", entityDrawCoords[1], entityDrawCoords[2], entityDrawCoords[3], {tostring(entityIsDead)})
+
                 -- BLACKOUT DEBUG
-                local blackoutDrawCoords = vector3(coords[1], coords[2], coords[3] + 1.5)
+                local blackoutDrawCoords = vector3(coords[1], coords[2], coords[3] + 1.6)
                 local blackoutEnabled = GetState(entity, "BlackoutEnabled", false) or "false"
                 local blackoutDuration = GetState(entity, "BlackoutDuration", "Not Active") or "Not Active"
                 local blackoutEndTime = GetState(entity, "BlackoutEndTime", "Not Active") or "Not Active"
                 local blackoutEndTimeString
 
                 if type(blackoutEndTime) == "number" then
-                    blackoutEndTimeString = tostring(math.floor(blackoutEndTime - GetGameTimer() / 1000) .. " seconds")
+                    blackoutEndTimeString = tostring(math.floor(math.floor(blackoutEndTime - GetGameTimer() / 1000) / 60) .. " minutes")
                 end
 
                 DrawDebugText("blackoutDebug", blackoutDrawCoords[1], blackoutDrawCoords[2], blackoutDrawCoords[3], {tostring(blackoutEnabled), tostring(blackoutDuration), tostring(blackoutEndTimeString)})
 
                 -- BLEEDOUT DEBUG
-                local bleedoutDrawCoords = vector3(coords[1], coords[2], coords[3] + 1.0)
-                local bleedoutBloodLevels = GetEntityBloodLevels(entity)
+                local bleedoutDrawCoords = vector3(coords[1], coords[2], coords[3] + 1.2)
+                local bleedoutBloodLevels = GetState(entity, "BloodLevels", Config.Effects.Bleedout.DefaultBloodLevels)
                 local bleedoutActiveHoles = GetState(entity, "NormalBleeds", "None")
                 local bleedoutArteryBleeds = GetState(entity, "ArteryBleeds", "None")
 
+                if type(bleedoutActiveHoles) == "number" and type(bleedoutArteryBleeds) == "number" then
+                    bleedoutActiveHoles = bleedoutActiveHoles + bleedoutArteryBleeds
+                end
+
                 DrawDebugText("bleedoutDebug", bleedoutDrawCoords[1], bleedoutDrawCoords[2], bleedoutDrawCoords[3], {tostring(bleedoutBloodLevels), tostring(bleedoutActiveHoles), tostring(bleedoutArteryBleeds)})
+
             end
         end
     end
@@ -217,12 +238,14 @@ RegisterCommand("GSWDebug", function(src, args, raw)
         Bleed:View(tonumber(args[2]))
     elseif arg == "view" then
         if debugDisplaying then
-            print("Disabling Display")
+            print("Disabled Display")
             StopDebugDisplay()
         else
             print("Enabled Display")
             StartDebugDisplay()
         end
+    elseif arg == "save" then
+        TriggerServerEvent("CR:GSW:DEBUG:MASTER:IDP:FORMAT", {Hits = nil, Threads = GetCRThreads(), Log = nil, Bleeds = GetBleedingEntities()})
     else
         error("Invalid Arg.")
     end

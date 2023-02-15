@@ -156,6 +156,7 @@ end
 ---@param entity Entity
 ---@param animationset string
 function SetPedWalkStyle(entity, animationset)
+    if GetPedMovementClipset(entity) == -650503762 then return end
     RequestAnimSet(animationset)
 
     repeat

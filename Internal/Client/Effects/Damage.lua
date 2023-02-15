@@ -1,15 +1,8 @@
-local __logh = "Effect-Damage"
+local function CalculateDamageAmount(woundData, boneData, armorData, boneGroup)
+    local baseDamage = woundData.Amounts[boneGroup]
 
-local function CalculateDamageAmount(wepData, boneGroup, distance, armorData, armorActive)
-    local weaponDamage = wepData.Damage.Damages[boneGroup]
-
-    -- ARMOR --
-    if armorActive == true then
-        local Multiplier = 1.0
-
-        if armorData.DamageMultiplier ~= nil then Multiplier = armorData.DamageMultiplier end
-
-        weaponDamage = weaponDamage * Multiplier
+    if armorData and armorData[boneGroup].Protected then
+        baseDamage = baseDamage * armorData[boneGroup].Multiplier
     end
 
     -- DISTANCE FALLOFF --
@@ -22,15 +15,13 @@ local function CalculateDamageAmount(wepData, boneGroup, distance, armorData, ar
         damageAfterFalloff = weaponDamage / (distance * wepData.Damage.DamageFalloffMulti)
     end
 
-    Log:hm("Amount: " .. damageAfterFalloff + 1, __logh, 3)
-
     return damageAfterFalloff + 1
 end
 
-function DoDamageToPed(ped, wepData, boneData, distance, armorData, armorActive, HitId)
+function DoDamageToPed(ped, woundData, boneData, armorData, boneGroup)
     local damageAmount = math.floor(CalculateDamageAmount(wepData, boneData.BoneTable.BoneGroup, distance, armorData, armorActive))
 
-    if armorActive == true then
+    if armorData then
         ApplyDamageToPed(ped, damageAmount, true)
     else
         ApplyDamageToPed(ped, damageAmount, false)

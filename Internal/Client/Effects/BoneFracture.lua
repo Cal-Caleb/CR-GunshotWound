@@ -1,57 +1,26 @@
-local __logh = "Effect-BoneFracture"
+---@diagnostic disable: err-nonstandard-symbol
 
-local function ConvertWeaponTime(wepData, boneGroup)
-    local rw_time = wepData.BoneFracture.Times[boneGroup]
-    local w_time = rw_time * 3600000
+local function ConvertWeaponTime(woundData, boneGroup)
+    local times = woundData.Times[boneGroup]
+    local w_Time = math.random(times[1], times[2]) * (68 * 1000)
 
-    Log:hm("Duration: " .. w_time, __logh, 3)
-
-    return w_time
+    return w_Time
 end
 
-function DoBoneFractureToPed(ped, wepData, boneGroup, HitId)
+function DoBoneFractureToPed(ped, damageData, boneData, boneGroup)
+    if not boneData.BoneFracture then return end
+
+    if boneData.BoneFracture.ShouldDoInjuredWalkstyle then
+        local anim = 'move_m@injured'
+        RequestAnimSet(anim)
+        repeat
+            Wait(0)
+        until(HasAnimSetLoaded(anim) and not IsPedRagdoll(ped))
+        SetPedMovementClipset(ped, anim, 1.0)
+    end
+
     if ped == PlayerPedId() then
-        local actions = {}
-
-        if boneGroup == 6 then
-            table.insert(actions, 12)
-            table.insert(actions, 13)
-            table.insert(actions, 14)
-            table.insert(actions, 15)
-            table.insert(actions, 16)
-            table.insert(actions, 17)
-            table.insert(actions, 25)
-            table.insert(actions, 37)
-            table.insert(actions, 38)
-            table.insert(actions, 45)
-            table.insert(actions, 50)
-            table.insert(actions, 47)
-            table.insert(actions, 68)
-            table.insert(actions, 91)
-            table.insert(actions, 157)
-            table.insert(actions, 158)
-            table.insert(actions, 159)
-            table.insert(actions, 160)
-            table.insert(actions, 161)
-            table.insert(actions, 162)
-            table.insert(actions, 163)
-            table.insert(actions, 164)
-            table.insert(actions, 165)
-            table.insert(actions, 261)
-            table.insert(actions, 262)
-        end
-
-        if boneGroup == 8 or boneGroup == 9 then
-            table.insert(actions, 21)
-            table.insert(actions, 22)
-
-            local anim = 'move_m@injured'
-            RequestAnimSet(anim)
-            repeat
-                Wait(0)
-            until(HasAnimSetLoaded(anim))
-            SetPedMovementClipset(ped, anim, 1.0)
-        end
+        local actions = boneData.BoneFracture.DisabledControls
 
         CreateCRThread(function(V)
             Wait(0)
@@ -65,12 +34,13 @@ function DoBoneFractureToPed(ped, wepData, boneGroup, HitId)
         {
             ped = ped,
             actions = actions,
-            endTime = GetGameTimer() + ConvertWeaponTime(wepData, boneGroup)
+            endTime = GetGameTimer() + ConvertWeaponTime(damageData, boneGroup)
         },
-        0, "Effect-BoneFracture", {ped, 2, HitId})
+        0, "Effect-BoneFracture", {ped, 2})
     else
-        -- AI
-        return
+        if boneData.BoneFracture.DropAIWeapon then
+            SetCurrentPedWeapon(ped, `WEAPON_UNARMED`, true)
+        end
     end
 end
 -----------------------------------------------------------------

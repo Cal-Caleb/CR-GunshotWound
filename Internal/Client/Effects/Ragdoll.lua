@@ -12,8 +12,6 @@ local function CalculateRagdollTime(wepData, boneGroup, armorData, armorActive)
         weaponTime = weaponTime * armorMultiplier
     end
 
-    Log:hm("Duration: " .. weaponTime, __logh, 3)
-
     return weaponTime
 end
 

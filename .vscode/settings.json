@@ -138,7 +138,11 @@
         "SetTextCentre",
         "DrawText",
         "AddTextComponentString",
-        "AddTextEntry"
+        "AddTextEntry",
+        "NetworkDoesNetworkIdExist",
+        "IsPedRagdoll",
+        "SetCurrentPedWeapon",
+        "GetPedMovementClipset"
     ],
     "Lua.diagnostics.disable": [
         "unreachable-code"
