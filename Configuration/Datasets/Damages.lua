@@ -7,7 +7,9 @@ Damages = {
 
         -- Damage Hash Flags
         Flags = {
-            HasImpact = true
+            HasImpact = true,
+            CanPenetrate = true,
+            IsDeepPen = true,
         }
     }
 }

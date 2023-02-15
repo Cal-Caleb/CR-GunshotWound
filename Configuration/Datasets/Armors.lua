@@ -3,12 +3,22 @@
 Armors = {
     Drawables = {
         [9] = { -- GetPedDrawableVariation
-            [1] = ArmorGroups[1]-- vMenu Num
+            Male = {
+                [1] = ArmorGroups[1]-- vMenu Num
+            },
+            Female = {
+                [1] = ArmorGroups[1]-- vMenu Num
+            }
         }
     },
     Props = {
         [0] = { -- GetPedPropIndex
-            [1] = ArmorGroups[0]-- vMenu Num
+            Male = {
+                [1] = ArmorGroups[0]-- vMenu Num
+            },
+            Female = {
+                [1] = ArmorGroups[0]-- vMenu Num
+            }
         }
     },
     Peds = {

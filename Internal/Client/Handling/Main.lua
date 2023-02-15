@@ -29,4 +29,44 @@ function InitWoundHandler(hitData)
     if concussionWoundData and concussionWoundData.Enabled and (not Config.Effects.Concussion.RequiresHeadHit or hitData.BoneData.IsHead) and math.random(1, concussionWoundData.Odds) == 1 then
         DoConcussionToPed(hitData.Entity, concussionWoundData, hitData.BoneGroup)
     end
+
+    -- Damage
+    local damageWoundData = hitData.WoundData.EffectSettings.Damage
+
+    if damageWoundData and damageWoundData.Enabled and math.random(1, damageWoundData.Odds) == 1 then
+        DoDamageToPed(hitData.Entity, damageWoundData, hitData.ArmorData, hitData.BoneGroup, hitData.DamageData.Wound)
+    end
+
+    -- Paralyzation
+    if hitData.DamageData.Flags.CanPenetrate and IsArmorActive(hitData.ArmorData, hitData.BoneGroup, hitData.DamageData.Wound) == 1.0 then
+        DoParalyzationToPed(hitData.Entity, hitData.DamageData.Flags.IsDeepPen, hitData.LocalHitCoords)
+    end
+
+    -- Ragdoll
+    local ragdollWoundData = hitData.WoundData.EffectSettings.Ragdoll
+
+    if ragdollWoundData and ragdollWoundData.Enabled and (math.random(1, ragdollWoundData.Odds) == 1 or hitData.BoneData.InstaRagdoll) then
+        DoRagdollToPed(hitData.Entity, ragdollWoundData, hitData.BoneGroup, hitData.ArmorData, hitData.DamageData.Wound)
+    end
+
+    -- Shock
+    local shockWoundData = hitData.WoundData.EffectSettings.Ragdoll
+
+    if shockWoundData and shockWoundData.Enabled and math.random(1, shockWoundData.Odds) == 1 then
+        DoShockToPed(hitData.Entity, shockWoundData)
+    end
+
+    -- TBI
+    local tbiWoundData = hitData.WoundData.EffectSettings.TBI
+
+    if tbiWoundData and tbiWoundData.Enabled and (not Config.Effects.TBI.RequiresHeadHit or hitData.BoneData.IsHead) and math.random(1, tbiWoundData.Odds) == 1 then
+        DoTBIToPed(hitData.Entity, tbiWoundData, hitData.BoneGroup)
+    end
+
+    -- Tunnel Vision
+    local tunnelVisionWoundData = hitData.WoundData.EffectSettings.TunnelVision
+
+    if tunnelVisionWoundData and tunnelVisionWoundData.Enabled and hitData.Entity == PlayerPedId() then
+        TriggerTunnelVision(hitData.WoundData, hitData.BoneGroup)
+    end
 end

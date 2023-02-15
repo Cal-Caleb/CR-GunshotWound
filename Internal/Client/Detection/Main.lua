@@ -78,11 +78,9 @@ function NewHit(damagedEntity, perpetratorEntity, damageHash)
 
     -- Explict Bone Data check to avoid errors
     if Bones[hitBone] == nil then
-        error("Bone " .. hitBone .. " is unknown to the Bones Dataset")
-    end
+        error("Bone " .. hitBone .. " is unknown to the Bones Dataset") end
     if BoneGroups[Bones[hitBone].BoneGroup] == nil then
-        error("Bone Group " .. Bones[hitBone].BoneGroup .. " is unknown to the BoneGroups Dataset")
-    end
+        error("Bone Group " .. Bones[hitBone].BoneGroup .. " is unknown to the BoneGroups Dataset") end
 
     -- Setup Hit Data --
     local hitData = {
@@ -98,16 +96,14 @@ function NewHit(damagedEntity, perpetratorEntity, damageHash)
         WoundData = nil,
         BoneGroup = Bones[hitBone].BoneGroup,
         BoneData = BoneGroups[Bones[hitBone].BoneGroup],
-        ArmorData = nil,
+        ArmorData = GetArmorData(damagedEntity),
     }
 
     -- Check Datasets arent Nil --
     if hitData.DamageData == nil then
-        error("Damage Data for Hash " .. damageHash .. " does not exist.")
-    end
+        error("Damage Data for Hash " .. damageHash .. " does not exist.") end
     if hitData.BoneData == nil then
-        error("Bone Data for Hash " .. hitBone .. " does not exist.")
-    end
+        error("Bone Data for Hash " .. hitBone .. " does not exist.") end
 
     -- Get and Verify Impact Coords
     local impactFound, impactCoords = GetPedLastWeaponImpactCoord(perpetratorEntity)
@@ -115,10 +111,9 @@ function NewHit(damagedEntity, perpetratorEntity, damageHash)
     if Damages[damageHash].Flags.HasImpact then
         if impactFound then
             hitData.LocalHitCoords = GetOffsetFromEntityGivenWorldCoords(damagedEntity, impactCoords[1], impactCoords[2], impactCoords[3])
-            hitData.AngelOfAttack = GetAngleOfAttack(damagedEntity, impactCoords)
+            --hitData.AngelOfAttack = GetAngleOfAttack(damagedEntity, impactCoords)
         else
-            warn("Unable to find impact coords for this hit. Defaulting to (0.0, 0.0, -0.06)")
-            hitData.LocalHitCoords = vector3(0.0, 0.0, -0.06)
+            error("Unable to find impact coords for this hit.")
         end
     end
 

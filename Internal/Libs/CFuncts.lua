@@ -289,3 +289,106 @@ function GetNITableCount(tab)
     for _,_ in pairs(tab) do i = i + 1 end
     return i
 end
+
+
+
+
+function GetArmorData(Entity)
+    local returnTable = {}
+
+    for i,_ in pairs(BoneGroups) do
+        returnTable[i] = {}
+
+        for i2,_ in pairs(Wounds) do
+            returnTable[i][i2] = {1.0, 1.0}
+        end
+    end
+
+    local entityModel = GetEntityModel(Entity)
+    local isEntityMale = true
+
+    if entityModel == `mp_f_freemode_01` then isEntityMale = false end
+
+    for componenetId,componentData in pairs(Armors.Drawables) do
+        local entityDrawable = GetPedDrawableVariation(Entity, componenetId)
+        local dataTable
+
+        if isEntityMale then dataTable = componentData.Male else dataTable = componentData.Female end
+
+        local armorData = dataTable[entityDrawable]
+
+        if armorData ~= nil then
+            armorData = armorData.ProtectsAgainst
+            for boneGroup, protectionTable in pairs(armorData) do
+
+                if protectionTable ~= nil then
+                    for woundName, value in pairs(protectionTable) do
+                        if value and value[1] > returnTable[boneGroup][woundName][1] then
+                            returnTable[boneGroup][woundName] = value
+                            --print("Found Armor for Bone Group #" .. tostring(boneGroup) .. ", and Wound " .. tostring(woundName) .. ". Divider: " .. tostring(value))
+                        end
+                    end
+                end
+            end
+        end
+    end
+
+    for propId,propData in pairs(Armors.Props) do
+        local entityProp = GetPedPropIndex(Entity, propId)
+        local dataTable
+
+        if isEntityMale then dataTable = propData.Male else dataTable = propData.Female end
+
+        local armorData = dataTable[entityProp]
+
+        if armorData ~= nil then
+            armorData = armorData.ProtectsAgainst
+            for boneGroup, protectionTable in pairs(armorData) do
+
+                if protectionTable ~= nil then
+                    for woundName, value in pairs(protectionTable) do
+                        if value and value[1] > returnTable[boneGroup][woundName][1] then
+                            returnTable[boneGroup][woundName] = value
+                            --print("Found Armor for Bone Group #" .. tostring(boneGroup) .. ", and Wound " .. tostring(woundName) .. ". Divider: " .. tostring(value))
+                        end
+                    end
+                end
+            end
+        end
+    end
+
+    local pedArmorData = Armors.Peds[entityModel]
+
+    if pedArmorData ~= nil then
+        pedArmorData = pedArmorData.ProtectsAgainst
+        for boneGroup, protectionTable in pairs(pedArmorData) do
+
+            if protectionTable ~= nil then
+                for woundName, value in pairs(protectionTable) do
+                    if value and value[1] > returnTable[boneGroup][woundName][1] then
+                        returnTable[boneGroup][woundName] = value
+                        --print("Found Armor for Bone Group #" .. tostring(boneGroup) .. ", and Wound " .. tostring(woundName) .. ". Divider: " .. tostring(value))
+                    end
+                end
+            end
+        end
+    end
+
+    return returnTable
+end
+
+function IsArmorActive(ArmorData, BoneGroup, WoundName)
+    if ArmorData and ArmorData[BoneGroup] and ArmorData[BoneGroup][WoundName] then
+        return ArmorData[BoneGroup][WoundName][1]
+    else
+        return false
+    end
+end
+
+function IsArmorActive_Ragdoll(ArmorData, BoneGroup, WoundName)
+    if ArmorData and ArmorData[BoneGroup] and ArmorData[BoneGroup][WoundName] then
+        return ArmorData[BoneGroup][WoundName][2]
+    else
+        return false
+    end
+end

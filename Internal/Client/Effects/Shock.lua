@@ -1,10 +1,8 @@
 local __config = Config.Effects.Shock
 
-function DoShockToPed(ped, wepData, boneData, HitId)
-    local pedState = Entity(ped).state
-
-    if pedState ~= nil and pedState.etShock == false then
-        UpdateState(ped, 'etShock', true)
+function DoShockToPed(ped, wepData)
+    if GetState(ped, "InShock", false) == false then
+        SetState(ped, "InShock", true)
 
         if ped == PlayerPedId() then
             AnimpostfxPlay('Dont_tazeme_bro', 0, true)
@@ -37,12 +35,11 @@ function DoShockToPed(ped, wepData, boneData, HitId)
                 {
                     ped = Vars.ped,
                     endtime = (GetGameTimer() + 30000)
-                }, 0, "Effect-Shock-Passout", {Vars.ped, 5, HitId})
+                }, 0, "Effect-Shock-Passout", {Vars.ped, 5})
             end
 
             if GetGameTimer() >= Vars.endTime then
                 ApplyDamageToPed(Vars.ped, 200, false)
-                TriggerEntityDeath(Vars.ped)
             end
 
             if DoesEntityExist(Vars.ped) == false then return "Entity no longer exists." end
@@ -51,6 +48,6 @@ function DoShockToPed(ped, wepData, boneData, HitId)
             ped = ped,
             endTime = GetGameTimer() + 60000*3
         },
-        (60000 / wepData.Shock.Intensity), "Effect-Shock", {ped, 5, HitId})
+        (60000 / wepData.Intensity), "Effect-Shock", {ped, 5})
     end
 end

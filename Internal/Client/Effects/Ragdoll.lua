@@ -1,24 +1,16 @@
-local __logh = "Effect-Ragdoll"
+local function CalculateRagdollTime(damageData, boneGroup, armorData, woundName)
+    local times = damageData.Times[boneGroup]
+    local time = math.random(times[1], times[2])
+    local armormulti = IsArmorActive_Ragdoll(armorData, boneGroup, woundName)
 
-local function CalculateRagdollTime(wepData, boneGroup, armorData, armorActive)
-    local weaponTime = wepData.Ragdoll.Times[boneGroup]*1000
-    local armorMultiplier = armorData.RagdollTimeMultiplier
-
-    if armorMultiplier == nil then
-        armorMultiplier = 1.0
-    end
-
-    if armorActive == true then
-        weaponTime = weaponTime * armorMultiplier
-    end
-
-    return weaponTime
+    return time * armormulti
 end
 
-function DoRagdollToPed(ped, wepData, boneData, armorData, armorActive, HitId)
-    local t = CalculateRagdollTime(wepData, boneData.BoneTable.BoneGroup, armorData, armorActive)
+function DoRagdollToPed(ped, damageData, boneGroup, armorData, woundName)
+    local t = CalculateRagdollTime(damageData, boneGroup, armorData, woundName)
     local rT = math.floor(t)
 
     SetPedToRagdoll(ped, rT, rT, 0, true, true, true)
+    print("Ragdoll Time: " .. rT)
 end
 -----------------------------------------------------------------

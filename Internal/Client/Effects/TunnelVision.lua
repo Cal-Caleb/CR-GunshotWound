@@ -1,18 +1,9 @@
 local __config = Config.Effects.TunnelVision
-local __logh = "Effect-TunnelVision"
 local CurrentAlpha = 0
 
-local function CalculateTime(I, G)
-    local BS, WS = CalculateSeverities(G, I)
-    local r = (BS * WS) * __config.TimeMultiplier
 
-    Log:hm("Duration: " .. r, __logh, 3)
-
-    return r
-end
-
-function TriggerTunnelVision(Index, Group, HitId)
-    local tA = CalculateTime(Index, Group)
+function TriggerTunnelVision(woundData, boneGroup)
+    local tA = math.random(woundData.Times[boneGroup][1], woundData.Times[boneGroup][2])
     local EndTime = GetGameTimer() + tA
 
     CreateCRThread(function(Vars)
@@ -41,5 +32,5 @@ function TriggerTunnelVision(Index, Group, HitId)
     {
         endTime = EndTime
     },
-    0, "Effect-TunnelVision", {PlayerPedId(), 7, HitId})
+    0, "Effect-TunnelVision", {PlayerPedId(), 7})
 end

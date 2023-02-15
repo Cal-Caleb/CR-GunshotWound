@@ -1,19 +1,14 @@
 local __config = Config.Effects.TBI
-local __logh = "Effect-TBI"
 
 local function CalculateTBITime(wepData, boneGroup)
-    local tbiDuration = wepData.TBI.Times[boneGroup]*1000
-
-    Log:hm("Duration: " .. tbiDuration, __logh, 3)
+    local tbiDuration = wepData.Times[boneGroup]*1000
 
     return tbiDuration
 end
 
-function DoTBIToPed(p1, p2, p3, HitId)
-    local pedState = Entity(p1).state
-
-    if pedState ~= nil and pedState.etTBI == false then
-        UpdateState(p1, 'etTBI', true)
+function DoTBIToPed(p1, p2, p3)
+    if GetState(p1, "IsTBI", false) == false then
+        SetState(p1, "IsTBI", true)
 
         CreateCRThread(function(Vars)
             if not DoesEntityExist(Vars.ped) then return "Entity no longer exists." end
@@ -109,7 +104,7 @@ function DoTBIToPed(p1, p2, p3, HitId)
                 StageDuration = GetGameTimer() + __config.S1Delay
             }
         },
-        0, "Effect-TBI", {p1, 6, HitId})
+        0, "Effect-TBI", {p1, 6})
     end
 end
 -----------------------------------------------------------------

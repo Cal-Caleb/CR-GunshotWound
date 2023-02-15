@@ -1,5 +1,3 @@
-local __config = Config.Effects.Paralyzation
-
 ---Checks if a Hit was within the proper box
 ---@diagnostic disable-next-line: undefined-doc-name
 ---@param hitCoords vector3
@@ -20,43 +18,39 @@ local function IsGoodHit(hitCoords)
     end
 end
 
-function DoParalyzationToPed(ped, wepData, boneData, hitCoords, HitId)
+function DoParalyzationToPed(ped, isDeepPenetration, hitCoords)
     local isHit = IsGoodHit(hitCoords)
+    local isParalyzed = GetState(ped, "IsParalyzed", false)
 
     if isHit == 0 then return end
+    if isParalyzed then return end
 
-    local pedState = Entity(ped).state
+    SetState(ped, "IsParalyzed", true)
 
-    if pedState == nil then return end
-
-    if pedState.etParalyzation == true then
-        return
-    else
-        UpdateState(ped, 'etParalyzation', true)
-    end
+    print("Paralyzed!")
 
     if isHit == 1 then
-        if wepData.Paralyzation.DeepPenetration == true then
+        if isDeepPenetration then
             CreateCRThread(function(Vars)
-                SetPedToRagdoll(Vars.ped, 60000, 60000, 0, true, true, true)
+                SetPedToRagdoll(Vars.ped, 1000, 1000, 0, true, true, true)
 
                 if not DoesEntityExist(Vars.ped) then return "Entity no longer exists." end
             end,
             {
                 ped = ped
             },
-            __config.RThreadDelay, "Effect-Paralyzation-1", {ped, 4, HitId})
+            500, "Effect-Paralyzation-1", {ped, 4})
         end
     else
         CreateCRThread(function(Vars)
-            SetPedToRagdoll(Vars.ped, 60000, 60000, 0, true, true, true)
+            SetPedToRagdoll(Vars.ped, 1000, 1000, 0, true, true, true)
 
             if not DoesEntityExist(Vars.ped) then return "Entity no longer exists." end
         end,
         {
             ped = ped
         },
-        __config.RThreadDelay, "Effect-Paralyzation-2", {ped, 4, HitId})
+        500, "Effect-Paralyzation-2", {ped, 4})
     end
 end
 -----------------------------------------------------------------
