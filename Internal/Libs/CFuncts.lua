@@ -266,6 +266,8 @@ function SetPedPersistent(ped)
     SetNetworkIdExistsOnAllMachines(id, true)
     SetNetworkIdCanMigrate(id, true)
     SetEntityAsMissionEntity(ped, true, true)
+
+    TriggerServerEvent("CR-GunshotWound_EntityPersistent", id)
 end
 
 local OSTime = 0

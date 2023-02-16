@@ -9,6 +9,7 @@ Config = {
     -- System Settings
     System = {
         DebugMode = true,
+        MakeInjuredPedsPersistent = true,
         MinimumPedInteractionDistance = 2.0
     },
 

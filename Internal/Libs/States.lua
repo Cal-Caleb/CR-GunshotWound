@@ -23,3 +23,9 @@ function IncrementState(entity, var)
 
     EntityStates[entity][var] = (EntityStates[entity][var] or 0) + 1
 end
+
+function GetStates(entity) return EntityStates[entity] end
+
+--[[
+    This whole file is 1 big to do.
+]]

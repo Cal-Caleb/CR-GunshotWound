@@ -120,6 +120,9 @@ Citizen.CreateThread(function()
     AddTextEntry("entityDebug", [[
         -- ENTITY DATA --
         Is Dead: ~a~
+        Is Paralyzed: ~a~
+        Is In Shock: ~a~
+        Has TBI: ~a~
     ]])
 
     AddTextEntry("blackoutDebug", [[
@@ -180,6 +183,9 @@ local function StartDebugDisplay()
 
                 -- ENTITY DEBUG
                 local entityDrawCoords = vector3(coords[1], coords[2], coords[3] + 2.0)
+                local isParalyzed = GetState(entity, "IsParalyzed", "false")
+                local inShock = GetState(entity, "InShock", "false")
+                local inTBI = GetState(entity, "IsTBI", "false")
                 local entityIsDead
 
                 if IsEntityDead(entity) then
@@ -188,7 +194,7 @@ local function StartDebugDisplay()
                     entityIsDead = "no"
                 end
 
-                DrawDebugText("entityDebug", entityDrawCoords[1], entityDrawCoords[2], entityDrawCoords[3], {tostring(entityIsDead)})
+                DrawDebugText("entityDebug", entityDrawCoords[1], entityDrawCoords[2], entityDrawCoords[3], {tostring(entityIsDead), tostring(isParalyzed), tostring(inShock), tostring(inTBI)})
 
                 -- BLACKOUT DEBUG
                 local blackoutDrawCoords = vector3(coords[1], coords[2], coords[3] + 1.6)
@@ -250,3 +256,8 @@ RegisterCommand("GSWDebug", function(src, args, raw)
         error("Invalid Arg.")
     end
 end, false)
+
+Citizen.CreateThread(function ()
+    Wait(1000)
+    DoBleedoutToPed(PlayerPedId(), Wounds["9MM-GSW"].EffectSettings.Bleedout, 0, true, vector3(0.0, 0.0, 0.0))
+end)

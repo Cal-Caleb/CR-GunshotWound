@@ -142,7 +142,8 @@
         "NetworkDoesNetworkIdExist",
         "IsPedRagdoll",
         "SetCurrentPedWeapon",
-        "GetPedMovementClipset"
+        "GetPedMovementClipset",
+        "SetEntityDistanceCullingRadius"
     ],
     "Lua.diagnostics.disable": [
         "unreachable-code"

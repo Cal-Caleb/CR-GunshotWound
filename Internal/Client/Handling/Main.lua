@@ -1,6 +1,9 @@
 ---Initiate Wound Handler to Trigger Effects
 ---@param hitData table Wound Data
 function InitWoundHandler(hitData)
+    if Config.System.MakeInjuredPedsPersistent then
+        SetPedPersistent(hitData.Entity)
+    end
 
     -- Blackout
     local blackoutWoundData = hitData.WoundData.EffectSettings.Blackout
@@ -50,7 +53,7 @@ function InitWoundHandler(hitData)
     end
 
     -- Shock
-    local shockWoundData = hitData.WoundData.EffectSettings.Ragdoll
+    local shockWoundData = hitData.WoundData.EffectSettings.Shock
 
     if shockWoundData and shockWoundData.Enabled and math.random(1, shockWoundData.Odds) == 1 then
         DoShockToPed(hitData.Entity, shockWoundData)
