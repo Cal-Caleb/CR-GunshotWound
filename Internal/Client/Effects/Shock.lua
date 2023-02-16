@@ -11,13 +11,13 @@ function DoShockToPed(ped, wepData)
         CreateCRThread(function(Vars)
             local o1 = math.random(1,3)
             if o1 == 1 then
-                SetPedToRagdoll(Vars.ped, 500, 500, 0, true, true, true)
+                SetPedToRagdoll(Vars.ped, 10000, 10000, 0, true, true, true)
             end
 
             local o2 = math.random(1,10)
             if o2 == 1 then
                 CreateCRThread(function(vars)
-                    SetPedToRagdoll(vars.ped, 500, 500, 0, true, true, true)
+                    SetPedToRagdoll(vars.ped, 10000, 10000, 0, true, true, true)
 
                     if vars.ped == PlayerPedId() then
                         DrawRect(0.0, 0.0, 2.0, 2.0, 0, 0, 0, 255)

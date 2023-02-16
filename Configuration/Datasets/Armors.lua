@@ -22,6 +22,9 @@ Armors = {
         }
     },
     Peds = {
-        [`s_m_y_cop_01`] = ArmorGroups[1]
+        [`s_m_y_cop_01`] = ArmorGroups[2],
+        [`s_m_y_sheriff_01`] = ArmorGroups[2],
+        [`s_m_y_swat_01`] = ArmorGroups[3],
+        [`s_m_y_marine_03`] = ArmorGroups[1]
     }
 }

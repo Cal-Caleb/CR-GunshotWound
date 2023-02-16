@@ -144,7 +144,11 @@
         "SetCurrentPedWeapon",
         "GetPedMovementClipset",
         "SetEntityDistanceCullingRadius",
-        "Entity"
+        "Entity",
+        "DrawMarker",
+        "DrawLine",
+        "vector2",
+        "GetGroundZFor3dCoord"
     ],
     "Lua.diagnostics.disable": [
         "unreachable-code"

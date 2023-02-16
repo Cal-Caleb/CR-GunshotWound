@@ -2,11 +2,11 @@ local function CalculateDamageAmount(woundData, armorData, boneGroup, woundName,
     local damage
 
     if woundData.Amounts[boneGroup] then damage = woundData.Amounts[boneGroup] end
-
+    print("Base Damage Amount: " .. damage)
     if armorActive ~= 1.0 then
         damage = damage / armorActive
     end
-
+    print("Armor Damage Amount: " .. damage)
     if woundData.Falloff then
         -- todo
     end
@@ -24,5 +24,5 @@ function DoDamageToPed(ped, woundData, armorData, boneGroup, woundName)
         ApplyDamageToPed(ped, damageAmount, false)
     end
 
-    print("Damage Amount: " .. damageAmount)
+    print("Applied Damage Amount: " .. damageAmount)
 end

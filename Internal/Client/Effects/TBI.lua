@@ -58,7 +58,7 @@ function DoTBIToPed(p1, p2, p3)
             elseif Vars.Stages.CurrentStage == 3 then
                 local fallOdds = math.random(1,3000)
                 if fallOdds == 1 then
-                    SetPedToRagdoll(Vars.ped, 1200, 1200, 0, 0, 0, 0)
+                    SetPedToRagdoll(Vars.ped, 10000, 10000, 0, 0, 0, 0)
                 end
                 local blackoutOdds = math.random(1,9000)
                 if blackoutOdds == 1 then

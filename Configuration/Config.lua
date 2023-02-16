@@ -10,7 +10,11 @@ Config = {
     System = {
         DebugMode = true,
         MakeInjuredPedsPersistent = true,
-        MinimumPedInteractionDistance = 2.0
+        MinimumPedInteractionDistance = 2.0,
+
+        Performance = {
+            UseAdvancedBloodTrails = false,
+        }
     },
 
     -- Blood Trail Settings

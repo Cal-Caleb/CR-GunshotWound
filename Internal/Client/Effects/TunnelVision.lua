@@ -19,7 +19,7 @@ function TriggerTunnelVision(woundData, boneGroup)
             local bEndTime = GetGameTimer() + 60000
 
             CreateCRThread(function(vars)
-                SetPedToRagdoll(Vars.ped, 20000, 20000, 0, true, true, true)
+                SetPedToRagdoll(Vars.ped, 10000, 10000, 0, true, true, true)
                 DrawRect(0.0, 0.0, 2.0, 2.0, 0, 0, 0, 255)
 
                 if __config.BlackoutDisableControls then

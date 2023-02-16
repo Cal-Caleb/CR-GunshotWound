@@ -7,6 +7,8 @@ function InitWoundHandler(hitData)
         SetPedPersistent(hitData.Entity)
     end
 
+    PlayPain(hitData.Entity, 15, 0.0, true)
+
     -- Blackout
     local blackoutWoundData = hitData.WoundData.EffectSettings.Blackout
 

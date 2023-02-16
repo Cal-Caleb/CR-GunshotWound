@@ -121,5 +121,106 @@ Damages = {
             CanPenetrate = true,
             IsDeepPen = true,
         }
+    },
+
+
+    [`WEAPON_CARBINERIFLE`] = {
+        -- Wound Type
+        Wound = "556-GSW",
+
+        -- Damage Hash Flags
+        Flags = {
+            HasImpact = true,
+            CanPenetrate = true,
+            IsDeepPen = true,
+        }
+    },
+    [`WEAPON_CARBINERIFLE_MK2`] = {
+        -- Wound Type
+        Wound = "556-GSW",
+
+        -- Damage Hash Flags
+        Flags = {
+            HasImpact = true,
+            CanPenetrate = true,
+            IsDeepPen = true,
+        }
+    },
+    [`WEAPON_SPECIALCARBINE`] = {
+        -- Wound Type
+        Wound = "556-GSW",
+
+        -- Damage Hash Flags
+        Flags = {
+            HasImpact = true,
+            CanPenetrate = true,
+            IsDeepPen = true,
+        }
+    },
+    [`WEAPON_SPECIALCARBINE_MK2`] = {
+        -- Wound Type
+        Wound = "556-GSW",
+
+        -- Damage Hash Flags
+        Flags = {
+            HasImpact = true,
+            CanPenetrate = true,
+            IsDeepPen = true,
+        }
+    },
+    [`WEAPON_ADVANCEDRIFLE`] = {
+        -- Wound Type
+        Wound = "556-GSW",
+
+        -- Damage Hash Flags
+        Flags = {
+            HasImpact = true,
+            CanPenetrate = true,
+            IsDeepPen = true,
+        }
+    },
+    [`WEAPON_BULLPUPRIFLE`] = {
+        -- Wound Type
+        Wound = "556-GSW",
+
+        -- Damage Hash Flags
+        Flags = {
+            HasImpact = true,
+            CanPenetrate = true,
+            IsDeepPen = true,
+        }
+    },
+    [`WEAPON_BULLPUPRIFLE_MK2`] = {
+        -- Wound Type
+        Wound = "556-GSW",
+
+        -- Damage Hash Flags
+        Flags = {
+            HasImpact = true,
+            CanPenetrate = true,
+            IsDeepPen = true,
+        }
+    },
+    [`WEAPON_TACTICALRIFLE`] = {
+        -- Wound Type
+        Wound = "556-GSW",
+
+        -- Damage Hash Flags
+        Flags = {
+            HasImpact = true,
+            CanPenetrate = true,
+            IsDeepPen = true,
+        }
+    },
+    [`WEAPON_MILITARYRIFLE`] = {
+        -- Wound Type
+        Wound = "556-GSW",
+
+        -- Damage Hash Flags
+        Flags = {
+            HasImpact = true,
+            CanPenetrate = true,
+            IsDeepPen = true,
+        }
     }
 }

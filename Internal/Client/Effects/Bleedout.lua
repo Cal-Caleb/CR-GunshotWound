@@ -257,7 +257,7 @@ CLib:onReady(function()
                                     if not DoesEntityExist(vped) then return "Entity doesnt Exist" end
                                     if entityBloodLvls > Vars.level then return "Entity blood is out of level" end
 
-                                    SetPedToRagdoll(vped, 1000, 1000, 0, true, true, true)
+                                    SetPedToRagdoll(vped, 10000, 10000, 0, true, true, true)
 
                                     if vped == PlayerPedId() then
                                         DrawRect(0.0, 0.0, 2.0, 2.0, 0, 0, 0, 255)

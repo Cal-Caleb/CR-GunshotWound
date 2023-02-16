@@ -253,6 +253,32 @@ RegisterCommand("GSWDebug", function(src, args, raw)
         end
     elseif arg == "save" then
         TriggerServerEvent("CR:GSW:DEBUG:MASTER:IDP:FORMAT", {Hits = nil, Threads = GetCRThreads(), Log = nil, Bleeds = GetBleedingEntities()})
+    elseif arg == "newbleed" then
+        DoBleedoutToPed(PlayerPedId(), Wounds["9MM-GSW"].EffectSettings.Bleedout, 0, true, vector3(0.0, 0.0, 0.0))
+    elseif arg == "blooddraw" then
+        while true do
+            Wait(1000)
+            local t = {}
+            local c = GetGroundCoordsAtEntity(PlayerPedId())
+
+            for i = 1, 100 do
+                t[i] = {coords = c, amount = 10}
+            end
+
+            TriggerServerEvent("CR-GunshotWound_BloodTrails_Caller", t)
+        end
+    elseif arg == "killmythreads" then
+        local threads = GetCRThreads()
+
+        for id,data in pairs(threads) do
+            if data.Static_Metadata.IsPlayer then
+                TerminateCRThread(id, "Debug", "Debug")
+                ClearEntityBleedingWounds(PlayerPedId())
+                StopGameplayCamShaking(false)
+                ResetPedMovementClipset(PlayerPedId(), 0.0)
+                AnimpostfxStop('Dont_tazeme_bro')
+            end
+        end
     else
         error("Invalid Arg.")
     end

@@ -23,7 +23,7 @@ function DoConcussionToPed(p1, WoundData, BoneGroup)
     CreateCRThread(function(Vars)
         local odds = math.random(1, 30)
         if odds == 1 then
-            SetPedToRagdoll(Vars.ped, 1000, 1000, 0, 0, 0, 0)
+            SetPedToRagdoll(Vars.ped, 10000, 10000, 0, 0, 0, 0)
         end
 
         if GetGameTimer() >= Vars.endTime then
@@ -44,6 +44,6 @@ function DoConcussionToPed(p1, WoundData, BoneGroup)
         ped = p1,
         endTime = EndTime
     },
-    1000, "Effect-Concussion", {p1, 3})
+    5000, "Effect-Concussion", {p1, 3})
 end
 -----------------------------------------------------------------

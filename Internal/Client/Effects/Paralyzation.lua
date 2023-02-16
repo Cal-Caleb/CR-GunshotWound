@@ -32,7 +32,7 @@ function DoParalyzationToPed(ped, isDeepPenetration, hitCoords)
     if isHit == 1 then
         if isDeepPenetration then
             CreateCRThread(function(Vars)
-                SetPedToRagdoll(Vars.ped, 1000, 1000, 0, true, true, true)
+                SetPedToRagdoll(Vars.ped, 10000, 10000, 0, true, true, true)
 
                 if not DoesEntityExist(Vars.ped) then return "Entity no longer exists." end
             end,
@@ -43,7 +43,7 @@ function DoParalyzationToPed(ped, isDeepPenetration, hitCoords)
         end
     else
         CreateCRThread(function(Vars)
-            SetPedToRagdoll(Vars.ped, 1000, 1000, 0, true, true, true)
+            SetPedToRagdoll(Vars.ped, 10000, 10000, 0, true, true, true)
 
             if not DoesEntityExist(Vars.ped) then return "Entity no longer exists." end
         end,
