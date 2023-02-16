@@ -19,6 +19,8 @@ function DoBoneFractureToPed(ped, damageData, boneData, boneGroup)
         SetPedMovementClipset(ped, anim, 1.0)
     end
 
+    print("Bone Fracture!")
+
     if ped == PlayerPedId() then
         local actions = boneData.BoneFracture.DisabledControls
 

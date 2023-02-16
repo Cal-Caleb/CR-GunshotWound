@@ -179,48 +179,49 @@ local function StartDebugDisplay()
             Wait(0)
 
             for _, entity in pairs(GetGamePool("CPed")) do
-                local coords = GetEntityCoords(entity)
+                if DoesEntityExist(entity) then
+                    local coords = GetEntityCoords(entity)
 
-                -- ENTITY DEBUG
-                local entityDrawCoords = vector3(coords[1], coords[2], coords[3] + 2.0)
-                local isParalyzed = GetState(entity, "IsParalyzed", "false")
-                local inShock = GetState(entity, "InShock", "false")
-                local inTBI = GetState(entity, "IsTBI", "false")
-                local entityIsDead
+                    -- ENTITY DEBUG
+                    local entityDrawCoords = vector3(coords[1], coords[2], coords[3] + 2.0)
+                    local isParalyzed = GetState(entity, "IsParalyzed", "false")
+                    local inShock = GetState(entity, "InShock", "false")
+                    local inTBI = GetState(entity, "IsTBI", "false")
+                    local entityIsDead
 
-                if IsEntityDead(entity) then
-                    entityIsDead = "yes"
-                else
-                    entityIsDead = "no"
+                    if IsEntityDead(entity) then
+                        entityIsDead = "yes"
+                    else
+                        entityIsDead = "no"
+                    end
+
+                    DrawDebugText("entityDebug", entityDrawCoords[1], entityDrawCoords[2], entityDrawCoords[3], {tostring(entityIsDead), tostring(isParalyzed), tostring(inShock), tostring(inTBI)})
+
+                    -- BLACKOUT DEBUG
+                    local blackoutDrawCoords = vector3(coords[1], coords[2], coords[3] + 1.6)
+                    local blackoutEnabled = GetState(entity, "BlackoutEnabled", false) or "false"
+                    local blackoutDuration = GetState(entity, "BlackoutDuration", "Not Active") or "Not Active"
+                    local blackoutEndTime = GetState(entity, "BlackoutEndTime", "Not Active") or "Not Active"
+                    local blackoutEndTimeString
+
+                    if type(blackoutEndTime) == "number" then
+                        blackoutEndTimeString = tostring(math.floor(math.floor(blackoutEndTime - GetGameTimer() / 1000) / 60) .. " minutes")
+                    end
+
+                    DrawDebugText("blackoutDebug", blackoutDrawCoords[1], blackoutDrawCoords[2], blackoutDrawCoords[3], {tostring(blackoutEnabled), tostring(blackoutDuration), tostring(blackoutEndTimeString)})
+
+                    -- BLEEDOUT DEBUG
+                    local bleedoutDrawCoords = vector3(coords[1], coords[2], coords[3] + 1.2)
+                    local bleedoutBloodLevels = GetState(entity, "BloodLevels", Config.Effects.Bleedout.DefaultBloodLevels)
+                    local bleedoutActiveHoles = GetState(entity, "NormalBleeds", "None")
+                    local bleedoutArteryBleeds = GetState(entity, "ArteryBleeds", "None")
+
+                    if type(bleedoutActiveHoles) == "number" and type(bleedoutArteryBleeds) == "number" then
+                        bleedoutActiveHoles = bleedoutActiveHoles + bleedoutArteryBleeds
+                    end
+
+                    DrawDebugText("bleedoutDebug", bleedoutDrawCoords[1], bleedoutDrawCoords[2], bleedoutDrawCoords[3], {tostring(bleedoutBloodLevels), tostring(bleedoutActiveHoles), tostring(bleedoutArteryBleeds)})
                 end
-
-                DrawDebugText("entityDebug", entityDrawCoords[1], entityDrawCoords[2], entityDrawCoords[3], {tostring(entityIsDead), tostring(isParalyzed), tostring(inShock), tostring(inTBI)})
-
-                -- BLACKOUT DEBUG
-                local blackoutDrawCoords = vector3(coords[1], coords[2], coords[3] + 1.6)
-                local blackoutEnabled = GetState(entity, "BlackoutEnabled", false) or "false"
-                local blackoutDuration = GetState(entity, "BlackoutDuration", "Not Active") or "Not Active"
-                local blackoutEndTime = GetState(entity, "BlackoutEndTime", "Not Active") or "Not Active"
-                local blackoutEndTimeString
-
-                if type(blackoutEndTime) == "number" then
-                    blackoutEndTimeString = tostring(math.floor(math.floor(blackoutEndTime - GetGameTimer() / 1000) / 60) .. " minutes")
-                end
-
-                DrawDebugText("blackoutDebug", blackoutDrawCoords[1], blackoutDrawCoords[2], blackoutDrawCoords[3], {tostring(blackoutEnabled), tostring(blackoutDuration), tostring(blackoutEndTimeString)})
-
-                -- BLEEDOUT DEBUG
-                local bleedoutDrawCoords = vector3(coords[1], coords[2], coords[3] + 1.2)
-                local bleedoutBloodLevels = GetState(entity, "BloodLevels", Config.Effects.Bleedout.DefaultBloodLevels)
-                local bleedoutActiveHoles = GetState(entity, "NormalBleeds", "None")
-                local bleedoutArteryBleeds = GetState(entity, "ArteryBleeds", "None")
-
-                if type(bleedoutActiveHoles) == "number" and type(bleedoutArteryBleeds) == "number" then
-                    bleedoutActiveHoles = bleedoutActiveHoles + bleedoutArteryBleeds
-                end
-
-                DrawDebugText("bleedoutDebug", bleedoutDrawCoords[1], bleedoutDrawCoords[2], bleedoutDrawCoords[3], {tostring(bleedoutBloodLevels), tostring(bleedoutActiveHoles), tostring(bleedoutArteryBleeds)})
-
             end
         end
     end
@@ -256,8 +257,3 @@ RegisterCommand("GSWDebug", function(src, args, raw)
         error("Invalid Arg.")
     end
 end, false)
-
-Citizen.CreateThread(function ()
-    Wait(1000)
-    DoBleedoutToPed(PlayerPedId(), Wounds["9MM-GSW"].EffectSettings.Bleedout, 0, true, vector3(0.0, 0.0, 0.0))
-end)

@@ -139,15 +139,15 @@ Wounds = {
                 Enabled = true,
 
                 Times = { -- Indexed by the Bone Group, number is how long to ragdoll, in miliseconds. Min & Max.
-                    [0] = {500, 10000},   -- Head
-                    [1] = {200, 4000},   -- Neck
-                    [2] = {250, 5000},   -- Upper Chest
-                    [3] = {300, 4500},   -- Lower Chest
-                    [4] = {150, 3000},   -- Upper Arms
-                    [5] = {100, 2500},   -- Lower Arms
-                    [6] = {100, 2000},   -- Hands
-                    [7] = {200, 4000},   -- Upper Legs
-                    [8] = {120, 3500},   -- Lower Legs
+                    [0] = {1500, 10000},   -- Head
+                    [1] = {1200, 4000},   -- Neck
+                    [2] = {1250, 5000},   -- Upper Chest
+                    [3] = {1300, 4500},   -- Lower Chest
+                    [4] = {1150, 3000},   -- Upper Arms
+                    [5] = {1100, 2500},   -- Lower Arms
+                    [6] = {1100, 2000},   -- Hands
+                    [7] = {1200, 4000},   -- Upper Legs
+                    [8] = {1120, 3500},   -- Lower Legs
                 }
             }
         }

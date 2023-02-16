@@ -74,36 +74,6 @@ function GetLocalTimeString()
     return st
 end
 
----Get Bone Index Information from Config
----@param boneGroup number
----@return table
-function LookupBoneGroup(boneGroup)
-    return Config.Systems.DetHand.BoneIndexerGroup[boneGroup]
-end
-
----Get Weapon Index Information from Config
----@param weaponIndex number
----@return table
-function LookupWeaponIndex(weaponIndex)
-    return Config.Systems.DetHand.WeaponIndexerGroup[weaponIndex]
-end
-
----Calls all Clients to kill Particle FX
----@param ParticlesTable table
-function StopNetworkParticleFxLooped(ParticlesTable)
-    return
-    --TriggerServerEvent("GSW:SyncPTFXKill", ParticlesTable)
-end
-
----Kill Particle FXs
----@param ParticlesTable table
-function SNPFXL_SYNC(ParticlesTable)
-    --[[if ParticlesTable == nil then return end
-    for _,v in pairs(ParticlesTable) do
-        StopParticleFxLooped(v, 0)
-    end]]
-end
-
 ---@diagnostic disable-next-line: undefined-doc-name
 ---@param Entity Entity
 ---@return integer NetworkID

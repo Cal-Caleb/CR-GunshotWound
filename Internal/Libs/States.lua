@@ -1,31 +1,37 @@
 local EntityStates = {}
 
-
-local function _state_default(entity)
-    EntityStates[entity] = EntityStates[entity] or {}
-end
-
-
 function SetState(entity, var, val)
-    _state_default(entity)
+    local entNet = NetIdFromEntity(entity)
 
-    EntityStates[entity][var] = val
+    EntityStates[entNet] = EntityStates[entNet] or {}
+    EntityStates[entNet][var] = val
 end
 
 function GetState(entity, var, default)
-    _state_default(entity)
+    local entNet = NetIdFromEntity(entity)
 
-    return EntityStates[entity][var] or default
+    EntityStates[entNet] = EntityStates[entNet] or {}
+
+    if not EntityStates[entNet][var] then return
+        EntityStates[entNet][var] end
+
+    if not Entity(entity).state.GSW and not Entity(entity).state.GSW[var] then return
+        Entity(entity).state.GSW[var] end
+
+    return default
 end
 
 function IncrementState(entity, var)
-    _state_default(entity)
+    local entNet = NetIdFromEntity(entity)
 
-    EntityStates[entity][var] = (EntityStates[entity][var] or 0) + 1
+    EntityStates[entNet] = EntityStates[entNet] or {}
+    EntityStates[entNet][var] = (EntityStates[entNet][var] or 0) + 1
 end
 
-function GetStates(entity) return EntityStates[entity] end
-
---[[
-    This whole file is 1 big to do.
-]]
+Citizen.CreateThread(function()
+    while true do
+        Wait(1000)
+        TriggerServerEvent("CR-GunshotWound_UpdateStates", EntityStates)
+        EntityStates = {}
+    end
+end)

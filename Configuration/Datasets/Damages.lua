@@ -11,5 +11,115 @@ Damages = {
             CanPenetrate = true,
             IsDeepPen = true,
         }
+    },
+    [`WEAPON_PISTOL_MK2`] = {
+        -- Wound Type
+        Wound = "9MM-GSW",
+
+        -- Damage Hash Flags
+        Flags = {
+            HasImpact = true,
+            CanPenetrate = true,
+            IsDeepPen = true,
+        }
+    },
+    [`WEAPON_COMBATPISTOL`] = {
+        -- Wound Type
+        Wound = "9MM-GSW",
+
+        -- Damage Hash Flags
+        Flags = {
+            HasImpact = true,
+            CanPenetrate = true,
+            IsDeepPen = true,
+        }
+    },
+    [`WEAPON_APPISTOL`] = {
+        -- Wound Type
+        Wound = "9MM-GSW",
+
+        -- Damage Hash Flags
+        Flags = {
+            HasImpact = true,
+            CanPenetrate = true,
+            IsDeepPen = true,
+        }
+    },
+    [`WEAPON_COMBATPDW`] = {
+        -- Wound Type
+        Wound = "9MM-GSW",
+
+        -- Damage Hash Flags
+        Flags = {
+            HasImpact = true,
+            CanPenetrate = true,
+            IsDeepPen = true,
+        }
+    },
+    [`WEAPON_SNSPISTOL`] = {
+        -- Wound Type
+        Wound = "9MM-GSW",
+
+        -- Damage Hash Flags
+        Flags = {
+            HasImpact = true,
+            CanPenetrate = true,
+            IsDeepPen = true,
+        }
+    },
+    [`WEAPON_SNSPISTOL_MK2`] = {
+        -- Wound Type
+        Wound = "9MM-GSW",
+
+        -- Damage Hash Flags
+        Flags = {
+            HasImpact = true,
+            CanPenetrate = true,
+            IsDeepPen = true,
+        }
+    },
+    [`WEAPON_MACHINEPISTOL`] = {
+        -- Wound Type
+        Wound = "9MM-GSW",
+
+        -- Damage Hash Flags
+        Flags = {
+            HasImpact = true,
+            CanPenetrate = true,
+            IsDeepPen = true,
+        }
+    },
+    [`WEAPON_MICROSMG`] = {
+        -- Wound Type
+        Wound = "9MM-GSW",
+
+        -- Damage Hash Flags
+        Flags = {
+            HasImpact = true,
+            CanPenetrate = true,
+            IsDeepPen = true,
+        }
+    },
+    [`WEAPON_SMG`] = {
+        -- Wound Type
+        Wound = "9MM-GSW",
+
+        -- Damage Hash Flags
+        Flags = {
+            HasImpact = true,
+            CanPenetrate = true,
+            IsDeepPen = true,
+        }
+    },
+    [`WEAPON_SMG_MK2`] = {
+        -- Wound Type
+        Wound = "9MM-GSW",
+
+        -- Damage Hash Flags
+        Flags = {
+            HasImpact = true,
+            CanPenetrate = true,
+            IsDeepPen = true,
+        }
     }
 }

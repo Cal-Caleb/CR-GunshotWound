@@ -10,6 +10,7 @@ function InitWoundHandler(hitData)
 
     if blackoutWoundData and blackoutWoundData.Enabled and (not Config.Effects.Blackout.RequiresHeadHit or hitData.BoneData.IsHead) and math.random(1, blackoutWoundData.Odds) == 1 then
         DoBlackoutToPed(hitData.Entity, blackoutWoundData, hitData.BoneGroup)
+        print("Blackout Triggered")
     end
 
     -- Bleedout
@@ -17,6 +18,7 @@ function InitWoundHandler(hitData)
 
     if bleedoutWoundData and bleedoutWoundData.Enabled and math.random(1, bleedoutWoundData.Odds) == 1 then
         DoBleedoutToPed(hitData.Entity, bleedoutWoundData, hitData.BoneGroup, true, hitData.LocalHitCoords)
+        print("Bleedout Triggered")
     end
 
     -- Bone Fracture
@@ -31,6 +33,7 @@ function InitWoundHandler(hitData)
 
     if concussionWoundData and concussionWoundData.Enabled and (not Config.Effects.Concussion.RequiresHeadHit or hitData.BoneData.IsHead) and math.random(1, concussionWoundData.Odds) == 1 then
         DoConcussionToPed(hitData.Entity, concussionWoundData, hitData.BoneGroup)
+        print("Concussion Triggered")
     end
 
     -- Damage
@@ -57,6 +60,7 @@ function InitWoundHandler(hitData)
 
     if shockWoundData and shockWoundData.Enabled and math.random(1, shockWoundData.Odds) == 1 then
         DoShockToPed(hitData.Entity, shockWoundData)
+        print("Shock Triggered")
     end
 
     -- TBI
@@ -64,6 +68,7 @@ function InitWoundHandler(hitData)
 
     if tbiWoundData and tbiWoundData.Enabled and (not Config.Effects.TBI.RequiresHeadHit or hitData.BoneData.IsHead) and math.random(1, tbiWoundData.Odds) == 1 then
         DoTBIToPed(hitData.Entity, tbiWoundData, hitData.BoneGroup)
+        print("TBI Triggered")
     end
 
     -- Tunnel Vision
@@ -71,5 +76,6 @@ function InitWoundHandler(hitData)
 
     if tunnelVisionWoundData and tunnelVisionWoundData.Enabled and hitData.Entity == PlayerPedId() then
         TriggerTunnelVision(hitData.WoundData, hitData.BoneGroup)
+        print("TunnelVision Triggered")
     end
 end
