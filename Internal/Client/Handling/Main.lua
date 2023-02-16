@@ -1,6 +1,8 @@
 ---Initiate Wound Handler to Trigger Effects
 ---@param hitData table Wound Data
 function InitWoundHandler(hitData)
+    local isArmorActive = IsArmorActive(hitData.ArmorData, hitData.BoneGroup, hitData.DamageData.Wound) ~= 1.0
+
     if Config.System.MakeInjuredPedsPersistent then
         SetPedPersistent(hitData.Entity)
     end
@@ -8,7 +10,7 @@ function InitWoundHandler(hitData)
     -- Blackout
     local blackoutWoundData = hitData.WoundData.EffectSettings.Blackout
 
-    if blackoutWoundData and blackoutWoundData.Enabled and (not Config.Effects.Blackout.RequiresHeadHit or hitData.BoneData.IsHead) and math.random(1, blackoutWoundData.Odds) == 1 then
+    if blackoutWoundData and blackoutWoundData.Enabled and (not Config.Effects.Blackout.RequiresHeadHit or hitData.BoneData.IsHead) and math.random(1, blackoutWoundData.Odds) == 1 and not isArmorActive then
         DoBlackoutToPed(hitData.Entity, blackoutWoundData, hitData.BoneGroup)
         print("Blackout Triggered")
     end
@@ -16,7 +18,7 @@ function InitWoundHandler(hitData)
     -- Bleedout
     local bleedoutWoundData = hitData.WoundData.EffectSettings.Bleedout
 
-    if bleedoutWoundData and bleedoutWoundData.Enabled and math.random(1, bleedoutWoundData.Odds) == 1 then
+    if bleedoutWoundData and bleedoutWoundData.Enabled and math.random(1, bleedoutWoundData.Odds) == 1 and not isArmorActive then
         DoBleedoutToPed(hitData.Entity, bleedoutWoundData, hitData.BoneGroup, true, hitData.LocalHitCoords)
         print("Bleedout Triggered")
     end
@@ -44,7 +46,7 @@ function InitWoundHandler(hitData)
     end
 
     -- Paralyzation
-    if hitData.DamageData.Flags.CanPenetrate and IsArmorActive(hitData.ArmorData, hitData.BoneGroup, hitData.DamageData.Wound) == 1.0 then
+    if hitData.DamageData.Flags.CanPenetrate and not isArmorActive then
         DoParalyzationToPed(hitData.Entity, hitData.DamageData.Flags.IsDeepPen, hitData.LocalHitCoords)
     end
 
@@ -75,7 +77,7 @@ function InitWoundHandler(hitData)
     local tunnelVisionWoundData = hitData.WoundData.EffectSettings.TunnelVision
 
     if tunnelVisionWoundData and tunnelVisionWoundData.Enabled and hitData.Entity == PlayerPedId() then
-        TriggerTunnelVision(hitData.WoundData, hitData.BoneGroup)
+        TriggerTunnelVision(tunnelVisionWoundData, hitData.BoneGroup)
         print("TunnelVision Triggered")
     end
 end

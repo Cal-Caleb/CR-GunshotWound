@@ -1,5 +1,4 @@
-local function CalculateDamageAmount(woundData, armorData, boneGroup, woundName)
-    local armorActive = IsArmorActive(armorData, boneGroup, woundName)
+local function CalculateDamageAmount(woundData, armorData, boneGroup, woundName, armorActive)
     local damage
 
     if woundData.Amounts[boneGroup] then damage = woundData.Amounts[boneGroup] end
@@ -16,9 +15,10 @@ local function CalculateDamageAmount(woundData, armorData, boneGroup, woundName)
 end
 
 function DoDamageToPed(ped, woundData, armorData, boneGroup, woundName)
-    local damageAmount = math.floor(CalculateDamageAmount(woundData, armorData, boneGroup, woundName))
+    local armorActive = IsArmorActive(armorData, boneGroup, woundName)
+    local damageAmount = math.floor(CalculateDamageAmount(woundData, armorData, boneGroup, woundName, armorActive))
 
-    if armorData then
+    if armorActive ~= 1.0 then
         ApplyDamageToPed(ped, damageAmount, true)
     else
         ApplyDamageToPed(ped, damageAmount, false)

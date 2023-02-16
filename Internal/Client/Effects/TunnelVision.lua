@@ -3,7 +3,13 @@ local CurrentAlpha = 0
 
 
 function TriggerTunnelVision(woundData, boneGroup)
-    local tA = math.random(woundData.Times[boneGroup][1], woundData.Times[boneGroup][2])
+    local woundTimes = woundData.Times
+    if woundTimes == nil then error("No Times Table for TunnelVision.") end
+
+    local woundBoneTimes = woundTimes[boneGroup]
+    if woundBoneTimes == nil then error("No Times Table for TunnelVision and Bone Group " .. boneGroup) end
+
+    local tA = math.random(woundBoneTimes[1], woundBoneTimes[2])
     local EndTime = GetGameTimer() + tA
 
     CreateCRThread(function(Vars)

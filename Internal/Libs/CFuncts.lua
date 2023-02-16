@@ -277,51 +277,55 @@ function GetArmorData(Entity)
     end
 
     local entityModel = GetEntityModel(Entity)
+    local isEntityFreemode = false
     local isEntityMale = true
 
     if entityModel == `mp_f_freemode_01` then isEntityMale = false end
+    if entityModel == `mp_m_freemode_01` or entityModel == `mp_f_freemode_01` then isEntityFreemode = true end
 
-    for componenetId,componentData in pairs(Armors.Drawables) do
-        local entityDrawable = GetPedDrawableVariation(Entity, componenetId)
-        local dataTable
+    if isEntityFreemode then
+        for componenetId,componentData in pairs(Armors.Drawables) do
+            local entityDrawable = GetPedDrawableVariation(Entity, componenetId)
+            local dataTable
 
-        if isEntityMale then dataTable = componentData.Male else dataTable = componentData.Female end
+            if isEntityMale then dataTable = componentData.Male else dataTable = componentData.Female end
 
-        local armorData = dataTable[entityDrawable]
+            local armorData = dataTable[entityDrawable]
 
-        if armorData ~= nil then
-            armorData = armorData.ProtectsAgainst
-            for boneGroup, protectionTable in pairs(armorData) do
+            if armorData ~= nil then
+                armorData = armorData.ProtectsAgainst
+                for boneGroup, protectionTable in pairs(armorData) do
 
-                if protectionTable ~= nil then
-                    for woundName, value in pairs(protectionTable) do
-                        if value and value[1] > returnTable[boneGroup][woundName][1] then
-                            returnTable[boneGroup][woundName] = value
-                            --print("Found Armor for Bone Group #" .. tostring(boneGroup) .. ", and Wound " .. tostring(woundName) .. ". Divider: " .. tostring(value))
+                    if protectionTable ~= nil then
+                        for woundName, value in pairs(protectionTable) do
+                            if value and value[1] > returnTable[boneGroup][woundName][1] then
+                                returnTable[boneGroup][woundName] = value
+                                print("1Found Armor for Bone Group #" .. tostring(boneGroup) .. ", and Wound " .. tostring(woundName) .. ". Divider: " .. tostring(value[1]))
+                            end
                         end
                     end
                 end
             end
         end
-    end
 
-    for propId,propData in pairs(Armors.Props) do
-        local entityProp = GetPedPropIndex(Entity, propId)
-        local dataTable
+        for propId,propData in pairs(Armors.Props) do
+            local entityProp = GetPedPropIndex(Entity, propId)
+            local dataTable
 
-        if isEntityMale then dataTable = propData.Male else dataTable = propData.Female end
+            if isEntityMale then dataTable = propData.Male else dataTable = propData.Female end
 
-        local armorData = dataTable[entityProp]
+            local armorData = dataTable[entityProp]
 
-        if armorData ~= nil then
-            armorData = armorData.ProtectsAgainst
-            for boneGroup, protectionTable in pairs(armorData) do
+            if armorData ~= nil then
+                armorData = armorData.ProtectsAgainst
+                for boneGroup, protectionTable in pairs(armorData) do
 
-                if protectionTable ~= nil then
-                    for woundName, value in pairs(protectionTable) do
-                        if value and value[1] > returnTable[boneGroup][woundName][1] then
-                            returnTable[boneGroup][woundName] = value
-                            --print("Found Armor for Bone Group #" .. tostring(boneGroup) .. ", and Wound " .. tostring(woundName) .. ". Divider: " .. tostring(value))
+                    if protectionTable ~= nil then
+                        for woundName, value in pairs(protectionTable) do
+                            if value and value[1] > returnTable[boneGroup][woundName][1] then
+                                returnTable[boneGroup][woundName] = value
+                                print("2Found Armor for Bone Group #" .. tostring(boneGroup) .. ", and Wound " .. tostring(woundName) .. ". Divider: " .. tostring(value[1]))
+                            end
                         end
                     end
                 end
@@ -339,7 +343,7 @@ function GetArmorData(Entity)
                 for woundName, value in pairs(protectionTable) do
                     if value and value[1] > returnTable[boneGroup][woundName][1] then
                         returnTable[boneGroup][woundName] = value
-                        --print("Found Armor for Bone Group #" .. tostring(boneGroup) .. ", and Wound " .. tostring(woundName) .. ". Divider: " .. tostring(value))
+                        print("3Found Armor for Bone Group #" .. tostring(boneGroup) .. ", and Wound " .. tostring(woundName) .. ". Divider: " .. tostring(value[1]))
                     end
                 end
             end

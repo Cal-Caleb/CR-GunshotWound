@@ -40,13 +40,13 @@ function DoTBIToPed(p1, p2, p3)
                             Vars.Stages.StageShakeAmount = Vars.Stages.StageShakeAmount + 0.05
                         else
                             Vars.Stages.CurrentStage = 3
-                            Vars.Stages.StageDuration = GetGameTimer() + CalculateTBITime(Vars.data[1], Vars.data[2].BoneTable.BoneGroup)
+                            Vars.Stages.StageDuration = GetGameTimer() + CalculateTBITime(Vars.data[1], Vars.data[2])
 
                             if Vars.ped == PlayerPedId() then ShakeGameplayCam('DRUNK_SHAKE', 0.5) end
                         end
                     else
                         Vars.Stages.CurrentStage = 3
-                        Vars.Stages.StageDuration = GetGameTimer() + CalculateTBITime(Vars.data[1], Vars.data[2].BoneTable.BoneGroup)
+                        Vars.Stages.StageDuration = GetGameTimer() + CalculateTBITime(Vars.data[1], Vars.data[2])
 
                         if Vars.ped == PlayerPedId() then ShakeGameplayCam('DRUNK_SHAKE', 0.5) end
                     end

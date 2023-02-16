@@ -113,7 +113,8 @@ function NewHit(damagedEntity, perpetratorEntity, damageHash)
             hitData.LocalHitCoords = GetOffsetFromEntityGivenWorldCoords(damagedEntity, impactCoords[1], impactCoords[2], impactCoords[3])
             --hitData.AngelOfAttack = GetAngleOfAttack(damagedEntity, impactCoords)
         else
-            error("Unable to find impact coords for this hit.")
+            warn("Unable to find impact coords for this hit.")
+            return
         end
     end
 
@@ -149,6 +150,7 @@ CLib:onReady(function()
         Wait(0)
 
         for _,v in pairs(GetGamePool("CPed")) do
+            Wait(0)
             if IsPedShooting(v) then
                 local found, coords = GetPedLastWeaponImpactCoord(v)
 
