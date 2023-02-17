@@ -91,7 +91,8 @@ Citizen.CreateThread(function()
         Wait(100)
 
         for index,v in pairs(TAwaitingDecals) do
-            Wait(0)
+            if index & 10 == 0 then Wait(0) end
+
             local coords = GetAvailableCoords(v.coords)
             local amount = v.amount
             local width = 0.25 + (amount / 100) -- Change this formula to adjust the size of the decal
@@ -113,15 +114,6 @@ Citizen.CreateThread(function()
                 DespawnTime = GetGameTimer() + configRemovalTime
             }
             TAwaitingDecals[index] = nil
-
-            --print(coords)
         end
     end
 end)
-
---[[Citizen.CreateThread(function()
-    while true do
-        Wait(1000)
-        print("Awaiting Decals Length: " .. #TAwaitingDecals)
-    end
-end)]]

@@ -20,7 +20,7 @@ function DoConcussionToPed(p1, WoundData, BoneGroup)
         ShakeGameplayCam('DRUNK_SHAKE', 0.45)
     end
 
-    CreateCRThread(function(Vars)
+    AppendThread(function(Vars)
         local odds = math.random(1, 30)
         if odds == 1 then
             SetPedToRagdoll(Vars.ped, 10000, 10000, 0, 0, 0, 0)
@@ -39,11 +39,9 @@ function DoConcussionToPed(p1, WoundData, BoneGroup)
 
             return "Entity no longer exists."
         end
-    end,
-    {
+    end, {
         ped = p1,
         endTime = EndTime
-    },
-    5000, "Effect-Concussion", {p1, 3})
+    }, 5000)
 end
 -----------------------------------------------------------------

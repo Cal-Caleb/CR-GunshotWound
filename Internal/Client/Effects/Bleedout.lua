@@ -196,7 +196,7 @@ CLib:onReady(function()
 
                             elseif EId == 2 then
                                 if ped == PlayerPedId() then
-                                    CreateCRThread(function(Vars)
+                                    AppendThread(function(Vars)
                                         local vped = Vars.ped
                                         local entityBloodLvls = GetEntityBloodLevels(Vars.pedNet)
 
@@ -213,17 +213,16 @@ CLib:onReady(function()
 
                                             DrawRect(0.0, 0.0, 2.0, 2.0, 0, 0, 0, bloodAlpha)
                                         end
-                                    end,
-                                    {
+                                    end, {
                                         ped = ped,
                                         pedNet = EntityNet,
                                         level = EData.Amount,
                                         shouldDarken = EData.Settings.SDarken
-                                    }, 0, "Effect-Bleedout-BLES1", {ped, 1})
+                                    }, 0)
                                 end
                             elseif EId == 3 then
                                 if ped == PlayerPedId() then
-                                    CreateCRThread(function(Vars)
+                                    AppendThread(function(Vars)
                                         local vped = Vars.ped
                                         local entityBloodLvls = GetEntityBloodLevels(Vars.pedNet)
 
@@ -240,16 +239,15 @@ CLib:onReady(function()
 
                                             DrawRect(0.0, 0.0, 2.0, 2.0, 0, 0, 0, bloodAlpha)
                                         end
-                                    end,
-                                    {
+                                    end, {
                                         ped = ped,
                                         pedNet = EntityNet,
                                         level = EData.Amount,
                                         shouldDarken = EData.Settings.SDarken
-                                    }, 0, "Effect-Bleedout-BLES2", {ped, 1})
+                                    }, 0)
                                 end
                             elseif EId == 4 then
-                                CreateCRThread(function(Vars)
+                                AppendThread(function(Vars)
                                     local vped = Vars.ped
                                     local entityBloodLvls = GetEntityBloodLevels(Vars.pedNet)
 
@@ -264,12 +262,11 @@ CLib:onReady(function()
                                         DisableAllControlActions(0)
                                         SetAudioSpecialEffectMode(2)
                                     end
-                                end,
-                                {
+                                end, {
                                     ped = ped,
                                     pedNet = EntityNet,
                                     level = EData.Amount,
-                                }, 0, "Effect-Bleedout-BLES3", {ped, 1})
+                                }, 0)
                             elseif EId == 5 then
                                 if not IsEntityDead(ped) then
                                     ApplyDamageToPed(ped, 999, false)
@@ -297,7 +294,7 @@ end)
 
 
 -- Syncing Thread
-CreateCRThread(function()
+AppendThread(function()
     local ToDraw = GetPendingDecals()
     TriggerServerEvent("CR-GunshotWound_BloodTrails_Caller", ToDraw)
     ResetPendingDecals()
@@ -309,7 +306,7 @@ CreateCRThread(function()
             SetState(Entity, "BloodLevels", EntityData.Amount)
         end
     end
-end, {}, 250, "Effect-Bleedout-ST", {nil, 1})
+end, {}, 250)
 
 
 

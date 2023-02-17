@@ -8,7 +8,7 @@ function DoShockToPed(ped, wepData)
             AnimpostfxPlay('Dont_tazeme_bro', 0, true)
         end
 
-        CreateCRThread(function(Vars)
+        AppendThread(function(Vars)
             local o1 = math.random(1,3)
             if o1 == 1 then
                 SetPedToRagdoll(Vars.ped, 10000, 10000, 0, true, true, true)
@@ -16,7 +16,7 @@ function DoShockToPed(ped, wepData)
 
             local o2 = math.random(1,10)
             if o2 == 1 then
-                CreateCRThread(function(vars)
+                AppendThread(function(vars)
                     SetPedToRagdoll(vars.ped, 10000, 10000, 0, true, true, true)
 
                     if vars.ped == PlayerPedId() then
@@ -31,11 +31,10 @@ function DoShockToPed(ped, wepData)
 
                     if GetGameTimer() >= vars.endtime then return "Max Duration Reached." end
                     if not DoesEntityExist(vars.ped) then return "Entity no longer exists." end
-                end,
-                {
+                end, {
                     ped = Vars.ped,
                     endtime = (GetGameTimer() + 30000)
-                }, 0, "Effect-Shock-Passout", {Vars.ped, 5})
+                }, 0)
             end
 
             if GetGameTimer() >= Vars.endTime then
@@ -43,11 +42,9 @@ function DoShockToPed(ped, wepData)
             end
 
             if DoesEntityExist(Vars.ped) == false then return "Entity no longer exists." end
-        end,
-        {
+        end, {
             ped = ped,
             endTime = GetGameTimer() + 60000*3
-        },
-        (60000 / wepData.Intensity), "Effect-Shock", {ped, 5})
+        }, (60000 / wepData.Intensity))
     end
 end

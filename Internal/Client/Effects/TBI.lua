@@ -10,7 +10,7 @@ function DoTBIToPed(p1, p2, p3)
     if GetState(p1, "IsTBI", false) == false then
         SetState(p1, "IsTBI", true)
 
-        CreateCRThread(function(Vars)
+        AppendThread(function(Vars)
             if not DoesEntityExist(Vars.ped) then return "Entity no longer exists." end
 
             if Vars.Stages.CurrentStage == 1 then
@@ -71,11 +71,11 @@ function DoTBIToPed(p1, p2, p3)
                     Vars.Stages.StageDuration = GetGameTimer() + __config.S3Delay
                 end
             elseif Vars.Stages.CurrentStage == 4 then
+
                 if GetGameTimer() >= Vars.Stages.StageDuration then
-        
                     if Vars.ped == PlayerPedId() then
                         ShakeGameplayCam('DRUNK_SHAKE', Vars.Stages.StageShakeAmount)
-        
+
                         if Vars.Stages.StageShakeAmount >= 0.15 then
                             Vars.Stages.StageShakeAmount = Vars.Stages.StageShakeAmount - 0.01
                         else
@@ -94,8 +94,7 @@ function DoTBIToPed(p1, p2, p3)
                     end
                 end
             end
-        end,
-        {
+        end, {
             ped = p1,
             data = {p2, p3},
             Stages = {
@@ -103,8 +102,7 @@ function DoTBIToPed(p1, p2, p3)
                 StageShakeAmount = 0.01,
                 StageDuration = GetGameTimer() + __config.S1Delay
             }
-        },
-        0, "Effect-TBI", {p1, 6})
+        }, 0)
     end
 end
 -----------------------------------------------------------------

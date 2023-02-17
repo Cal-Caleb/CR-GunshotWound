@@ -1,4 +1,7 @@
 local Threads = {}
+local ThreadVars = {}
+local MergeThreads = {}
+
 
 local function GetRandomChars(AmountOfChars)
     local str = ""
@@ -31,91 +34,147 @@ local function GetUninqueThreadId()
         end
     end
 
-    Threads[rValue] = {
-        -- Thread ID
-        ThreadID = rValue,
-
-        -- Metadata Storage
-        Static_Metadata = {},
-        Variable_Metadata = {},
-
-        -- Termination Data
-        Terminated = false,
-
-        -- Terminate
-        Terminate = false,
-        Terminator = nil,
-        Terminate_Reason = nil,
-    }
-
     return rValue
 end
 
-function CreateCRThread(Funct, FunctVars, LoopDelay, LoopPurpose, LoopMetadata)
+
+function NewThread(ThreadFunction, ThreadVariables, ThreadDelay, ThreadInputs)
+    print("\nCreating new thread")
+
+    local ThreadId = GetUninqueThreadId()
+
     Citizen.CreateThread(function()
-        local funct = Funct
-        local functVars = FunctVars
-        local loopDelay = LoopDelay
-        local loopReason = LoopPurpose
-        local loopMetadata = LoopMetadata
-        local threadId = GetUninqueThreadId()
+        local threadFunction    = ThreadFunction
+        local threadInputs      = ThreadInputs or {}
+        local threadDelay       = ThreadDelay or 0
+        local threadId          = ThreadId
 
-        Threads[threadId].Static_Metadata = {
-            Delay = loopDelay,
-            Purpose = loopReason,
-            IsPlayer = false,
-            EffectPed = LoopMetadata[1],
-            EffectId = LoopMetadata[2]
+        local threadEntity      = threadInputs["Entity"]
+        local threadTermOnDeath = threadInputs["TerminateOnDeath"] or false
+
+        Threads[threadId] = {
+            Terminated = false,
+            TerminatedBy = nil,
+            TerminateReason = nil,
+
+            ThreadEntity = threadEntity,
         }
+        ThreadVars[threadId] = ThreadVariables or {}
 
-        if loopMetadata[1] == PlayerPedId() then
-            Threads[threadId].Static_Metadata.IsPlayer = true
-        end
+        print("Created a new thread, with a id of " .. threadId)
 
         while true do
-            Wait(loopDelay)
+            Wait(threadDelay)
 
-            -- Run Function
-            local r = funct(functVars)
-
-            -- Check if the function returned a value
-            -- if it does, it returned a reason for thread termination.
-            if r ~= nil then
-                Threads[threadId].Terminated = true
-                Threads[threadId].Terminator = "self"
-                Threads[threadId].Terminate_Reason = r
+            if Threads[threadId].Terminated then
+                warn("Thread " .. threadId .. " terminated by " .. Threads[threadId].TerminatedBy .. " for " .. Threads[threadId].TerminateReason)
                 return
             end
 
-            -- Check if something externally toggled termination.
-            -- Used by hardkill to terminate the thread.
-            if Threads[threadId].Terminate == true then
-                Threads[threadId].Terminated = true
-                return
+            local terminationReason = threadFunction(ThreadVars[threadId])
+
+            if terminationReason ~= nil then
+                Threads[threadId] = {
+                    Terminated = true,
+                    TerminatedBy = "self",
+                    TerminateReason = terminationReason
+                }
+
+                goto loopEnd
             end
 
-            -- Update Variable Metadata
-            Threads[threadId].Variable_Metadata = functVars
+            if threadTermOnDeath then
+                if IsEntityDead(threadEntity) then
+                    Threads[threadId] = {
+                        Terminated = true,
+                        TerminatedBy = "self",
+                        TerminateReason = "Entity is dead"
+                    }
 
-            if IsEntityDead(LoopMetadata[1]) then
-                Threads[threadId].Variable_Metadata.IsEntityDead = true
-            else
-                Threads[threadId].Variable_Metadata.IsEntityDead = false
+                    goto loopEnd
+                end
             end
+
+            ::loopEnd::
         end
     end)
+
+    return ThreadId
 end
 
-function TerminateCRThread(ThreadId, Killer, Reason)
-    if Threads[ThreadId] ~= nil and not Threads[ThreadId].Terminated then
-        Threads[ThreadId].Terminator = Killer
-        Threads[ThreadId].Terminate_Reason = Reason
-        Threads[ThreadId].Terminate = true
+function AppendThread(ThreadFunction, ThreadVariables, ThreadDelay)
+    print("\nAppending new thread")
 
-        warn("Terminated Thread " .. ThreadId .. " for " .. Reason .. " by " .. Killer)
+    if MergeThreads[ThreadDelay] ~= nil then
+        print("Appending to existing thread")
+
+        local thread = ThreadVars[MergeThreads[ThreadDelay]]
+        local funcs = thread.Functions
+        local funcVars = thread.FunctionVars
+        local functId = #funcs + 1
+
+        funcs[functId] = ThreadFunction
+        funcVars[functId] = ThreadVariables
+    else
+        print("Creating new thread for append")
+
+        local threadId = NewThread(function(Variables)
+            local functs = Variables.Functions
+            local functVars = Variables.FunctionVars
+
+            for i, funct in pairs(functs) do
+                local r = funct(functVars[i])
+
+                if r ~= nil then
+                    warn("Appended Thread Termination Function #" .. i)
+                    functs[i] = nil
+                end
+            end
+
+            if #functs == 0 then
+                return "No more functions"
+            end
+        end, {
+            Functions = {ThreadFunction},
+            FunctionVars = {ThreadVariables}
+        }, ThreadDelay)
+
+        MergeThreads[ThreadDelay] = threadId
     end
 end
 
-function GetCRThreads()
-    return Threads
+function TerminateThreadById(ThreadId, Terminator, Reason)
+    Threads[ThreadId] = {
+        Terminated = true,
+        TerminatedBy = Terminator,
+        TerminateReason = Reason,
+    }
 end
+
+function TerminateThreadByEntity(Entity, Terminator, Reason)
+    for threadId, threadData in pairs(Threads) do
+        if threadData.ThreadEntity ~= nil then
+            if threadData.ThreadEntity == Entity then
+                TerminateThreadById(threadId, Terminator, Reason)
+            end
+        end
+    end
+
+    for threadId, threadVars in pairs(ThreadVars) do
+        if threadVars.FunctionVars ~= nil then
+            if threadVars.FunctionVars.ped ~= nil then
+                if threadVars.FunctionVars.ped == Entity then
+                    TerminateThreadById(threadId, Terminator, Reason)
+                end
+            end
+        end
+
+        if threadVars.ped ~= nil then
+            if threadVars.ped == Entity then
+                TerminateThreadById(threadId, Terminator, Reason)
+            end
+        end
+    end
+end
+
+function GetThreads() return Threads end

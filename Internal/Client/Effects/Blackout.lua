@@ -17,7 +17,7 @@ function DoBlackoutToPed(p1, p2, p3)
     DoScreenFadeIn(500)
     Wait(500)
 
-    CreateCRThread(function(Vars)
+    AppendThread(function(Vars)
         SetPedToRagdoll(Vars.ped, 10000, 10000, 0, true, true, true)
 
         if Vars.ped == PlayerPedId() then
@@ -40,11 +40,9 @@ function DoBlackoutToPed(p1, p2, p3)
             SetState(Vars.ped, "BlackoutEndTime", nil)
             return "Max Duration Reached."
         end
-    end,
-    {
+    end, {
         ped = p1,
         duration = effectDuration,
         startTime = GetGameTimer()
-    },
-    0, "Effect-Blackout", {p1, 0})
+    }, 0)
 end
