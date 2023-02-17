@@ -74,7 +74,7 @@ function CreateCRThread(Funct, FunctVars, LoopDelay, LoopPurpose, LoopMetadata)
 
         while true do
             Wait(loopDelay)
-    
+
             -- Run Function
             local r = funct(functVars)
 
@@ -91,7 +91,6 @@ function CreateCRThread(Funct, FunctVars, LoopDelay, LoopPurpose, LoopMetadata)
             -- Used by hardkill to terminate the thread.
             if Threads[threadId].Terminate == true then
                 Threads[threadId].Terminated = true
-                Threads[threadId] = nil
                 return
             end
 
@@ -108,7 +107,7 @@ function CreateCRThread(Funct, FunctVars, LoopDelay, LoopPurpose, LoopMetadata)
 end
 
 function TerminateCRThread(ThreadId, Killer, Reason)
-    if Threads[ThreadId] ~= nil then
+    if Threads[ThreadId] ~= nil and not Threads[ThreadId].Terminated then
         Threads[ThreadId].Terminator = Killer
         Threads[ThreadId].Terminate_Reason = Reason
         Threads[ThreadId].Terminate = true

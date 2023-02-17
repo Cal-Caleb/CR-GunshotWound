@@ -39,7 +39,7 @@ function DoParalyzationToPed(ped, isDeepPenetration, hitCoords)
             {
                 ped = ped
             },
-            500, "Effect-Paralyzation-1", {ped, 4})
+            1000, "Effect-Paralyzation-1", {ped, 4})
         end
     else
         CreateCRThread(function(Vars)
@@ -50,7 +50,7 @@ function DoParalyzationToPed(ped, isDeepPenetration, hitCoords)
         {
             ped = ped
         },
-        500, "Effect-Paralyzation-2", {ped, 4})
+        1000, "Effect-Paralyzation-2", {ped, 4})
     end
 end
 -----------------------------------------------------------------

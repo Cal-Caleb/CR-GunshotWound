@@ -150,7 +150,6 @@ CLib:onReady(function()
         Wait(0)
 
         for _,v in pairs(GetGamePool("CPed")) do
-            Wait(0)
             if IsPedShooting(v) then
                 local found, coords = GetPedLastWeaponImpactCoord(v)
 
@@ -160,6 +159,7 @@ CLib:onReady(function()
 
                     if dPed ~= nil then
                         NewHit(dPed, v, weapon)
+                        print("Dead Hit!")
                         Wait(GetWeaponTimeBetweenShots(weapon))
                     end
                 end
