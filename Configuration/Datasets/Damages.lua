@@ -1,6 +1,18 @@
 ---@diagnostic disable: err-nonstandard-symbol
 
 Damages = {
+    [`WEAPON_UNARMED`] = {
+        -- Wound Type
+        Wound = "minor-blunt",
+
+        -- Damage Hash Flags
+        Flags = {
+            HasImpact = true,
+            CanPenetrate = false,
+            IsDeepPen = false,
+        }
+    },
+
     [`WEAPON_PISTOL`] = {
         -- Wound Type
         Wound = "9MM-GSW",
