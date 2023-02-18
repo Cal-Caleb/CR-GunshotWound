@@ -1,24 +1,30 @@
-local function CalculateDamageAmount(woundData, armorData, boneGroup, woundName, armorActive)
+local function CalculateDamageAmount(woundData, boneGroup, armorMulti, ammoData, firingDistance)
     local damage
 
     if woundData.Amounts[boneGroup] then damage = woundData.Amounts[boneGroup] end
 
-    if armorActive ~= 1.0 then
-        damage = damage / armorActive
+    if armorMulti ~= 1.0 then
+        damage = damage / armorMulti
     end
 
     if woundData.Falloff then
-        -- todo
+        print("Damage before Falloff: " .. damage)
+        damage = damage - ((firingDistance / woundData.Falloff) * damage)
+        print("Damage after Falloff: " .. damage)
+    end
+
+    if ammoData ~= nil and ammoData.DamageMultiplier ~= nil then
+        damage = damage * ammoData.DamageMultiplier
     end
 
     return damage + 1
 end
 
-function DoDamageToPed(ped, woundData, armorData, boneGroup, woundName)
-    local armorActive = IsArmorActive(armorData, boneGroup, woundName)
-    local damageAmount = math.floor(CalculateDamageAmount(woundData, armorData, boneGroup, woundName, armorActive))
+function DoDamageToPed(ped, woundData, armorData, boneGroup, woundName, ammoData, armorActive, firingDistance)
+    local armorMulti = IsArmorActive(armorData, boneGroup, woundName)
+    local damageAmount = math.floor(CalculateDamageAmount(woundData, boneGroup, armorMulti, ammoData, firingDistance))
 
-    if armorActive ~= 1.0 then
+    if armorActive then
         ApplyDamageToPed(ped, damageAmount, true)
     else
         ApplyDamageToPed(ped, damageAmount, false)

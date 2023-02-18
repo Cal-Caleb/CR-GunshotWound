@@ -16,7 +16,7 @@ function DoShockToPed(ped, wepData)
 
             local o2 = math.random(1,10)
             if o2 == 1 then
-                AppendThread(function(vars)
+                NewThread(function(vars)
                     SetPedToRagdoll(vars.ped, 10000, 10000, 0, true, true, true)
 
                     if vars.ped == PlayerPedId() then
@@ -34,7 +34,9 @@ function DoShockToPed(ped, wepData)
                 end, {
                     ped = Vars.ped,
                     endtime = (GetGameTimer() + 30000)
-                }, 0)
+                }, 0, {
+                    Entity = Vars.ped
+                })
             end
 
             if GetGameTimer() >= Vars.endTime then

@@ -5,21 +5,34 @@ local TPendingDecals = {}
 ---Gets Hole Delay Between TBleedingEntities and the Amount to bleed.
 ---@param WoundData table
 ---@param BoneGroup integer
----@return integer Delay
+---@param ArmorActive boolean
+---@return integer|nil Delay
 ---@return integer Amount
 ---@return boolean IsArtery
-local function GetHoleInformation(WoundData, BoneGroup)
+---@return boolean WouldIsInternal
+local function GetHoleInformation(WoundData, BoneGroup, ArmorActive)
     local WoundBleedData = WoundData.Normal[BoneGroup]
     local WoundBleedAmount = WoundBleedData[1]
     local WoundBleedDelay = WoundBleedData[2]
+    local WoundArteryOdds = WoundBleedData[3]
+    local WoundInternalOdds = WoundBleedData[4]
     local WoundIsArtery = false
+    local WoundIsInternal = false
 
-    if WoundData.ArterialOdds and WoundData.ArtieralDivider and math.random(1, WoundData.ArterialOdds) == 1 then
+    if WoundArteryOdds and WoundData.ArtieralDivider and math.random(1, WoundArteryOdds) == 1 then
         WoundBleedDelay = math.floor(WoundBleedDelay / WoundData.ArtieralDivider)
         WoundIsArtery = true
     end
 
-    return WoundBleedDelay, WoundBleedAmount, WoundIsArtery
+    if ArmorActive then
+        if WoundInternalOdds and math.random(1, WoundInternalOdds) == 1 then
+            WoundIsInternal = true
+        else
+            return nil, 0, false, false
+        end
+    end
+
+    return WoundBleedDelay, WoundBleedAmount, WoundIsArtery, WoundIsInternal
 end
 
 ---Creates a New Bleeding Wound Entry
@@ -27,18 +40,25 @@ end
 ---@param BleedingEntity Entity
 ---@param WData table
 ---@param BoneGroup integer
----@param DrawDecals boolean
 ---@diagnostic disable-next-line: undefined-doc-name
 ---@param VPos vector3
-local function CreateNewBleedingWound(BleedingEntity, WData, BoneGroup, DrawDecals, VPos)
-    local BDelay, BAmount, WIsArtery = GetHoleInformation(WData, BoneGroup)
+---@param armorActive boolean
+local function CreateNewBleedingWound(BleedingEntity, WData, BoneGroup, VPos, armorActive)
+    local BDelay, BAmount, WIsArtery, WIsInternal = GetHoleInformation(WData, BoneGroup, armorActive)
     local BENet = NetIDFromEntity(BleedingEntity)
+
+    if BDelay == nil then
+        print("Bleedout cancelled")
+        return
+    end
 
     if WIsArtery then
         IncrementState(BleedingEntity, "ArteryBleeds")
     else
         IncrementState(BleedingEntity, "NormalBleeds")
     end
+
+    print("Bleedout Internal: " .. tostring(WIsInternal))
 
     TBleedingEntities[BENet] = TBleedingEntities[BENet] or {
         Amount = BEConfig.DefaultBloodLevels,
@@ -114,12 +134,12 @@ local function CreateNewBleedingWound(BleedingEntity, WData, BoneGroup, DrawDeca
         WBAmount        = BAmount,
         WBPos           = VPos,
         WBBone          = BoneGroup,
-        WBDraw          = DrawDecals,
+        WBDraw          = not WIsInternal,
 
         Internal        = {0, 0}, -- Includes Internal Timer & TParticles Ensure.
     }
 end
-function DoBleedoutToPed(ped, woundData, boneGroup, drawBlood, lhc) CreateNewBleedingWound(ped, woundData, boneGroup, drawBlood, lhc) end
+function DoBleedoutToPed(ped, woundData, boneGroup, lhc, armorActive) CreateNewBleedingWound(ped, woundData, boneGroup, lhc, armorActive) end
 
 
 
@@ -181,7 +201,7 @@ CLib:onReady(function()
                     -- Low Blood Effects
                     for EId, EData in pairs(EBleed.Effects) do
                         if (EBleed.Amount <= EData.Amount) and EData.IsExecuted == false then
-                            TBleedingEntities[EntityNet].Effects[EId].IsExecuted = true      --< Set Executed Boolean
+                            EData.IsExecuted = true      --< Set Executed Boolean
 
                             -- Default Settings
                             SetPedWalkStyle(ped, EData.Settings.Anim)
@@ -247,7 +267,7 @@ CLib:onReady(function()
                                     }, 0)
                                 end
                             elseif EId == 4 then
-                                AppendThread(function(Vars)
+                                NewThread(function(Vars)
                                     local vped = Vars.ped
                                     local entityBloodLvls = GetEntityBloodLevels(Vars.pedNet)
 
@@ -266,7 +286,9 @@ CLib:onReady(function()
                                     ped = ped,
                                     pedNet = EntityNet,
                                     level = EData.Amount,
-                                }, 0)
+                                }, 0, {
+                                    Entity = ped
+                                })
                             elseif EId == 5 then
                                 if not IsEntityDead(ped) then
                                     ApplyDamageToPed(ped, 999, false)

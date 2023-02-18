@@ -86,9 +86,11 @@ function NewHit(damagedEntity, perpetratorEntity, damageHash)
     local hitData = {
         -- General Data
         Entity = damagedEntity,
+        Shooter = perpetratorEntity,
         Distance = GetDistanceBetweenEntities(perpetratorEntity, damagedEntity),
         LocalHitCoords = nil,
-        AngelOfAttack = nil,
+        DamageHash = damageHash,
+        --AngelOfAttack = nil,
         TimeOfHit = GetGameTimer(),
 
         -- Data Sets

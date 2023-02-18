@@ -6,7 +6,7 @@ local MergeThreads = {}
 local function GetRandomChars(AmountOfChars)
     local str = ""
     for i=1, AmountOfChars do
-        local randomCode = math.random(0, 255)
+        local randomCode = math.random(65, 90)
 
         str = str .. string.char(randomCode)
     end
@@ -105,7 +105,7 @@ end
 function AppendThread(ThreadFunction, ThreadVariables, ThreadDelay)
     print("\nAppending new thread")
 
-    if MergeThreads[ThreadDelay] ~= nil then
+    if MergeThreads[ThreadDelay] ~= nil and ThreadVars[MergeThreads[ThreadDelay]] ~= nil then
         print("Appending to existing thread")
 
         local thread = ThreadVars[MergeThreads[ThreadDelay]]
@@ -178,3 +178,4 @@ function TerminateThreadByEntity(Entity, Terminator, Reason)
 end
 
 function GetThreads() return Threads end
+function GetThreadVars() return ThreadVars end

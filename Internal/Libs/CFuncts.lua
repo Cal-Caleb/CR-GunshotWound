@@ -368,3 +368,7 @@ function IsArmorActive_Ragdoll(ArmorData, BoneGroup, WoundName)
         return false
     end
 end
+
+function GetAmmoData(shooterEntity, damageHash)
+    return Ammos[GetPedAmmoTypeFromWeapon(shooterEntity, damageHash)]
+end

@@ -17,7 +17,7 @@ function DoBlackoutToPed(p1, p2, p3)
     DoScreenFadeIn(500)
     Wait(500)
 
-    AppendThread(function(Vars)
+    NewThread(function(Vars)
         SetPedToRagdoll(Vars.ped, 10000, 10000, 0, true, true, true)
 
         if Vars.ped == PlayerPedId() then
@@ -44,5 +44,7 @@ function DoBlackoutToPed(p1, p2, p3)
         ped = p1,
         duration = effectDuration,
         startTime = GetGameTimer()
-    }, 0)
+    }, 0, {
+        Entity = p1
+    })
 end

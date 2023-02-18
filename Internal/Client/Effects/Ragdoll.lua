@@ -1,5 +1,5 @@
 local function CalculateRagdollTime(damageData, boneGroup, armorData, woundName)
-    local times = damageData.Times[boneGroup]
+    local times = damageData.Times[boneGroup] or {1000, 1000}
     local time = math.random(times[1], times[2])
     local armormulti = IsArmorActive_Ragdoll(armorData, boneGroup, woundName)
 

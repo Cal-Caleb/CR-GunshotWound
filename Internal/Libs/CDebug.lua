@@ -3,11 +3,26 @@ Bleed = {}
 
 ---------------------------------------------------------------------------------------------
 
+local function printTableRecursive(tableToPrint, indentationLevel)
+    for key, value in pairs(tableToPrint) do
+        local indentation = string.rep("  ", indentationLevel)
+
+        if type(value) == "table" then
+            ColoredPrint(indentation .. key, "Green")
+            printTableRecursive(value, indentationLevel + 1)
+            ColoredPrint(indentation .. "--<", "Green")
+        else
+            ColoredPrint(indentation .. key .. ": ^7" .. tostring(value), "Yellow")
+        end
+    end
+end
+
 ---Prints out all Threads
 ---@param ThreadId number|nil Hit Number or Nil depending on if you want a targetted search or the entire thing.
 function Thread:View(ThreadId)
 ---@diagnostic disable-next-line: undefined-global
-    local Threads = GetCRThreads()
+    local Threads = GetThreads()
+    local ThreadVars = GetThreadVars()
 
     if GetNITableCount(Threads) > 0 then
         if ThreadId == nil or Threads[ThreadId] == nil then
@@ -21,23 +36,11 @@ function Thread:View(ThreadId)
         else
             ColoredPrint("\n\n------------------------------------------------------------\n", "red")
 
-            local thread = Threads[ThreadId]
             ColoredPrint("Thread " .. ThreadId, "Blue")
+            printTableRecursive(Threads[ThreadId], 1)
 
-            for key,value in pairs(thread) do
-
-                if type(value) == "table" then
-                    ColoredPrint(key, "Green")
-
-                    for key2, value2 in pairs(value) do
-                        ColoredPrint("-->" .. key2 .. ": ^7" .. tostring(value2), "Yellow")
-                    end
-
-                    ColoredPrint("--<", "Green")
-                else
-                    ColoredPrint(key .. ": ^7" .. tostring(value), "Yellow")
-                end
-            end
+            ColoredPrint("ThreadVars " .. ThreadId, "Blue")
+            printTableRecursive(ThreadVars[ThreadId], 1)
 
             ColoredPrint("\n------------------------------------------------------------\n\n", "red")
         end
@@ -66,46 +69,13 @@ function Bleed:View(NetId)
             ColoredPrint("\n\n------------------------------------------------------------\n", "red")
 
             local bleed = Bleeds[NetId]
+
             ColoredPrint("Bleed for Entity: " .. NetId, "Blue")
 
-            for key,value in pairs(bleed) do
-
-                if type(value) == "table" then
-                    ColoredPrint(key, "Green")
-
-                    for key2, value2 in pairs(value) do
-
-                        if type(value2) == "table" then
-                            ColoredPrint("-->" .. key2, "Green")
-
-                            for key3, value3 in pairs(value2) do
-
-                                if type(value3) == "table" then
-                                    ColoredPrint("---->" .. key3, "Green")
-
-                                    for key4, value4 in pairs(value3) do
-                                        ColoredPrint("------>" .. key4 .. ": ^7" .. tostring(value4), "value3")
-                                    end
-
-                                    ColoredPrint("------<", "Green")
-                                else
-                                    ColoredPrint(key .. ": ^7" .. tostring(value), "Yellow")
-                                end
-                            end
-
-                            ColoredPrint("----<", "Green")
-                        else
-                            ColoredPrint(key .. ": ^7" .. tostring(value), "Yellow")
-                        end
-                    end
-
-                    ColoredPrint("--<", "Green")
-                else
-                    ColoredPrint(key .. ": ^7" .. tostring(value), "Yellow")
-                end
-            end
+            printTableRecursive(bleed, 1)
 
             ColoredPrint("\n------------------------------------------------------------\n\n", "red")
+
         end
     else
         ColoredPrint("There are no bleeds.", "red")
@@ -261,24 +231,20 @@ RegisterCommand("GSWDebug", function(src, args, raw)
             local t = {}
             local c = GetGroundCoordsAtEntity(PlayerPedId())
 
-            for i = 1, 100 do
+            for i = 1, tonumber(args[2]) do
                 t[i] = {coords = c, amount = 10}
             end
 
             TriggerServerEvent("CR-GunshotWound_BloodTrails_Caller", t)
         end
     elseif arg == "killmythreads" then
-        local threads = GetThreads()
-
-        for id,data in pairs(threads) do
-            if data.Static_Metadata.IsPlayer then
-                TerminateThreadById(id, "Debug", "Debug")
-                ClearEntityBleedingWounds(PlayerPedId())
-                StopGameplayCamShaking(false)
-                ResetPedMovementClipset(PlayerPedId(), 0.0)
-                AnimpostfxStop('Dont_tazeme_bro')
-            end
-        end
+        TerminateThreadByEntity(PlayerPedId(), "Debugger", "Requested")
+        ClearEntityBleedingWounds(PlayerPedId())
+        StopGameplayCamShaking(false)
+        ResetPedMovementClipset(PlayerPedId(), 0.0)
+        AnimpostfxStop('Dont_tazeme_bro')
+    elseif arg == "myentity" then
+        print(PlayerPedId() .. " / " .. NetIdFromEntity(PlayerPedId()))
     else
         error("Invalid Arg.")
     end

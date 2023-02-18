@@ -148,7 +148,8 @@
         "DrawMarker",
         "DrawLine",
         "vector2",
-        "GetGroundZFor3dCoord"
+        "GetGroundZFor3dCoord",
+        "GetPedAmmoTypeFromWeapon"
     ],
     "Lua.diagnostics.disable": [
         "unreachable-code"
