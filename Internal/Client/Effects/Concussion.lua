@@ -20,28 +20,35 @@ function DoConcussionToPed(p1, WoundData, BoneGroup)
         ShakeGameplayCam('DRUNK_SHAKE', 0.45)
     end
 
-    AppendThread(function(Vars)
+    NewThread(5000, function(vars)
+        local ped = vars.ped
+        local endTime = vars.endTime
+        local isPlayer = vars.isPlayer
+
         local odds = math.random(1, 30)
         if odds == 1 then
-            SetPedToRagdoll(Vars.ped, 10000, 10000, 0, 0, 0, 0)
+            SetPedToRagdoll(ped, 10000, 10000, 0, 0, 0, 0)
         end
 
-        if GetGameTimer() >= Vars.endTime then
-            ResetPedMovementClipset(Vars.ped, 0.0)
+        if GetGameTimer() >= endTime then
+            ResetPedMovementClipset(ped, 0.0)
 
-            if Vars.ped == PlayerPedId() then StopGameplayCamShaking(false) end
+            if isPlayer then StopGameplayCamShaking(false) end
 
             return "Max Duration Reached."
         end
 
-        if not DoesEntityExist(Vars.ped) then
-            if Vars.ped == PlayerPedId() then StopGameplayCamShaking(false) end
+        if not DoesEntityExist(ped) then
+            if isPlayer then StopGameplayCamShaking(false) end
 
             return "Entity no longer exists."
         end
     end, {
         ped = p1,
-        endTime = EndTime
-    }, 5000)
+        endTime = EndTime,
+        isPlayer = p1 == PlayerPedId()
+    }, {
+        ThreadEntity = p1
+    })
 end
 -----------------------------------------------------------------

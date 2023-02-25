@@ -10,41 +10,41 @@ end
 function DoBlackoutToPed(p1, p2, p3)
     local effectDuration = CalculateBlackoutTime(p2, p3)
 
-    SetState(p1, "BlackoutEnabled", true)
-    SetState(p1, "BlackoutDuration", effectDuration)
-    SetState(p1, "BlackoutEndTime", GetGameTimer() + effectDuration)
+    NewThread(0, function(vars)
+        local effectEntity = vars.effectEntity
+        local isPlayer = vars.isPlayer
+        local shouldScreenOverlay = vars.shouldScreenOverlay
+        local shouldDisableControls = vars.shouldDisableControls
+        local shouldHaveAuditoryEffects = vars.shouldHaveAuditoryEffects
+        local screenOverlayColor = vars.screenOverlayColor
 
-    DoScreenFadeIn(500)
-    Wait(500)
+        SetPedToRagdoll(effectEntity, 10000, 10000, 0, true, true, true)
 
-    NewThread(function(Vars)
-        SetPedToRagdoll(Vars.ped, 10000, 10000, 0, true, true, true)
-
-        if Vars.ped == PlayerPedId() then
-            if eConfig.ScreenOverlay then
-                local RGB = eConfig.ScreenOverlay.RGBA
-
-                DrawRect(0.0, 0.0, 5.0, 5.0, RGB[1], RGB[2], RGB[3], RGB[4])
+        if isPlayer then
+            if shouldScreenOverlay then
+                SetScreenOverlay(screenOverlayColor[1], screenOverlayColor[2], screenOverlayColor[3], screenOverlayColor[4], 1000)
             end
-            if eConfig.ShouldDisableControls then
+
+            if shouldDisableControls then
                 DisableAllControlActions(0)
             end
-            if eConfig.ShouldHaveAuditoryEffects then
+
+            if shouldHaveAuditoryEffects then
                 SetAudioSpecialEffectMode(2)
             end
         end
-
-        if GetGameTimer() >= (Vars.startTime + Vars.duration) then
-            SetState(Vars.ped, "BlackoutEnabled", false)
-            SetState(Vars.ped, "BlackoutDuration", nil)
-            SetState(Vars.ped, "BlackoutEndTime", nil)
-            return "Max Duration Reached."
-        end
     end, {
-        ped = p1,
-        duration = effectDuration,
-        startTime = GetGameTimer()
-    }, 0, {
-        Entity = p1
+        effectEntity = p1,
+        isPlayer = p1 == PlayerPedId(),
+
+        shouldScreenOverlay = eConfig.ScreenOverlay ~= nil,
+        shouldDisableControls = eConfig.ShouldDisableControls,
+        shouldHaveAuditoryEffects = eConfig.ShouldHaveAuditoryEffects,
+
+        screenOverlayColor = eConfig.ScreenOverlay.RGBA,
+    }, {
+        ThreadEntity = p1,
+        TerminateOnDeath = true,
+        EndAt = GetGameTimer() + effectDuration
     })
 end

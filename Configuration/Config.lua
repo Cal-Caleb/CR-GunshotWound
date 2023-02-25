@@ -41,6 +41,7 @@ Config = {
 
         Bleedout = {
             DefaultBloodLevels = 6700.0,
+            DarkenAsBloodLevelsFall = true,
 
             BloodLossEffects = {
                 [1] = 0.8,                                              -- What Percentage of Blood does a Entity have to loose for Minimal Woozy Effects. 0.0 is 100%, 1.0 is 0%
@@ -57,7 +58,7 @@ Config = {
                     ShouldRagdoll           = true,                     -- Ragdoll Toggle for this Severity.
                     RagdollOdds             = 6000,                     -- 1 in X Ragdoll Odds.
                     RagdollTiming           = {0, 500},                 -- Min & Max Values for Ragdoll Time, in miliseconds.
-                    ShouldDarkenScreen      = true                      -- If the screen should begin darkening with blood loss at this level. << NOTE: At Level 1, this will not take place.
+                    --ShouldDarkenScreen      = true                      -- If the screen should begin darkening with blood loss at this level. << NOTE: At Level 1, this will not take place.
                 },
                 [2] = {
                     WalkstyleAnimation      = 'move_m@injured',         -- Walkstyle Animation for Blood Loss Effect Severity 2. (Lowest)
@@ -65,7 +66,7 @@ Config = {
                     ShouldRagdoll           = true,                     -- Ragdoll Toggle for this Severity.
                     RagdollOdds             = 5000,                     -- 1 in X Ragdoll Odds.
                     RagdollTiming           = {0, 500},                 -- Min & Max Values for Ragdoll Time, in miliseconds.
-                    ShouldDarkenScreen      = true                      -- If the screen should begin darkening with blood loss at this level.
+                    --ShouldDarkenScreen      = true                      -- If the screen should begin darkening with blood loss at this level.
                 },
                 [3] = {
                     WalkstyleAnimation      = 'move_m@injured',         -- Walkstyle Animation for Blood Loss Effect Severity 3. (Lowest)
@@ -73,7 +74,7 @@ Config = {
                     ShouldRagdoll           = true,                     -- Ragdoll Toggle for this Severity.
                     RagdollOdds             = 4000,                     -- 1 in X Ragdoll Odds.
                     RagdollTiming           = {0, 500},                 -- Min & Max Values for Ragdoll Time, in miliseconds.
-                    ShouldDarkenScreen      = true                      -- If the screen should begin darkening with blood loss at this level.
+                    --ShouldDarkenScreen      = true                      -- If the screen should begin darkening with blood loss at this level.
                 },
                 [4] = {
                     WalkstyleAnimation      = 'move_m@injured',         -- Walkstyle Animation for Blood Loss Effect Severity 4. (Lowest)
@@ -81,7 +82,7 @@ Config = {
                     ShouldRagdoll           = true,                     -- Ragdoll Toggle for this Severity.
                     RagdollOdds             = 2500,                     -- 1 in X Ragdoll Odds.
                     RagdollTiming           = {0, 500},                 -- Min & Max Values for Ragdoll Time, in miliseconds.
-                    ShouldDarkenScreen      = true                      -- If the screen should begin darkening with blood loss at this level.
+                    --ShouldDarkenScreen      = true                      -- If the screen should begin darkening with blood loss at this level.
                 },
                 [5] = {
                     WalkstyleAnimation      = 'move_m@injured',         -- Walkstyle Animation for Blood Loss Effect Severity 5. (Lowest)
@@ -89,7 +90,7 @@ Config = {
                     ShouldRagdoll           = false,                    -- Ragdoll Toggle for this Severity.
                     RagdollOdds             = 1000,                     -- 1 in X Ragdoll Odds.
                     RagdollTiming           = {0, 500},                 -- Min & Max Values for Ragdoll Time, in miliseconds.
-                    ShouldDarkenScreen      = true                      -- If the screen should begin darkening with blood loss at this level.
+                    --ShouldDarkenScreen      = true                      -- If the screen should begin darkening with blood loss at this level.
                 }
             },
 

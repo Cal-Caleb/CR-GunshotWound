@@ -22,19 +22,20 @@ function DoBoneFractureToPed(ped, damageData, boneData, boneGroup)
     if ped == PlayerPedId() then
         local actions = boneData.BoneFracture.DisabledControls
 
-        AppendThread(function(V)
+        NewThread(0, function(vars)
             Wait(0)
-            for _,v in pairs(V.actions) do
+            local tactions = vars.tactions
+
+            for _,v in pairs(tactions) do
                 DisableControlAction(0, v, true)
             end
-
-            if GetGameTimer() >= V.endTime then return "Max Duration Reached." end
-            if not DoesEntityExist(V.ped) then return "Entity no longer exists." end
         end, {
-            ped = ped,
-            actions = actions,
-            endTime = GetGameTimer() + ConvertWeaponTime(damageData, boneGroup)
-        }, 0)
+            tactions = actions,
+        }, {
+            ThreadEntity = ped,
+            TerminateOnDeath = true,
+            EndAt = GetGameTimer() + ConvertWeaponTime(damageData, boneGroup)
+        })
     else
         if boneData.BoneFracture.DropAIWeapon then
             SetCurrentPedWeapon(ped, `WEAPON_UNARMED`, true)

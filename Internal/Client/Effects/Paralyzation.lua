@@ -29,22 +29,28 @@ function DoParalyzationToPed(ped, isDeepPenetration, hitCoords)
 
     if isHit == 1 then
         if isDeepPenetration then
-            AppendThread(function(Vars)
-                SetPedToRagdoll(Vars.ped, 30000, 30000, 0, true, true, true)
+            NewThread(1000, function(vars)
+                local aped = vars.aped
 
-                if not DoesEntityExist(Vars.ped) then return "Entity no longer exists." end
+                SetPedToRagdoll(aped, 30000, 30000, 0, true, true, true)
             end, {
-                ped = ped
-            }, 1000)
+                aped = ped
+            }, {
+                ThreadEntity = ped,
+                TerminateOnDespawn = true,
+            })
         end
     else
-        AppendThread(function(Vars)
-            SetPedToRagdoll(Vars.ped, 30000, 30000, 0, true, true, true)
+        NewThread(1000, function(vars)
+            local aped = vars.aped
 
-            if not DoesEntityExist(Vars.ped) then return "Entity no longer exists." end
+            SetPedToRagdoll(aped, 30000, 30000, 0, true, true, true)
         end, {
-            ped = ped
-        }, 1000)
+            aped = ped
+        }, {
+            ThreadEntity = ped,
+            TerminateOnDespawn = true,
+        })
     end
 end
 -----------------------------------------------------------------

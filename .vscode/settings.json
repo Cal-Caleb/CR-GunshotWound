@@ -149,7 +149,15 @@
         "DrawLine",
         "vector2",
         "GetGroundZFor3dCoord",
-        "GetPedAmmoTypeFromWeapon"
+        "GetPedAmmoTypeFromWeapon",
+        "SetRiotModeEnabled",
+        "StartShapeTestLosProbe",
+        "GetShapeTestResult",
+        "StartExpensiveSynchronousShapeTestLosProbe",
+        "DrawSphere",
+        "GetCurrentPedWeaponEntityIndex",
+        "GetEntityBonePosition_2",
+        "GetWorldPositionOfEntityBone"
     ],
     "Lua.diagnostics.disable": [
         "unreachable-code"

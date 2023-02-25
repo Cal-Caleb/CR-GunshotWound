@@ -75,7 +75,7 @@ local function CreateNewBleedingWound(BleedingEntity, WData, BoneGroup, VPos, ar
                     RShould = BEConfig.BloodLossEffectsSettings[1].ShouldRagdoll,
                     RChance = BEConfig.BloodLossEffectsSettings[1].RagdollOdds,
                     RTiming = BEConfig.BloodLossEffectsSettings[1].RagdollTiming,
-                    SDarken = BEConfig.BloodLossEffectsSettings[5].ShouldDarkenScreen
+                    --SDarken = BEConfig.BloodLossEffectsSettings[5].ShouldDarkenScreen
                 }
             },
             [2] = { -- Moderate Woozy, Slight Darken
@@ -87,7 +87,7 @@ local function CreateNewBleedingWound(BleedingEntity, WData, BoneGroup, VPos, ar
                     RShould = BEConfig.BloodLossEffectsSettings[2].ShouldRagdoll,
                     RChance = BEConfig.BloodLossEffectsSettings[2].RagdollOdds,
                     RTiming = BEConfig.BloodLossEffectsSettings[2].RagdollTiming,
-                    SDarken = BEConfig.BloodLossEffectsSettings[5].ShouldDarkenScreen
+                    --SDarken = BEConfig.BloodLossEffectsSettings[5].ShouldDarkenScreen
                 }
             },
             [3] = { -- Moderate Woozy, Heavy Darken
@@ -99,7 +99,7 @@ local function CreateNewBleedingWound(BleedingEntity, WData, BoneGroup, VPos, ar
                     RShould = BEConfig.BloodLossEffectsSettings[3].ShouldRagdoll,
                     RChance = BEConfig.BloodLossEffectsSettings[3].RagdollOdds,
                     RTiming = BEConfig.BloodLossEffectsSettings[3].RagdollTiming,
-                    SDarken = BEConfig.BloodLossEffectsSettings[5].ShouldDarkenScreen
+                    --SDarken = BEConfig.BloodLossEffectsSettings[5].ShouldDarkenScreen
                 }
             },
             [4] = { -- Blackout
@@ -111,7 +111,7 @@ local function CreateNewBleedingWound(BleedingEntity, WData, BoneGroup, VPos, ar
                     RShould = BEConfig.BloodLossEffectsSettings[4].ShouldRagdoll,
                     RChance = BEConfig.BloodLossEffectsSettings[4].RagdollOdds,
                     RTiming = BEConfig.BloodLossEffectsSettings[4].RagdollTiming,
-                    SDarken = BEConfig.BloodLossEffectsSettings[5].ShouldDarkenScreen
+                    --SDarken = BEConfig.BloodLossEffectsSettings[5].ShouldDarkenScreen
                 }
             },
             [5] = { -- Fatal
@@ -123,7 +123,7 @@ local function CreateNewBleedingWound(BleedingEntity, WData, BoneGroup, VPos, ar
                     RShould = BEConfig.BloodLossEffectsSettings[5].ShouldRagdoll,
                     RChance = BEConfig.BloodLossEffectsSettings[5].RagdollOdds,
                     RTiming = BEConfig.BloodLossEffectsSettings[5].RagdollTiming,
-                    SDarken = BEConfig.BloodLossEffectsSettings[5].ShouldDarkenScreen
+                    --SDarken = BEConfig.BloodLossEffectsSettings[5].ShouldDarkenScreen
                 }
             }
         }
@@ -213,72 +213,50 @@ CLib:onReady(function()
 
                             -- Severity Specific
                             if EId == 1 then
+                                if ped == PlayerPedId() and BEConfig.DarkenAsBloodLevelsFall then
+                                    print("Darkenin")
+                                    NewThread(100, function(vars)
+                                        local pedNet = vars.pedNet
+                                        local level = vars.level
 
+                                        local entityBloodLvls = GetEntityBloodLevels(pedNet)
+                                        local bloodAlpha = 0
+
+                                        if entityBloodLvls > level then return "Entity blood is out of level" end
+
+                                        if entityBloodLvls > EBleed.Effects[4].Amount then
+                                            bloodAlpha = math.floor((EBleed.Effects[4].Amount /entityBloodLvls) * 200)
+                                        end
+
+                                        SetScreenOverlay(0, 0, 0, bloodAlpha, 1000)
+                                    end, {
+                                        pedNet = EntityNet,
+                                        level = EData.Amount,
+                                    }, {
+                                        ThreadEntity = ped,
+                                        TerminateOnDeath = true,
+                                        TerminateOnDespawn = true,
+                                    })
+                                end
                             elseif EId == 2 then
-                                if ped == PlayerPedId() then
-                                    AppendThread(function(Vars)
-                                        local vped = Vars.ped
-                                        local entityBloodLvls = GetEntityBloodLevels(Vars.pedNet)
 
-                                        if IsEntityDead(vped) then return "Entity is Dead" end
-                                        if not DoesEntityExist(vped) then return "Entity doesnt Exist" end
-                                        if entityBloodLvls > Vars.level then return "Entity blood is out of level" end
-
-                                        if Vars.shouldDarken then
-                                            local bloodAlpha = 0
-
-                                            if entityBloodLvls > EBleed.Effects[4].Amount then
-                                                bloodAlpha = math.floor((EBleed.Effects[4].Amount /entityBloodLvls) * 200)
-                                            end
-
-                                            DrawRect(0.0, 0.0, 2.0, 2.0, 0, 0, 0, bloodAlpha)
-                                        end
-                                    end, {
-                                        ped = ped,
-                                        pedNet = EntityNet,
-                                        level = EData.Amount,
-                                        shouldDarken = EData.Settings.SDarken
-                                    }, 0)
-                                end
                             elseif EId == 3 then
-                                if ped == PlayerPedId() then
-                                    AppendThread(function(Vars)
-                                        local vped = Vars.ped
-                                        local entityBloodLvls = GetEntityBloodLevels(Vars.pedNet)
 
-                                        if IsEntityDead(vped) then return "Entity is Dead" end
-                                        if not DoesEntityExist(vped) then return "Entity doesnt Exist" end
-                                        if entityBloodLvls > Vars.level then return "Entity blood is out of level" end
-
-                                        if Vars.shouldDarken then
-                                            local bloodAlpha = 0
-
-                                            if entityBloodLvls > EBleed.Effects[4].Amount then
-                                                bloodAlpha = math.floor((EBleed.Effects[4].Amount /entityBloodLvls) * 200)
-                                            end
-
-                                            DrawRect(0.0, 0.0, 2.0, 2.0, 0, 0, 0, bloodAlpha)
-                                        end
-                                    end, {
-                                        ped = ped,
-                                        pedNet = EntityNet,
-                                        level = EData.Amount,
-                                        shouldDarken = EData.Settings.SDarken
-                                    }, 0)
-                                end
                             elseif EId == 4 then
-                                NewThread(function(Vars)
-                                    local vped = Vars.ped
-                                    local entityBloodLvls = GetEntityBloodLevels(Vars.pedNet)
+                                NewThread(0, function(vars)
+                                    local vped = vars.ped
+                                    local pedNet = vars.pedNet
+                                    local level = vars.level
+                                    local isPlayer = vars.isPlayer
 
-                                    if IsEntityDead(vped) then return "Entity is Dead" end
-                                    if not DoesEntityExist(vped) then return "Entity doesnt Exist" end
-                                    if entityBloodLvls > Vars.level then return "Entity blood is out of level" end
+                                    local entityBloodLvls = GetEntityBloodLevels(pedNet)
+
+                                    if entityBloodLvls > level then return "Entity blood is out of level" end
 
                                     SetPedToRagdoll(vped, 10000, 10000, 0, true, true, true)
 
-                                    if vped == PlayerPedId() then
-                                        DrawRect(0.0, 0.0, 2.0, 2.0, 0, 0, 0, 255)
+                                    if isPlayer then
+                                        SetScreenOverlay(0, 0, 0, 255, 1000)
                                         DisableAllControlActions(0)
                                         SetAudioSpecialEffectMode(2)
                                     end
@@ -286,8 +264,11 @@ CLib:onReady(function()
                                     ped = ped,
                                     pedNet = EntityNet,
                                     level = EData.Amount,
-                                }, 0, {
-                                    Entity = ped
+                                    isPlayer = ped == PlayerPedId()
+                                }, {
+                                    ThreadEntity = ped,
+                                    TerminateOnDeath = true,
+                                    TerminateOnDespawn = true,
                                 })
                             elseif EId == 5 then
                                 if not IsEntityDead(ped) then
@@ -316,19 +297,26 @@ end)
 
 
 -- Syncing Thread
-AppendThread(function()
-    local ToDraw = GetPendingDecals()
-    TriggerServerEvent("CR-GunshotWound_BloodTrails_Caller", ToDraw)
-    ResetPendingDecals()
+Citizen.CreateThread(function()
+    while true do
+        Wait(100)
 
-    for EntityNet, EntityData in pairs(TBleedingEntities) do
-        local Entity = NetEntityFromId(EntityNet)
+        local ToDraw = GetPendingDecals()
 
-        if Entity then
-            SetState(Entity, "BloodLevels", EntityData.Amount)
+        if #ToDraw > 0 then
+            TriggerServerEvent("CR-GunshotWound_BloodTrails_Caller", ToDraw)
+            ResetPendingDecals()
+        end
+
+        for EntityNet, EntityData in pairs(TBleedingEntities) do
+            local Entity = NetEntityFromId(EntityNet)
+
+            if Entity then
+                SetState(Entity, "BloodLevels", EntityData.Amount)
+            end
         end
     end
-end, {}, 250)
+end)
 
 
 

@@ -372,3 +372,41 @@ end
 function GetAmmoData(shooterEntity, damageHash)
     return Ammos[GetPedAmmoTypeFromWeapon(shooterEntity, damageHash)]
 end
+
+local currentScreenOverlay
+function SetScreenOverlay(r, g, b, a, duration)
+    if currentScreenOverlay ~= nil then
+        local currentRGB = currentScreenOverlay.RGB
+        if r > currentRGB[1] and g > currentRGB[2] and b > currentRGB[3] and a > currentRGB[4] then
+            return
+        end
+    end
+
+    currentScreenOverlay = {
+        RGB = vector4(r, g, b, a),
+        EndTime = GetGameTimer() + duration
+    }
+end
+
+Citizen.CreateThread(function()
+    while true do
+        Wait(0)
+
+        if currentScreenOverlay ~= nil then
+            local RGB = currentScreenOverlay.RGB
+            local endTime = currentScreenOverlay.EndTime
+
+            if GetGameTimer() >= endTime then currentScreenOverlay = nil else
+                DrawRect(0.0, 0.0, 5.0, 5.0, RGB[1], RGB[2], RGB[3], RGB[4]) end
+        end
+    end
+end)
+
+function NormalizeVector(vec)
+    local length = math.sqrt(vec.x^2 + vec.y^2 + vec.z^2)
+    if length == 0 then
+        return vec
+    else
+        return vector3(vec.x / length, vec.y / length, vec.z / length)
+    end
+end

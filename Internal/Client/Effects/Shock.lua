@@ -8,45 +8,57 @@ function DoShockToPed(ped, wepData)
             AnimpostfxPlay('Dont_tazeme_bro', 0, true)
         end
 
-        AppendThread(function(Vars)
+        NewThread((60000 / wepData.Intensity), function(vars)
+            local ped1 = vars.ped1
+            local endTime = vars.endTime
+
             local o1 = math.random(1,3)
             if o1 == 1 then
-                SetPedToRagdoll(Vars.ped, 10000, 10000, 0, true, true, true)
+                SetPedToRagdoll(ped1, 10000, 10000, 0, true, true, true)
             end
 
             local o2 = math.random(1,10)
             if o2 == 1 then
-                NewThread(function(vars)
-                    SetPedToRagdoll(vars.ped, 10000, 10000, 0, true, true, true)
+                NewThread(0, function(vars2)
+                    local ped2 = vars2.ped2
+                    local isPlayer = vars2.isPlayer
+                    local disableControls = vars2.disableControls
+                    local auditoryEffects = vars2.auditoryEffects
 
-                    if vars.ped == PlayerPedId() then
-                        DrawRect(0.0, 0.0, 2.0, 2.0, 0, 0, 0, 255)
-                        if __config.DisableControls then
+                    SetPedToRagdoll(ped2, 10000, 10000, 0, true, true, true)
+
+                    if isPlayer then
+                        SetScreenOverlay(0, 0, 0, 255, 1000)
+
+                        if disableControls then
                             DisableAllControlActions(0)
                         end
-                        if __config.AuditoryEffects then
+
+                        if auditoryEffects then
                             SetAudioSpecialEffectMode(2)
                         end
                     end
-
-                    if GetGameTimer() >= vars.endtime then return "Max Duration Reached." end
-                    if not DoesEntityExist(vars.ped) then return "Entity no longer exists." end
                 end, {
-                    ped = Vars.ped,
-                    endtime = (GetGameTimer() + 30000)
-                }, 0, {
-                    Entity = Vars.ped
+                    ped2 = ped1,
+                    isPlayer = ped1 == PlayerPedId(),
+                    disableControls = __config.DisableControls,
+                    auditoryEFfects = __config.AuditoryEffects
+                }, {
+                    ThreadEntity = ped,
+                    TerminateOnDespawn = true,
+                    EndAt = GetGameTimer() + 30000
                 })
             end
 
-            if GetGameTimer() >= Vars.endTime then
-                ApplyDamageToPed(Vars.ped, 200, false)
+            if GetGameTimer() >= endTime then
+                ApplyDamageToPed(ped1, 200, false)
             end
-
-            if DoesEntityExist(Vars.ped) == false then return "Entity no longer exists." end
         end, {
-            ped = ped,
+            ped1 = ped,
             endTime = GetGameTimer() + 60000*3
-        }, (60000 / wepData.Intensity))
+        }, {
+            ThreadEntity = ped,
+            TerminateOnDespawn = true,
+        })
     end
 end

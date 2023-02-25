@@ -52,7 +52,7 @@ end
 ---@param damagedEntity Entity Entity that was damaged
 ---@param perpetratorEntity Entity Entity that caused the damage
 ---@param damageHash integer Damage Hash that was used
-function NewHit(damagedEntity, perpetratorEntity, damageHash)
+function NewHit(damagedEntity, perpetratorEntity, damageHash, ImpactCoords)
     -- Verify Damage Hash
     if damageHash == 0 or damageHash == nil then
         error("Corrupted Weapon Hash Utilized.") end
@@ -69,7 +69,7 @@ function NewHit(damagedEntity, perpetratorEntity, damageHash)
 
     -- Verify perpetratorEntity
     if not DoesEntityExist(perpetratorEntity) or IsEntityDead(perpetratorEntity) then
-        warn("Entity doesn't exist or is dead.")
+        warn("Shooter Entity doesn't exist or is dead.")
         return
     end
 
@@ -108,16 +108,40 @@ function NewHit(damagedEntity, perpetratorEntity, damageHash)
         error("Bone Data for Hash " .. hitBone .. " does not exist.") end
 
     -- Get and Verify Impact Coords
-    local impactFound, impactCoords = GetPedLastWeaponImpactCoord(perpetratorEntity)
+    if ImpactCoords == nil then
+        local impactFound, impactCoords = GetPedLastWeaponImpactCoord(perpetratorEntity)
 
-    if Damages[damageHash].Flags.HasImpact then
-        if impactFound then
-            hitData.LocalHitCoords = GetOffsetFromEntityGivenWorldCoords(damagedEntity, impactCoords[1], impactCoords[2], impactCoords[3])
-            --hitData.AngelOfAttack = GetAngleOfAttack(damagedEntity, impactCoords)
-        else
-            warn("Unable to find impact coords for this hit.")
-            return
+        if Damages[damageHash].Flags.HasImpact then
+            if impactFound then
+                hitData.LocalHitCoords = GetOffsetFromEntityGivenWorldCoords(damagedEntity, impactCoords[1], impactCoords[2], impactCoords[3])
+
+                Citizen.CreateThread(function()
+                    local weaponEntity = GetCurrentPedWeaponEntityIndex(perpetratorEntity)
+                    local a = GetWorldPositionOfEntityBone(weaponEntity, GetEntityBoneIndexByName(weaponEntity, "gun_muzzle"))
+                    local b = impactCoords
+                    while true do
+                        Wait(0)
+                        DrawLine(a[1], a[2], a[3], b[1], b[2], b[3], 255, 255, 255, 255)
+                    end
+                end)
+                --hitData.AngelOfAttack = GetAngleOfAttack(damagedEntity, impactCoords)
+            else
+                warn("Unable to find impact coords for this hit.")
+                return
+            end
         end
+    else
+        hitData.LocalHitCoords = ImpactCoords
+
+        Citizen.CreateThread(function()
+            local weaponEntity = GetCurrentPedWeaponEntityIndex(perpetratorEntity)
+            local a = GetWorldPositionOfEntityBone(weaponEntity, GetEntityBoneIndexByName(weaponEntity, "gun_muzzle"))
+            local b = ImpactCoords
+            while true do
+                Wait(0)
+                DrawLine(a[1], a[2], a[3], b[1], b[2], b[3], 255, 0, 0, 255)
+            end
+        end)
     end
 
     -- Get Wound Data
@@ -147,24 +171,30 @@ AddEventHandler('gameEventTriggered', function (name, args)
     end
 end)
 
-CLib:onReady(function()
-    while true do
-        Wait(0)
+local DelayedShooters = {}
+AddEventHandler('CEventGunShot', function(_, shooter, _)
+    if GetGameTimer() > (DelayedShooters[shooter] or 0) then
+        local found, impactCoords = GetPedLastWeaponImpactCoord(shooter)
 
-        for _,v in pairs(GetGamePool("CPed")) do
-            if IsPedShooting(v) then
-                local found, coords = GetPedLastWeaponImpactCoord(v)
+        if found == 1 then
+            local weaponEntity = GetCurrentPedWeaponEntityIndex(shooter)
+            local shooterCoords = GetWorldPositionOfEntityBone(weaponEntity, GetEntityBoneIndexByName(weaponEntity, "gun_muzzle"))
+            local _, weapon = GetCurrentPedWeapon(shooter)
 
-                if found then
-                    local dPed = GetNearestPedToCoords(v, coords, true)
-                    local _, weapon = GetCurrentPedWeapon(v)
+            DelayedShooters[shooter] = GetGameTimer() + GetWeaponTimeBetweenShots(weapon)
 
-                    if dPed ~= nil then
-                        NewHit(dPed, v, weapon)
-                        print("Dead Hit!")
-                        Wait(GetWeaponTimeBetweenShots(weapon))
-                    end
-                end
+            local rayCastId = StartShapeTestLosProbe(shooterCoords[1], shooterCoords[2], shooterCoords[3],
+                impactCoords[1], impactCoords[2], impactCoords[3],
+                8, shooter, 0)
+            local status, hit, _, _, entityHit
+
+            repeat
+                Wait(0)
+                status, hit, _, _, entityHit = GetShapeTestResult(rayCastId)
+            until status == 0 or status == 2
+
+            if hit == 1 and entityHit ~= 0 and IsEntityDead(entityHit) then
+                NewHit(entityHit, shooter, weapon, impactCoords)
             end
         end
     end
