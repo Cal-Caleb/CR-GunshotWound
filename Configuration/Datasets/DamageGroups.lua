@@ -1,6 +1,73 @@
 ---@diagnostic disable: err-nonstandard-symbol
 
 Wounds = {
+    ["electrical"] = {
+        EffectSettings = {
+            Blackout = {
+                Enabled = false, -- If this effect is enabled.
+            },
+
+            Bleedout = {
+                Enabled = false, -- If this effect is enabled.
+            },
+
+            BoneFracture = {
+                Enabled = false, -- If this effect is enabled.
+            },
+
+            Concussion = {
+                Enabled = false, -- If this effect is enabled.
+            },
+
+            Damage = {
+                Enabled = false, -- If this effect is enabled.
+            },
+
+            Ragdoll = {
+                Enabled = true, -- If this effect is enabled.
+                Odds = 1, -- 1 in X odds of this effect happening.
+
+                Times = { -- Indexed by the Bone Group, number is how long to ragdoll, in miliseconds. Min & Max.
+                    [0] = {10000, 50000},   -- Head
+                    [1] = {2000, 4000},   -- Neck
+                    [2] = {2000, 4000},   -- Upper Chest
+                    [3] = {2000, 4000},   -- Lower Chest
+                    [4] = {1500, 3000},   -- Upper Arms
+                    [5] = {1000, 2000},   -- Lower Arms
+                    [6] = {1000, 2000},   -- Hands
+                    [7] = {2000, 4000},   -- Upper Legs
+                    [8] = {1500, 3000},   -- Lower Legs
+                }
+            },
+
+            Shock = {
+                Enabled = true,
+                Odds = 8,
+                Intensity = 0.1
+            },
+
+            TBI = {
+                Enabled = false, -- Enable this Module?
+            },
+
+            TunnelVision = {
+                Enabled = true,
+
+                Times = {
+                    [0] = {1000, 4000},  -- Head
+                    [1] = {800, 3000},  -- Neck
+                    [2] = {800, 3000},  -- Upper Chest
+                    [3] = {800, 3000},  -- Lower Chest
+                    [4] = {600, 2000},  -- Upper Arms
+                    [5] = {500, 1600},   -- Lower Arms
+                    [6] = {400, 1200},   -- Hands
+                    [7] = {800, 3000},  -- Upper Legs
+                    [8] = {600, 2000},  -- Lower Legs
+                }
+            }
+        }
+    },
+
     ["minor-blunt"] = {
         EffectSettings = {
             Blackout = {
@@ -116,12 +183,12 @@ Wounds = {
             Shock = {
                 Enabled = true,
                 Odds = 50,
-                Intensity = 0.1 -- Decreased from 1.0 for more realism
+                Intensity = 0.1
             },
 
             TBI = {
                 Enabled = true, -- Enable this Module?
-                Odds = 50, -- Increased from 10 for more realism
+                Odds = 50, -- Odds of TBI
 
                 Times = {
                     [0] = 20, -- Head // In Seconds
@@ -150,6 +217,928 @@ Wounds = {
                     [6] = {400, 1200},   -- Hands
                     [7] = {800, 3000},  -- Upper Legs
                     [8] = {600, 2000},  -- Lower Legs
+                }
+            }
+        }
+    },
+    ["mid-blunt"] = {
+        EffectSettings = {
+            Blackout = {
+                Enabled = true, -- If this effect is enabled.
+                Odds = 20, -- 1 in X odds of this effect happening.
+
+                Times = { -- Indexed by the Bone Group, contained Min and Max Minutes for the Duration.
+                    [0] = {1, 5}, -- Head
+                    [1] = {1, 3},   -- Neck
+                    [2] = {1, 2},   -- Upper Chest
+                    [3] = {1, 2},   -- Lower Chest
+                    [4] = {1, 1},   -- Upper Arms
+                    [5] = {1, 1},   -- Lower Arms
+                    [6] = {1, 1},   -- Hands
+                    [7] = {1, 1},   -- Upper Legs
+                    [8] = {1, 1},   -- Lower Legs
+                    [9] = {1, 1}    -- Unknown
+                }
+            },
+
+            Bleedout = {
+                Enabled = true, -- If this effect is enabled.
+                Odds = 7, -- 1 in X odds of this effect happening.
+                ArtieralDivider = 4, -- How much faster the arterial bleed is.
+                InternalChange = 2, -- Blood Amount is Divided, and Time between bleeds is multiplied, by this amount.
+
+                Normal = { -- Indexed by the Bone Group, first number is the amount of blood to remove, the second is delay between that amount is taken, in milliseconds.
+                        -- the third number is the arterial odds, 1 in X. The fourth number is the odds of internal bleeding when armor is hit, 1 in X.
+                    [0] = {5, 1000, 10, 10},
+                    [1] = {4, 1250, 25, 25},
+                    [2] = {3, 2000, 30, 30},
+                    [3] = {2, 2500, 40, 40},
+                    [4] = {1, 4000, 50, 50},
+                    [5] = {1, 4500, 55, 55},
+                    [6] = {1, 5000, 55, 55},
+                    [7] = {1, 4000, 55, 55},
+                    [8] = {1, 4500, 55, 55},
+                    [9] = {1, 5000, 55, 55}
+                },
+            },
+
+            BoneFracture = {
+                Enabled = true, -- If this effect is enabled.
+                Odds = 7, -- 1 in X odds of this effect happening.
+
+                Times = { -- Indexed by the Bone Group, number is how long the fracture will last until it naturally heals (in minutes), min and max.
+                    [0] = {1, 5}, -- Head
+                    [1] = {1, 3},   -- Neck
+                    [2] = {1, 2},   -- Upper Chest
+                    [3] = {1, 2},   -- Lower Chest
+                    [4] = {1, 1},   -- Upper Arms
+                    [5] = {1, 1},   -- Lower Arms
+                    [6] = {1, 1},   -- Hands
+                    [7] = {1, 1},   -- Upper Legs
+                    [8] = {1, 1},   -- Lower Legs
+                    [9] = {1, 1}    -- Unknown
+                }
+            },
+
+            Concussion = {
+                Enabled = true, -- If this effect is enabled.
+                Odds = 15, -- 1 in X odds of this effect happening.
+
+                Times = { -- Indexed by the Bone Group, number is how long the concussion will last until it naturally heals (in minutes), min and max.
+                    [0] = {1, 5}, -- Head
+                    [1] = {1, 3},   -- Neck
+                    [2] = {1, 2},   -- Upper Chest
+                    [3] = {1, 2},   -- Lower Chest
+                    [4] = {1, 1},   -- Upper Arms
+                    [5] = {1, 1},   -- Lower Arms
+                    [6] = {1, 1},   -- Hands
+                    [7] = {1, 1},   -- Upper Legs
+                    [8] = {1, 1},   -- Lower Legs
+                    [9] = {1, 1}    -- Unknown
+                }
+            },
+
+            Damage = {
+                Enabled = true, -- If this effect is enabled.
+                Odds = 4, -- 1 in X odds of this effect happening.
+
+                Amounts = { -- Indexed by the Bone Group, number is how much damage to apply.
+                    [0] = 20,   -- Head
+                    [1] = 10,   -- Neck
+                    [2] = 6,   -- Upper Chest
+                    [3] = 4,   -- Lower Chest
+                    [4] = 2,   -- Upper Arms
+                    [5] = 2,   -- Lower Arms
+                    [6] = 2,   -- Hands
+                    [7] = 4,   -- Upper Legs
+                    [8] = 2,   -- Lower Legs
+                    [9] = 2,   -- Unknown
+                },
+            },
+
+            Ragdoll = {
+                Enabled = true, -- If this effect is enabled.
+                Odds = 3, -- 1 in X odds of this effect happening.
+
+                Times = { -- Indexed by the Bone Group, number is how long to ragdoll, in miliseconds. Min & Max.
+                    [0] = {1000, 2000},   -- Head
+                    [1] = {400, 800},   -- Neck
+                    [2] = {400, 800},   -- Upper Chest
+                    [3] = {400, 800},   -- Lower Chest
+                    [4] = {300, 600},   -- Upper Arms
+                    [5] = {200, 400},   -- Lower Arms
+                    [6] = {200, 400},   -- Hands
+                    [7] = {400, 800},   -- Upper Legs
+                    [8] = {300, 600},   -- Lower Legs
+                }
+            },
+
+            Shock = {
+                Enabled = true,
+                Odds = 40,
+                Intensity = 0.1
+            },
+
+            TBI = {
+                Enabled = true, -- Enable this Module?
+                Odds = 25, -- Odds of TBI
+
+                Times = {
+                    [0] = 20, -- Head // In Seconds
+                    [1] = 10, -- Neck // In Seconds
+                    [2] = 7,  -- Upper Chest // In Seconds
+                    [3] = 7,  -- Lower Chest // In Seconds
+                    [4] = 7,  -- Upper Arms // In Seconds
+                    [5] = 6,  -- Lower Arms // In Seconds
+                    [6] = 5,  -- Hands // In Seconds
+                    [7] = 7,  -- Upper Legs // In Seconds
+                    [8] = 6,  -- Lower Legs // In Seconds
+                    [9] = 7,  -- Unkown/Other // In Seconds
+                },
+            },
+
+            TunnelVision = {
+                Enabled = true,
+
+                Times = {
+                    [0] = {2000, 4000},  -- Head
+                    [1] = {1800, 3000},  -- Neck
+                    [2] = {1800, 3000},  -- Upper Chest
+                    [3] = {1800, 3000},  -- Lower Chest
+                    [4] = {1600, 2000},  -- Upper Arms
+                    [5] = {1500, 1600},   -- Lower Arms
+                    [6] = {1400, 2200},   -- Hands
+                    [7] = {1800, 3000},  -- Upper Legs
+                    [8] = {1600, 2000},  -- Lower Legs
+                }
+            }
+        }
+    },
+    ["heavy-blunt"] = {
+        EffectSettings = {
+            Blackout = {
+                Enabled = true, -- If this effect is enabled.
+                Odds = 5, -- 1 in X odds of this effect happening.
+
+                Times = { -- Indexed by the Bone Group, contained Min and Max Minutes for the Duration.
+                    [0] = {1, 5}, -- Head
+                    [1] = {1, 3},   -- Neck
+                    [2] = {1, 2},   -- Upper Chest
+                    [3] = {1, 2},   -- Lower Chest
+                    [4] = {1, 1},   -- Upper Arms
+                    [5] = {1, 1},   -- Lower Arms
+                    [6] = {1, 1},   -- Hands
+                    [7] = {1, 1},   -- Upper Legs
+                    [8] = {1, 1},   -- Lower Legs
+                    [9] = {1, 1}    -- Unknown
+                }
+            },
+
+            Bleedout = {
+                Enabled = true, -- If this effect is enabled.
+                Odds = 4, -- 1 in X odds of this effect happening.
+                ArtieralDivider = 4, -- How much faster the arterial bleed is.
+                InternalChange = 2, -- Blood Amount is Divided, and Time between bleeds is multiplied, by this amount.
+
+                Normal = { -- Indexed by the Bone Group, first number is the amount of blood to remove, the second is delay between that amount is taken, in milliseconds.
+                        -- the third number is the arterial odds, 1 in X. The fourth number is the odds of internal bleeding when armor is hit, 1 in X.
+                    [0] = {5, 1000, 10, 10},
+                    [1] = {4, 1250, 25, 25},
+                    [2] = {3, 2000, 30, 30},
+                    [3] = {2, 2500, 40, 40},
+                    [4] = {1, 4000, 50, 50},
+                    [5] = {1, 4500, 55, 55},
+                    [6] = {1, 5000, 55, 55},
+                    [7] = {1, 4000, 55, 55},
+                    [8] = {1, 4500, 55, 55},
+                    [9] = {1, 5000, 55, 55}
+                },
+            },
+
+            BoneFracture = {
+                Enabled = true, -- If this effect is enabled.
+                Odds = 4, -- 1 in X odds of this effect happening.
+
+                Times = { -- Indexed by the Bone Group, number is how long the fracture will last until it naturally heals (in minutes), min and max.
+                    [0] = {1, 5}, -- Head
+                    [1] = {1, 3},   -- Neck
+                    [2] = {1, 2},   -- Upper Chest
+                    [3] = {1, 2},   -- Lower Chest
+                    [4] = {1, 1},   -- Upper Arms
+                    [5] = {1, 1},   -- Lower Arms
+                    [6] = {1, 1},   -- Hands
+                    [7] = {1, 1},   -- Upper Legs
+                    [8] = {1, 1},   -- Lower Legs
+                    [9] = {1, 1}    -- Unknown
+                }
+            },
+
+            Concussion = {
+                Enabled = true, -- If this effect is enabled.
+                Odds = 5, -- 1 in X odds of this effect happening.
+
+                Times = { -- Indexed by the Bone Group, number is how long the concussion will last until it naturally heals (in minutes), min and max.
+                    [0] = {1, 5}, -- Head
+                    [1] = {1, 3},   -- Neck
+                    [2] = {1, 2},   -- Upper Chest
+                    [3] = {1, 2},   -- Lower Chest
+                    [4] = {1, 1},   -- Upper Arms
+                    [5] = {1, 1},   -- Lower Arms
+                    [6] = {1, 1},   -- Hands
+                    [7] = {1, 1},   -- Upper Legs
+                    [8] = {1, 1},   -- Lower Legs
+                    [9] = {1, 1}    -- Unknown
+                }
+            },
+
+            Damage = {
+                Enabled = true, -- If this effect is enabled.
+                Odds = 2, -- 1 in X odds of this effect happening.
+
+                Amounts = { -- Indexed by the Bone Group, number is how much damage to apply.
+                    [0] = 40,   -- Head
+                    [1] = 20,   -- Neck
+                    [2] = 12,   -- Upper Chest
+                    [3] = 8,   -- Lower Chest
+                    [4] = 4,   -- Upper Arms
+                    [5] = 4,   -- Lower Arms
+                    [6] = 4,   -- Hands
+                    [7] = 8,   -- Upper Legs
+                    [8] = 4,   -- Lower Legs
+                    [9] = 4,   -- Unknown
+                },
+            },
+
+            Ragdoll = {
+                Enabled = true, -- If this effect is enabled.
+                Odds = 2, -- 1 in X odds of this effect happening.
+
+                Times = { -- Indexed by the Bone Group, number is how long to ragdoll, in miliseconds. Min & Max.
+                    [0] = {1000, 2000},   -- Head
+                    [1] = {400, 800},   -- Neck
+                    [2] = {400, 800},   -- Upper Chest
+                    [3] = {400, 800},   -- Lower Chest
+                    [4] = {300, 600},   -- Upper Arms
+                    [5] = {200, 400},   -- Lower Arms
+                    [6] = {200, 400},   -- Hands
+                    [7] = {400, 800},   -- Upper Legs
+                    [8] = {300, 600},   -- Lower Legs
+                }
+            },
+
+            Shock = {
+                Enabled = true,
+                Odds = 35,
+                Intensity = 0.1
+            },
+
+            TBI = {
+                Enabled = true, -- Enable this Module?
+                Odds = 20, -- Odds of TBI
+
+                Times = {
+                    [0] = 20, -- Head // In Seconds
+                    [1] = 10, -- Neck // In Seconds
+                    [2] = 7,  -- Upper Chest // In Seconds
+                    [3] = 7,  -- Lower Chest // In Seconds
+                    [4] = 7,  -- Upper Arms // In Seconds
+                    [5] = 6,  -- Lower Arms // In Seconds
+                    [6] = 5,  -- Hands // In Seconds
+                    [7] = 7,  -- Upper Legs // In Seconds
+                    [8] = 6,  -- Lower Legs // In Seconds
+                    [9] = 7,  -- Unkown/Other // In Seconds
+                },
+            },
+
+            TunnelVision = {
+                Enabled = true,
+
+                Times = {
+                    [0] = {2000, 4000},  -- Head
+                    [1] = {1800, 3000},  -- Neck
+                    [2] = {1800, 3000},  -- Upper Chest
+                    [3] = {1800, 3000},  -- Lower Chest
+                    [4] = {1600, 2000},  -- Upper Arms
+                    [5] = {1500, 1600},   -- Lower Arms
+                    [6] = {1400, 2200},   -- Hands
+                    [7] = {1800, 3000},  -- Upper Legs
+                    [8] = {1600, 2000},  -- Lower Legs
+                }
+            }
+        }
+    },
+
+
+    ["minor-sharp"] = {
+        EffectSettings = {
+            Blackout = {
+                Enabled = true, -- If this effect is enabled.
+                Odds = 10, -- 1 in X odds of this effect happening.
+
+                Times = { -- Indexed by the Bone Group, contained Min and Max Minutes for the Duration.
+                    [0] = {1, 5}, -- Head
+                    [1] = {1, 3},   -- Neck
+                    [2] = {1, 2},   -- Upper Chest
+                    [3] = {1, 2},   -- Lower Chest
+                    [4] = {1, 1},   -- Upper Arms
+                    [5] = {1, 1},   -- Lower Arms
+                    [6] = {1, 1},   -- Hands
+                    [7] = {1, 1},   -- Upper Legs
+                    [8] = {1, 1},   -- Lower Legs
+                    [9] = {1, 1}    -- Unknown
+                }
+            },
+
+            Bleedout = {
+                Enabled = true, -- If this effect is enabled.
+                Odds = 1, -- 1 in X odds of this effect happening.
+                ArtieralDivider = 4, -- How much faster the arterial bleed is.
+                InternalChange = 2, -- Blood Amount is Divided, and Time between bleeds is multiplied, by this amount.
+
+                Normal = { -- Indexed by the Bone Group, first number is the amount of blood to remove, the second is delay between that amount is taken, in milliseconds.
+                        -- the third number is the arterial odds, 1 in X. The fourth number is the odds of internal bleeding when armor is hit, 1 in X.
+                    [0] = {5, 100, 10, 10},
+                    [1] = {4, 125, 25, 25},
+                    [2] = {3, 200, 30, 30},
+                    [3] = {2, 250, 40, 40},
+                    [4] = {1, 400, 50, 50},
+                    [5] = {1, 450, 55, 55},
+                    [6] = {1, 500, 55, 55},
+                    [7] = {1, 400, 55, 55},
+                    [8] = {1, 450, 55, 55},
+                    [9] = {1, 500, 55, 55}
+                },
+            },
+
+            BoneFracture = {
+                Enabled = true, -- If this effect is enabled.
+                Odds = 8, -- 1 in X odds of this effect happening.
+
+                Times = { -- Indexed by the Bone Group, number is how long the fracture will last until it naturally heals (in minutes), min and max.
+                    [0] = {1, 5}, -- Head
+                    [1] = {1, 3},   -- Neck
+                    [2] = {1, 2},   -- Upper Chest
+                    [3] = {1, 2},   -- Lower Chest
+                    [4] = {1, 1},   -- Upper Arms
+                    [5] = {1, 1},   -- Lower Arms
+                    [6] = {1, 1},   -- Hands
+                    [7] = {1, 1},   -- Upper Legs
+                    [8] = {1, 1},   -- Lower Legs
+                    [9] = {1, 1}    -- Unknown
+                }
+            },
+
+            Concussion = {
+                Enabled = true, -- If this effect is enabled.
+                Odds = 5, -- 1 in X odds of this effect happening.
+
+                Times = { -- Indexed by the Bone Group, number is how long the concussion will last until it naturally heals (in minutes), min and max.
+                    [0] = {1, 5}, -- Head
+                    [1] = {1, 3},   -- Neck
+                    [2] = {1, 2},   -- Upper Chest
+                    [3] = {1, 2},   -- Lower Chest
+                    [4] = {1, 1},   -- Upper Arms
+                    [5] = {1, 1},   -- Lower Arms
+                    [6] = {1, 1},   -- Hands
+                    [7] = {1, 1},   -- Upper Legs
+                    [8] = {1, 1},   -- Lower Legs
+                    [9] = {1, 1}    -- Unknown
+                }
+            },
+
+            Damage = {
+                Enabled = true, -- If this effect is enabled.
+                Odds = 1, -- 1 in X odds of this effect happening.
+
+                Amounts = { -- Indexed by the Bone Group, number is how much damage to apply.
+                    [0] = 40,   -- Head
+                    [1] = 20,   -- Neck
+                    [2] = 12,   -- Upper Chest
+                    [3] = 8,   -- Lower Chest
+                    [4] = 4,   -- Upper Arms
+                    [5] = 4,   -- Lower Arms
+                    [6] = 4,   -- Hands
+                    [7] = 8,   -- Upper Legs
+                    [8] = 4,   -- Lower Legs
+                    [9] = 4,   -- Unknown
+                },
+            },
+
+            Ragdoll = {
+                Enabled = true, -- If this effect is enabled.
+                Odds = 2, -- 1 in X odds of this effect happening.
+
+                Times = { -- Indexed by the Bone Group, number is how long to ragdoll, in miliseconds. Min & Max.
+                    [0] = {1000, 2000},   -- Head
+                    [1] = {400, 800},   -- Neck
+                    [2] = {400, 800},   -- Upper Chest
+                    [3] = {400, 800},   -- Lower Chest
+                    [4] = {300, 600},   -- Upper Arms
+                    [5] = {200, 400},   -- Lower Arms
+                    [6] = {200, 400},   -- Hands
+                    [7] = {400, 800},   -- Upper Legs
+                    [8] = {300, 600},   -- Lower Legs
+                }
+            },
+
+            Shock = {
+                Enabled = true,
+                Odds = 30,
+                Intensity = 0.1
+            },
+
+            TBI = {
+                Enabled = true, -- Enable this Module?
+                Odds = 20, -- Odds of TBI
+
+                Times = {
+                    [0] = 20, -- Head // In Seconds
+                    [1] = 10, -- Neck // In Seconds
+                    [2] = 7,  -- Upper Chest // In Seconds
+                    [3] = 7,  -- Lower Chest // In Seconds
+                    [4] = 7,  -- Upper Arms // In Seconds
+                    [5] = 6,  -- Lower Arms // In Seconds
+                    [6] = 5,  -- Hands // In Seconds
+                    [7] = 7,  -- Upper Legs // In Seconds
+                    [8] = 6,  -- Lower Legs // In Seconds
+                    [9] = 7,  -- Unkown/Other // In Seconds
+                },
+            },
+
+            TunnelVision = {
+                Enabled = true,
+
+                Times = {
+                    [0] = {2000, 4000},  -- Head
+                    [1] = {1800, 3000},  -- Neck
+                    [2] = {1800, 3000},  -- Upper Chest
+                    [3] = {1800, 3000},  -- Lower Chest
+                    [4] = {1600, 2000},  -- Upper Arms
+                    [5] = {1500, 1600},   -- Lower Arms
+                    [6] = {1400, 2200},   -- Hands
+                    [7] = {1800, 3000},  -- Upper Legs
+                    [8] = {1600, 2000},  -- Lower Legs
+                }
+            }
+        }
+    },
+    ["mid-sharp"] = {
+        EffectSettings = {
+            Blackout = {
+                Enabled = true, -- If this effect is enabled.
+                Odds = 10, -- 1 in X odds of this effect happening.
+
+                Times = { -- Indexed by the Bone Group, contained Min and Max Minutes for the Duration.
+                    [0] = {1, 5}, -- Head
+                    [1] = {1, 3},   -- Neck
+                    [2] = {1, 2},   -- Upper Chest
+                    [3] = {1, 2},   -- Lower Chest
+                    [4] = {1, 1},   -- Upper Arms
+                    [5] = {1, 1},   -- Lower Arms
+                    [6] = {1, 1},   -- Hands
+                    [7] = {1, 1},   -- Upper Legs
+                    [8] = {1, 1},   -- Lower Legs
+                    [9] = {1, 1}    -- Unknown
+                }
+            },
+
+            Bleedout = {
+                Enabled = true, -- If this effect is enabled.
+                Odds = 1, -- 1 in X odds of this effect happening.
+                ArtieralDivider = 4, -- How much faster the arterial bleed is.
+                InternalChange = 2, -- Blood Amount is Divided, and Time between bleeds is multiplied, by this amount.
+
+                Normal = { -- Indexed by the Bone Group, first number is the amount of blood to remove, the second is delay between that amount is taken, in milliseconds.
+                        -- the third number is the arterial odds, 1 in X. The fourth number is the odds of internal bleeding when armor is hit, 1 in X.
+                    [0] = {10, 100, 10, 10},
+                    [1] = {8, 125, 25, 25},
+                    [2] = {6, 200, 30, 30},
+                    [3] = {4, 250, 40, 40},
+                    [4] = {2, 400, 50, 50},
+                    [5] = {2, 450, 55, 55},
+                    [6] = {2, 500, 55, 55},
+                    [7] = {2, 400, 55, 55},
+                    [8] = {2, 450, 55, 55},
+                    [9] = {2, 500, 55, 55}
+                },
+            },
+
+            BoneFracture = {
+                Enabled = true, -- If this effect is enabled.
+                Odds = 8, -- 1 in X odds of this effect happening.
+
+                Times = { -- Indexed by the Bone Group, number is how long the fracture will last until it naturally heals (in minutes), min and max.
+                    [0] = {1, 5}, -- Head
+                    [1] = {1, 3},   -- Neck
+                    [2] = {1, 2},   -- Upper Chest
+                    [3] = {1, 2},   -- Lower Chest
+                    [4] = {1, 1},   -- Upper Arms
+                    [5] = {1, 1},   -- Lower Arms
+                    [6] = {1, 1},   -- Hands
+                    [7] = {1, 1},   -- Upper Legs
+                    [8] = {1, 1},   -- Lower Legs
+                    [9] = {1, 1}    -- Unknown
+                }
+            },
+
+            Concussion = {
+                Enabled = true, -- If this effect is enabled.
+                Odds = 5, -- 1 in X odds of this effect happening.
+
+                Times = { -- Indexed by the Bone Group, number is how long the concussion will last until it naturally heals (in minutes), min and max.
+                    [0] = {1, 5}, -- Head
+                    [1] = {1, 3},   -- Neck
+                    [2] = {1, 2},   -- Upper Chest
+                    [3] = {1, 2},   -- Lower Chest
+                    [4] = {1, 1},   -- Upper Arms
+                    [5] = {1, 1},   -- Lower Arms
+                    [6] = {1, 1},   -- Hands
+                    [7] = {1, 1},   -- Upper Legs
+                    [8] = {1, 1},   -- Lower Legs
+                    [9] = {1, 1}    -- Unknown
+                }
+            },
+
+            Damage = {
+                Enabled = true, -- If this effect is enabled.
+                Odds = 1, -- 1 in X odds of this effect happening.
+
+                Amounts = { -- Indexed by the Bone Group, number is how much damage to apply.
+                    [0] = 80,   -- Head
+                    [1] = 40,   -- Neck
+                    [2] = 24,   -- Upper Chest
+                    [3] = 16,   -- Lower Chest
+                    [4] = 8,   -- Upper Arms
+                    [5] = 8,   -- Lower Arms
+                    [6] = 8,   -- Hands
+                    [7] = 16,   -- Upper Legs
+                    [8] = 8,   -- Lower Legs
+                    [9] = 8,   -- Unknown
+                },
+            },
+
+            Ragdoll = {
+                Enabled = true, -- If this effect is enabled.
+                Odds = 2, -- 1 in X odds of this effect happening.
+
+                Times = { -- Indexed by the Bone Group, number is how long to ragdoll, in miliseconds. Min & Max.
+                    [0] = {1000, 2000},   -- Head
+                    [1] = {400, 800},   -- Neck
+                    [2] = {400, 800},   -- Upper Chest
+                    [3] = {400, 800},   -- Lower Chest
+                    [4] = {300, 600},   -- Upper Arms
+                    [5] = {200, 400},   -- Lower Arms
+                    [6] = {200, 400},   -- Hands
+                    [7] = {400, 800},   -- Upper Legs
+                    [8] = {300, 600},   -- Lower Legs
+                }
+            },
+
+            Shock = {
+                Enabled = true,
+                Odds = 30,
+                Intensity = 0.1
+            },
+
+            TBI = {
+                Enabled = true, -- Enable this Module?
+                Odds = 20, -- Odds of TBI
+
+                Times = {
+                    [0] = 20, -- Head // In Seconds
+                    [1] = 10, -- Neck // In Seconds
+                    [2] = 7,  -- Upper Chest // In Seconds
+                    [3] = 7,  -- Lower Chest // In Seconds
+                    [4] = 7,  -- Upper Arms // In Seconds
+                    [5] = 6,  -- Lower Arms // In Seconds
+                    [6] = 5,  -- Hands // In Seconds
+                    [7] = 7,  -- Upper Legs // In Seconds
+                    [8] = 6,  -- Lower Legs // In Seconds
+                    [9] = 7,  -- Unkown/Other // In Seconds
+                },
+            },
+
+            TunnelVision = {
+                Enabled = true,
+
+                Times = {
+                    [0] = {2000, 4000},  -- Head
+                    [1] = {1800, 3000},  -- Neck
+                    [2] = {1800, 3000},  -- Upper Chest
+                    [3] = {1800, 3000},  -- Lower Chest
+                    [4] = {1600, 2000},  -- Upper Arms
+                    [5] = {1500, 1600},   -- Lower Arms
+                    [6] = {1400, 2200},   -- Hands
+                    [7] = {1800, 3000},  -- Upper Legs
+                    [8] = {1600, 2000},  -- Lower Legs
+                }
+            }
+        }
+    },
+
+
+    ["small-explosive"] = {
+        EffectSettings = {
+            Blackout = {
+                Enabled = true, -- If this effect is enabled.
+                Odds = 1, -- 1 in X odds of this effect happening.
+
+                Times = { -- Indexed by the Bone Group, contained Min and Max Minutes for the Duration.
+                    [0] = {1, 5}, -- Head
+                    [1] = {1, 3},   -- Neck
+                    [2] = {1, 2},   -- Upper Chest
+                    [3] = {1, 2},   -- Lower Chest
+                    [4] = {1, 1},   -- Upper Arms
+                    [5] = {1, 1},   -- Lower Arms
+                    [6] = {1, 1},   -- Hands
+                    [7] = {1, 1},   -- Upper Legs
+                    [8] = {1, 1},   -- Lower Legs
+                    [9] = {1, 1}    -- Unknown
+                }
+            },
+
+            Bleedout = {
+                Enabled = true, -- If this effect is enabled.
+                Odds = 1, -- 1 in X odds of this effect happening.
+                ArtieralDivider = 4, -- How much faster the arterial bleed is.
+                InternalChange = 2, -- Blood Amount is Divided, and Time between bleeds is multiplied, by this amount.
+
+                Normal = { -- Indexed by the Bone Group, first number is the amount of blood to remove, the second is delay between that amount is taken, in milliseconds.
+                        -- the third number is the arterial odds, 1 in X. The fourth number is the odds of internal bleeding when armor is hit, 1 in X.
+                    [0] = {20, 100, 1, 10},
+                    [1] = {16, 125, 1, 25},
+                    [2] = {12, 200, 2, 30},
+                    [3] = {8, 250, 3, 40},
+                    [4] = {4, 400, 4, 50},
+                    [5] = {4, 450, 3, 55},
+                    [6] = {4, 500, 4, 55},
+                    [7] = {4, 400, 3, 55},
+                    [8] = {4, 450, 4, 55},
+                    [9] = {4, 500, 5, 55}
+                },
+            },
+
+            BoneFracture = {
+                Enabled = true, -- If this effect is enabled.
+                Odds = 1, -- 1 in X odds of this effect happening.
+
+                Times = { -- Indexed by the Bone Group, number is how long the fracture will last until it naturally heals (in minutes), min and max.
+                    [0] = {1, 5}, -- Head
+                    [1] = {1, 3},   -- Neck
+                    [2] = {1, 2},   -- Upper Chest
+                    [3] = {1, 2},   -- Lower Chest
+                    [4] = {1, 1},   -- Upper Arms
+                    [5] = {1, 1},   -- Lower Arms
+                    [6] = {1, 1},   -- Hands
+                    [7] = {1, 1},   -- Upper Legs
+                    [8] = {1, 1},   -- Lower Legs
+                    [9] = {1, 1}    -- Unknown
+                }
+            },
+
+            Concussion = {
+                Enabled = true, -- If this effect is enabled.
+                Odds = 1, -- 1 in X odds of this effect happening.
+
+                Times = { -- Indexed by the Bone Group, number is how long the concussion will last until it naturally heals (in minutes), min and max.
+                    [0] = {1, 5}, -- Head
+                    [1] = {1, 3},   -- Neck
+                    [2] = {1, 2},   -- Upper Chest
+                    [3] = {1, 2},   -- Lower Chest
+                    [4] = {1, 1},   -- Upper Arms
+                    [5] = {1, 1},   -- Lower Arms
+                    [6] = {1, 1},   -- Hands
+                    [7] = {1, 1},   -- Upper Legs
+                    [8] = {1, 1},   -- Lower Legs
+                    [9] = {1, 1}    -- Unknown
+                }
+            },
+
+            Damage = {
+                Enabled = true, -- If this effect is enabled.
+                Odds = 1, -- 1 in X odds of this effect happening.
+
+                Amounts = { -- Indexed by the Bone Group, number is how much damage to apply.
+                    [0] = 160,   -- Head
+                    [1] = 80,   -- Neck
+                    [2] = 48,   -- Upper Chest
+                    [3] = 32,   -- Lower Chest
+                    [4] = 16,   -- Upper Arms
+                    [5] = 16,   -- Lower Arms
+                    [6] = 16,   -- Hands
+                    [7] = 32,   -- Upper Legs
+                    [8] = 16,   -- Lower Legs
+                    [9] = 16,   -- Unknown
+                },
+            },
+
+            Ragdoll = {
+                Enabled = true, -- If this effect is enabled.
+                Odds = 1, -- 1 in X odds of this effect happening.
+
+                Times = { -- Indexed by the Bone Group, number is how long to ragdoll, in miliseconds. Min & Max.
+                    [0] = {10000, 20000},   -- Head
+                    [1] = {4000, 8000},   -- Neck
+                    [2] = {4000, 8000},   -- Upper Chest
+                    [3] = {4000, 8000},   -- Lower Chest
+                    [4] = {3000, 6000},   -- Upper Arms
+                    [5] = {2000, 4000},   -- Lower Arms
+                    [6] = {2000, 4000},   -- Hands
+                    [7] = {4000, 8000},   -- Upper Legs
+                    [8] = {3000, 6000},   -- Lower Legs
+                }
+            },
+
+            Shock = {
+                Enabled = true,
+                Odds = 5,
+                Intensity = 1.0
+            },
+
+            TBI = {
+                Enabled = true, -- Enable this Module?
+                Odds = 2, -- Odds of TBI
+
+                Times = {
+                    [0] = 20, -- Head // In Seconds
+                    [1] = 10, -- Neck // In Seconds
+                    [2] = 7,  -- Upper Chest // In Seconds
+                    [3] = 7,  -- Lower Chest // In Seconds
+                    [4] = 7,  -- Upper Arms // In Seconds
+                    [5] = 6,  -- Lower Arms // In Seconds
+                    [6] = 5,  -- Hands // In Seconds
+                    [7] = 7,  -- Upper Legs // In Seconds
+                    [8] = 6,  -- Lower Legs // In Seconds
+                    [9] = 7,  -- Unkown/Other // In Seconds
+                },
+            },
+
+            TunnelVision = {
+                Enabled = true,
+
+                Times = {
+                    [0] = {2000, 4000},  -- Head
+                    [1] = {1800, 3000},  -- Neck
+                    [2] = {1800, 3000},  -- Upper Chest
+                    [3] = {1800, 3000},  -- Lower Chest
+                    [4] = {1600, 2000},  -- Upper Arms
+                    [5] = {1500, 1600},   -- Lower Arms
+                    [6] = {1400, 2200},   -- Hands
+                    [7] = {1800, 3000},  -- Upper Legs
+                    [8] = {1600, 2000},  -- Lower Legs
+                }
+            }
+        }
+    },
+    ["large-explosive"] = {
+        EffectSettings = {
+            Blackout = {
+                Enabled = true, -- If this effect is enabled.
+                Odds = 1, -- 1 in X odds of this effect happening.
+
+                Times = { -- Indexed by the Bone Group, contained Min and Max Minutes for the Duration.
+                    [0] = {1, 5}, -- Head
+                    [1] = {1, 3},   -- Neck
+                    [2] = {1, 2},   -- Upper Chest
+                    [3] = {1, 2},   -- Lower Chest
+                    [4] = {1, 1},   -- Upper Arms
+                    [5] = {1, 1},   -- Lower Arms
+                    [6] = {1, 1},   -- Hands
+                    [7] = {1, 1},   -- Upper Legs
+                    [8] = {1, 1},   -- Lower Legs
+                    [9] = {1, 1}    -- Unknown
+                }
+            },
+
+            Bleedout = {
+                Enabled = true, -- If this effect is enabled.
+                Odds = 1, -- 1 in X odds of this effect happening.
+                ArtieralDivider = 4, -- How much faster the arterial bleed is.
+                InternalChange = 2, -- Blood Amount is Divided, and Time between bleeds is multiplied, by this amount.
+
+                Normal = { -- Indexed by the Bone Group, first number is the amount of blood to remove, the second is delay between that amount is taken, in milliseconds.
+                        -- the third number is the arterial odds, 1 in X. The fourth number is the odds of internal bleeding when armor is hit, 1 in X.
+                    [0] = {40, 100, 1, 10},
+                    [1] = {32, 125, 1, 25},
+                    [2] = {24, 200, 2, 30},
+                    [3] = {16, 250, 3, 40},
+                    [4] = {8, 400, 4, 50},
+                    [5] = {8, 450, 3, 55},
+                    [6] = {8, 500, 4, 55},
+                    [7] = {8, 400, 3, 55},
+                    [8] = {8, 450, 4, 55},
+                    [9] = {8, 500, 5, 55}
+                },
+            },
+
+            BoneFracture = {
+                Enabled = true, -- If this effect is enabled.
+                Odds = 1, -- 1 in X odds of this effect happening.
+
+                Times = { -- Indexed by the Bone Group, number is how long the fracture will last until it naturally heals (in minutes), min and max.
+                    [0] = {1, 5}, -- Head
+                    [1] = {1, 3},   -- Neck
+                    [2] = {1, 2},   -- Upper Chest
+                    [3] = {1, 2},   -- Lower Chest
+                    [4] = {1, 1},   -- Upper Arms
+                    [5] = {1, 1},   -- Lower Arms
+                    [6] = {1, 1},   -- Hands
+                    [7] = {1, 1},   -- Upper Legs
+                    [8] = {1, 1},   -- Lower Legs
+                    [9] = {1, 1}    -- Unknown
+                }
+            },
+
+            Concussion = {
+                Enabled = true, -- If this effect is enabled.
+                Odds = 1, -- 1 in X odds of this effect happening.
+
+                Times = { -- Indexed by the Bone Group, number is how long the concussion will last until it naturally heals (in minutes), min and max.
+                    [0] = {1, 5}, -- Head
+                    [1] = {1, 3},   -- Neck
+                    [2] = {1, 2},   -- Upper Chest
+                    [3] = {1, 2},   -- Lower Chest
+                    [4] = {1, 1},   -- Upper Arms
+                    [5] = {1, 1},   -- Lower Arms
+                    [6] = {1, 1},   -- Hands
+                    [7] = {1, 1},   -- Upper Legs
+                    [8] = {1, 1},   -- Lower Legs
+                    [9] = {1, 1}    -- Unknown
+                }
+            },
+
+            Damage = {
+                Enabled = true, -- If this effect is enabled.
+                Odds = 1, -- 1 in X odds of this effect happening.
+
+                Amounts = { -- Indexed by the Bone Group, number is how much damage to apply.
+                    [0] = 200,   -- Head
+                    [1] = 160,   -- Neck
+                    [2] = 96,   -- Upper Chest
+                    [3] = 49,   -- Lower Chest
+                    [4] = 32,   -- Upper Arms
+                    [5] = 32,   -- Lower Arms
+                    [6] = 16,   -- Hands
+                    [7] = 32,   -- Upper Legs
+                    [8] = 16,   -- Lower Legs
+                    [9] = 16,   -- Unknown
+                },
+            },
+
+            Ragdoll = {
+                Enabled = true, -- If this effect is enabled.
+                Odds = 1, -- 1 in X odds of this effect happening.
+
+                Times = { -- Indexed by the Bone Group, number is how long to ragdoll, in miliseconds. Min & Max.
+                    [0] = {10000, 20000},   -- Head
+                    [1] = {4000, 8000},   -- Neck
+                    [2] = {4000, 8000},   -- Upper Chest
+                    [3] = {4000, 8000},   -- Lower Chest
+                    [4] = {3000, 6000},   -- Upper Arms
+                    [5] = {2000, 4000},   -- Lower Arms
+                    [6] = {2000, 4000},   -- Hands
+                    [7] = {4000, 8000},   -- Upper Legs
+                    [8] = {3000, 6000},   -- Lower Legs
+                }
+            },
+
+            Shock = {
+                Enabled = true,
+                Odds = 5,
+                Intensity = 1.0
+            },
+
+            TBI = {
+                Enabled = true, -- Enable this Module?
+                Odds = 2, -- Odds of TBI
+
+                Times = {
+                    [0] = 20, -- Head // In Seconds
+                    [1] = 10, -- Neck // In Seconds
+                    [2] = 7,  -- Upper Chest // In Seconds
+                    [3] = 7,  -- Lower Chest // In Seconds
+                    [4] = 7,  -- Upper Arms // In Seconds
+                    [5] = 6,  -- Lower Arms // In Seconds
+                    [6] = 5,  -- Hands // In Seconds
+                    [7] = 7,  -- Upper Legs // In Seconds
+                    [8] = 6,  -- Lower Legs // In Seconds
+                    [9] = 7,  -- Unkown/Other // In Seconds
+                },
+            },
+
+            TunnelVision = {
+                Enabled = true,
+
+                Times = {
+                    [0] = {2000, 4000},  -- Head
+                    [1] = {1800, 3000},  -- Neck
+                    [2] = {1800, 3000},  -- Upper Chest
+                    [3] = {1800, 3000},  -- Lower Chest
+                    [4] = {1600, 2000},  -- Upper Arms
+                    [5] = {1500, 1600},   -- Lower Arms
+                    [6] = {1400, 2200},   -- Hands
+                    [7] = {1800, 3000},  -- Upper Legs
+                    [8] = {1600, 2000},  -- Lower Legs
                 }
             }
         }
@@ -271,12 +1260,12 @@ Wounds = {
             Shock = {
                 Enabled = true,
                 Odds = 5,
-                Intensity = 2.0 -- Decreased from 1.0 for more realism
+                Intensity = 2.0
             },
 
             TBI = {
                 Enabled = true, -- Enable this Module?
-                Odds = 25, -- Increased from 10 for more realism
+                Odds = 25, -- Odds of TBI
 
                 Times = {
                     [0] = 20, -- Head // In Seconds
@@ -731,12 +1720,12 @@ Wounds = {
             Shock = {
                 Enabled = true,
                 Odds = 10,
-                Intensity = 0.8 -- Decreased from 1.0 for more realism
+                Intensity = 0.8
             },
 
             TBI = {
                 Enabled = true, -- Enable this Module?
-                Odds = 25, -- Increased from 10 for more realism
+                Odds = 25, -- Odds of TBI
 
                 Times = {
                     [0] = 20, -- Head // In Seconds
@@ -884,12 +1873,12 @@ Wounds = {
             Shock = {
                 Enabled = true,
                 Odds = 10,
-                Intensity = 1.0 -- Decreased from 1.0 for more realism
+                Intensity = 1.0
             },
 
             TBI = {
                 Enabled = true, -- Enable this Module?
-                Odds = 25, -- Increased from 10 for more realism
+                Odds = 25, -- Odds of TBI
 
                 Times = {
                     [0] = 20, -- Head // In Seconds
@@ -1037,12 +2026,12 @@ Wounds = {
             Shock = {
                 Enabled = true,
                 Odds = 5,
-                Intensity = 2.0 -- Decreased from 1.0 for more realism
+                Intensity = 2.0
             },
 
             TBI = {
                 Enabled = true, -- Enable this Module?
-                Odds = 25, -- Increased from 10 for more realism
+                Odds = 25, -- Odds of TBI
 
                 Times = {
                     [0] = 20, -- Head // In Seconds

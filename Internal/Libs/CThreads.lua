@@ -1,26 +1,6 @@
 local Threads = {}
 
 
-local function GetRandomChars(AmountOfChars)
-    local str = ""
-    for i=1, AmountOfChars do
-        local randomCode = math.random(65, 90)
-
-        str = str .. string.char(randomCode)
-    end
-
-    return str
-end
-
-local function GetRandomInts(AmountOfInts)
-    local str = ""
-    for i=1, AmountOfInts do
-        str = str .. math.random(0, 9)
-    end
-
-    return str
-end
-
 local function GetUninqueThreadId()
     local rValue = GetRandomChars(3) .. GetRandomInts(5)
 

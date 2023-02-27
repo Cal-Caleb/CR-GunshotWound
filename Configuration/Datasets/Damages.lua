@@ -12,6 +12,1040 @@ Damages = {
             IsDeepPen = false,
         }
     },
+    [`WEAPON_SNOWBALL`] = {
+        -- Wound Type
+        Wound = "minor-blunt",
+
+        -- Damage Hash Flags
+        Flags = {
+            HasImpact = true,
+            CanPenetrate = false,
+            IsDeepPen = false,
+        }
+    },
+    [`WEAPON_GARBAGEBAG`] = {
+        -- Wound Type
+        Wound = "minor-blunt",
+
+        -- Damage Hash Flags
+        Flags = {
+            HasImpact = true,
+            CanPenetrate = false,
+            IsDeepPen = false,
+        }
+    },
+    [`SNOWBALL`] = {
+        -- Wound Type
+        Wound = "minor-blunt",
+
+        -- Damage Hash Flags
+        Flags = {
+            HasImpact = true,
+            CanPenetrate = false,
+            IsDeepPen = false,
+        }
+    },
+
+    [`WEAPON_NIGHTSTICK`] = {
+        -- Wound Type
+        Wound = "mid-blunt",
+
+        -- Damage Hash Flags
+        Flags = {
+            HasImpact = true,
+            CanPenetrate = false,
+            IsDeepPen = false,
+        }
+    },
+    [`WEAPON_GOLFCLUB`] = {
+        -- Wound Type
+        Wound = "mid-blunt",
+
+        -- Damage Hash Flags
+        Flags = {
+            HasImpact = true,
+            CanPenetrate = false,
+            IsDeepPen = false,
+        }
+    },
+    [`WEAPON_POOLCUE`] = {
+        -- Wound Type
+        Wound = "mid-blunt",
+
+        -- Damage Hash Flags
+        Flags = {
+            HasImpact = true,
+            CanPenetrate = false,
+            IsDeepPen = false,
+        }
+    },
+    [`WEAPON_BRIEFCASE`] = {
+        -- Wound Type
+        Wound = "mid-blunt",
+
+        -- Damage Hash Flags
+        Flags = {
+            HasImpact = true,
+            CanPenetrate = false,
+            IsDeepPen = false,
+        }
+    },
+    [`WEAPON_BRIEFCASE_02`] = {
+        -- Wound Type
+        Wound = "mid-blunt",
+
+        -- Damage Hash Flags
+        Flags = {
+            HasImpact = true,
+            CanPenetrate = false,
+            IsDeepPen = false,
+        }
+    },
+    [`WEAPON_BALL`] = {
+        -- Wound Type
+        Wound = "mid-blunt",
+
+        -- Damage Hash Flags
+        Flags = {
+            HasImpact = true,
+            CanPenetrate = false,
+            IsDeepPen = false,
+        }
+    },
+
+    [`WEAPON_HAMMER`] = {
+        -- Wound Type
+        Wound = "heavy-blunt",
+
+        -- Damage Hash Flags
+        Flags = {
+            HasImpact = true,
+            CanPenetrate = false,
+            IsDeepPen = false,
+        }
+    },
+    [`WEAPON_BAT`] = {
+        -- Wound Type
+        Wound = "heavy-blunt",
+
+        -- Damage Hash Flags
+        Flags = {
+            HasImpact = true,
+            CanPenetrate = false,
+            IsDeepPen = false,
+        }
+    },
+    [`WEAPON_KNUCKLE`] = {
+        -- Wound Type
+        Wound = "heavy-blunt",
+
+        -- Damage Hash Flags
+        Flags = {
+            HasImpact = true,
+            CanPenetrate = false,
+            IsDeepPen = false,
+        }
+    },
+    [`WEAPON_WRENCH`] = {
+        -- Wound Type
+        Wound = "heavy-blunt",
+
+        -- Damage Hash Flags
+        Flags = {
+            HasImpact = true,
+            CanPenetrate = false,
+            IsDeepPen = false,
+        }
+    },
+    [`WEAPON_CROWBAR`] = {
+        -- Wound Type
+        Wound = "heavy-blunt",
+
+        -- Damage Hash Flags
+        Flags = {
+            HasImpact = true,
+            CanPenetrate = false,
+            IsDeepPen = false,
+        }
+    },
+    [`WEAPON_FALL`] = {
+        -- Wound Type
+        Wound = "heavy-blunt",
+
+        -- Damage Hash Flags
+        Flags = {
+            HasImpact = true,
+            CanPenetrate = false,
+            IsDeepPen = false,
+        }
+    },
+    [`WEAPON_HIT_BY_WATER_CANNON`] = {
+        -- Wound Type
+        Wound = "heavy-blunt",
+
+        -- Damage Hash Flags
+        Flags = {
+            HasImpact = true,
+            CanPenetrate = false,
+            IsDeepPen = false,
+        }
+    },
+    [`WEAPON_RAMMED_BY_CAR`] = {
+        -- Wound Type
+        Wound = "heavy-blunt",
+
+        -- Damage Hash Flags
+        Flags = {
+            HasImpact = true,
+            CanPenetrate = false,
+            IsDeepPen = false,
+        }
+    },
+    [`WEAPON_RUN_OVER_BY_CAR`] = {
+        -- Wound Type
+        Wound = "heavy-blunt",
+
+        -- Damage Hash Flags
+        Flags = {
+            HasImpact = true,
+            CanPenetrate = false,
+            IsDeepPen = false,
+        }
+    },
+    [`VEHICLE_WEAPON_WATER_CANNON`] = {
+        -- Wound Type
+        Wound = "heavy-blunt",
+
+        -- Damage Hash Flags
+        Flags = {
+            HasImpact = true,
+            CanPenetrate = false,
+            IsDeepPen = false,
+        }
+    },
+    [`DIR_WATER_HYDRANT`] = {
+        -- Wound Type
+        Wound = "heavy-blunt",
+
+        -- Damage Hash Flags
+        Flags = {
+            HasImpact = true,
+            CanPenetrate = false,
+            IsDeepPen = false,
+        }
+    },
+
+    [`WEAPON_KNIFE`] = {
+        -- Wound Type
+        Wound = "minor-sharp",
+
+        -- Damage Hash Flags
+        Flags = {
+            HasImpact = true,
+            CanPenetrate = true,
+            IsDeepPen = false,
+        }
+    },
+    [`WEAPON_ANIMAL`] = {
+        -- Wound Type
+        Wound = "minor-sharp",
+
+        -- Damage Hash Flags
+        Flags = {
+            HasImpact = true,
+            CanPenetrate = true,
+            IsDeepPen = false,
+        }
+    },
+    [`WEAPON_COUGAR`] = {
+        -- Wound Type
+        Wound = "minor-sharp",
+
+        -- Damage Hash Flags
+        Flags = {
+            HasImpact = true,
+            CanPenetrate = true,
+            IsDeepPen = false,
+        }
+    },
+    [`WEAPON_BOTTLE`] = {
+        -- Wound Type
+        Wound = "minor-sharp",
+
+        -- Damage Hash Flags
+        Flags = {
+            HasImpact = true,
+            CanPenetrate = true,
+            IsDeepPen = false,
+        }
+    },
+    [`WEAPON_DAGGER`] = {
+        -- Wound Type
+        Wound = "minor-sharp",
+
+        -- Damage Hash Flags
+        Flags = {
+            HasImpact = true,
+            CanPenetrate = true,
+            IsDeepPen = false,
+        }
+    },
+    [`WEAPON_SWITCHBLADE`] = {
+        -- Wound Type
+        Wound = "minor-sharp",
+
+        -- Damage Hash Flags
+        Flags = {
+            HasImpact = true,
+            CanPenetrate = true,
+            IsDeepPen = false,
+        }
+    },
+
+    [`WEAPON_BATTLEAXE`] = {
+        -- Wound Type
+        Wound = "mid-sharp",
+
+        -- Damage Hash Flags
+        Flags = {
+            HasImpact = true,
+            CanPenetrate = true,
+            IsDeepPen = false,
+        }
+    },
+    [`WEAPON_HATCHET`] = {
+        -- Wound Type
+        Wound = "mid-sharp",
+
+        -- Damage Hash Flags
+        Flags = {
+            HasImpact = true,
+            CanPenetrate = true,
+            IsDeepPen = false,
+        }
+    },
+    [`WEAPON_MACHETE`] = {
+        -- Wound Type
+        Wound = "mid-sharp",
+
+        -- Damage Hash Flags
+        Flags = {
+            HasImpact = true,
+            CanPenetrate = true,
+            IsDeepPen = false,
+        }
+    },
+    [`VEHICLE_WEAPON_ROTORS`] = {
+        -- Wound Type
+        Wound = "mid-sharp",
+
+        -- Damage Hash Flags
+        Flags = {
+            HasImpact = true,
+            CanPenetrate = true,
+            IsDeepPen = false,
+        }
+    },
+
+    [`WEAPON_GRENADELAUNCHER`] = {
+        -- Wound Type
+        Wound = "small-explosive",
+
+        -- Damage Hash Flags
+        Flags = {
+            HasImpact = true,
+            CanPenetrate = true,
+            IsDeepPen = false,
+        }
+    },
+    [`WEAPON_GRENADE`] = {
+        -- Wound Type
+        Wound = "small-explosive",
+
+        -- Damage Hash Flags
+        Flags = {
+            HasImpact = true,
+            CanPenetrate = true,
+            IsDeepPen = false,
+        }
+    },
+    [`WEAPON_STICKYBOMB`] = {
+        -- Wound Type
+        Wound = "small-explosive",
+
+        -- Damage Hash Flags
+        Flags = {
+            HasImpact = true,
+            CanPenetrate = true,
+            IsDeepPen = false,
+        }
+    },
+    [`WEAPON_FIREWORK`] = {
+        -- Wound Type
+        Wound = "small-explosive",
+
+        -- Damage Hash Flags
+        Flags = {
+            HasImpact = true,
+            CanPenetrate = true,
+            IsDeepPen = false,
+        }
+    },
+    [`FIREWORK`] = {
+        -- Wound Type
+        Wound = "small-explosive",
+
+        -- Damage Hash Flags
+        Flags = {
+            HasImpact = true,
+            CanPenetrate = true,
+            IsDeepPen = false,
+        }
+    },
+    [`WEAPON_PROXMINE`] = {
+        -- Wound Type
+        Wound = "small-explosive",
+
+        -- Damage Hash Flags
+        Flags = {
+            HasImpact = true,
+            CanPenetrate = true,
+            IsDeepPen = false,
+        }
+    },
+    [`WEAPON_COMPACTLAUNCHER`] = {
+        -- Wound Type
+        Wound = "small-explosive",
+
+        -- Damage Hash Flags
+        Flags = {
+            HasImpact = true,
+            CanPenetrate = true,
+            IsDeepPen = false,
+        }
+    },
+    [`WEAPON_PIPEBOMB`] = {
+        -- Wound Type
+        Wound = "small-explosive",
+
+        -- Damage Hash Flags
+        Flags = {
+            HasImpact = true,
+            CanPenetrate = true,
+            IsDeepPen = false,
+        }
+    },
+    [`GRENADE`] = {
+        -- Wound Type
+        Wound = "small-explosive",
+
+        -- Damage Hash Flags
+        Flags = {
+            HasImpact = true,
+            CanPenetrate = true,
+            IsDeepPen = false,
+        }
+    },
+    [`GRENADELAUNCHER`] = {
+        -- Wound Type
+        Wound = "small-explosive",
+
+        -- Damage Hash Flags
+        Flags = {
+            HasImpact = true,
+            CanPenetrate = true,
+            IsDeepPen = false,
+        }
+    },
+    [`STICKYBOMB`] = {
+        -- Wound Type
+        Wound = "small-explosive",
+
+        -- Damage Hash Flags
+        Flags = {
+            HasImpact = true,
+            CanPenetrate = true,
+            IsDeepPen = false,
+        }
+    },
+
+    [`WEAPON_RPG`] = {
+        -- Wound Type
+        Wound = "large-explosive",
+
+        -- Damage Hash Flags
+        Flags = {
+            HasImpact = true,
+            CanPenetrate = true,
+            IsDeepPen = true,
+        }
+    },
+    [`WEAPON_PASSENGER_ROCKET`] = {
+        -- Wound Type
+        Wound = "large-explosive",
+
+        -- Damage Hash Flags
+        Flags = {
+            HasImpact = true,
+            CanPenetrate = true,
+            IsDeepPen = true,
+        }
+    },
+    [`WEAPON_AIRSTRIKE_ROCKET`] = {
+        -- Wound Type
+        Wound = "large-explosive",
+
+        -- Damage Hash Flags
+        Flags = {
+            HasImpact = true,
+            CanPenetrate = true,
+            IsDeepPen = true,
+        }
+    },
+    [`WEAPON_STINGER`] = {
+        -- Wound Type
+        Wound = "large-explosive",
+
+        -- Damage Hash Flags
+        Flags = {
+            HasImpact = true,
+            CanPenetrate = true,
+            IsDeepPen = true,
+        }
+    },
+    [`WEAPON_VEHICLE_ROCKET`] = {
+        -- Wound Type
+        Wound = "large-explosive",
+
+        -- Damage Hash Flags
+        Flags = {
+            HasImpact = true,
+            CanPenetrate = true,
+            IsDeepPen = true,
+        }
+    },
+    [`WEAPON_EXPLOSION`] = {
+        -- Wound Type
+        Wound = "large-explosive",
+
+        -- Damage Hash Flags
+        Flags = {
+            HasImpact = true,
+            CanPenetrate = true,
+            IsDeepPen = true,
+        }
+    },
+    [`WEAPON_HOMINGLAUNCHER`] = {
+        -- Wound Type
+        Wound = "large-explosive",
+
+        -- Damage Hash Flags
+        Flags = {
+            HasImpact = true,
+            CanPenetrate = true,
+            IsDeepPen = true,
+        }
+    },
+    [`WEAPON_RAILGUN`] = {
+        -- Wound Type
+        Wound = "large-explosive",
+
+        -- Damage Hash Flags
+        Flags = {
+            HasImpact = true,
+            CanPenetrate = true,
+            IsDeepPen = true,
+        }
+    },
+    [`WEAPON_AIR_DEFENCE_GUN`] = {
+        -- Wound Type
+        Wound = "large-explosive",
+
+        -- Damage Hash Flags
+        Flags = {
+            HasImpact = true,
+            CanPenetrate = true,
+            IsDeepPen = true,
+        }
+    },
+    [`VEHICLE_WEAPON_TANK`] = {
+        -- Wound Type
+        Wound = "large-explosive",
+
+        -- Damage Hash Flags
+        Flags = {
+            HasImpact = true,
+            CanPenetrate = true,
+            IsDeepPen = true,
+        }
+    },
+    [`VEHICLE_WEAPON_SPACE_ROCKET`] = {
+        -- Wound Type
+        Wound = "large-explosive",
+
+        -- Damage Hash Flags
+        Flags = {
+            HasImpact = true,
+            CanPenetrate = true,
+            IsDeepPen = true,
+        }
+    },
+    [`VEHICLE_WEAPON_PLANE_ROCKET`] = {
+        -- Wound Type
+        Wound = "large-explosive",
+
+        -- Damage Hash Flags
+        Flags = {
+            HasImpact = true,
+            CanPenetrate = true,
+            IsDeepPen = true,
+        }
+    },
+    [`VEHICLE_WEAPON_PLAYER_HUNTER`] = {
+        -- Wound Type
+        Wound = "large-explosive",
+
+        -- Damage Hash Flags
+        Flags = {
+            HasImpact = true,
+            CanPenetrate = true,
+            IsDeepPen = true,
+        }
+    },
+    [`ROCKET`] = {
+        -- Wound Type
+        Wound = "large-explosive",
+
+        -- Damage Hash Flags
+        Flags = {
+            HasImpact = true,
+            CanPenetrate = true,
+            IsDeepPen = true,
+        }
+    },
+    [`TANKSHELL`] = {
+        -- Wound Type
+        Wound = "large-explosive",
+
+        -- Damage Hash Flags
+        Flags = {
+            HasImpact = true,
+            CanPenetrate = true,
+            IsDeepPen = true,
+        }
+    },
+    [`HI_OCTANE`] = {
+        -- Wound Type
+        Wound = "large-explosive",
+
+        -- Damage Hash Flags
+        Flags = {
+            HasImpact = true,
+            CanPenetrate = true,
+            IsDeepPen = true,
+        }
+    },
+    [`CAR`] = {
+        -- Wound Type
+        Wound = "large-explosive",
+
+        -- Damage Hash Flags
+        Flags = {
+            HasImpact = true,
+            CanPenetrate = true,
+            IsDeepPen = true,
+        }
+    },
+    [`PLANE`] = {
+        -- Wound Type
+        Wound = "large-explosive",
+
+        -- Damage Hash Flags
+        Flags = {
+            HasImpact = true,
+            CanPenetrate = true,
+            IsDeepPen = true,
+        }
+    },
+    [`PETROL_PUMP`] = {
+        -- Wound Type
+        Wound = "large-explosive",
+
+        -- Damage Hash Flags
+        Flags = {
+            HasImpact = true,
+            CanPenetrate = true,
+            IsDeepPen = true,
+        }
+    },
+    [`BIKE`] = {
+        -- Wound Type
+        Wound = "large-explosive",
+
+        -- Damage Hash Flags
+        Flags = {
+            HasImpact = true,
+            CanPenetrate = true,
+            IsDeepPen = true,
+        }
+    },
+    [`BOAT`] = {
+        -- Wound Type
+        Wound = "large-explosive",
+
+        -- Damage Hash Flags
+        Flags = {
+            HasImpact = true,
+            CanPenetrate = true,
+            IsDeepPen = true,
+        }
+    },
+    [`SHIP_DESTROY`] = {
+        -- Wound Type
+        Wound = "large-explosive",
+
+        -- Damage Hash Flags
+        Flags = {
+            HasImpact = true,
+            CanPenetrate = true,
+            IsDeepPen = true,
+        }
+    },
+    [`TRUCK`] = {
+        -- Wound Type
+        Wound = "large-explosive",
+
+        -- Damage Hash Flags
+        Flags = {
+            HasImpact = true,
+            CanPenetrate = true,
+            IsDeepPen = true,
+        }
+    },
+    [`TRAIN`] = {
+        -- Wound Type
+        Wound = "large-explosive",
+
+        -- Damage Hash Flags
+        Flags = {
+            HasImpact = true,
+            CanPenetrate = true,
+            IsDeepPen = true,
+        }
+    },
+    [`BARREL`] = {
+        -- Wound Type
+        Wound = "large-explosive",
+
+        -- Damage Hash Flags
+        Flags = {
+            HasImpact = true,
+            CanPenetrate = true,
+            IsDeepPen = true,
+        }
+    },
+    [`PROPANE`] = {
+        -- Wound Type
+        Wound = "large-explosive",
+
+        -- Damage Hash Flags
+        Flags = {
+            HasImpact = true,
+            CanPenetrate = true,
+            IsDeepPen = true,
+        }
+    },
+    [`BLIMP`] = {
+        -- Wound Type
+        Wound = "large-explosive",
+
+        -- Damage Hash Flags
+        Flags = {
+            HasImpact = true,
+            CanPenetrate = true,
+            IsDeepPen = true,
+        }
+    },
+    [`TANKER`] = {
+        -- Wound Type
+        Wound = "large-explosive",
+
+        -- Damage Hash Flags
+        Flags = {
+            HasImpact = true,
+            CanPenetrate = true,
+            IsDeepPen = true,
+        }
+    },
+    [`PLANE_ROCKET`] = {
+        -- Wound Type
+        Wound = "large-explosive",
+
+        -- Damage Hash Flags
+        Flags = {
+            HasImpact = true,
+            CanPenetrate = true,
+            IsDeepPen = true,
+        }
+    },
+    [`GAS_TANK`] = {
+        -- Wound Type
+        Wound = "large-explosive",
+
+        -- Damage Hash Flags
+        Flags = {
+            HasImpact = true,
+            CanPenetrate = true,
+            IsDeepPen = true,
+        }
+    },
+    [`GAS_CANISTER`] = {
+        -- Wound Type
+        Wound = "large-explosive",
+
+        -- Damage Hash Flags
+        Flags = {
+            HasImpact = true,
+            CanPenetrate = true,
+            IsDeepPen = true,
+        }
+    },
+    [`PROXMINE`] = {
+        -- Wound Type
+        Wound = "large-explosive",
+
+        -- Damage Hash Flags
+        Flags = {
+            HasImpact = true,
+            CanPenetrate = true,
+            IsDeepPen = true,
+        }
+    },
+    [`VALKYRIE_CANNON`] = {
+        -- Wound Type
+        Wound = "large-explosive",
+
+        -- Damage Hash Flags
+        Flags = {
+            HasImpact = true,
+            CanPenetrate = true,
+            IsDeepPen = true,
+        }
+    },
+
+    [`WEAPON_MOLOTOV`] = {
+        -- Wound Type
+        Wound = "minor-sharp", -- put under minor sharp since fire damages every tick.
+
+        -- Damage Hash Flags
+        Flags = {
+            HasImpact = true,
+            CanPenetrate = false,
+            IsDeepPen = false,
+        }
+    },
+    [`WEAPON_FLARE`] = {
+        -- Wound Type
+        Wound = "minor-sharp", -- put under minor sharp since fire damages every tick.
+
+        -- Damage Hash Flags
+        Flags = {
+            HasImpact = true,
+            CanPenetrate = false,
+            IsDeepPen = false,
+        }
+    },
+    [`WEAPON_FLAREGUN`] = {
+        -- Wound Type
+        Wound = "minor-sharp", -- put under minor sharp since fire damages every tick.
+
+        -- Damage Hash Flags
+        Flags = {
+            HasImpact = true,
+            CanPenetrate = false,
+            IsDeepPen = false,
+        }
+    },
+    [`MOLOTOV`] = {
+        -- Wound Type
+        Wound = "minor-sharp", -- put under minor sharp since fire damages every tick.
+
+        -- Damage Hash Flags
+        Flags = {
+            HasImpact = true,
+            CanPenetrate = false,
+            IsDeepPen = false,
+        }
+    },
+    [`FLARE`] = {
+        -- Wound Type
+        Wound = "minor-sharp", -- put under minor sharp since fire damages every tick.
+
+        -- Damage Hash Flags
+        Flags = {
+            HasImpact = true,
+            CanPenetrate = false,
+            IsDeepPen = false,
+        }
+    },
+    [`DIR_STEAM`] = {
+        -- Wound Type
+        Wound = "minor-sharp", -- put under minor sharp since fire damages every tick.
+
+        -- Damage Hash Flags
+        Flags = {
+            HasImpact = true,
+            CanPenetrate = false,
+            IsDeepPen = false,
+        }
+    },
+
+    [`WEAPON_FIRE`] = {
+        -- Wound Type
+        Wound = "mid-sharp", -- put under mid sharp since fire damages every tick.
+
+        -- Damage Hash Flags
+        Flags = {
+            HasImpact = true,
+            CanPenetrate = false,
+            IsDeepPen = false,
+        }
+    },
+    [`DIR_FLAME`] = {
+        -- Wound Type
+        Wound = "mid-sharp", -- put under mid sharp since fire damages every tick.
+
+        -- Damage Hash Flags
+        Flags = {
+            HasImpact = true,
+            CanPenetrate = false,
+            IsDeepPen = false,
+        }
+    },
+    [`DIR_FLAME_EXPLODE`] = {
+        -- Wound Type
+        Wound = "mid-sharp", -- put under mid sharp since fire damages every tick.
+
+        -- Damage Hash Flags
+        Flags = {
+            HasImpact = true,
+            CanPenetrate = false,
+            IsDeepPen = false,
+        }
+    },
+
+    [`WEAPON_GRENADELAUNCHER_SMOKE`] = {
+        -- Wound Type
+        Wound = "minor-blunt", -- put under minor blunt since gas damages every tick.
+
+        -- Damage Hash Flags
+        Flags = {
+            HasImpact = true,
+            CanPenetrate = false,
+            IsDeepPen = false,
+        }
+    },
+    [`WEAPON_SMOKEGRENADE`] = {
+        -- Wound Type
+        Wound = "minor-blunt", -- put under minor blunt since gas damages every tick.
+
+        -- Damage Hash Flags
+        Flags = {
+            HasImpact = true,
+            CanPenetrate = false,
+            IsDeepPen = false,
+        }
+    },
+    [`WEAPON_BZGAS`] = {
+        -- Wound Type
+        Wound = "minor-blunt", -- put under minor blunt since gas damages every tick.
+
+        -- Damage Hash Flags
+        Flags = {
+            HasImpact = true,
+            CanPenetrate = false,
+            IsDeepPen = false,
+        }
+    },
+    [`DIR_GAS_CANISTER`] = {
+        -- Wound Type
+        Wound = "minor-blunt", -- put under minor blunt since gas damages every tick.
+
+        -- Damage Hash Flags
+        Flags = {
+            HasImpact = true,
+            CanPenetrate = false,
+            IsDeepPen = false,
+        }
+    },
+    [`SMOKEGRENADELAUNCHER`] = {
+        -- Wound Type
+        Wound = "minor-blunt", -- put under minor blunt since gas damages every tick.
+
+        -- Damage Hash Flags
+        Flags = {
+            HasImpact = true,
+            CanPenetrate = false,
+            IsDeepPen = false,
+        }
+    },
+    [`SMOKEGRENADE`] = {
+        -- Wound Type
+        Wound = "minor-blunt", -- put under minor blunt since gas damages every tick.
+
+        -- Damage Hash Flags
+        Flags = {
+            HasImpact = true,
+            CanPenetrate = false,
+            IsDeepPen = false,
+        }
+    },
+    [`BZGAS`] = {
+        -- Wound Type
+        Wound = "minor-blunt", -- put under minor blunt since gas damages every tick.
+
+        -- Damage Hash Flags
+        Flags = {
+            HasImpact = true,
+            CanPenetrate = false,
+            IsDeepPen = false,
+        }
+    },
+
+    [`WEAPON_BARBED_WIRE`] = {
+        -- Wound Type
+        Wound = "minor-sharp", -- I don't think this actually ticks any damage.
+
+        -- Damage Hash Flags
+        Flags = {
+            HasImpact = true,
+            CanPenetrate = false,
+            IsDeepPen = false,
+        }
+    },
+
+    [`WEAPON_STUNGUN`] = {
+        -- Wound Type
+        Wound = "electrical",
+
+        -- Damage Hash Flags
+        Flags = {
+            HasImpact = true,
+            CanPenetrate = false,
+            IsDeepPen = false,
+        }
+    },
+    [`WEAPON_ELECTRIC_FENCE`] = {
+        -- Wound Type
+        Wound = "electrical",
+
+        -- Damage Hash Flags
+        Flags = {
+            HasImpact = true,
+            CanPenetrate = false,
+            IsDeepPen = false,
+        }
+    },
 
     [`WEAPON_PISTOL`] = {
         -- Wound Type

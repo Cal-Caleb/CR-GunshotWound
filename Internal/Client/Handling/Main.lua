@@ -2,10 +2,12 @@
 ---@param hitData table Wound Data
 function InitWoundHandler(hitData)
     print("\n\nNew Hit!")
+
     local isArmorActive = IsArmorActive(hitData.ArmorData, hitData.BoneGroup, hitData.DamageData.Wound) ~= 1.0
     local specialAmmo = GetAmmoData(hitData.Shooter, hitData.DamageHash)
 
     print("Armor Active: " .. tostring(isArmorActive) .. " with bone group " .. hitData.BoneGroup)
+
     if specialAmmo ~= nil then
         print("Special Ammo!")
 

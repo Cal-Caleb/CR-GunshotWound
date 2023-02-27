@@ -114,38 +114,19 @@ function NewHit(damagedEntity, perpetratorEntity, damageHash, ImpactCoords)
         if Damages[damageHash].Flags.HasImpact then
             if impactFound then
                 hitData.LocalHitCoords = GetOffsetFromEntityGivenWorldCoords(damagedEntity, impactCoords[1], impactCoords[2], impactCoords[3])
-
-                Citizen.CreateThread(function()
-                    local weaponEntity = GetCurrentPedWeaponEntityIndex(perpetratorEntity)
-                    local a = GetWorldPositionOfEntityBone(weaponEntity, GetEntityBoneIndexByName(weaponEntity, "gun_muzzle"))
-                    local b = impactCoords
-                    while true do
-                        Wait(0)
-                        DrawLine(a[1], a[2], a[3], b[1], b[2], b[3], 255, 255, 255, 255)
-                    end
-                end)
-                --hitData.AngelOfAttack = GetAngleOfAttack(damagedEntity, impactCoords)
             else
                 warn("Unable to find impact coords for this hit.")
                 return
             end
         end
-    else
-        hitData.LocalHitCoords = ImpactCoords
-
-        Citizen.CreateThread(function()
-            local weaponEntity = GetCurrentPedWeaponEntityIndex(perpetratorEntity)
-            local a = GetWorldPositionOfEntityBone(weaponEntity, GetEntityBoneIndexByName(weaponEntity, "gun_muzzle"))
-            local b = ImpactCoords
-            while true do
-                Wait(0)
-                DrawLine(a[1], a[2], a[3], b[1], b[2], b[3], 255, 0, 0, 255)
-            end
-        end)
-    end
+    else hitData.LocalHitCoords = ImpactCoords end
 
     -- Get Wound Data
     hitData.WoundData = Wounds[hitData.DamageData.Wound]
+
+    -- Verify Wound Data
+    if hitData.WoundData == nil then
+        error("Invalid Damage Group: " .. hitData.DamageData.Wound) end
 
     -- Sent Hit to Handler
     InitWoundHandler(hitData)
@@ -167,6 +148,7 @@ AddEventHandler('gameEventTriggered', function (name, args)
             damageHash = args[5]
         end
 
+        print("Detected a hit")
         NewHit(damagedEntity, shooterPed, damageHash)
     end
 end)
@@ -194,6 +176,7 @@ AddEventHandler('CEventGunShot', function(_, shooter, _)
             until status == 0 or status == 2
 
             if hit == 1 and entityHit ~= 0 and IsEntityDead(entityHit) then
+                print("Detected a death hit")
                 NewHit(entityHit, shooter, weapon, impactCoords)
             end
         end

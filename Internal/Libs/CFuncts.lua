@@ -410,3 +410,23 @@ function NormalizeVector(vec)
         return vector3(vec.x / length, vec.y / length, vec.z / length)
     end
 end
+
+function GetRandomChars(AmountOfChars)
+    local str = ""
+    for i=1, AmountOfChars do
+        local randomCode = math.random(65, 90)
+
+        str = str .. string.char(randomCode)
+    end
+
+    return str
+end
+
+function GetRandomInts(AmountOfInts)
+    local str = ""
+    for i=1, AmountOfInts do
+        str = str .. math.random(0, 9)
+    end
+
+    return str
+end
