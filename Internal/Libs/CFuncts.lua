@@ -58,51 +58,39 @@ function GetNearestPedToCoords(ignoredPed, referenceCoords, shouldBeDead)
     return rPed
 end
 
----Gets the UTC Time as a String.
----@return string
-function GetLocalTimeString()
-    local year, month, day, hour, minute, second = GetLocalTime()
-
-    if hour < 10 then
-        hour = '0' .. hour
-    end
-    if minute < 10 then
-        minute = '0' .. minute
-    end
-
-    local st = day .. '/' .. month .. '/' .. year .. ' @ ' .. hour .. ':' .. minute .. ' UTC'
-    return st
-end
-
 ---@diagnostic disable-next-line: undefined-doc-name
 ---@param Entity Entity
----@return integer NetworkID
+---@return integer|nil NetworkID
 function NetIDFromEntity(Entity)
-    return NetworkGetNetworkIdFromEntity(Entity)
+    local r = NetworkGetNetworkIdFromEntity(Entity)
+    if r == nil or r == 0 then return nil else return r end
 end
 
 ---Get the Network Id From an Entity.
 ---@diagnostic disable-next-line: undefined-doc-name
 ---@param Entity Entity
----@return integer NetworkID
+---@return integer|nil NetworkID
 function NetIdFromEntity(Entity)
-    return NetworkGetNetworkIdFromEntity(Entity)
+    local r = NetworkGetNetworkIdFromEntity(Entity)
+    if r == nil or r == 0 then return nil else return r end
 end
 
 ---Get the Entity from an Network ID.
 ---@param NetID integer
 ---@diagnostic disable-next-line: undefined-doc-name
----@return Entity Entity
+---@return Entity|nil Entity
 function NetEntityFromID(NetID)
-    return NetworkGetEntityFromNetworkId(NetID)
+    local r = NetworkGetEntityFromNetworkId(NetID)
+    if r == nil or r == 0 then return nil else return r end
 end
 
 ---Get the Entity from an Network ID.
 ---@param NetID integer
 ---@diagnostic disable-next-line: undefined-doc-name
----@return Entity Entity
+---@return Entity|nil Entity
 function NetEntityFromId(NetID)
-    return NetworkGetEntityFromNetworkId(NetID)
+    local r = NetworkGetEntityFromNetworkId(NetID)
+    if r == nil or r == 0 then return nil else return r end
 end
 
 ---Get Ground Coords at a Entitys Location
@@ -127,6 +115,15 @@ end
 ---@param animationset string
 function SetPedWalkStyle(entity, animationset)
     if GetPedMovementClipset(entity) == -650503762 then return end
+
+    repeat
+        Wait(0)
+    until not IsPedRagdoll(entity)
+
+    repeat
+        Wait(0)
+    until GetVehiclePedIsIn(entity) == 0
+
     RequestAnimSet(animationset)
 
     repeat

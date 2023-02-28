@@ -34,7 +34,9 @@ function DoBoneFractureToPed(ped, damageData, boneData, boneGroup)
         }, {
             ThreadEntity = ped,
             TerminateOnDeath = true,
-            EndAt = GetGameTimer() + ConvertWeaponTime(damageData, boneGroup)
+            EndAt = GetGameTimer() + ConvertWeaponTime(damageData, boneGroup),
+
+            UID = "E3"
         })
     else
         if boneData.BoneFracture.DropAIWeapon then

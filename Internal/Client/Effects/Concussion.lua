@@ -48,7 +48,9 @@ function DoConcussionToPed(p1, WoundData, BoneGroup)
         endTime = EndTime,
         isPlayer = p1 == PlayerPedId()
     }, {
-        ThreadEntity = p1
+        ThreadEntity = p1,
+
+        UID = "E4"
     })
 end
 -----------------------------------------------------------------

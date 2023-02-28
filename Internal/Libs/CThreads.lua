@@ -37,18 +37,26 @@ function NewThread(ThreadDelay, ThreadFunction, ThreadVariables, ThreadInputs)
             Termination = nil,
             Variables = threadVariables,
             Entity = threadEntity,
-            Inputs = threadInputs
+            Inputs = threadInputs,
+            LastTickTime = 0,
         }
 
         print("Created a new thread, with a id of " .. threadId)
 
         while true do
             Wait(threadDelay)
+            local startTime = GetGameTimer()
             local threadData = Threads[threadId]
 
             if threadData.Termination ~= nil then
                 local TerminationData = threadData.Termination
+
                 warn("Thread " .. threadId .. " terminated by " .. TerminationData[1] .. " for " .. TerminationData[2])
+
+                RecursivePrint(Threads[threadId])
+
+                Threads[threadId] = nil
+                TerminateThisThread()
                 return
             end
 
@@ -79,6 +87,9 @@ function NewThread(ThreadDelay, ThreadFunction, ThreadVariables, ThreadInputs)
             end
 
             ::loopEnd::
+
+            local endTime = GetGameTimer()
+            Threads[threadId].LastTickTime = endTime - startTime
         end
     end)
 

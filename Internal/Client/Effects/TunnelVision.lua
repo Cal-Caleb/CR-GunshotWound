@@ -34,7 +34,11 @@ function TriggerTunnelVision(woundData, boneGroup)
                 ped = PlayerPedId(),
                 endTime = bEndTime
             }, 0, {
-                Entity = PlayerPedId()
+                ThreadEntity = PlayerPedId(),
+                TerminateOnDeath = true,
+                TerminateOnDespawn = true,
+
+                UID = "E8-2"
             })
         end
 
@@ -42,6 +46,10 @@ function TriggerTunnelVision(woundData, boneGroup)
     end, {
         endTime = EndTime
     }, 0, {
-        Entity = PlayerPedId()
+        ThreadEntity = PlayerPedId(),
+        TerminateOnDeath = true,
+        TerminateOnDespawn = true,
+
+        UID = "E8-1"
     })
 end

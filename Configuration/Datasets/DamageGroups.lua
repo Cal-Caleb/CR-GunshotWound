@@ -1299,7 +1299,6 @@ Wounds = {
         }
     },
 
-
     ["9MM-GSW"] = {
         EffectSettings = {
             Blackout = {

@@ -1635,6 +1635,17 @@ Damages = {
             IsDeepPen = true,
         }
     },
+    [`WEAPON_SNIPERRIFLE`] = {
+        -- Wound Type
+        Wound = "762-GSW",
+
+        -- Damage Hash Flags
+        Flags = {
+            HasImpact = true,
+            CanPenetrate = true,
+            IsDeepPen = true,
+        }
+    },
 
 
     [`WEAPON_PISTOL50`] = {

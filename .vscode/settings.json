@@ -157,7 +157,10 @@
         "DrawSphere",
         "GetCurrentPedWeaponEntityIndex",
         "GetEntityBonePosition_2",
-        "GetWorldPositionOfEntityBone"
+        "GetWorldPositionOfEntityBone",
+        "GiveWeaponToPed",
+        "TaskCombatPed",
+        "GetClosestPed"
     ],
     "Lua.diagnostics.disable": [
         "unreachable-code"

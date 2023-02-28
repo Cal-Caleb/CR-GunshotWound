@@ -109,6 +109,8 @@ function DoTBIToPed(p1, p2, p3)
         }, {
             ThreadEntity = p1,
             TerminateOnDespawn = true,
+
+            UID = "E7"
         })
     end
 end

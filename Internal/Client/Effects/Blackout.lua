@@ -45,6 +45,9 @@ function DoBlackoutToPed(p1, p2, p3)
     }, {
         ThreadEntity = p1,
         TerminateOnDeath = true,
-        EndAt = GetGameTimer() + effectDuration
+        TerminateOnDespawn = true,
+        EndAt = GetGameTimer() + effectDuration,
+
+        UID = "E1"
     })
 end

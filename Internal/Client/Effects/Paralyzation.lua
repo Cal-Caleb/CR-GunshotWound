@@ -4,7 +4,7 @@
 ---@return integer 0 = Nohit, 1 = Fronthit, 2 = Backhit
 local function IsGoodHit(hitCoords)
     if hitCoords[3] > -0.05 and hitCoords[3] < 0.7 then
-        if hitCoords[1] > -0.03 and hitCoords[1] < 0.03 then
+        if hitCoords[1] > -0.02 and hitCoords[1] < 0.02 then
             if hitCoords[2] > 0.15 then
                 return 1
             else
@@ -29,6 +29,7 @@ function DoParalyzationToPed(ped, isDeepPenetration, hitCoords)
 
     if isHit == 1 then
         if isDeepPenetration then
+            print("Paralyzed!")
             NewThread(1000, function(vars)
                 local aped = vars.aped
 
@@ -38,9 +39,12 @@ function DoParalyzationToPed(ped, isDeepPenetration, hitCoords)
             }, {
                 ThreadEntity = ped,
                 TerminateOnDespawn = true,
+
+                UID = "E5-1"
             })
         end
     else
+        print("Paralyzed!")
         NewThread(1000, function(vars)
             local aped = vars.aped
 
@@ -50,6 +54,8 @@ function DoParalyzationToPed(ped, isDeepPenetration, hitCoords)
         }, {
             ThreadEntity = ped,
             TerminateOnDespawn = true,
+
+            UID = "E5-2"
         })
     end
 end

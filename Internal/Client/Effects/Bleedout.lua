@@ -236,6 +236,8 @@ CLib:onReady(function()
                                         ThreadEntity = ped,
                                         TerminateOnDeath = true,
                                         TerminateOnDespawn = true,
+
+                                        UID = "E2-1"
                                     })
                                 end
                             elseif EId == 2 then
@@ -269,6 +271,8 @@ CLib:onReady(function()
                                     ThreadEntity = ped,
                                     TerminateOnDeath = true,
                                     TerminateOnDespawn = true,
+
+                                    UID = "E2-2"
                                 })
                             elseif EId == 5 then
                                 if not IsEntityDead(ped) then

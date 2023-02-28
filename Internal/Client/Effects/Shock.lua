@@ -46,7 +46,9 @@ function DoShockToPed(ped, wepData)
                 }, {
                     ThreadEntity = ped,
                     TerminateOnDespawn = true,
-                    EndAt = GetGameTimer() + 30000
+                    EndAt = GetGameTimer() + 30000,
+
+                    UID = "E6-2"
                 })
             end
 
@@ -59,6 +61,8 @@ function DoShockToPed(ped, wepData)
         }, {
             ThreadEntity = ped,
             TerminateOnDespawn = true,
+
+            UID = "E6-1"
         })
     end
 end
