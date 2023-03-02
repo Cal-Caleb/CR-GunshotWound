@@ -4,7 +4,7 @@
 ---@return integer 0 = Nohit, 1 = Fronthit, 2 = Backhit
 local function IsGoodHit(hitCoords)
     if hitCoords[3] > -0.05 and hitCoords[3] < 0.7 then
-        if hitCoords[1] > -0.02 and hitCoords[1] < 0.02 then
+        if hitCoords[1] > -0.01 and hitCoords[1] < 0.01 then
             if hitCoords[2] > 0.15 then
                 return 1
             else

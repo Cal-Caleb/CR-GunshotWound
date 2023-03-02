@@ -116,7 +116,7 @@ function NewHit(damagedEntity, perpetratorEntity, damageHash, ImpactCoords)
                 hitData.LocalHitCoords = GetOffsetFromEntityGivenWorldCoords(damagedEntity, impactCoords[1], impactCoords[2], impactCoords[3])
             else
                 warn("Unable to find impact coords for this hit.")
-                return
+                hitData.LocalHitCoords = vector3(0.0, 0.0, 0.0)
             end
         end
     else hitData.LocalHitCoords = ImpactCoords end

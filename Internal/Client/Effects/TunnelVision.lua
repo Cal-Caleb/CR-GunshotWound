@@ -12,13 +12,13 @@ function TriggerTunnelVision(woundData, boneGroup)
     local tA = math.random(woundBoneTimes[1], woundBoneTimes[2])
     local EndTime = GetGameTimer() + tA
 
-    NewThread(function(Vars)
+    NewThread(0, function(Vars)
         DrawRect(0.0, 0.0, 2.0, 2.0, 50, 0, 0, __config.AlphaChange)
 
         if CurrentAlpha >= 255 then
             local bEndTime = GetGameTimer() + 60000
 
-            NewThread(function(vars)
+            NewThread(0, function(vars)
                 SetPedToRagdoll(Vars.ped, 10000, 10000, 0, true, true, true)
                 DrawRect(0.0, 0.0, 2.0, 2.0, 0, 0, 0, 255)
 
@@ -33,7 +33,7 @@ function TriggerTunnelVision(woundData, boneGroup)
             end, {
                 ped = PlayerPedId(),
                 endTime = bEndTime
-            }, 0, {
+            }, {
                 ThreadEntity = PlayerPedId(),
                 TerminateOnDeath = true,
                 TerminateOnDespawn = true,
@@ -45,7 +45,7 @@ function TriggerTunnelVision(woundData, boneGroup)
         if GetGameTimer() >= Vars.endTime then return "Max Duration Reached." end
     end, {
         endTime = EndTime
-    }, 0, {
+    }, {
         ThreadEntity = PlayerPedId(),
         TerminateOnDeath = true,
         TerminateOnDespawn = true,

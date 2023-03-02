@@ -370,7 +370,7 @@ function GetAmmoData(shooterEntity, damageHash)
     return Ammos[GetPedAmmoTypeFromWeapon(shooterEntity, damageHash)]
 end
 
-local currentScreenOverlay
+local currentScreenOverlay = nil
 function SetScreenOverlay(r, g, b, a, duration)
     if currentScreenOverlay ~= nil then
         local currentRGB = currentScreenOverlay.RGB

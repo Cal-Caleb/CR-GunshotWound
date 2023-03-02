@@ -1,7 +1,5 @@
 local function CalculateDamageAmount(woundData, boneGroup, armorMulti, ammoData, firingDistance)
-    local damage
-
-    if woundData.Amounts[boneGroup] then damage = woundData.Amounts[boneGroup] end
+    local damage = woundData.Amounts[boneGroup]
 
     if armorMulti ~= 1.0 then
         damage = damage / armorMulti
