@@ -12,6 +12,8 @@ function DoShockToPed(ped, wepData)
             local ped1 = vars.ped1
             local endTime = vars.endTime
 
+            if not DoesEntityExist(ped1) then return "Self term for non exist" end
+
             local o1 = math.random(1,3)
             if o1 == 1 then
                 SetPedToRagdoll(ped1, 10000, 10000, 0, true, true, true)

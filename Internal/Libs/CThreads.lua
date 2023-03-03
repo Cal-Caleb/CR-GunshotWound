@@ -53,8 +53,6 @@ function NewThread(ThreadDelay, ThreadFunction, ThreadVariables, ThreadInputs)
 
                 warn("Thread " .. threadId .. " terminated by " .. TerminationData[1] .. " for " .. TerminationData[2])
 
-                RecursivePrint(Threads[threadId])
-
                 Threads[threadId] = nil
                 TerminateThisThread()
                 return

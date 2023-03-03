@@ -5,6 +5,9 @@ Armors = {
         [8] = {
             Male = {
                 [97] = ArmorGroups[4]
+            },
+            Female = {
+                [1] = ArmorGroups[1]
             }
         },
         [9] = { -- GetPedDrawableVariation

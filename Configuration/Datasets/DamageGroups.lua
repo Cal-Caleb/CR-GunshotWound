@@ -1385,11 +1385,11 @@ Wounds = {
                     [1] = 30, -- Neck
                     [2] = 20, -- Upper Chest
                     [3] = 15, -- Lower Chest
-                    [4] = 10, -- Upper Arms
-                    [5] = 8, -- Lower Arms
+                    [4] = 13, -- Upper Arms
+                    [5] = 10, -- Lower Arms
                     [6] = 5, -- Hands
-                    [7] = 12, -- Upper Legs
-                    [8] = 10 -- Lower Legs
+                    [7] = 15, -- Upper Legs
+                    [8] = 13 -- Lower Legs
                 },
             },
 

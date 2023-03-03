@@ -15,12 +15,16 @@ local function CalculateDamageAmount(woundData, boneGroup, armorMulti, ammoData,
         damage = damage * ammoData.DamageMultiplier
     end
 
+    print("Damage Amount: " .. damage)
+
     return damage + 1
 end
 
 function DoDamageToPed(ped, woundData, armorData, boneGroup, woundName, ammoData, armorActive, firingDistance)
     local armorMulti = IsArmorActive(armorData, boneGroup, woundName)
     local damageAmount = math.floor(CalculateDamageAmount(woundData, boneGroup, armorMulti, ammoData, firingDistance))
+
+    print("Damage Amount being Applied: " .. damageAmount)
 
     if armorActive then
         ApplyDamageToPed(ped, damageAmount, true)

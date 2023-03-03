@@ -2,6 +2,7 @@ local EntityStates = {}
 
 function SetState(entity, var, val)
     local entNet = NetIdFromEntity(entity)
+    if entNet == nil then error("Attempted to StateState() on a non-exsistent Entity") end
 
     EntityStates[entNet] = EntityStates[entNet] or {}
     EntityStates[entNet][var] = val
@@ -10,6 +11,7 @@ end
 function GetState(entity, var, default)
     local entNet = NetIdFromEntity(entity)
     local returnVal = default
+    if entNet == nil then error("Attempted to GetState() on a non-exsistent Entity") end
 
     EntityStates[entNet] = EntityStates[entNet] or {}
 
@@ -27,6 +29,7 @@ end
 
 function IncrementState(entity, var)
     local entNet = NetIdFromEntity(entity)
+    if entNet == nil then error("Attempted to IncrementState() on a non-exsistent Entity") end
 
     EntityStates[entNet] = EntityStates[entNet] or {}
     EntityStates[entNet][var] = (EntityStates[entNet][var] or 0) + 1
