@@ -164,19 +164,13 @@ Citizen.CreateThread(function()
     while true do
         Wait(0)
 
-        if #EFFECT_ENTITIES > 0 then
-            for entity, effects in pairs(EFFECT_ENTITIES) do
-                if #effects > 0 then
-                    for effectName, effectDatas in pairs(effects) do
-                        if #effectDatas > 0 then
-                            for effectId, effectData in pairs(effectDatas) do
-                                if GetGameTimer() >= effectData.endTime or EFFECT_REGISTRY[effectName].EndConditionsFunction(entity, effectData.hitData) == true then
-                                    effectDatas[effectId] = nil
-                                else
-                                    EFFECT_REGISTRY[effectName].PerFrameFunction(entity, effectData.hitData)
-                                end
-                            end
-                        end
+        for entity, effects in pairs(EFFECT_ENTITIES) do
+            for effectName, effectDatas in pairs(effects) do
+                for effectId, effectData in pairs(effectDatas) do
+                    if GetGameTimer() >= effectData.endTime or EFFECT_REGISTRY[effectName].EndConditionsFunction(entity, effectData.hitData) == true then
+                        effectDatas[effectId] = nil
+                    else
+                        EFFECT_REGISTRY[effectName].PerFrameFunction(entity, effectData.hitData)
                     end
                 end
             end

@@ -56,21 +56,15 @@ local function onStart(ped, hitData)
 
         LastTick = 0,
     }
-
-    print("Loaded new entity bleed data")
 end
 
 local function perFrame(ped)
     local entityData = BLEEDING_ENTITIES[ped]
-    print(entityData)
-    print(#entityData.active_bleeds)
-    print(entityData.blood_levels)
 
     -- Verify data exists
     if not entityData then return end
 
     for bleedId, bleedData in pairs(entityData.active_bleeds) do
-        print("working on bleed id: " .. bleedId .. " for entity: " .. ped)
         if GetGameTimer() >= (bleedData.LastTick + bleedData.Delay) then
             -- Set Last Tick
             bleedData.LastTick = GetGameTimer()

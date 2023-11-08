@@ -1,8 +1,8 @@
 EFTCFG_BLACKOUT = {
     UNIVERSAL_OFF = false,
-    
+
     RequiresHeadHit = true,
     ShouldDisableControls = true,
     ShouldHaveAuditoryEffects = true,
-    ScreenOverlay = { 0, 0, 0, 100 }
+    ScreenOverlay = { 0, 0, 0, 200 }
 }

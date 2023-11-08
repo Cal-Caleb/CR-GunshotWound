@@ -66,26 +66,37 @@ Citizen.CreateThread(function()
             Wait(0)
 
             for _, entity in pairs(GetGamePool("CPed")) do
+                local bleedData = GetBleedDataForEntity(entity)
                 local effects = GetEntityEffects(entity)
 
                 if DoesEntityExist(entity) and IsEntityOnScreen(entity) then
                     local entityCoords = GetEntityCoords(entity)
 
                     if #(GetEntityCoords(PlayerPedId()) - entityCoords) < 25.0 then
-                        drawText3D(entityCoords[1], entityCoords[2], entityCoords[3] + 1.0, entity)
+                        local offset = 1.0
+                        drawText3D(entityCoords[1], entityCoords[2], entityCoords[3] + offset, entity)
+                        offset -= 0.075
 
                         if effects ~= nil then
-                            local offset = 0.9
+                            drawText3D(entityCoords[1], entityCoords[2], entityCoords[3] + offset, "> EFFECTS:")
+                            offset -= 0.075
 
-                            for effectName, effectDatas in pairs(effects) do
-                                for effectId, effectData in pairs(effectDatas) do
-                                    local timeLeft = ((GetGameTimer() - effectData.endTime) * -1) / 1000
-                                    drawText3D(entityCoords[1], entityCoords[2], entityCoords[3] + offset,
-                                        effectId .. " > " .. effectName .. " > " .. timeLeft .. "secs")
-
-                                    offset -= 0.1
-                                end
+                            for effectName, _ in pairs(effects) do
+                                drawText3D(entityCoords[1], entityCoords[2], entityCoords[3] + offset, effectName)
+                                offset -= 0.075
                             end
+                        end
+
+                        if bleedData ~= nil then
+                            drawText3D(entityCoords[1], entityCoords[2], entityCoords[3] + offset, "> BLEED DATA:")
+                            offset -= 0.075
+
+                            drawText3D(entityCoords[1], entityCoords[2], entityCoords[3] + offset,
+                                "Blood Amount: " .. bleedData.blood_levels)
+                            offset -= 0.075
+                            drawText3D(entityCoords[1], entityCoords[2], entityCoords[3] + offset,
+                                "# Of Bleeds: " .. #bleedData.active_bleeds)
+                            offset -= 0.075
                         end
                     end
                 end
@@ -96,72 +107,6 @@ Citizen.CreateThread(function()
     end
 end)
 
-_DEBUG_OPTIONS["effects_debug"] = function()
+_DEBUG_OPTIONS["debug_overlay"] = function()
     debug_TogEffectsOverlay()
-end
-
--- DEBUG OVERLAY (BLEEDS)
-local bleedsDebug = false
-local function debug_TogBleedsOverlay()
-    bleedsDebug = not bleedsDebug
-end
-
-Citizen.CreateThread(function()
-    while true do
-        if bleedsDebug then
-            Wait(0)
-
-            for _, entity in pairs(GetGamePool("CPed")) do
-                local bleeds = GetBleedDataForEntity(entity)
-
-                if DoesEntityExist(entity) and IsEntityOnScreen(entity) then
-                    local entityCoords = GetEntityCoords(entity)
-
-                    if #(GetEntityCoords(PlayerPedId()) - entityCoords) < 25.0 then
-                        if bleeds ~= nil then
-                            local offset = 0.9
-
-                            for name, data in pairs(bleeds) do
-                                if type(data) == "table" then
-                                    for name2, data2 in pairs(data) do
-                                        if type(data2) == "table" then
-                                            local str = ""
-
-                                            for name3, data3 in pairs(data2) do
-                                                str = str .. " | " .. name3 .. " = " .. data3 .. " | "
-                                            end
-
-                                            drawText3D(entityCoords[1] + 1.0, entityCoords[2], entityCoords[3] + offset,
-                                                name2 .. " > " .. tostring(data2))
-                                        else
-                                            drawText3D(entityCoords[1] + 1.0, entityCoords[2], entityCoords[3] + offset,
-                                                name2 .. " > " .. tostring(data2))
-                                        end
-
-                                        offset -= 0.1
-                                    end
-                                else
-                                    drawText3D(entityCoords[1] + 1.0, entityCoords[2], entityCoords[3] + offset,
-                                        name .. " > " .. tostring(data))
-                                end
-
-                                offset -= 0.1
-                            end
-                        end
-                    end
-                end
-            end
-        else
-            Wait(1000)
-        end
-    end
-end)
-
-_DEBUG_OPTIONS["bleeds_debug"] = function()
-    debug_TogBleedsOverlay()
-end
-
-_DEBUG_OPTIONS["overlay_debug"] = function()
-    debug_TogEffectsOverlay()
-    debug_TogBleedsOverlay()
 end
