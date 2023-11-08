@@ -4,7 +4,7 @@ lua54 "yes"
 
 author "Caleb B."
 description "An Advanced Wounding System"
-version "BRANCH: RELEASE | VERSION: 10.0.26"
+version "11.0.0" -- REPLACE ME WITH GITHUB BUILD ID
 
 shared_scripts {
     'Configuration/**/*.lua',

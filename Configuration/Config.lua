@@ -1,15 +1,15 @@
 Config = {
     -- Framework Settings
     Framework = {
-        on = true,
+        on = false,
         resource_name = "qb-core",
         core_export = "GetCoreObject"
     },
 
     -- System Settings
     System = {
-        DebugMode = true,
-        MakeInjuredPedsPersistent = true,
+        DebugMode = false,
+        MakeInjuredPedsPersistent = false,
         MinimumPedInteractionDistance = 2.0
     },
 
@@ -21,16 +21,6 @@ Config = {
 
     -- Effect Settings
     Effects = {
-        Blackout = {
-            RequiresHeadHit = true,
-            ShouldDisableControls = true,
-            ShouldHaveAuditoryEffects = true,
-
-            ScreenOverlay = {
-                RGBA = {0, 0, 0, 255}
-            }
-        },
-
         Concussion = {
             RequiresHeadHit = true,
         },

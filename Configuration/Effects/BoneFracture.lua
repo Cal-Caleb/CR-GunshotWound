@@ -1,0 +1,3 @@
+EFTCFG_BONEFRACTURE = {
+    UNIVERSAL_OFF = false,
+}

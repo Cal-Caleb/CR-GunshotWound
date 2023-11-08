@@ -212,16 +212,16 @@ local ColorCodes = {
     ["dark_purple"] = "^9"
 }
 
----Prints a Colored Message to the console.
+---NLogs a Colored Message to the console.
 ---Colors:
 ---Red, Green, Yellow, Blue, Purple, White
 ---Dark blue, Dark Red, Dark Purple
 ---@param str string
 ---@param color string
-function ColoredPrint(str, color)
+function ColoredNLog(str, color)
     local clrstr = color:lower():gsub(" ", "_")
     local apndstr = ColorCodes[clrstr] or ""
-    print(apndstr .. str)
+    NLog(apndstr .. str)
 end
 
 ---Set Entity to be Persistent throughout the Map
@@ -297,7 +297,7 @@ function GetArmorData(Entity)
                         for woundName, value in pairs(protectionTable) do
                             if value and value[1] > returnTable[boneGroup][woundName][1] then
                                 returnTable[boneGroup][woundName] = value
-                                print("1Found Armor for Bone Group #" .. tostring(boneGroup) .. ", and Wound " .. tostring(woundName) .. ". Divider: " .. tostring(value[1]))
+                                NLog("1Found Armor for Bone Group #" .. tostring(boneGroup) .. ", and Wound " .. tostring(woundName) .. ". Divider: " .. tostring(value[1]))
                             end
                         end
                     end
@@ -321,7 +321,7 @@ function GetArmorData(Entity)
                         for woundName, value in pairs(protectionTable) do
                             if value and value[1] > returnTable[boneGroup][woundName][1] then
                                 returnTable[boneGroup][woundName] = value
-                                print("2Found Armor for Bone Group #" .. tostring(boneGroup) .. ", and Wound " .. tostring(woundName) .. ". Divider: " .. tostring(value[1]))
+                                NLog("2Found Armor for Bone Group #" .. tostring(boneGroup) .. ", and Wound " .. tostring(woundName) .. ". Divider: " .. tostring(value[1]))
                             end
                         end
                     end
@@ -340,7 +340,7 @@ function GetArmorData(Entity)
                 for woundName, value in pairs(protectionTable) do
                     if value and value[1] > returnTable[boneGroup][woundName][1] then
                         returnTable[boneGroup][woundName] = value
-                        print("3Found Armor for Bone Group #" .. tostring(boneGroup) .. ", and Wound " .. tostring(woundName) .. ". Divider: " .. tostring(value[1]))
+                        NLog("3Found Armor for Bone Group #" .. tostring(boneGroup) .. ", and Wound " .. tostring(woundName) .. ". Divider: " .. tostring(value[1]))
                     end
                 end
             end

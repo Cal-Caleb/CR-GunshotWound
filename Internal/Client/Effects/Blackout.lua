@@ -1,53 +1,63 @@
-local eConfig = Config.Effects.Blackout
+if EFTCFG_BLACKOUT.UNIVERSAL_OFF then return end
 
-local function CalculateBlackoutTime(woundData, boneGroupId)
-    local woundTimings = woundData.Times[boneGroupId]
-    local blackoutTime = math.random(woundTimings[1] * (60* 1000), woundTimings[2] * (60 * 1000))
+local function getDuration(hitData)
+    if hitData == nil then return end
+
+    local woundTimings = hitData.WoundData.EffectSettings.Blackout.Times[hitData.BoneGroup]
+    local blackoutTime = math.random(woundTimings[1] * (60 * 1000), woundTimings[2] * (60 * 1000))
 
     return blackoutTime
 end
 
-function DoBlackoutToPed(p1, p2, p3)
-    local effectDuration = CalculateBlackoutTime(p2, p3)
-
-    NewThread(0, function(vars)
-        local effectEntity = vars.effectEntity
-        local isPlayer = vars.isPlayer
-        local shouldScreenOverlay = vars.shouldScreenOverlay
-        local shouldDisableControls = vars.shouldDisableControls
-        local shouldHaveAuditoryEffects = vars.shouldHaveAuditoryEffects
-        local screenOverlayColor = vars.screenOverlayColor
-
-        SetPedToRagdoll(effectEntity, 10000, 10000, 0, true, true, true)
-
-        if isPlayer then
-            if shouldScreenOverlay then
-                SetScreenOverlay(screenOverlayColor[1], screenOverlayColor[2], screenOverlayColor[3], screenOverlayColor[4], 1000)
-            end
-
-            if shouldDisableControls then
-                DisableAllControlActions(0)
-            end
-
-            if shouldHaveAuditoryEffects then
-                SetAudioSpecialEffectMode(2)
-            end
-        end
-    end, {
-        effectEntity = p1,
-        isPlayer = p1 == PlayerPedId(),
-
-        shouldScreenOverlay = eConfig.ScreenOverlay ~= nil,
-        shouldDisableControls = eConfig.ShouldDisableControls,
-        shouldHaveAuditoryEffects = eConfig.ShouldHaveAuditoryEffects,
-
-        screenOverlayColor = eConfig.ScreenOverlay.RGBA,
-    }, {
-        ThreadEntity = p1,
-        TerminateOnDeath = true,
-        TerminateOnDespawn = true,
-        EndAt = GetGameTimer() + effectDuration,
-
-        UID = "E1"
-    })
+local function vertificationFunct()
+    -- Configuration Vertification
+    if EFTCFG_BLACKOUT == nil then
+        return "Configuration for Effect does not exist."
+    else
+        return true
+    end
 end
+
+local function onStart()
+    return
+end
+
+local function perFrame(ped)
+    local eftCfg = EFTCFG_BLACKOUT
+
+    --#region Ragdoll
+    SetPedToRagdoll(ped, 10000, 10000, 0, true, true, true)
+    --#endregion
+
+    if ped == PlayerPedId() then
+        -- Screen Overlay
+        if eftCfg.ScreenOverlay ~= nil then
+            DrawRect(0, 0, 5.0, 5.0, eftCfg.ScreenOverlay[1], eftCfg.ScreenOverlay[2],
+                eftCfg.ScreenOverlay[3], eftCfg.ScreenOverlay[4])
+        end
+
+        -- Disable Controls
+        if eftCfg.ShouldDisableControls then
+            DisableAllControlActions(0)
+        end
+
+        -- Auditory Effects
+        if eftCfg.ShouldHaveAuditoryEffects then
+            SetAudioSpecialEffectMode(2)
+        end
+    end
+end
+
+local function endConditions(ped)
+    if not DoesEntityExist(ped) then
+        return true
+    end
+
+    if IsEntityDead(ped) then
+        return true
+    end
+
+    return false
+end
+
+RegisterEffect("BLACKOUT", getDuration, vertificationFunct, onStart, perFrame, endConditions)

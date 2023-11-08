@@ -1,370 +1,129 @@
-local BEConfig = Config.Effects.Bleedout
-local TBleedingEntities = {}
-local TPendingDecals = {}
+if EFTCFG_BLEEDOUT.UNIVERSAL_OFF then return end
 
----Gets Hole Delay Between TBleedingEntities and the Amount to bleed.
----@param WoundData table
----@param BoneGroup integer
----@param ArmorActive boolean
----@return integer|nil Delay
----@return integer Amount
----@return boolean IsArtery
----@return boolean WouldIsInternal
-local function GetHoleInformation(WoundData, BoneGroup, ArmorActive)
-    local WoundBleedData = WoundData.Normal[BoneGroup]
-    local WoundBleedAmount = WoundBleedData[1]
-    local WoundBleedDelay = WoundBleedData[2]
-    local WoundArteryOdds = WoundBleedData[3]
-    local WoundInternalOdds = WoundBleedData[4]
-    local WoundIsArtery = false
-    local WoundIsInternal = false
+local BLEEDING_ENTITIES = {}
 
-    if WoundArteryOdds and WoundData.ArtieralDivider and math.random(1, WoundArteryOdds) == 1 then
-        WoundBleedDelay = math.floor(WoundBleedDelay / WoundData.ArtieralDivider)
-        WoundIsArtery = true
+local function getDuration()
+    return 999999999
+end
+
+local function vertificationFunct()
+    -- Configuration Vertification
+    if EFTCFG_BLEEDOUT == nil then
+        return "Configuration for Effect does not exist."
+    else
+        return true
+    end
+end
+
+local function onStart(ped, hitData)
+    -- Default the table
+    BLEEDING_ENTITIES[ped] = BLEEDING_ENTITIES[ped] or {
+        blood_levels = EFTCFG_BLEEDOUT.DefaultBloodLevels,
+        active_bleeds = {}
+    }
+
+    -- Get Wound Effect Data
+    local woundEffectData = hitData.WoundData.EffectSettings.Bleedout
+    local woundBGEffectData = woundEffectData.Normal[hitData.BoneGroup]
+
+    -- Get All Data
+    local bleedAmount = woundBGEffectData[1]
+    local bleedDelay = woundBGEffectData[2]
+    local bleedArteryOdds = woundBGEffectData[3]
+    local bleedInternalOdds = woundBGEffectData[4]
+    local bleedIsArtery = false
+    local bleedIsInternal = false
+
+    if bleedArteryOdds and woundEffectData.ArtieralDivider and math.random(1, bleedArteryOdds) == 1 then
+        bleedDelay = math.floor(bleedDelay / woundEffectData.ArtieralDivider)
+        bleedIsArtery = true
     end
 
-    if ArmorActive then
-        if WoundInternalOdds and math.random(1, WoundInternalOdds) == 1 then
-            WoundIsInternal = true
+    if hitData.ArmorActive then
+        if bleedInternalOdds and math.random(1, bleedInternalOdds) == 1 then
+            bleedIsInternal = true
         else
             return nil, 0, false, false
         end
     end
 
-    return WoundBleedDelay, WoundBleedAmount, WoundIsArtery, WoundIsInternal
-end
+    -- Add New Bleed Entry
+    BLEEDING_ENTITIES[ped].active_bleeds[#BLEEDING_ENTITIES[ped].active_bleeds + 1] = {
+        Delay = bleedDelay,
+        Amount = bleedAmount,
+        Draw = not bleedIsInternal,
+        Artery = bleedIsArtery,
 
----Creates a New Bleeding Wound Entry
----@diagnostic disable-next-line: undefined-doc-name
----@param BleedingEntity Entity
----@param WData table
----@param BoneGroup integer
----@diagnostic disable-next-line: undefined-doc-name
----@param VPos vector3
----@param armorActive boolean
-local function CreateNewBleedingWound(BleedingEntity, WData, BoneGroup, VPos, armorActive)
-    local BDelay, BAmount, WIsArtery, WIsInternal = GetHoleInformation(WData, BoneGroup, armorActive)
-    local BENet = NetIDFromEntity(BleedingEntity)
-
-    if BDelay == nil then
-        print("Bleedout cancelled")
-        return
-    end
-
-    if WIsArtery then
-        IncrementState(BleedingEntity, "ArteryBleeds")
-    else
-        IncrementState(BleedingEntity, "NormalBleeds")
-    end
-
-    print("Bleedout Internal: " .. tostring(WIsInternal))
-
-    TBleedingEntities[BENet] = TBleedingEntities[BENet] or {
-        Amount = BEConfig.DefaultBloodLevels,
-
-        Wounds = {},
-
-        Effects = {
-            [1] = { -- Minimal Woozy
-                Amount      = BEConfig.DefaultBloodLevels * BEConfig.BloodLossEffects[1],
-                IsExecuted  = false,
-                Settings    = {
-                    Anim    = BEConfig.BloodLossEffectsSettings[1].WalkstyleAnimation,
-                    Intsy   = BEConfig.BloodLossEffectsSettings[1].ScreenShakeIntensity,
-                    RShould = BEConfig.BloodLossEffectsSettings[1].ShouldRagdoll,
-                    RChance = BEConfig.BloodLossEffectsSettings[1].RagdollOdds,
-                    RTiming = BEConfig.BloodLossEffectsSettings[1].RagdollTiming,
-                    --SDarken = BEConfig.BloodLossEffectsSettings[5].ShouldDarkenScreen
-                }
-            },
-            [2] = { -- Moderate Woozy, Slight Darken
-                Amount      = BEConfig.DefaultBloodLevels * BEConfig.BloodLossEffects[2],
-                IsExecuted  = false,
-                Settings    = {
-                    Anim    = BEConfig.BloodLossEffectsSettings[2].WalkstyleAnimation,
-                    Intsy   = BEConfig.BloodLossEffectsSettings[2].ScreenShakeIntensity,
-                    RShould = BEConfig.BloodLossEffectsSettings[2].ShouldRagdoll,
-                    RChance = BEConfig.BloodLossEffectsSettings[2].RagdollOdds,
-                    RTiming = BEConfig.BloodLossEffectsSettings[2].RagdollTiming,
-                    --SDarken = BEConfig.BloodLossEffectsSettings[5].ShouldDarkenScreen
-                }
-            },
-            [3] = { -- Moderate Woozy, Heavy Darken
-                Amount      = BEConfig.DefaultBloodLevels * BEConfig.BloodLossEffects[3],
-                IsExecuted  = false,
-                Settings    = {
-                    Anim    = BEConfig.BloodLossEffectsSettings[3].WalkstyleAnimation,
-                    Intsy   = BEConfig.BloodLossEffectsSettings[3].ScreenShakeIntensity,
-                    RShould = BEConfig.BloodLossEffectsSettings[3].ShouldRagdoll,
-                    RChance = BEConfig.BloodLossEffectsSettings[3].RagdollOdds,
-                    RTiming = BEConfig.BloodLossEffectsSettings[3].RagdollTiming,
-                    --SDarken = BEConfig.BloodLossEffectsSettings[5].ShouldDarkenScreen
-                }
-            },
-            [4] = { -- Blackout
-                Amount      = BEConfig.DefaultBloodLevels * BEConfig.BloodLossEffects[4],
-                IsExecuted  = false,
-                Settings    = {
-                    Anim    = BEConfig.BloodLossEffectsSettings[4].WalkstyleAnimation,
-                    Intsy   = BEConfig.BloodLossEffectsSettings[4].ScreenShakeIntensity,
-                    RShould = BEConfig.BloodLossEffectsSettings[4].ShouldRagdoll,
-                    RChance = BEConfig.BloodLossEffectsSettings[4].RagdollOdds,
-                    RTiming = BEConfig.BloodLossEffectsSettings[4].RagdollTiming,
-                    --SDarken = BEConfig.BloodLossEffectsSettings[5].ShouldDarkenScreen
-                }
-            },
-            [5] = { -- Fatal
-                Amount      = BEConfig.DefaultBloodLevels * BEConfig.BloodLossEffects[5],
-                IsExecuted  = false,
-                Settings    = {
-                    Anim    = BEConfig.BloodLossEffectsSettings[5].WalkstyleAnimation,
-                    Intsy   = BEConfig.BloodLossEffectsSettings[5].ScreenShakeIntensity,
-                    RShould = BEConfig.BloodLossEffectsSettings[5].ShouldRagdoll,
-                    RChance = BEConfig.BloodLossEffectsSettings[5].RagdollOdds,
-                    RTiming = BEConfig.BloodLossEffectsSettings[5].RagdollTiming,
-                    --SDarken = BEConfig.BloodLossEffectsSettings[5].ShouldDarkenScreen
-                }
-            }
-        }
+        LastTick = 0,
     }
 
-    TBleedingEntities[BENet].Wounds[#TBleedingEntities[BENet].Wounds + 1] = {
-        WBDelay         = BDelay,
-        WBAmount        = BAmount,
-        WBPos           = VPos,
-        WBBone          = BoneGroup,
-        WBDraw          = not WIsInternal,
-
-        Internal        = {0, 0}, -- Includes Internal Timer & TParticles Ensure.
-    }
-end
-function DoBleedoutToPed(ped, woundData, boneGroup, lhc, armorActive) CreateNewBleedingWound(ped, woundData, boneGroup, lhc, armorActive) end
-
-
-
-------------------------------------------------------------------------------------------------------------
-
-
--- Iterating Thread
-CLib:onReady(function()
-    while true do
-        Wait(0)
-        for EntityNet, EBleed in pairs(TBleedingEntities) do                                --< Go threw TBleedingEntities.
-            if EBleed == nil then goto TerminationSkip end                                  --< Skip if Nil
-
-            if not DoesEntityExist(NetEntityFromId(EntityNet)) then
-                TBleedingEntities[EntityNet] = nil
-                warn("Entity " .. EntityNet .. " stopped existing.")
-                goto TerminationSkip
-            end
-
-            Wait(BEConfig.EntityFrequency)                                                  --< Delay per Entity Net to Smooth out Usage.
-
-            for _, HData in pairs(EBleed.Wounds) do                                         --< Go threw Wounds.
-
-                Wait(BEConfig.WoundFrequency)                                               --< Delay per Wound to Smooth out Usage.
-
-                if GetGameTimer() > HData.Internal[1] then                                  --< Check that Game Timer > Internal Delay.
-                    -----------------------------------------------------------------------------------------
-                    local ped = NetEntityFromID(EntityNet)                                  --< Get Ped from Network ID.
-                    if not DoesEntityExist(ped) then goto TerminationSkip end               --< Skip if the Entity no longer exists.
-
-                    -- Exsistence Check
-                    if not DoesEntityExist(ped) then
-                        EBleed[EntityNet] = nil
-
-                        goto TerminationSkip
-                    end
-
-                    -- Update Blood Levels and Internal Delay Timer
-                    HData.Internal[1] = GetGameTimer() + HData.WBDelay                      --< Update Interal Delay Timer.
-                    EBleed.Amount = EBleed.Amount - HData.WBAmount                          --< Remove Blood from Entity
-
-                    -- Draw Blood
-                    if HData.WBDraw == true and GetVehiclePedIsIn(ped, false) == 0 then
-                        TPendingDecals[#TPendingDecals+1] = {                               --< Post Draw Call
-                            coords = GetGroundCoordsAtEntity(ped),
-                            amount = HData.WBAmount
-                        }
-                    end
-
-                    -- No Blood Check
-                    if EBleed.Amount <= 0 then
-                        EBleed.Amount = 0                                                   --< Floor Blood Amount to Avoid Negatives
-                        EBleed[EntityNet] = nil                                             --< Remove Entity from TBleedingEntities
-                        ApplyDamageToPed(ped, 999, false)                                   --< Kill the Entity
-
-                        goto TerminationSkip                                                --< Skip the rest of this Entities Wounds
-                    end
-
-                    -- Low Blood Effects
-                    for EId, EData in pairs(EBleed.Effects) do
-                        if (EBleed.Amount <= EData.Amount) and EData.IsExecuted == false then
-                            EData.IsExecuted = true      --< Set Executed Boolean
-
-                            -- Default Settings
-                            SetPedWalkStyle(ped, EData.Settings.Anim)
-                            SetPlayerDrunkShake(ped, EData.Settings.Intsy)
-
-                            if EData.Settings.RShould then
-                                SetPedChancedRagdoll(ped, EData.Settings.RChance, EData.Settings.RTiming)
-                            end
-
-                            -- Severity Specific
-                            if EId == 1 then
-                                if ped == PlayerPedId() and BEConfig.DarkenAsBloodLevelsFall then
-                                    print("Darkenin")
-                                    NewThread(100, function(vars)
-                                        local pedNet = vars.pedNet
-                                        local level = vars.level
-
-                                        local entityBloodLvls = GetEntityBloodLevels(pedNet)
-                                        local bloodAlpha = 0
-
-                                        if entityBloodLvls > level then return "Entity blood is out of level" end
-
-                                        if entityBloodLvls > EBleed.Effects[4].Amount then
-                                            bloodAlpha = math.floor((EBleed.Effects[4].Amount /entityBloodLvls) * 200)
-                                        end
-
-                                        SetScreenOverlay(0, 0, 0, bloodAlpha, 1000)
-                                    end, {
-                                        pedNet = EntityNet,
-                                        level = EData.Amount,
-                                    }, {
-                                        ThreadEntity = ped,
-                                        TerminateOnDeath = true,
-                                        TerminateOnDespawn = true,
-
-                                        UID = "E2-1"
-                                    })
-                                end
-                            elseif EId == 2 then
-
-                            elseif EId == 3 then
-
-                            elseif EId == 4 then
-                                NewThread(0, function(vars)
-                                    local vped = vars.ped
-                                    local pedNet = vars.pedNet
-                                    local level = vars.level
-                                    local isPlayer = vars.isPlayer
-
-                                    local entityBloodLvls = GetEntityBloodLevels(pedNet)
-
-                                    if entityBloodLvls > level then return "Entity blood is out of level" end
-
-                                    SetPedToRagdoll(vped, 10000, 10000, 0, true, true, true)
-
-                                    if isPlayer then
-                                        SetScreenOverlay(0, 0, 0, 255, 1000)
-                                        DisableAllControlActions(0)
-                                        SetAudioSpecialEffectMode(2)
-                                    end
-                                end, {
-                                    ped = ped,
-                                    pedNet = EntityNet,
-                                    level = EData.Amount,
-                                    isPlayer = ped == PlayerPedId()
-                                }, {
-                                    ThreadEntity = ped,
-                                    TerminateOnDeath = true,
-                                    TerminateOnDespawn = true,
-
-                                    UID = "E2-2"
-                                })
-                            elseif EId == 5 then
-                                if not IsEntityDead(ped) then
-                                    ApplyDamageToPed(ped, 999, false)
-                                end
-
-                                TBleedingEntities[EntityNet] = nil
-
-                                warn("Entity " .. EntityNet .. " ran out of blood.")
-
-                                goto TerminationSkip
-                            end
-                        end
-                    end
-                end
-            end
-
-            ::TerminationSkip::
-        end
-    end
-end)
-
-
-
-------------------------------------------------------------------------------------------------------------
-
-
--- Syncing Thread
-Citizen.CreateThread(function()
-    while true do
-        Wait(100)
-
-        local ToDraw = GetPendingDecals()
-
-        if #ToDraw > 0 then
-            TriggerServerEvent("CR-GunshotWound_BloodTrails_Caller", ToDraw)
-            ResetPendingDecals()
-        end
-
-        for EntityNet, EntityData in pairs(TBleedingEntities) do
-            local Entity = NetEntityFromId(EntityNet)
-
-            if Entity then
-                SetState(Entity, "BloodLevels", EntityData.Amount)
-            end
-        end
-    end
-end)
-
-
-
-------------------------------------------------------------------------------------------------------------
-
-
--- Effect Natives
-function GetEntityBloodLevels(entityNet)
-    local EntityData = GetBleedingEntities()[entityNet]
-
-    if EntityData then
-        return EntityData.Amount
-    else
-        return BEConfig.DefaultBloodLevels
-    end
+    print("Loaded new entity bleed data")
 end
 
-function GetPendingDecals()
-    return TPendingDecals
-end
+local function perFrame(ped)
+    local entityData = BLEEDING_ENTITIES[ped]
+    print(entityData)
+    print(#entityData.active_bleeds)
+    print(entityData.blood_levels)
 
-function ResetPendingDecals()
-    TPendingDecals = {}
-end
+    -- Verify data exists
+    if not entityData then return end
 
-function GetBleedingEntities()
-    return TBleedingEntities
-end
+    for bleedId, bleedData in pairs(entityData.active_bleeds) do
+        print("working on bleed id: " .. bleedId .. " for entity: " .. ped)
+        if GetGameTimer() >= (bleedData.LastTick + bleedData.Delay) then
+            -- Set Last Tick
+            bleedData.LastTick = GetGameTimer()
 
-function ClearEntityBleedingWounds(entity)
-    local EntNet = NetIdFromEntity(entity)
+            -- Update Blood Levels
+            entityData.blood_levels -= bleedData.Amount
+            NLog("Removed " .. bleedData.Amount .. " from entity: " .. ped)
 
-    TBleedingEntities[EntNet] = nil
-end
+            -- Draw Blood
+            -- TODO: IMPLEMENT
 
-function ClearEntityBleedingWound(entity)
-    local EntNet = NetIdFromEntity(entity)
+            -- No Blood Check
+            if entityData.blood_levels <= 0 then
+                entityData.blood_levels = 0
+                entityData.active_bleeds = {}
 
-    if TBleedingEntities[EntNet] ~= nil then
-        for i,v in pairs(TBleedingEntities[EntNet].Wounds) do
-            if v ~= nil then
-                TBleedingEntities[EntNet].Wounds[i] = nil
+                ApplyDamageToPed(ped, 999, false)
+
                 return
             end
+
+            -- Low Blood Effects
+            -- TODO: IMPLEMENT
         end
     end
+end
+
+local function endConditions(ped)
+    if not DoesEntityExist(ped) then
+        return true
+    end
+
+    if IsEntityDead(ped) then
+        return true
+    end
+
+    if BLEEDING_ENTITIES[ped] == nil then
+        return true
+    end
+
+    if BLEEDING_ENTITIES[ped].blood_levels == 0 then
+        return true
+    end
+
+    if #BLEEDING_ENTITIES[ped].active_bleeds == 0 then
+        return true
+    end
+
+    return false
+end
+
+RegisterEffect("BLEEDOUT", getDuration, vertificationFunct, onStart, perFrame, endConditions)
+
+function GetBleedDataForEntity(entity)
+    return BLEEDING_ENTITIES[entity]
 end
