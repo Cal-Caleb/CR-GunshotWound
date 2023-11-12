@@ -1,18 +1,7 @@
-if EFTCFG_BLEEDOUT.UNIVERSAL_OFF then return end
-
 local BLEEDING_ENTITIES = {}
 
 local function getDuration()
-    return 999999999
-end
-
-local function vertificationFunct()
-    -- Configuration Vertification
-    if EFTCFG_BLEEDOUT == nil then
-        return "Configuration for Effect does not exist."
-    else
-        return true
-    end
+    return -1
 end
 
 local function onStart(ped, hitData)
@@ -116,7 +105,7 @@ local function endConditions(ped)
     return false
 end
 
-RegisterEffect("BLEEDOUT", getDuration, vertificationFunct, onStart, perFrame, endConditions)
+RegisterEffect("BLEEDOUT", getDuration, EFTCFG_BLEEDOUT, nil, onStart, perFrame, nil, endConditions, CFlags():set(2))
 
 function GetBleedDataForEntity(entity)
     return BLEEDING_ENTITIES[entity]

@@ -7,9 +7,10 @@ local EFFECT_ENTITIES = {}
 ---@param configTable table
 ---@param onStartFunct function | nil
 ---@param perFrameFunct function
+---@param onEndFunct function | nil
 ---@param endConditionsFunct function
 ---@param effectFlags table | nil
-function RegisterEffect(effectName, durationFunct, configTable, validationFunct, onStartFunct, perFrameFunct,
+function RegisterEffect(effectName, durationFunct, configTable, validationFunct, onStartFunct, perFrameFunct, onEndFunct,
                         endConditionsFunct, effectFlags)
     -- Duplication check
     if EFFECT_REGISTRY[effectName] ~= nil then
@@ -20,11 +21,16 @@ function RegisterEffect(effectName, durationFunct, configTable, validationFunct,
     if configTable == nil then
         error("No configuration table for effect: " .. effectName)
     end
+    if configTable.UNIVERSAL_OFF ~= nil and configTable.UNIVERSAL_OFF == true then
+        return
+    end
 
     -- Validation Check
-    local validationFunctReturn = validationFunct()
-    if validationFunctReturn ~= true then
-        error(validationFunctReturn)
+    if validationFunct ~= nil then
+        local validationFunctReturn = validationFunct()
+        if validationFunctReturn ~= true then
+            error(validationFunctReturn)
+        end
     end
 
     -- Push to the Registry
@@ -32,8 +38,9 @@ function RegisterEffect(effectName, durationFunct, configTable, validationFunct,
         GetDuration = durationFunct,
         OnStart = onStartFunct,
         PerFrame = perFrameFunct,
+        OnEnd = onEndFunct,
         EndCond = endConditionsFunct,
-        Flags = effectFlags | CFlagsObject()
+        Flags = effectFlags or CFlags()
     }
 
     NLog("Successfully registered effect: " .. effectName)
@@ -60,30 +67,47 @@ function TriggerEffect(effectName, entityToEffect, hitData)
     EFFECT_ENTITIES[entityToEffect][effectName] = EFFECT_ENTITIES[entityToEffect][effectName] or {}
 
     -- Set data for this effect onto the entity
-    if EFFECT_ENTITIES[entityToEffect][effectName] ~= nil and effectData.Flags:isSet(1) then
-        EFFECT_ENTITIES[entityToEffect][effectName].endTime += (effectData.GetDuration(hitData) or 30000)
+    if EFFECT_ENTITIES[entityToEffect][effectName] ~= nil and effectData.Flags:isAnySet() then
+        if effectData.Flags:isSet(1) then -- Flag 1, If already active than add to end time
+            EFFECT_ENTITIES[entityToEffect][effectName].endTime += (effectData.GetDuration(hitData) or 30000)
 
-        NLog("Triggered Effect: " ..
-            tostring(effectName) ..
-            " on Entity: " ..
-            tostring(entityToEffect) ..
-            " by adding " .. tostring(EFFECT_ENTITIES[entityToEffect][effectName].endTime) .. "secs to the current effect time")
+            NLog("Triggered Effect: " ..
+                tostring(effectName) ..
+                " on Entity: " ..
+                tostring(entityToEffect) ..
+                " by adding " ..
+                tostring(EFFECT_ENTITIES[entityToEffect][effectName].endTime) .. "secs to the current effect time")
+            return
+        elseif effectData.Flags:isSet(2) then -- Flag 2, If already active than cancel
+            NLog("Unable to trigger effect: " .. effectName .. ". Flag 2 is set, and effect is already active.")
+            return
+        end
+    end
+
+    -- Push Data
+    if effectData.GetDuration(hitData) == -1 then
+        EFFECT_ENTITIES[entityToEffect][effectName] = {
+            endTime = -1,
+            hitData = hitData,
+        }
     else
-        EFFECT_ENTITIES[entityToEffect][effectName][#EFFECT_ENTITIES[entityToEffect][effectName] + 1] = {
+        EFFECT_ENTITIES[entityToEffect][effectName] = {
             endTime = GetGameTimer() + (effectData.GetDuration(hitData) or 30000),
             hitData = hitData,
         }
-
-        -- Call OnStart
-        EFFECT_REGISTRY[effectName].OnStart(entityToEffect, hitData)
-
-        -- Log
-        NLog("Triggered Effect: " ..
-            tostring(effectName) ..
-            " on Entity: " ..
-            tostring(entityToEffect) ..
-            " until " .. tostring(EFFECT_ENTITIES[entityToEffect][effectName].endTime) .. "secs")
     end
+
+    -- Call OnStart
+    if effectData.OnStart ~= nil then
+        effectData.OnStart(entityToEffect, hitData)
+    end
+
+    -- Log
+    NLog("Triggered Effect: " ..
+        tostring(effectName) ..
+        " on Entity: " ..
+        tostring(entityToEffect) ..
+        " until " .. tostring(EFFECT_ENTITIES[entityToEffect][effectName].endTime) .. "secs")
 end
 
 function GetEntityEffects(entity)
@@ -95,14 +119,24 @@ Citizen.CreateThread(function()
         Wait(0)
 
         for entity, effects in pairs(EFFECT_ENTITIES) do
-            for effectName, effectDatas in pairs(effects) do
-                for effectId, effectData in pairs(effectDatas) do
-                    if GetGameTimer() >= effectData.endTime or EFFECT_REGISTRY[effectName].EndCond(entity, effectData.hitData) == true then
-                        effectDatas[effectId] = nil
-                    else
-                        EFFECT_REGISTRY[effectName].PerFrame(entity, effectData.hitData)
-                    end
+            for effectName, effectData in pairs(effects) do
+                if effectData.endTime ~= -1 and GetGameTimer() >= effectData.endTime then
+                    EFFECT_ENTITIES[entity][effectName] = nil
+                    NLog("Terminated effect: " .. effectName .. " due to timeout")
+                elseif EFFECT_REGISTRY[effectName].EndCond(entity, effectData.hitData) == true then
+                    EFFECT_ENTITIES[entity][effectName] = nil
+                    NLog("Terminated effect: " .. effectName .. " due to end conditions")
+                else
+                    EFFECT_REGISTRY[effectName].PerFrame(entity, effectData.hitData)
+
+                    goto not_ending_effect
                 end
+
+                if EFFECT_REGISTRY[effectName].OnEnd ~= nil then
+                    EFFECT_REGISTRY[effectName].OnEnd(entity, effectData.hitData)
+                end
+
+                ::not_ending_effect::
             end
         end
     end

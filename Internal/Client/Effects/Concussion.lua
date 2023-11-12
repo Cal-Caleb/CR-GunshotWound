@@ -1,56 +1,53 @@
-local function CalculateConcussionTime(WoundData, BoneGroup)
-    local times = WoundData.Times[BoneGroup]
+local function getDuration(hitData)
+    if hitData == nil then return end
+
+    local times = hitData.WoundData.EffectSettings.Concussion.Times[hitData.BoneGroup]
     local w_Time = math.random(times[1], times[2]) * (68 * 1000)
 
     return w_Time
 end
 
-function DoConcussionToPed(p1, WoundData, BoneGroup)
-    local ConcussionTime = CalculateConcussionTime(WoundData, BoneGroup)
-    local EndTime = GetGameTimer() + ConcussionTime
-
+local function onStart(ped)
     local anim = 'move_m@injured'
     RequestAnimSet(anim)
     repeat
         Wait(0)
-    until(HasAnimSetLoaded(anim))
-    SetPedMovementClipset(p1, anim, 1.0)
+    until (HasAnimSetLoaded(anim))
+    SetPedMovementClipset(ped, anim, 1.0)
 
-    if p1 == PlayerPedId() then
+    if ped == PlayerPedId() then
         ShakeGameplayCam('DRUNK_SHAKE', 0.45)
     end
-
-    NewThread(5000, function(vars)
-        local ped = vars.ped
-        local endTime = vars.endTime
-        local isPlayer = vars.isPlayer
-
-        local odds = math.random(1, 30)
-        if odds == 1 then
-            SetPedToRagdoll(ped, 10000, 10000, 0, 0, 0, 0)
-        end
-
-        if GetGameTimer() >= endTime then
-            ResetPedMovementClipset(ped, 0.0)
-
-            if isPlayer then StopGameplayCamShaking(false) end
-
-            return "Max Duration Reached."
-        end
-
-        if not DoesEntityExist(ped) then
-            if isPlayer then StopGameplayCamShaking(false) end
-
-            return "Entity no longer exists."
-        end
-    end, {
-        ped = p1,
-        endTime = EndTime,
-        isPlayer = p1 == PlayerPedId()
-    }, {
-        ThreadEntity = p1,
-
-        UID = "E4"
-    })
 end
+
+local function perFrame(ped)
+    local odds = math.random(1, 30)
+    if odds == 1 then
+        SetPedToRagdoll(ped, 10000, 10000, 0, false, false, false)
+    end
+end
+
+local function onEnd(ped)
+    ResetPedMovementClipset(ped, 0.0)
+
+    if ped == PlayerPedId then
+        StopGameplayCamShaking(false)
+    end
+end
+
+local function endConditions(ped)
+    if not DoesEntityExist(ped) then
+        return true
+    end
+
+    if IsEntityDead(ped) then
+        return true
+    end
+
+    return false
+end
+
 -----------------------------------------------------------------
+
+RegisterEffect("CONCUSSION", getDuration, EFTCFG_CONCUSSION, nil, onStart, perFrame, onEnd, endConditions,
+    CFlags():set(1))

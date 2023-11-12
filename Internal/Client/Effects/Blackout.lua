@@ -1,5 +1,3 @@
-if EFTCFG_BLACKOUT.UNIVERSAL_OFF then return end
-
 local function getDuration(hitData)
     if hitData == nil then return end
 
@@ -47,4 +45,4 @@ local function endConditions(ped)
     return false
 end
 
-RegisterEffect("BLACKOUT", getDuration, EFTCFG_BLACKOUT, nil, perFrame, endConditions, CFlagsObject():set(1))
+RegisterEffect("BLACKOUT", getDuration, EFTCFG_BLACKOUT, nil, nil, perFrame, nil, endConditions, CFlags():set(1))

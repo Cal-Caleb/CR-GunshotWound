@@ -61,37 +61,48 @@ Citizen.CreateThread(function()
             Wait(0)
 
             for _, entity in pairs(GetGamePool("CPed")) do
-                local bleedData = GetBleedDataForEntity(entity)
-                local effects = GetEntityEffects(entity)
-
                 if DoesEntityExist(entity) and IsEntityOnScreen(entity) then
                     local entityCoords = GetEntityCoords(entity)
 
                     if #(GetEntityCoords(PlayerPedId()) - entityCoords) < 25.0 then
+                        local bleeds = GetBleedDataForEntity(entity)
+                        local effects = GetEntityEffects(entity)
                         local offset = 1.0
+
                         drawText3D(entityCoords[1], entityCoords[2], entityCoords[3] + offset, entity)
                         offset -= 0.075
 
+                        -- Debug out the effects data
                         if effects ~= nil then
                             drawText3D(entityCoords[1], entityCoords[2], entityCoords[3] + offset, "> EFFECTS:")
                             offset -= 0.075
 
                             for effectName, effectData in pairs(effects) do
-                                drawText3D(entityCoords[1], entityCoords[2], entityCoords[3] + offset,
-                                    effectName .. " - " .. ((effectData.endTime - GetGameTimer()) / 1000))
+                                local text = effectName
+
+                                if effectData.endTime ~= nil then
+                                    if effectData.endTime == -1 then
+                                        text = text .. " - " .. "INF"
+                                    else
+                                        text = text .. " - " .. ((effectData.endTime - GetGameTimer()) / 1000) .. "s"
+                                    end
+                                end
+
+                                drawText3D(entityCoords[1], entityCoords[2], entityCoords[3] + offset, text)
                                 offset -= 0.075
                             end
                         end
 
-                        if bleedData ~= nil then
+                        -- Debug out the bleedout data
+                        if bleeds ~= nil then
                             drawText3D(entityCoords[1], entityCoords[2], entityCoords[3] + offset, "> BLEED DATA:")
                             offset -= 0.075
 
                             drawText3D(entityCoords[1], entityCoords[2], entityCoords[3] + offset,
-                                "Blood Amount: " .. bleedData.blood_levels)
+                                "Blood Amount: " .. bleeds.blood_levels)
                             offset -= 0.075
                             drawText3D(entityCoords[1], entityCoords[2], entityCoords[3] + offset,
-                                "# Of Bleeds: " .. #bleedData.active_bleeds)
+                                "# Of Bleeds: " .. #bleeds.active_bleeds)
                             offset -= 0.075
                         end
                     end

@@ -1,5 +1,3 @@
-if EFTCFG_BONEFRACTURE.UNIVERSAL_OFF then return end
-
 local function getDuration(hitData)
     if hitData == nil then return end
 
@@ -7,15 +5,6 @@ local function getDuration(hitData)
     local w_Time = math.random(times[1], times[2]) * (68 * 1000)
 
     return w_Time
-end
-
-local function vertificationFunct()
-    -- Configuration Vertification
-    if EFTCFG_BONEFRACTURE == nil then
-        return "Configuration for Effect does not exist."
-    else
-        return true
-    end
 end
 
 local function onStart(ped, hitData)
@@ -61,4 +50,5 @@ local function endConditions(ped, hitData)
     return false
 end
 
-RegisterEffect("BONE_FRACTURE", getDuration, vertificationFunct, onStart, perFrame, endConditions)
+RegisterEffect("BONE_FRACTURE", getDuration, EFTCFG_BONEFRACTURE, nil, onStart, perFrame, nil, endConditions,
+    CFlags():set(1))

@@ -56,8 +56,8 @@ function InitWoundHandler(hitData)
     -- Concussion
     local concussionWoundData = hitData.WoundData.EffectSettings.Concussion
 
-    if concussionWoundData and concussionWoundData.Enabled and (not Config.Effects.Concussion.RequiresHeadHit or hitData.BoneData.IsHead) and math.random(1, concussionWoundData.Odds) == 1 then
-        --DoConcussionToPed(hitData.Entity, concussionWoundData, hitData.BoneGroup)
+    if concussionWoundData and concussionWoundData.Enabled and (not EFTCFG_CONCUSSION.RequiresHeadHit or hitData.BoneData.IsHead) and math.random(1, concussionWoundData.Odds) == 1 then
+        TriggerEffect("CONCUSSION", hitData.Entity, hitData)
         NLog("Concussion Triggered")
     end
 
