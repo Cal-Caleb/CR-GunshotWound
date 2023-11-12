@@ -29,11 +29,6 @@ _DEBUG_OPTIONS["nlogs"] = function()
     end
 end
 
--- EFFECTS
-_DEBUG_OPTIONS["trigger_effect"] = function(effectName, entity)
-    TriggerEffect(effectName:upper(), tonumber(entity or PlayerPedId()), nil)
-end
-
 -- DEBUG OVERLAY (EFFECTS)
 local effectsDebug = false
 local function debug_TogEffectsOverlay()
@@ -81,8 +76,9 @@ Citizen.CreateThread(function()
                             drawText3D(entityCoords[1], entityCoords[2], entityCoords[3] + offset, "> EFFECTS:")
                             offset -= 0.075
 
-                            for effectName, _ in pairs(effects) do
-                                drawText3D(entityCoords[1], entityCoords[2], entityCoords[3] + offset, effectName)
+                            for effectName, effectData in pairs(effects) do
+                                drawText3D(entityCoords[1], entityCoords[2], entityCoords[3] + offset,
+                                    effectName .. " - " .. ((effectData.endTime - GetGameTimer()) / 1000))
                                 offset -= 0.075
                             end
                         end

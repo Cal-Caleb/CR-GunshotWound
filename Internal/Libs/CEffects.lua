@@ -1,137 +1,52 @@
 local EFFECT_REGISTRY = {}
 local EFFECT_ENTITIES = {}
 
----Post an error starting with "Attempt to Register an Effect"
----@param errorMsg string
-local function atrError(errorMsg)
-    error("Attempt to register an effect " .. errorMsg)
-end
-
----Post an error starting with "Attempt to Register an Effect without a"
----@param errorMsg string
-local function atrwError(errorMsg)
-    atrError("without a " .. errorMsg)
-end
-
----Validation of the RegisterEffect function Paramters
----@param effectName string
----@param durationFunct function
----@param validationFunct function
----@param perFrameFunct function
----@param endConditionsFunct function
----@return boolean
-local function registerEffect_ParamValidation(effectName, durationFunct, validationFunct, onStartFunct, perFrameFunct,
-                                              endConditionsFunct)
-    -- Base Nil Validation
-    if effectName == nil then
-        atrwError("name.")
-        return false
-    end
-
-    if durationFunct == nil then
-        atrwError("duration function.")
-        return false
-    end
-
-    if validationFunct == nil then
-        atrwError("validation function.")
-        return false
-    end
-
-    if onStartFunct == nil then
-        atrwError("on-start function.")
-        return false
-    end
-
-    if perFrameFunct == nil then
-        atrwError("per-frame function.")
-        return false
-    end
-
-    if endConditionsFunct == nil then
-        atrwError("end-conditions function.")
-        return false
-    end
-
-    -- Type Validation
-    if type(effectName) ~= "string" then
-        atrwError("name.")
-        return false
-    end
-
-    if type(durationFunct) ~= "function" then
-        atrwError("duration function.")
-        return false
-    end
-
-    if type(validationFunct) ~= "function" then
-        atrwError("validation function.")
-        return false
-    end
-
-    if type(onStartFunct) ~= "function" then
-        atrwError("per-frame function.")
-        return false
-    end
-
-    if type(perFrameFunct) ~= "function" then
-        atrwError("per-frame function.")
-        return false
-    end
-
-    if type(endConditionsFunct) ~= "function" then
-        atrwError("end-conditions function.")
-        return false
-    end
-
-    return true
-end
-
 ---Register a effect
 ---@param effectName string
 ---@param durationFunct function
----@param validationFunct function
+---@param configTable table
+---@param onStartFunct function | nil
 ---@param perFrameFunct function
 ---@param endConditionsFunct function
-function RegisterEffect(effectName, durationFunct, validationFunct, onStartFunct, perFrameFunct, endConditionsFunct)
-    -- Validate all Paramters
-    local paramtersValidated = registerEffect_ParamValidation(effectName, durationFunct, validationFunct,
-        onStartFunct, perFrameFunct,
-        endConditionsFunct)
-    if not paramtersValidated then return end
-
+---@param effectFlags table | nil
+function RegisterEffect(effectName, durationFunct, configTable, validationFunct, onStartFunct, perFrameFunct,
+                        endConditionsFunct, effectFlags)
     -- Duplication check
     if EFFECT_REGISTRY[effectName] ~= nil then
-        atrError("that already exists.")
-        return
+        error("Attempt to register duplicate effect: " .. effectName)
+    end
+
+    -- Configuration File Check
+    if configTable == nil then
+        error("No configuration table for effect: " .. effectName)
     end
 
     -- Validation Check
     local validationFunctReturn = validationFunct()
     if validationFunctReturn ~= true then
         error(validationFunctReturn)
-        return
     end
 
     -- Push to the Registry
     EFFECT_REGISTRY[effectName] = {
-        DurationFunction = durationFunct,
-        OnStartFunction = onStartFunct,
-        PerFrameFunction = perFrameFunct,
-        EndConditionsFunction = endConditionsFunct
+        GetDuration = durationFunct,
+        OnStart = onStartFunct,
+        PerFrame = perFrameFunct,
+        EndCond = endConditionsFunct,
+        Flags = effectFlags | CFlagsObject()
     }
 
     NLog("Successfully registered effect: " .. effectName)
 end
 
 ---Trigger a effect
----@param effectName any
----@param entityToEffect any
+---@param effectName string
+---@param entityToEffect number
+---@param hitData table
 function TriggerEffect(effectName, entityToEffect, hitData)
     -- Registered Validation
     if EFFECT_REGISTRY[effectName] == nil then
         error("Attempting to trigger a effect that is not registered: " .. effectName)
-        return
     end
 
     -- Defaulting Table
@@ -140,20 +55,35 @@ function TriggerEffect(effectName, entityToEffect, hitData)
     -- Get Effect Data
     local effectData = EFFECT_REGISTRY[effectName]
 
-    -- Push to the Entities
+    -- -- Push to the Entities
+    -- Default effect data, for current effect, for current entity
     EFFECT_ENTITIES[entityToEffect][effectName] = EFFECT_ENTITIES[entityToEffect][effectName] or {}
-    EFFECT_ENTITIES[entityToEffect][effectName][#EFFECT_ENTITIES[entityToEffect][effectName] + 1] = {
-        endTime = GetGameTimer() + (effectData.DurationFunction(hitData) or 30000),
-        hitData = hitData,
-    }
-    EFFECT_REGISTRY[effectName].OnStartFunction(entityToEffect, hitData)
 
-    -- Log
-    NLog("Triggered Effect: " ..
-        tostring(effectName) ..
-        " on Entity: " ..
-        tostring(entityToEffect) ..
-        " until " .. tostring(EFFECT_ENTITIES[entityToEffect][effectName].endTime) .. "secs")
+    -- Set data for this effect onto the entity
+    if EFFECT_ENTITIES[entityToEffect][effectName] ~= nil and effectData.Flags:isSet(1) then
+        EFFECT_ENTITIES[entityToEffect][effectName].endTime += (effectData.GetDuration(hitData) or 30000)
+
+        NLog("Triggered Effect: " ..
+            tostring(effectName) ..
+            " on Entity: " ..
+            tostring(entityToEffect) ..
+            " by adding " .. tostring(EFFECT_ENTITIES[entityToEffect][effectName].endTime) .. "secs to the current effect time")
+    else
+        EFFECT_ENTITIES[entityToEffect][effectName][#EFFECT_ENTITIES[entityToEffect][effectName] + 1] = {
+            endTime = GetGameTimer() + (effectData.GetDuration(hitData) or 30000),
+            hitData = hitData,
+        }
+
+        -- Call OnStart
+        EFFECT_REGISTRY[effectName].OnStart(entityToEffect, hitData)
+
+        -- Log
+        NLog("Triggered Effect: " ..
+            tostring(effectName) ..
+            " on Entity: " ..
+            tostring(entityToEffect) ..
+            " until " .. tostring(EFFECT_ENTITIES[entityToEffect][effectName].endTime) .. "secs")
+    end
 end
 
 function GetEntityEffects(entity)
@@ -167,10 +97,10 @@ Citizen.CreateThread(function()
         for entity, effects in pairs(EFFECT_ENTITIES) do
             for effectName, effectDatas in pairs(effects) do
                 for effectId, effectData in pairs(effectDatas) do
-                    if GetGameTimer() >= effectData.endTime or EFFECT_REGISTRY[effectName].EndConditionsFunction(entity, effectData.hitData) == true then
+                    if GetGameTimer() >= effectData.endTime or EFFECT_REGISTRY[effectName].EndCond(entity, effectData.hitData) == true then
                         effectDatas[effectId] = nil
                     else
-                        EFFECT_REGISTRY[effectName].PerFrameFunction(entity, effectData.hitData)
+                        EFFECT_REGISTRY[effectName].PerFrame(entity, effectData.hitData)
                     end
                 end
             end

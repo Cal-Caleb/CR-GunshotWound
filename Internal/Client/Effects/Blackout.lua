@@ -9,19 +9,6 @@ local function getDuration(hitData)
     return blackoutTime
 end
 
-local function vertificationFunct()
-    -- Configuration Vertification
-    if EFTCFG_BLACKOUT == nil then
-        return "Configuration for Effect does not exist."
-    else
-        return true
-    end
-end
-
-local function onStart()
-    return
-end
-
 local function perFrame(ped)
     local eftCfg = EFTCFG_BLACKOUT
 
@@ -60,4 +47,4 @@ local function endConditions(ped)
     return false
 end
 
-RegisterEffect("BLACKOUT", getDuration, vertificationFunct, onStart, perFrame, endConditions)
+RegisterEffect("BLACKOUT", getDuration, EFTCFG_BLACKOUT, nil, perFrame, endConditions, CFlagsObject():set(1))
