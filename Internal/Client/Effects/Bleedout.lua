@@ -86,10 +86,6 @@ local function endConditions(ped)
         return true
     end
 
-    if IsEntityDead(ped) then
-        return true
-    end
-
     if BLEEDING_ENTITIES[ped] == nil then
         return true
     end
