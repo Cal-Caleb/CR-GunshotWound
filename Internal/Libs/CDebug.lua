@@ -75,7 +75,8 @@ Citizen.CreateThread(function()
                         local effects = GetEntityEffects(entity)
                         local offset = 1.0
 
-                        drawText3D(entityCoords[1], entityCoords[2], entityCoords[3] + offset, entity .. " (" .. GetEntityHealth(entity) .. ")")
+                        drawText3D(entityCoords[1], entityCoords[2], entityCoords[3] + offset,
+                            entity .. " (" .. GetEntityHealth(entity) - 100 .. ")")
                         offset -= 0.075
 
                         -- Debug out the effects data
