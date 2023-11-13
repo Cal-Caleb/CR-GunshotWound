@@ -3,7 +3,7 @@
 function InitWoundHandler(hitData)
     if GLOBAL_PLAYER_FLAG == false and hitData.Entity == PlayerPedId() then return end
 
-    NLog("\n\nNew Hit!")
+    NLog("New Hit!")
 
     local specialAmmo = GetAmmoData(hitData.Shooter, hitData.DamageHash)
 
@@ -63,8 +63,9 @@ function InitWoundHandler(hitData)
     local damageWoundData = hitData.WoundData.EffectSettings.Damage
 
     if damageWoundData and damageWoundData.Enabled and math.random(1, damageWoundData.Odds) == 1 then
-        --DoDamageToPed(hitData.Entity, damageWoundData, hitData.ArmorData, hitData.BoneGroup, hitData.DamageData.Wound,
-        --    specialAmmo, hitData.ArmorActive, hitData.Distance)
+        -- This didnt change due to it being a one-frame effect.
+        DoDamageToPed(hitData.Entity, damageWoundData, hitData.ArmorData, hitData.BoneGroup, hitData.DamageData.Wound,
+            specialAmmo, hitData.ArmorActive, hitData.Distance)
         NLog("Damage Triggered")
     end
 
@@ -78,7 +79,8 @@ function InitWoundHandler(hitData)
     local ragdollWoundData = hitData.WoundData.EffectSettings.Ragdoll
 
     if ragdollWoundData and ragdollWoundData.Enabled and (math.random(1, ragdollWoundData.Odds) == 1 or hitData.BoneData.InstaRagdoll) then
-        --DoRagdollToPed(hitData.Entity, ragdollWoundData, hitData.BoneGroup, hitData.ArmorData, hitData.DamageData.Wound)
+        -- This didnt change due to it being a one-frame effect.
+        DoRagdollToPed(hitData.Entity, ragdollWoundData, hitData.BoneGroup, hitData.ArmorData, hitData.DamageData.Wound)
         NLog("Ragdoll Triggered")
     end
 
