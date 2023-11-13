@@ -1,11 +1,10 @@
-local ENTITY_LAST_HIT_DATA
-
 ---Initiate Wound Handler to Trigger Effects
 ---@param hitData table Wound Data
 function InitWoundHandler(hitData)
-    NLog("\n\nNew Hit!")
+    -- THIS IS FOR DEBUGGING TODO: REMOVE
+    if hitData.Entity == PlayerPedId() then return end
 
-    --ENTITY_LAST_HIT_DATA[hitData.Entity] = hitData
+    NLog("\n\nNew Hit!")
 
     local specialAmmo = GetAmmoData(hitData.Shooter, hitData.DamageHash)
 
@@ -107,8 +106,4 @@ function InitWoundHandler(hitData)
         --TriggerTunnelVision(tunnelVisionWoundData, hitData.BoneGroup)
         NLog("TunnelVision Triggered")
     end
-end
-
-function GetLastHitDataForEntity(entity)
-    return ENTITY_LAST_HIT_DATA[entity]
 end

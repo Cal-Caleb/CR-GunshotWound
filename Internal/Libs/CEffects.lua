@@ -98,16 +98,9 @@ function TriggerEffect(effectName, entityToEffect, hitData)
     end
 
     -- Call OnStart
-    if effectData.OnStart ~= nil then
+    if EFFECT_ENTITIES[entityToEffect][effectName] ~= nil and effectData.OnStart ~= nil then
         effectData.OnStart(entityToEffect, hitData)
     end
-
-    -- Log
-    NLog("Triggered Effect: " ..
-        tostring(effectName) ..
-        " on Entity: " ..
-        tostring(entityToEffect) ..
-        " until " .. tostring(EFFECT_ENTITIES[entityToEffect][effectName].endTime) .. "secs")
 end
 
 function GetEntityEffects(entity)
@@ -132,12 +125,49 @@ Citizen.CreateThread(function()
                     goto not_ending_effect
                 end
 
+                -- Effect is Ending, call onEnd if onEnd is registered
                 if EFFECT_REGISTRY[effectName].OnEnd ~= nil then
                     EFFECT_REGISTRY[effectName].OnEnd(entity, effectData.hitData)
                 end
 
                 ::not_ending_effect::
             end
+        end
+    end
+end)
+
+Citizen.CreateThread(function()
+    while true do
+        Wait(0)
+
+        local offset = 0.025
+
+        SetTextFont(0)
+        SetTextProportional(true)
+        SetTextScale(0.35, 0.35)
+        SetTextColour(255, 255, 255, 255)
+        SetTextDropshadow(0, 0, 0, 0, 255)
+        SetTextEdge(2, 0, 0, 0, 150)
+        SetTextDropShadow()
+        SetTextOutline()
+        SetTextEntry("STRING")
+        AddTextComponentString("Entities In Registry: " .. GetNITableCount(EFFECT_ENTITIES))
+        DrawText(0.1, 0.0)
+
+        for entity, effects in pairs(EFFECT_ENTITIES) do
+            SetTextFont(0)
+            SetTextProportional(true)
+            SetTextScale(0.35, 0.35)
+            SetTextColour(255, 255, 255, 255)
+            SetTextDropshadow(0, 0, 0, 0, 255)
+            SetTextEdge(2, 0, 0, 0, 150)
+            SetTextDropShadow()
+            SetTextOutline()
+            SetTextEntry("STRING")
+            AddTextComponentString("Entity (" .. entity .. ") # of Effects: " .. GetNITableCount(effects))
+            DrawText(0.1, 0.0 + offset)
+
+            offset += 0.025
         end
     end
 end)
