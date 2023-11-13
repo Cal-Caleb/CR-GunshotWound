@@ -6,16 +6,16 @@ local function CalculateDamageAmount(woundData, boneGroup, armorMulti, ammoData,
     end
 
     if woundData.Falloff then
-        print("Damage before Falloff: " .. damage)
+        SLog("Damage before Falloff: " .. damage)
         damage = damage - ((firingDistance / woundData.Falloff) * damage)
-        print("Damage after Falloff: " .. damage)
+        SLog("Damage after Falloff: " .. damage)
     end
 
     if ammoData ~= nil and ammoData.DamageMultiplier ~= nil then
         damage = damage * ammoData.DamageMultiplier
     end
 
-    print("Damage Amount: " .. damage)
+    SLog("Damage Amount: " .. damage)
 
     return damage + 1
 end
@@ -24,7 +24,7 @@ function DoDamageToPed(ped, woundData, armorData, boneGroup, woundName, ammoData
     local armorMulti = IsArmorActive(armorData, boneGroup, woundName)
     local damageAmount = math.floor(CalculateDamageAmount(woundData, boneGroup, armorMulti, ammoData, firingDistance))
 
-    print("Damage Amount being Applied: " .. damageAmount)
+    SLog("Damage Amount being Applied: " .. damageAmount)
 
     if armorActive then
         ApplyDamageToPed(ped, damageAmount, true)

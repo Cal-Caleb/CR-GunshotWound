@@ -43,7 +43,7 @@ function RegisterEffect(effectName, durationFunct, configTable, validationFunct,
         Flags = effectFlags or CFlags()
     }
 
-    NLog("Successfully registered effect: " .. effectName)
+    SLog("Successfully registered effect: " .. effectName)
 end
 
 ---Trigger a effect
@@ -71,7 +71,7 @@ function TriggerEffect(effectName, entityToEffect, hitData)
         if effectData.Flags:isSet(1) then -- Flag 1, If already active than add to end time
             EFFECT_ENTITIES[entityToEffect][effectName].endTime += (effectData.GetDuration(hitData) or 30000)
 
-            NLog("Triggered Effect: " ..
+            SLog("Triggered Effect: " ..
                 tostring(effectName) ..
                 " on Entity: " ..
                 tostring(entityToEffect) ..
@@ -79,7 +79,7 @@ function TriggerEffect(effectName, entityToEffect, hitData)
                 tostring(EFFECT_ENTITIES[entityToEffect][effectName].endTime) .. "secs to the current effect time")
             return
         elseif effectData.Flags:isSet(2) then -- Flag 2, If already active than cancel
-            NLog("Unable to trigger effect: " .. effectName .. ". Flag 2 is set, and effect is already active.")
+            SLog("Unable to trigger effect: " .. effectName .. ". Flag 2 is set, and effect is already active.")
             return
         end
     end
@@ -120,10 +120,10 @@ Citizen.CreateThread(function()
                 for effectName, effectData in pairs(effects) do
                     if effectData.endTime ~= -1 and GetGameTimer() >= effectData.endTime then
                         EFFECT_ENTITIES[entity][effectName] = nil
-                        NLog("Terminated effect: " .. effectName .. " due to timeout")
+                        SLog("Terminated effect: " .. effectName .. " due to timeout")
                     elseif EFFECT_REGISTRY[effectName].EndCond(entity, effectData.hitData) == true then
                         EFFECT_ENTITIES[entity][effectName] = nil
-                        NLog("Terminated effect: " .. effectName .. " due to end conditions")
+                        SLog("Terminated effect: " .. effectName .. " due to end conditions")
                     else
                         EFFECT_REGISTRY[effectName].PerFrame(entity, effectData.hitData)
 

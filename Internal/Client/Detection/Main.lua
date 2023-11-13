@@ -162,7 +162,7 @@ AddEventHandler('gameEventTriggered', function(name, args)
             damageHash = args[5]
         end
 
-        NLog("Detected a hit")
+        SLog("Detected a hit")
         NewHit(damagedEntity, shooterPed, damageHash)
     end
 end)
@@ -194,7 +194,7 @@ AddEventHandler('CEventGunShot', function(_, shooter, _)
             until status == 0 or status == 2
 
             if hit == 1 and entityHit ~= 0 and IsEntityDead(entityHit) then
-                NLog("Detected a death hit")
+                SLog("Detected a death hit")
                 ---@diagnostic disable-next-line: param-type-mismatch
                 NewHit(entityHit, shooter, weapon, impactCoords)
             end

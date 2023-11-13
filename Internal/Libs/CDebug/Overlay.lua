@@ -1,47 +1,11 @@
-GLOBAL_PLAYER_FLAG = true
-local _DEBUG_OPTIONS = {}
-local _LOGS = {}
-
-function NLog(msg)
-    _LOGS[#_LOGS + 1] = msg
-end
-
-local function debug_help()
-    print("Options:")
-    for option, _ in pairs(_DEBUG_OPTIONS) do
-        print("-> " .. option)
-    end
-end
-
-RegisterCommand("gswdebug", function(_, args, _)
-    if args[1] == nil or _DEBUG_OPTIONS[args[1]] == nil then
-        debug_help()
-        return
-    end
-
-    local funct = _DEBUG_OPTIONS[args[1]:lower()]
-    funct(args[2], args[3])
-end, false)
-
--- LOGS
-_DEBUG_OPTIONS["nlogs"] = function()
-    for _, log in pairs(_LOGS) do
-        print(log)
-    end
-end
-
--- INV
-_DEBUG_OPTIONS["offme"] = function()
-    GLOBAL_PLAYER_FLAG = false
-end
-
--- DEBUG OVERLAY (EFFECTS)
-local effectsDebug = false
-local function debug_TogEffectsOverlay()
-    effectsDebug = not effectsDebug
-end
-
-local function drawText3D(x, y, z, text)
+---Draw 3D text. Utilized by the debug overlay.
+---@param x number
+---@param y number
+---@param z number
+---@param text string
+---@param isDead boolean If true, grays out the text
+---@private
+local function drawText3D(x, y, z, text, isDead)
     local onScreen, _x, _y = World3dToScreen2d(x, y, z)
     local scale = 0.4
 
@@ -49,7 +13,13 @@ local function drawText3D(x, y, z, text)
         SetTextScale(scale, scale)
         SetTextFont(4)
         SetTextProportional(true)
-        SetTextColour(255, 255, 255, 255)
+
+        if isDead then
+            SetTextColour(100, 25, 25, 255)
+        else
+            SetTextColour(255, 255, 255, 255)
+        end
+
         SetTextDropshadow(0, 0, 0, 0, 255)
         SetTextEdge(2, 0, 0, 0, 150)
         SetTextDropShadow()
@@ -61,9 +31,12 @@ local function drawText3D(x, y, z, text)
     end
 end
 
+-----------------------------------------------------------------------------------------------------
+-----------------------------------------------------------------------------------------------------
+
 Citizen.CreateThread(function()
     while true do
-        if effectsDebug then
+        if GLOBAL_FLAG_DEBUG_OVERLAY then
             Wait(0)
 
             for _, entity in pairs(GetGamePool("CPed")) do
@@ -71,17 +44,18 @@ Citizen.CreateThread(function()
                     local entityCoords = GetEntityCoords(entity)
 
                     if #(GetEntityCoords(PlayerPedId()) - entityCoords) < 25.0 then
+                        local isDead = IsEntityDead(entity)
                         local bleeds = GetBleedDataForEntity(entity)
                         local effects = GetEntityEffects(entity)
                         local offset = 1.0
 
                         drawText3D(entityCoords[1], entityCoords[2], entityCoords[3] + offset,
-                            entity .. " (" .. GetEntityHealth(entity) - 100 .. ")")
+                            entity .. " (" .. GetEntityHealth(entity) - 100 .. ")", isDead)
                         offset -= 0.075
 
                         -- Debug out the effects data
                         if effects ~= nil then
-                            drawText3D(entityCoords[1], entityCoords[2], entityCoords[3] + offset, "> EFFECTS:")
+                            drawText3D(entityCoords[1], entityCoords[2], entityCoords[3] + offset, "> EFFECTS:", isDead)
                             offset -= 0.075
 
                             for effectName, effectData in pairs(effects) do
@@ -95,21 +69,22 @@ Citizen.CreateThread(function()
                                     end
                                 end
 
-                                drawText3D(entityCoords[1], entityCoords[2], entityCoords[3] + offset, text)
+                                drawText3D(entityCoords[1], entityCoords[2], entityCoords[3] + offset, text, isDead)
                                 offset -= 0.075
                             end
                         end
 
                         -- Debug out the bleedout data
                         if bleeds ~= nil then
-                            drawText3D(entityCoords[1], entityCoords[2], entityCoords[3] + offset, "> BLEED DATA:")
+                            drawText3D(entityCoords[1], entityCoords[2], entityCoords[3] + offset, "> BLEED DATA:",
+                                isDead)
                             offset -= 0.075
 
                             drawText3D(entityCoords[1], entityCoords[2], entityCoords[3] + offset,
-                                "Blood Amount: " .. bleeds.blood_levels)
+                                "Blood Amount: " .. bleeds.blood_levels, isDead)
                             offset -= 0.075
                             drawText3D(entityCoords[1], entityCoords[2], entityCoords[3] + offset,
-                                "# Of Bleeds: " .. #bleeds.active_bleeds)
+                                "# Of Bleeds: " .. #bleeds.active_bleeds, isDead)
                             offset -= 0.075
                         end
                     end
@@ -123,7 +98,7 @@ end)
 
 Citizen.CreateThread(function()
     while true do
-        if effectsDebug then
+        if GLOBAL_FLAG_DEBUG_OVERLAY then
             Wait(0)
 
             local effectEntities = GetEffectEntities()
@@ -164,22 +139,38 @@ end)
 
 Citizen.CreateThread(function()
     while true do
-        if effectsDebug then
+        if GLOBAL_FLAG_DEBUG_OVERLAY then
             Wait(0)
 
+            local logs = GetLogs()
             local offset = 0.025
 
             for i = 1, 30 do
+                local log = logs[#logs - i]
+
                 SetTextFont(0)
                 SetTextProportional(true)
                 SetTextScale(0.35, 0.35)
-                SetTextColour(255, 255, 255, 255)
+
+                if log == nil or log.colorData == nil then
+                    SetTextColour(255, 255, 255, 255)
+                else
+                    local logColor = log.colorData.rgb
+
+                    SetTextColour(logColor[1], logColor[2], logColor[3], 255)
+                end
+
                 SetTextDropshadow(0, 0, 0, 0, 255)
                 SetTextEdge(2, 0, 0, 0, 150)
                 SetTextDropShadow()
                 SetTextOutline()
                 SetTextEntry("STRING")
-                AddTextComponentString(_LOGS[#_LOGS - i] or "")
+
+                if log == nil then
+                    AddTextComponentString("")
+                else
+                    AddTextComponentString(log.timeStamp .. " | " .. log.message)
+                end
                 DrawText(0.2, -0.025 + offset)
 
                 offset = offset + 0.025
@@ -189,7 +180,3 @@ Citizen.CreateThread(function()
         end
     end
 end)
-
-_DEBUG_OPTIONS["debug_overlay"] = function()
-    debug_TogEffectsOverlay()
-end

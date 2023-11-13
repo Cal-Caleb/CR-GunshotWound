@@ -13,7 +13,7 @@ function GetNearestPed(referenceEntity, shouldBeDead)
 
     shouldBeDead = shouldBeDead or false
 
-    for _,sPed in pairs(GetGamePool('CPed')) do
+    for _, sPed in pairs(GetGamePool('CPed')) do
         if sPed ~= referenceEntity and ((shouldBeDead and IsEntityDead(sPed)) or not shouldBeDead) then
             local sCoords = GetEntityCoords(sPed)
             local sDistance = #(pCoords - sCoords)
@@ -43,7 +43,7 @@ function GetNearestPedToCoords(ignoredPed, referenceCoords, shouldBeDead)
 
     shouldBeDead = shouldBeDead or false
 
-    for _,sPed in pairs(GetGamePool('CPed')) do
+    for _, sPed in pairs(GetGamePool('CPed')) do
         if sPed ~= ignoredPed and ((shouldBeDead and IsEntityDead(sPed)) or not shouldBeDead) then
             local sCoords = GetEntityCoords(sPed)
             local sDistance = #(pCoords - sCoords)
@@ -100,7 +100,7 @@ end
 ---@return vector3 Position
 function GetGroundCoordsAtEntity(entity)
     local EntityCoords = GetEntityCoords(entity)
-    local r,GroundZ = GetGroundZFor_3dCoord(EntityCoords[1], EntityCoords[2], EntityCoords[3], false)
+    local r, GroundZ = GetGroundZFor_3dCoord(EntityCoords[1], EntityCoords[2], EntityCoords[3], false)
 
     if r then
         return vector3(EntityCoords[1], EntityCoords[2], GroundZ)
@@ -128,7 +128,7 @@ function SetPedWalkStyle(entity, animationset)
 
     repeat
         Wait(0)
-    until(HasAnimSetLoaded(animationset))
+    until (HasAnimSetLoaded(animationset))
 
     SetPedMovementClipset(entity, animationset, 1.0)
 end
@@ -168,7 +168,7 @@ end
 function Localize(String, Keys, Values)
     local wString = String
 
-    for i=1, #Keys do
+    for i = 1, #Keys do
         local cKey = "{" .. Keys[i] .. "}"
         local cValue = Values[i]
         local toReplace
@@ -212,16 +212,16 @@ local ColorCodes = {
     ["dark_purple"] = "^9"
 }
 
----NLogs a Colored Message to the console.
+---SLogs a Colored Message to the console.
 ---Colors:
 ---Red, Green, Yellow, Blue, Purple, White
 ---Dark blue, Dark Red, Dark Purple
 ---@param str string
 ---@param color string
-function ColoredNLog(str, color)
+function ColoredSLog(str, color)
     local clrstr = color:lower():gsub(" ", "_")
     local apndstr = ColorCodes[clrstr] or ""
-    NLog(apndstr .. str)
+    SLog(apndstr .. str)
 end
 
 ---Set Entity to be Persistent throughout the Map
@@ -255,21 +255,18 @@ end
 ---@return number
 function GetNITableCount(tab)
     local i = 0
-    for _,_ in pairs(tab) do i = i + 1 end
+    for _, _ in pairs(tab) do i = i + 1 end
     return i
 end
-
-
-
 
 function GetArmorData(Entity)
     local returnTable = {}
 
-    for i,_ in pairs(BoneGroups) do
+    for i, _ in pairs(BoneGroups) do
         returnTable[i] = {}
 
-        for i2,_ in pairs(Wounds) do
-            returnTable[i][i2] = {1.0, 1.0}
+        for i2, _ in pairs(Wounds) do
+            returnTable[i][i2] = { 1.0, 1.0 }
         end
     end
 
@@ -281,7 +278,7 @@ function GetArmorData(Entity)
     if entityModel == `mp_m_freemode_01` or entityModel == `mp_f_freemode_01` then isEntityFreemode = true end
 
     if isEntityFreemode then
-        for componenetId,componentData in pairs(Armors.Drawables) do
+        for componenetId, componentData in pairs(Armors.Drawables) do
             local entityDrawable = GetPedDrawableVariation(Entity, componenetId)
             local dataTable
 
@@ -292,12 +289,13 @@ function GetArmorData(Entity)
             if armorData ~= nil then
                 armorData = armorData.ProtectsAgainst
                 for boneGroup, protectionTable in pairs(armorData) do
-
                     if protectionTable ~= nil then
                         for woundName, value in pairs(protectionTable) do
                             if value and value[1] > returnTable[boneGroup][woundName][1] then
                                 returnTable[boneGroup][woundName] = value
-                                NLog("Found Armor for Bone Group #" .. tostring(boneGroup) .. ", and Wound " .. tostring(woundName) .. ". Divider: " .. tostring(value[1]))
+                                SLog("Found Armor for Bone Group #" ..
+                                tostring(boneGroup) ..
+                                ", and Wound " .. tostring(woundName) .. ". Divider: " .. tostring(value[1]))
                             end
                         end
                     end
@@ -305,7 +303,7 @@ function GetArmorData(Entity)
             end
         end
 
-        for propId,propData in pairs(Armors.Props) do
+        for propId, propData in pairs(Armors.Props) do
             local entityProp = GetPedPropIndex(Entity, propId)
             local dataTable
 
@@ -316,12 +314,13 @@ function GetArmorData(Entity)
             if armorData ~= nil then
                 armorData = armorData.ProtectsAgainst
                 for boneGroup, protectionTable in pairs(armorData) do
-
                     if protectionTable ~= nil then
                         for woundName, value in pairs(protectionTable) do
                             if value and value[1] > returnTable[boneGroup][woundName][1] then
                                 returnTable[boneGroup][woundName] = value
-                                NLog("Found Armor for Bone Group #" .. tostring(boneGroup) .. ", and Wound " .. tostring(woundName) .. ". Divider: " .. tostring(value[1]))
+                                SLog("Found Armor for Bone Group #" ..
+                                tostring(boneGroup) ..
+                                ", and Wound " .. tostring(woundName) .. ". Divider: " .. tostring(value[1]))
                             end
                         end
                     end
@@ -335,12 +334,13 @@ function GetArmorData(Entity)
     if pedArmorData ~= nil then
         pedArmorData = pedArmorData.ProtectsAgainst
         for boneGroup, protectionTable in pairs(pedArmorData) do
-
             if protectionTable ~= nil then
                 for woundName, value in pairs(protectionTable) do
                     if value and value[1] > returnTable[boneGroup][woundName][1] then
                         returnTable[boneGroup][woundName] = value
-                        NLog("Found Armor for Bone Group #" .. tostring(boneGroup) .. ", and Wound " .. tostring(woundName) .. ". Divider: " .. tostring(value[1]))
+                        SLog("Found Armor for Bone Group #" ..
+                        tostring(boneGroup) ..
+                        ", and Wound " .. tostring(woundName) .. ". Divider: " .. tostring(value[1]))
                     end
                 end
             end
@@ -393,14 +393,17 @@ Citizen.CreateThread(function()
             local RGB = currentScreenOverlay.RGB
             local endTime = currentScreenOverlay.EndTime
 
-            if GetGameTimer() >= endTime then currentScreenOverlay = nil else
-                DrawRect(0.0, 0.0, 5.0, 5.0, RGB[1], RGB[2], RGB[3], RGB[4]) end
+            if GetGameTimer() >= endTime then
+                currentScreenOverlay = nil
+            else
+                DrawRect(0.0, 0.0, 5.0, 5.0, RGB[1], RGB[2], RGB[3], RGB[4])
+            end
         end
     end
 end)
 
 function NormalizeVector(vec)
-    local length = math.sqrt(vec.x^2 + vec.y^2 + vec.z^2)
+    local length = math.sqrt(vec.x ^ 2 + vec.y ^ 2 + vec.z ^ 2)
     if length == 0 then
         return vec
     else
@@ -410,7 +413,7 @@ end
 
 function GetRandomChars(AmountOfChars)
     local str = ""
-    for i=1, AmountOfChars do
+    for i = 1, AmountOfChars do
         local randomCode = math.random(65, 90)
 
         str = str .. string.char(randomCode)
@@ -421,7 +424,7 @@ end
 
 function GetRandomInts(AmountOfInts)
     local str = ""
-    for i=1, AmountOfInts do
+    for i = 1, AmountOfInts do
         str = str .. math.random(0, 9)
     end
 
