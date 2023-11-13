@@ -120,6 +120,75 @@ Citizen.CreateThread(function()
     end
 end)
 
+Citizen.CreateThread(function()
+    while true do
+        if effectsDebug then
+            Wait(0)
+
+            local effectEntities = GetEffectEntities()
+            local offset = 0.025
+
+            SetTextFont(0)
+            SetTextProportional(true)
+            SetTextScale(0.35, 0.35)
+            SetTextColour(255, 255, 255, 255)
+            SetTextDropshadow(0, 0, 0, 0, 255)
+            SetTextEdge(2, 0, 0, 0, 150)
+            SetTextDropShadow()
+            SetTextOutline()
+            SetTextEntry("STRING")
+            AddTextComponentString("Entities In Registry: " .. GetNITableCount(effectEntities))
+            DrawText(0.1, 0.0)
+
+            for entity, effects in pairs(effectEntities) do
+                SetTextFont(0)
+                SetTextProportional(true)
+                SetTextScale(0.35, 0.35)
+                SetTextColour(255, 255, 255, 255)
+                SetTextDropshadow(0, 0, 0, 0, 255)
+                SetTextEdge(2, 0, 0, 0, 150)
+                SetTextDropShadow()
+                SetTextOutline()
+                SetTextEntry("STRING")
+                AddTextComponentString("Entity (" .. entity .. ") # of Effects: " .. GetNITableCount(effects))
+                DrawText(0.1, 0.0 + offset)
+
+                offset += 0.025
+            end
+        else
+            Wait(1000)
+        end
+    end
+end)
+
+Citizen.CreateThread(function()
+    while true do
+        if effectsDebug then
+            Wait(0)
+
+            local offset = 0.025
+
+            for i = 1, 30 do
+                SetTextFont(0)
+                SetTextProportional(true)
+                SetTextScale(0.35, 0.35)
+                SetTextColour(255, 255, 255, 255)
+                SetTextDropshadow(0, 0, 0, 0, 255)
+                SetTextEdge(2, 0, 0, 0, 150)
+                SetTextDropShadow()
+                SetTextOutline()
+                SetTextEntry("STRING")
+                AddTextComponentString(_LOGS[#_LOGS - i] or "")
+                DrawText(0.2, -0.025 + offset)
+
+                offset = offset + 0.025
+            end
+        else
+            Wait(1000)
+        end
+    end
+end)
+
 _DEBUG_OPTIONS["debug_overlay"] = function()
     debug_TogEffectsOverlay()
 end

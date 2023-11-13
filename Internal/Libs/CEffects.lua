@@ -107,6 +107,10 @@ function GetEntityEffects(entity)
     return EFFECT_ENTITIES[entity]
 end
 
+function GetEffectEntities()
+    return EFFECT_ENTITIES
+end
+
 Citizen.CreateThread(function()
     while true do
         Wait(0)
@@ -132,42 +136,6 @@ Citizen.CreateThread(function()
 
                 ::not_ending_effect::
             end
-        end
-    end
-end)
-
-Citizen.CreateThread(function()
-    while true do
-        Wait(0)
-
-        local offset = 0.025
-
-        SetTextFont(0)
-        SetTextProportional(true)
-        SetTextScale(0.35, 0.35)
-        SetTextColour(255, 255, 255, 255)
-        SetTextDropshadow(0, 0, 0, 0, 255)
-        SetTextEdge(2, 0, 0, 0, 150)
-        SetTextDropShadow()
-        SetTextOutline()
-        SetTextEntry("STRING")
-        AddTextComponentString("Entities In Registry: " .. GetNITableCount(EFFECT_ENTITIES))
-        DrawText(0.1, 0.0)
-
-        for entity, effects in pairs(EFFECT_ENTITIES) do
-            SetTextFont(0)
-            SetTextProportional(true)
-            SetTextScale(0.35, 0.35)
-            SetTextColour(255, 255, 255, 255)
-            SetTextDropshadow(0, 0, 0, 0, 255)
-            SetTextEdge(2, 0, 0, 0, 150)
-            SetTextDropShadow()
-            SetTextOutline()
-            SetTextEntry("STRING")
-            AddTextComponentString("Entity (" .. entity .. ") # of Effects: " .. GetNITableCount(effects))
-            DrawText(0.1, 0.0 + offset)
-
-            offset += 0.025
         end
     end
 end)
