@@ -116,25 +116,29 @@ Citizen.CreateThread(function()
         Wait(0)
 
         for entity, effects in pairs(EFFECT_ENTITIES) do
-            for effectName, effectData in pairs(effects) do
-                if effectData.endTime ~= -1 and GetGameTimer() >= effectData.endTime then
-                    EFFECT_ENTITIES[entity][effectName] = nil
-                    NLog("Terminated effect: " .. effectName .. " due to timeout")
-                elseif EFFECT_REGISTRY[effectName].EndCond(entity, effectData.hitData) == true then
-                    EFFECT_ENTITIES[entity][effectName] = nil
-                    NLog("Terminated effect: " .. effectName .. " due to end conditions")
-                else
-                    EFFECT_REGISTRY[effectName].PerFrame(entity, effectData.hitData)
+            if GetNITableCount(effects) > 0 then
+                for effectName, effectData in pairs(effects) do
+                    if effectData.endTime ~= -1 and GetGameTimer() >= effectData.endTime then
+                        EFFECT_ENTITIES[entity][effectName] = nil
+                        NLog("Terminated effect: " .. effectName .. " due to timeout")
+                    elseif EFFECT_REGISTRY[effectName].EndCond(entity, effectData.hitData) == true then
+                        EFFECT_ENTITIES[entity][effectName] = nil
+                        NLog("Terminated effect: " .. effectName .. " due to end conditions")
+                    else
+                        EFFECT_REGISTRY[effectName].PerFrame(entity, effectData.hitData)
 
-                    goto not_ending_effect
+                        goto not_ending_effect
+                    end
+
+                    -- Effect is Ending, call onEnd if onEnd is registered
+                    if EFFECT_REGISTRY[effectName].OnEnd ~= nil then
+                        EFFECT_REGISTRY[effectName].OnEnd(entity, effectData.hitData)
+                    end
+
+                    ::not_ending_effect::
                 end
-
-                -- Effect is Ending, call onEnd if onEnd is registered
-                if EFFECT_REGISTRY[effectName].OnEnd ~= nil then
-                    EFFECT_REGISTRY[effectName].OnEnd(entity, effectData.hitData)
-                end
-
-                ::not_ending_effect::
+            else
+                EFFECT_ENTITIES[entity] = nil
             end
         end
     end

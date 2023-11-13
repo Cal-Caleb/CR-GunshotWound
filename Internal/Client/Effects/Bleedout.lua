@@ -60,7 +60,6 @@ local function perFrame(ped)
 
             -- Update Blood Levels
             entityData.blood_levels -= bleedData.Amount
-            NLog("Removed " .. bleedData.Amount .. " from entity: " .. ped)
 
             -- Draw Blood
             -- TODO: IMPLEMENT
