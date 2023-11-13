@@ -1,8 +1,7 @@
 ---Initiate Wound Handler to Trigger Effects
 ---@param hitData table Wound Data
 function InitWoundHandler(hitData)
-    -- THIS IS FOR DEBUGGING TODO: REMOVE
-    if hitData.Entity == PlayerPedId() then return end
+    if GLOBAL_PLAYER_FLAG == false and hitData.Entity == PlayerPedId() then return end
 
     NLog("\n\nNew Hit!")
 

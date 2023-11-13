@@ -1,3 +1,4 @@
+GLOBAL_PLAYER_FLAG = true
 local _DEBUG_OPTIONS = {}
 local _LOGS = {}
 
@@ -27,6 +28,11 @@ _DEBUG_OPTIONS["nlogs"] = function()
     for _, log in pairs(_LOGS) do
         print(log)
     end
+end
+
+-- INV
+_DEBUG_OPTIONS["offme"] = function()
+    GLOBAL_PLAYER_FLAG = false
 end
 
 -- DEBUG OVERLAY (EFFECTS)
