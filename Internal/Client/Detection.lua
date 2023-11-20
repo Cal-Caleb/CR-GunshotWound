@@ -153,3 +153,5 @@ AddEventHandler('gameEventTriggered', function(name, args)
         newHitDetected(damagedEntity, shooterPed, damageHash)
     end
 end)
+
+-- TODO: Death Detection, or just general all new detection system

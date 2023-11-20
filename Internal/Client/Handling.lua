@@ -22,8 +22,9 @@ local hitRegistry = {}
 local regMetatable = {
     ---New hit is Registered
     ---@param hitEntity number
-    __newindex = function(_, hitEntity, _)
+    __newindex = function(t, hitEntity, v)
         SLog("Registered Entity: " .. hitEntity .. " to the hit registry.")
+        rawset(t, hitEntity, v)
     end,
 
     ---This is utilized to remove a hit
@@ -53,7 +54,7 @@ local hitMetatable = {
     ---New hit is Registered
     ---@param hitId number
     ---@param newHitData table
-    __newindex = function(_, hitId, newHitData)
+    __newindex = function(t, hitId, newHitData)
         SLog("New Hit for Entity: " .. newHitData.Entity .. ", ID: " .. hitId)
         SLog("Armor Active: " .. tostring(newHitData.ArmorActive) .. " with bone group " .. newHitData.BoneGroup)
 
@@ -164,6 +165,8 @@ local hitMetatable = {
             SLog("TunnelVision set to true")
         end
         --#endregion
+
+        rawset(t, hitId, newHitData)
     end,
 
     ---This is utilized to remove a hit
@@ -186,6 +189,7 @@ setmetatable(hitRegistry, regMetatable)
 function RegisterNewHit(hitData)
     if GLOBAL_FLAG_PLAYER_INVINCIBLE == true and hitData.Entity == PlayerPedId() then return end
 
+    -- Somehow this just isnt working, and is always nil.
     if hitRegistry[hitData.Entity] == nil then
         hitRegistry[hitData.Entity] = {
             Effects = {},
@@ -201,3 +205,5 @@ function RegisterNewHit(hitData)
 
     SLog("Pushed Hit #" .. hitId .. " to entity: " .. hitData.Entity)
 end
+
+-- TODO: Repurpose CEffects, and update all effects to use this new table
