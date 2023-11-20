@@ -1,57 +1,48 @@
----@diagnostic disable: undefined-doc-name
-
-
----Get the Attack Angle between 2 Entities
----@param damagedEntity number
----@param impactCoords vector3
----@return number AngleOfAttack
-local function GetAngleOfAttack(damagedEntity, impactCoords)
-    local damagedEntityPos = GetEntityCoords(damagedEntity)
-    local attackVector = math.normalize(impactCoords - damagedEntityPos)
-
-    local forwardVector = GetEntityForwardVector(damagedEntity)
-    local angleOfAttack = math.dot(attackVector, forwardVector)
-
-    return angleOfAttack
-end
-
 ---Gets the Distance between 2 entities using vector math.
----@param p1 number Entity #1
----@param p2 number Entity #2
+---@param entity1 number
+---@param entity2 number
 ---@return integer distance
-local function GetDistanceBetweenEntities(p1, p2)
-    local coords1 = GetEntityCoords(p1)
-    local coords2 = GetEntityCoords(p2)
-    local distance = #(coords1 - coords2)
-
-    return distance
+local function GetDistanceBetweenEntities(entity1, entity2)
+    return #(GetEntityCoords(entity1) - GetEntityCoords(entity2))
 end
 
 ---Returns if the entity is a valid perpetrator
----@param p1 number Entity
+---@param damagedEntity number Entity
 ---@return boolean valid
-local function GetIsDamagedEntityValid(p1)
-    local isAPlayer = IsPedAPlayer(p1)
+local function IsDamagedEntityValid(damagedEntity)
+    local isAPlayer = IsPedAPlayer(damagedEntity)
     local playerPed = PlayerPedId()
 
+    -- ped guard clause
+    if not IsEntityAPed(damagedEntity) then
+        warn("Damaged entity is not a ped.")
+        return false
+    end
+
+    -- Check if its a player, and if it is, than it is the current player
     if isAPlayer == 1 then
-        if p1 == playerPed then
+        if damagedEntity == playerPed then
             return true
-        end
-    else
-        if NetworkGetEntityOwner(p1) == PlayerId() and p1 ~= playerPed and IsEntityAPed(p1) == 1 then
-            return true
+        else
+            warn("Damaged entity is a player, other than client.")
+            return false
         end
     end
 
-    return false
+    -- Check that the entity is owned by the player
+    if NetworkGetEntityOwner(damagedEntity) == PlayerId() then
+        return true
+    else
+        warn("Damaged entity is owned by another client.")
+        return false
+    end
 end
 
 ---Starts Handling Process for a New Hit
 ---@param damagedEntity number Entity that was damaged
 ---@param perpetratorEntity number Entity that caused the damage
 ---@param damageHash integer Damage Hash that was used
-function NewHit(damagedEntity, perpetratorEntity, damageHash, ImpactCoords)
+local function newHitDetected(damagedEntity, perpetratorEntity, damageHash, ImpactCoords)
     -- Verify Damage Hash
     if damageHash == 0 or damageHash == nil then
         error("Corrupted Weapon Hash Utilized.")
@@ -63,10 +54,7 @@ function NewHit(damagedEntity, perpetratorEntity, damageHash, ImpactCoords)
         return
     end
 
-    local isDamagedEntityValid = GetIsDamagedEntityValid(damagedEntity)
-
-    if not isDamagedEntityValid then
-        warn("Ped belongs to another player, or isn't a ped.")
+    if not IsDamagedEntityValid(damagedEntity) then
         return
     end
 
@@ -95,7 +83,6 @@ function NewHit(damagedEntity, perpetratorEntity, damageHash, ImpactCoords)
         Distance = GetDistanceBetweenEntities(perpetratorEntity, damagedEntity),
         LocalHitCoords = nil,
         DamageHash = damageHash,
-        --AngleOfAttack = nil,
         TimeOfHit = GetGameTimer(),
 
         -- Data Sets
@@ -143,7 +130,7 @@ function NewHit(damagedEntity, perpetratorEntity, damageHash, ImpactCoords)
     end
 
     -- Sent Hit to Handler
-    InitWoundHandler(hitData)
+    RegisterNewHit(hitData)
 end
 
 AddEventHandler('gameEventTriggered', function(name, args)
@@ -163,41 +150,6 @@ AddEventHandler('gameEventTriggered', function(name, args)
         end
 
         SLog("Detected a hit")
-        NewHit(damagedEntity, shooterPed, damageHash)
-    end
-end)
-
-local DelayedShooters = {}
-AddEventHandler('CEventGunShot', function(_, shooter, _)
-    if GetGameTimer() > (DelayedShooters[shooter] or 0) then
-        local found, impactCoords = GetPedLastWeaponImpactCoord(shooter)
-
-        if found == 1 then
-            -- TODO: Check for dead peds around impact
-            -- validate that this is actually gonna be faster...
-
-            local weaponEntity = GetCurrentPedWeaponEntityIndex(shooter)
-            local shooterCoords = GetWorldPositionOfEntityBone(weaponEntity,
-                GetEntityBoneIndexByName(weaponEntity, "gun_muzzle"))
-            local _, weapon = GetCurrentPedWeapon(shooter, true)
-
-            DelayedShooters[shooter] = GetGameTimer() + GetWeaponTimeBetweenShots(weapon)
-
-            local rayCastId = StartShapeTestLosProbe(shooterCoords[1], shooterCoords[2], shooterCoords[3],
-                impactCoords[1], impactCoords[2], impactCoords[3],
-                8, shooter, 0)
-            local status, hit, _, _, entityHit
-
-            repeat
-                Wait(0)
-                status, hit, _, _, entityHit = GetShapeTestResult(rayCastId)
-            until status == 0 or status == 2
-
-            if hit == 1 and entityHit ~= 0 and IsEntityDead(entityHit) then
-                SLog("Detected a death hit")
-                ---@diagnostic disable-next-line: param-type-mismatch
-                NewHit(entityHit, shooter, weapon, impactCoords)
-            end
-        end
+        newHitDetected(damagedEntity, shooterPed, damageHash)
     end
 end)
