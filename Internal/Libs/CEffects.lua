@@ -258,6 +258,12 @@ local function checkFlags(effectDataFlags)
     --  rather than create a new effect instance.
     flags.addDuration = effectDataFlags:isOn(4) or false
 
+    -- Also couldn't fully write this one out due to length, but
+    --  simply calls onStart, and than cancels the rest of the effect
+    --  (if no other instance of the effect is active).
+    --  This is mainly used by bleedout, to custom handle multi-effect merging.
+    flags.customCombine = effectDataFlags:isOn(5) or false
+
     -- Log
     SLog("-> Effect flags: ")
     for flagName, flagValue in pairs(flags) do

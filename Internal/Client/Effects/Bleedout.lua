@@ -116,8 +116,5 @@ CEffects:new("Bleedout", startConditions, perFrame)
     :setOnStart(onStart)
     :setEndConditions(endConditions)
     :setGetDuration(getDuration)
-    :setFlags(CFlags:new():setOn(1, 2, 4))
-    :setStorage({
-        endTime = nil
-    })
+    :setFlags(CFlags:new():setOn(5))
     :updateRegister()
