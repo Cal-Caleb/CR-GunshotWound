@@ -45,45 +45,10 @@ function InitWoundHandler(hitData)
         SLog("Bleedout Triggered")
     end
 
-    -- Bone Fracture
-    local boneFractureWoundData = hitData.WoundData.EffectSettings.BoneFracture
-
-    if boneFractureWoundData and boneFractureWoundData.Enabled and math.random(1, boneFractureWoundData.Odds) == 1 and IsPedHuman(hitData.Entity) then
-        TriggerEffect("BONE_FRACTURE", hitData.Entity, hitData)
-        SLog("Bone Fracture Triggered")
-    end
-
-    -- Concussion
-    local concussionWoundData = hitData.WoundData.EffectSettings.Concussion
-
-    if concussionWoundData and concussionWoundData.Enabled and (not EFTCFG_CONCUSSION.RequiresHeadHit or hitData.BoneData.IsHead) and math.random(1, concussionWoundData.Odds) == 1 then
-        TriggerEffect("CONCUSSION", hitData.Entity, hitData)
-        SLog("Concussion Triggered")
-    end
-
-    -- Damage
-    local damageWoundData = hitData.WoundData.EffectSettings.Damage
-
-    if damageWoundData and damageWoundData.Enabled and math.random(1, damageWoundData.Odds) == 1 then
-        -- This didnt change due to it being a one-frame effect.
-        DoDamageToPed(hitData.Entity, damageWoundData, hitData.ArmorData, hitData.BoneGroup, hitData.DamageData.Wound,
-            specialAmmo, hitData.ArmorActive, hitData.Distance)
-        SLog("Damage Triggered")
-    end
-
     -- Paralyzation
     if hitData.DamageData.Flags.CanPenetrate and not hitData.ArmorActive then
         --DoParalyzationToPed(hitData.Entity, hitData.DamageData.Flags.IsDeepPen, hitData.LocalHitCoords)
         SLog("Sent paralyzation request")
-    end
-
-    -- Ragdoll
-    local ragdollWoundData = hitData.WoundData.EffectSettings.Ragdoll
-
-    if ragdollWoundData and ragdollWoundData.Enabled and (math.random(1, ragdollWoundData.Odds) == 1 or hitData.BoneData.InstaRagdoll) then
-        -- This didnt change due to it being a one-frame effect.
-        DoRagdollToPed(hitData.Entity, ragdollWoundData, hitData.BoneGroup, hitData.ArmorData, hitData.DamageData.Wound)
-        SLog("Ragdoll Triggered")
     end
 
     -- Shock
