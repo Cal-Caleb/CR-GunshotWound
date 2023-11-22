@@ -7,11 +7,11 @@ local consoleOptions = {
         for logNumber, logData in pairs(logs) do
             -- Simple / no coloration logs
             if logData.colorData == nil then
-                CPrint("~c~Log #" .. logNumber .. " | " .. logData.timeStamp .. "~s~ | " .. logData.message)
+                CPrint("^5Log #" .. logNumber .. " | " .. logData.timeStamp .. "^7 | " .. logData.message)
             else -- Coloration logs
-                CPrint("~c~Log #" ..
+                CPrint("^5Log #" ..
                     logNumber ..
-                    " | " .. logData.timeStamp .. "~s~ | " .. logData.colorData.ftfString .. logData.message .. "~s~")
+                    " | " .. logData.timeStamp .. "^7 | " .. logData.colorData.ftfString .. logData.message .. " ^7")
             end
         end
     end,

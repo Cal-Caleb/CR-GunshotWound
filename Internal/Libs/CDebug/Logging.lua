@@ -4,7 +4,12 @@ local logs = {}
 ---see https://docs.fivem.net/docs/game-references/hud-colors/
 ---@type table<string, table>
 local struct_colors = {
-    ["RED"] = { 224, 50, 50 }
+    ["RED"] = {
+        consoleString = "^1",
+        rgb = {
+            224, 50, 50
+        }
+    }
 }
 
 -----------------------------------------------------------------------------------------------------
@@ -45,10 +50,10 @@ end
 local function generateColorData(colorString)
     return {
         ---@type table
-        rgb = struct_colors[colorString:upper()] or { 255, 255, 255 },
+        rgb = struct_colors[colorString:upper()].rgb or { 255, 255, 255 },
 
         ---@type string
-        ftfString = "~HC_" .. colorString:upper() .. "~"
+        ftfString = struct_colors[colorString:upper()].consoleString or "^7",
     }
 end
 
