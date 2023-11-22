@@ -37,8 +37,9 @@ end
 
 ---The per frame function for the effect
 ---@param ped number
+---@param hitData table
 ---@param effectStorage table
-local function perFrame(ped, effectStorage)
+local function perFrame(ped, hitData, effectStorage)
     local eftCfg = EFTCFG_BLACKOUT
 
     --#region Ragdoll
@@ -62,13 +63,16 @@ local function perFrame(ped, effectStorage)
             SetAudioSpecialEffectMode(2)
         end
     end
+
+    return effectStorage
 end
 
 ---The end conditional function for the effect
 ---@param ped number
+---@param hitData table
 ---@param effectStorage table
 ---@return string|boolean
-local function endConditions(ped, effectStorage)
+local function endConditions(ped, hitData, effectStorage)
     if not DoesEntityExist(ped) then
         return "Entity no longer exists"
     end

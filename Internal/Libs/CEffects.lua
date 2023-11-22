@@ -174,7 +174,7 @@ end
 local function callOnStart(effectData)
     if effectData.onStart ~= nil then
         activeEffects.data[effectData.id].storage = effectData.onStart(effectData.entity, effectData.dataFromHit,
-            effectData.storage) or activeEffects.data[effectData.id].storage
+            effectData.storage)
 
         SLog("Called onStart for effect: " .. effectData.name)
     end
@@ -185,7 +185,7 @@ end
 local function callPerFrame(effectData)
     if effectData.perFrame ~= nil then
         activeEffects.data[effectData.id].storage = effectData.perFrame(effectData.entity, effectData.dataFromHit,
-            effectData.storage) or activeEffects.data[effectData.id].storage
+            effectData.storage)
 
         SLog("Called perFrame for effect: " .. effectData.name)
     else
@@ -198,7 +198,7 @@ end
 local function callOnEnd(effectData)
     if effectData.onEnd ~= nil then
         activeEffects.data[effectData.id].storage = effectData.onEnd(effectData.entity, effectData.dataFromHit,
-            effectData.storage) or activeEffects.data[effectData.id].storage
+            effectData.storage)
 
         SLog("Called onEnd for effect: " .. effectData.name)
     end
@@ -432,7 +432,7 @@ Citizen.CreateThread(function()
             if type(endConditionsValue) == "string" then
                 -- Log that conditions have been met
                 SLog("Effect #: " ..
-                    effectId .. " has been terminated by end conditions, with message: " .. endConditionsReturn)
+                    effectId .. " has been terminated by end conditions, with message: " .. endConditionsValue)
 
                 -- Call for a onEnd
                 callOnEnd(effectData)

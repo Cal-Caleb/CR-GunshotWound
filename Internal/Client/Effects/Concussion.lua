@@ -51,3 +51,12 @@ end
 
 RegisterEffect("CONCUSSION", getDuration, EFTCFG_CONCUSSION, nil, onStart, perFrame, onEnd, endConditions,
     CFlags():set(1))
+CEffects:new("Concussion", startConditions, perFrame)
+    :setOnStart(onStart)
+    :setEndConditions(endConditions)
+    :setGetDuration(getDuration)
+    :setFlags(CFlags:new():setOn(1, 2, 4))
+    :setStorage({
+        endTime = nil
+    })
+    :updateRegister()

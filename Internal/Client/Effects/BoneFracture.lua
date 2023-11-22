@@ -17,13 +17,18 @@ end
 local function startConditions(hitData)
     local boneFractureWoundData = hitData.WoundData.EffectSettings.BoneFracture
 
-    if boneFractureWoundData and boneFractureWoundData.Enabled and math.random(1, boneFractureWoundData.Odds) == 1 and IsPedHuman(hitData.Entity) and hitData.BoneData.BoneFracture then
+    if boneFractureWoundData and boneFractureWoundData.Enabled and math.random(1, boneFractureWoundData.Odds) == 1 and IsPedHuman(hitData.Entity) then
         return true
     end
 
     return false
 end
 
+---On Start for the Effect
+---@param ped number
+---@param hitData table
+---@param effectStorage table
+---@return table
 local function onStart(ped, hitData, effectStorage)
     if hitData.BoneData.BoneFracture.ShouldDoInjuredWalkstyle then
         local anim = 'move_m@injured'
@@ -42,7 +47,10 @@ local function onStart(ped, hitData, effectStorage)
     return effectStorage
 end
 
-local function perFrame(ped, hitData)
+---Per Frame Function for the Effect
+---@param ped any
+---@param hitData any
+local function perFrame(ped, hitData, effectStorage)
     if not hitData.BoneData.BoneFracture then return end
     if ped == PlayerPedId() then
         local actions = hitData.BoneData.BoneFracture.DisabledControls
@@ -55,15 +63,22 @@ local function perFrame(ped, hitData)
             SetCurrentPedWeapon(ped, `WEAPON_UNARMED`, true)
         end
     end
+
+    return effectStorage
 end
 
-local function endConditions(ped, hitData)
+---End Conditions Function for the Effect
+---@param ped number
+---@param hitData table
+---@param effectStorage table
+---@return string|boolean
+local function endConditions(ped, hitData, effectStorage)
     if not DoesEntityExist(ped) then
-        return true
+        return "Entity no longer exists"
     end
 
     if IsEntityDead(ped) then
-        return true
+        return "Entity is dead"
     end
 
     return false
