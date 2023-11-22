@@ -181,6 +181,11 @@ local function validateFlags(flags)
     if flags.addDuration and not flags.hasDuration then
         error("Flag 'add duration' set true, but flag 'has duration' set false.")
     end
+
+    -- Has Duration and Call Once
+    if flags.addDuration and flags.onlyCallOnce then
+        error("Flag 'addDuration' and flag 'onlyCallOnce' both set true, despite being incompatible.")
+    end
 end
 
 ---Checks for which flags are set to on
@@ -213,6 +218,70 @@ local function checkFlags(effectDataFlags)
 
     -- Return
     return flags
+end
+
+local function handleFlags(flags, effectName, entityToEffect, effectData, hitData)
+    local shouldTerminate = false
+
+    -- Add Duration Flag
+    if flags.addDuration then
+        local activeEffectId = GetEffectActiveOnEntity(effectName, entityToEffect)
+
+        -- GetEffectActiveOnEntity will return the effectId if it locates the effect.
+        if type(activeEffectId) == "number" then
+            local currentEffectData = activeEffects.data[activeEffectId]
+            local getDurationFunct  = registeredEffects[effectName].functions.getDuration
+
+            -- Check that duration has been set by the effect
+            if currentEffectData.storage.endTime == nil then
+                error("Effect: " .. effectName .. " has 'addDuration' flag set, but does not have 'endTime' in storage.")
+            end
+
+            -- Check that the get duration function was set
+            if getDurationFunct == nil then
+                error("Effect: " .. effectName .. " has 'addDuration' flag, but no 'getDuration' function set.")
+            end
+
+            -- Update endTime
+            activeEffects.data[activeEffectId] += effectData.functions.getDuration(hitData)
+
+            -- Log
+            SLog("Effect: " .. effectName .. " has 'addDuration' flag, which was successful.")
+
+            -- Set Should Terminate
+            shouldTerminate = true
+        else
+            SLog("Effect: " ..
+                effectName .. " has 'addDuration' flag, but no other " .. effectName .. ' effect was found on entity.')
+        end
+    end
+
+    -- One-time activation
+    if flags.onlyCallOnce then
+        -- Call the functions
+        if type(effectData.functions.onStart) == "function" then
+            effectData.functions.onStart(entityToEffect, hitData, effectData.storage)
+        end
+
+        if type(effectData.functions.perFrame) == "function" then
+            effectData.functions.perFrame(entityToEffect, hitData, effectData.storage)
+        else
+            error("Effect: " .. effectName .. " doesnt have a perFrame funct??")
+        end
+
+        if type(effectData.functions.onEnd) == "function" then
+            effectData.functions.onEnd(entityToEffect, hitData, effectData.storage)
+        end
+
+        -- Log
+        SLog("Effect: " .. effectName .. " has been called once, and terminated.")
+
+        -- Set Should Terminate
+        shouldTerminate = true
+    end
+
+    -- Return shouldTerminate
+    return shouldTerminate
 end
 
 ---------------------------------------------------------------------------
@@ -262,39 +331,8 @@ function TriggerEffect(effectName, entityToEffect, hitData)
     }
 
     -- Handle the flags
-    local activeFlags = activeEffectData.flagsSet
-
-    -- Duration Add flag Handler
-    if activeFlags.addDuration then
-        local activeEffectId = GetEffectActiveOnEntity(effectName, entityToEffect)
-
-        -- GetEffectActiveOnEntity will return the effectId if it locates the effect.
-        if type(activeEffectId) == "number" then
-            local currentEffectData = activeEffects.data[activeEffectId]
-            local getDurationFunct  = registeredEffects[effectName].functions.getDuration
-
-            -- Check that duration has been set by the effect
-            if currentEffectData.storage.endTime == nil then
-                error("Effect: " .. effectName .. " has 'addDuration' flag set, but does not have 'endTime' in storage.")
-            end
-
-            -- Check that the get duration function was set
-            if getDurationFunct == nil then
-                error("Effect: " .. effectName .. " has 'addDuration' flag, but no 'getDuration' function set.")
-            end
-
-            -- Update endTime
-            activeEffects.data[activeEffectId] += effectData.functions.getDuration(hitData)
-
-            -- Log
-            SLog("Effect: " .. effectName .. " has 'addDuration' flag, which was successful.")
-
-            -- Return early
-            return
-        else
-            SLog("Effect: " ..
-                effectName .. " has 'addDuration' flag, but no other " .. effectName .. ' effect was found on entity.')
-        end
+    if handleFlags(activeEffectData.flagsSet, effectName, entityToEffect, effectData, hitData) then
+        return
     end
 
     -- Set the new effects data
@@ -302,7 +340,7 @@ function TriggerEffect(effectName, entityToEffect, hitData)
 
     -- Call OnStart
     if activeEffectData.onStart then
-        activeEffectData.onStart(entityToEffect, hitData)
+        activeEffectData.onStart(entityToEffect, hitData, activeEffectData.storage)
         SLog("Triggering onStart for effect: " .. effectName .. ", " .. activeEffects.nextId - 1)
     end
 
