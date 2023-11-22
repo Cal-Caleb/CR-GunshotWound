@@ -1,4 +1,11 @@
-local function CalculateDamageAmount(woundData, boneGroup, armorMulti, ammoData, firingDistance)
+---Calculate the Damage Amount
+---@param woundData table
+---@param boneGroup number
+---@param armorMulti number
+---@param ammoData table
+---@param firingDistance number
+---@return number damage
+local function calculateDamageAmount(woundData, boneGroup, armorMulti, ammoData, firingDistance)
     local damage = woundData.Amounts[boneGroup]
 
     if armorMulti ~= 1.0 then
@@ -20,15 +27,42 @@ local function CalculateDamageAmount(woundData, boneGroup, armorMulti, ammoData,
     return damage + 1
 end
 
-function DoDamageToPed(ped, woundData, armorData, boneGroup, woundName, ammoData, armorActive, firingDistance)
-    local armorMulti = IsArmorActive(armorData, boneGroup, woundName)
-    local damageAmount = math.floor(CalculateDamageAmount(woundData, boneGroup, armorMulti, ammoData, firingDistance))
+---------------------------------------------------------------------------
+
+---Start Conditions for the Effect
+---@param hitData table
+local function startConditions(hitData)
+    local damageWoundData = hitData.WoundData.EffectSettings.Damage
+
+    if damageWoundData and damageWoundData.Enabled and math.random(1, damageWoundData.Odds) == 1 then
+        return true
+    end
+
+    return false
+end
+
+---Damage call (or per-frame in reference)
+---@param ped number
+---@param hitData table
+---@param effectStorage table
+---@return table effectStorage
+local function damageCall(ped, hitData, effectStorage)
+    local armorMulti = IsArmorActive(hitData.ArmorData, hitData.BoneGroup, hitData.DamageData.Wound)
+    local damageAmount = math.floor(calculateDamageAmount(hitData.WoundData.EffectSettings.Damage, hitData.BoneGroup,
+        armorMulti,
+        hitData.AmmoData, hitData.Distance))
 
     SLog("Damage Amount being Applied: " .. damageAmount)
 
-    if armorActive then
+    if hitData.ArmorActive then
         ApplyDamageToPed(ped, damageAmount, true)
     else
         ApplyDamageToPed(ped, damageAmount, false)
     end
+
+    return effectStorage
 end
+
+CEffects:new("Damage", startConditions, damageCall)
+    :setFlags(CFlags:new():setOn(3))
+    :updateRegister()

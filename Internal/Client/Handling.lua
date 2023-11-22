@@ -18,6 +18,9 @@ function InitWoundHandler(hitData)
         end
     end
 
+    -- TODO: MOVE THIS TO DETECTION
+    hitData.AmmoData = specialAmmo
+
     -- Check for Ped Persistency
     if Config.System.MakeInjuredPedsPersistent then
         SetPedPersistent(hitData.Entity)
