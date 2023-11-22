@@ -204,6 +204,22 @@ local function callOnEnd(effectData)
     end
 end
 
+---Check the endConditions of a effect
+---@param effectData table
+---@return string|boolean
+local function checkEndConditions(effectData)
+    -- Check if endConditions function is even set
+    if effectData.endConditions ~= nil then
+        -- Get and return the value of endConditions returned
+        return effectData.endConditions(effectData.entity, effectData.dataFromHit, effectData.storage)
+    else
+        warn("Effect: " ..
+            effectData.name ..
+            " does not have end conditions. This is dangerous, and can lead to the effect being permament.")
+        return false
+    end
+end
+
 ---Validate flags that require other flags
 ---@param flags table
 local function validateFlags(flags)
@@ -270,7 +286,7 @@ local function handleFlags(effectData)
             -- Check that duration has been set by the effect
             if currentEffectData.storage.endTime == nil then
                 error("Effect: " ..
-                effectData.name .. " has 'addDuration' flag set, but does not have 'endTime' in storage.")
+                    effectData.name .. " has 'addDuration' flag set, but does not have 'endTime' in storage.")
             end
 
             -- Check that the get duration function was set
@@ -410,10 +426,29 @@ Citizen.CreateThread(function()
             -- Log
             SLog("Thread starting work on effect #: " .. effectId)
 
-            -- Check if end conditions are met
-            if type(effectData.functions.onEnd) == "function" then
-                effectData.onEnd(effectData.entity, effectData.dataFromHit, effectData.storage)
+            -- Handle the End Conditions
+            local endConditionsValue = checkEndConditions(effectData)
+
+            if type(endConditionsValue) == "string" then
+                -- Log that conditions have been met
+                SLog("Effect #: " ..
+                    effectId .. " has been terminated by end conditions, with message: " .. endConditionsReturn)
+
+                -- Call for a onEnd
+                callOnEnd(effectData)
+
+                -- Nillify the current data
+                activeEffects.data[effectId] = nil
+
+                -- And skip to the next effect
+                goto skip
             end
+
+            -- Handle the perFrame call
+            callPerFrame(effectData)
+
+            -- Skip goto so we can skip to the next effect
+            ::skip::
         end
     end
 end)
