@@ -1,145 +1,219 @@
-local EFFECT_REGISTRY = {}
-local EFFECT_ENTITIES = {}
+CEffects = {}
 
----Register a effect
+local registeredEffects = {}
+local activeEffects = {
+    ---@type number
+    nextId = 0,
+
+    ---@type table
+    data = {}
+}
+
+setmetatable(activeEffects.data, {
+    __newindex = function(t, k, v)
+        activeEffects.nextId += 1
+
+        rawset(t, k, v)
+    end
+})
+
+---Generate a new effect object
 ---@param effectName string
----@param durationFunct function
----@param configTable table
----@param onStartFunct function | nil
----@param perFrameFunct function
----@param onEndFunct function | nil
----@param endConditionsFunct function
----@param effectFlags table | nil
-function RegisterEffect(effectName, durationFunct, configTable, validationFunct, onStartFunct, perFrameFunct, onEndFunct,
-                        endConditionsFunct, effectFlags)
-    -- Duplication check
-    if EFFECT_REGISTRY[effectName] ~= nil then
-        error("Attempt to register duplicate effect: " .. effectName)
-    end
+---@param funct function per frame the effect is running
+---@return table Effect_Obj
+function CEffects:new(effectName, funct)
+    local effectObj = {
+        ---@type string
+        name = effectName:lower(),
 
-    -- Configuration File Check
-    if configTable == nil then
-        error("No configuration table for effect: " .. effectName)
-    end
-    if configTable.UNIVERSAL_OFF ~= nil and configTable.UNIVERSAL_OFF == true then
-        return
-    end
+        ---@type table
+        functions = {
+            startConditions = nil,
+            endConditions = nil,
 
-    -- Validation Check
-    if validationFunct ~= nil then
-        local validationFunctReturn = validationFunct()
-        if validationFunctReturn ~= true then
-            error(validationFunctReturn)
-        end
-    end
+            duration = nil,
 
-    -- Push to the Registry
-    EFFECT_REGISTRY[effectName] = {
-        GetDuration = durationFunct,
-        OnStart = onStartFunct,
-        PerFrame = perFrameFunct,
-        OnEnd = onEndFunct,
-        EndCond = endConditionsFunct,
-        Flags = effectFlags or CFlags()
+            onStart = nil,
+            perFrame = funct,
+            onEnd = nil,
+        },
+
+        ---@type table
+        storage = nil,
+
+        ---@type table
+        flags = nil
     }
 
-    SLog("Successfully registered effect: " .. effectName)
+    setmetatable(effectObj, self)
+    self.__index = self
+
+    return effectObj
 end
 
----Trigger a effect
+---Set the start conditions funct
+---@param funct function
+---@return table Effect_Obj
+function CEffects:setStartConditions(funct)
+    -- Validate
+    if funct == nil then
+        error("Attempted to set start conditions for effect to nil")
+    end
+
+    -- Set
+    self.functions.startConditions = funct
+
+    -- Return
+    return self
+end
+
+---Set the end conditions funct
+---@param funct function
+---@return table Effect_Obj
+function CEffects:setEndConditions(funct)
+    -- Validate
+    if funct == nil then
+        error("Attempted to set end conditions for effect to nil")
+    end
+
+    -- Set
+    self.functions.endConditions = funct
+
+    -- Return
+    return self
+end
+
+---Set the duration funct
+---@param funct function
+---@return table Effect_Obj
+function CEffects:setDuration(funct)
+    -- Validate
+    if funct == nil then
+        error("Attempted to set end conditions for effect to nil")
+    end
+
+    -- Set
+    self.functions.duration = funct
+
+    -- Return
+    return self
+end
+
+---Set the onStart funct
+---@param funct function
+---@return table Effect_Obj
+function CEffects:setOnStart(funct)
+    -- Validate
+    if funct == nil then
+        error("Attempted to set end conditions for effect to nil")
+    end
+
+    -- Set
+    self.functions.onStart = funct
+
+    -- Return
+    return self
+end
+
+---Set the onEnd funct
+---@param funct function
+---@return table Effect_Obj
+function CEffects:setOnEnd(funct)
+    -- Validate
+    if funct == nil then
+        error("Attempted to set end conditions for effect to nil")
+    end
+
+    -- Set
+    self.functions.onEnd = funct
+
+    -- Return
+    return self
+end
+
+---Set effect default storage object
+---@param storageObject table
+---@return table Effect_Obj
+function CEffects:setStorage(storageObject)
+    -- Validate
+    if storageObject == nil then
+        error("Attempted to set end conditions for effect to nil")
+    end
+
+    -- Set
+    self.storage = storageObject
+
+    -- Return
+    return self
+end
+
+---Set the effect flags
+---@param effectFlags table
+---@return table Effect_Obj
+function CEffects:setFlags(effectFlags)
+    -- Validate
+    if effectFlags == nil then
+        error("Attempted to set end conditions for effect to nil")
+    end
+
+    -- Set
+    self.flags = effectFlags
+
+    -- Return
+    return self
+end
+
+---Update the registration for an effect
+function CEffects:register()
+    -- Update registered effects
+    registeredEffects[self.name] = self
+
+    -- Log
+    SLog("Updated register for effect: " .. self.name)
+end
+
+---Trigger an effect
 ---@param effectName string
 ---@param entityToEffect number
 ---@param hitData table
 function TriggerEffect(effectName, entityToEffect, hitData)
-    -- Registered Validation
-    if EFFECT_REGISTRY[effectName] == nil then
+    -- Verify the effect is registered, and exists.
+    if registeredEffects[effectName:lower()] == nil then
         error("Attempting to trigger a effect that is not registered: " .. effectName)
     end
 
-    -- Defaulting Table
-    EFFECT_ENTITIES[entityToEffect] = EFFECT_ENTITIES[entityToEffect] or {}
-
     -- Get Effect Data
-    local effectData = EFFECT_REGISTRY[effectName]
+    local effectData = registeredEffects[effectName:lower()]
 
-    -- -- Push to the Entities
-    -- Default effect data, for current effect, for current entity
-    EFFECT_ENTITIES[entityToEffect][effectName] = EFFECT_ENTITIES[entityToEffect][effectName] or {}
+    -- Generate the active data
+    local activeEffectData = {
+        ---@type string
+        name = effectData.name,
 
-    -- Set data for this effect onto the entity
-    if EFFECT_ENTITIES[entityToEffect][effectName] ~= nil and effectData.Flags:isAnySet() then
-        if effectData.Flags:isSet(1) then -- Flag 1, If already active than add to end time
-            EFFECT_ENTITIES[entityToEffect][effectName].endTime += (effectData.GetDuration(hitData) or 30000)
+        ---@type number
+        endTime = GetGameTimer() + (effectData.functions.duration(hitData) or 30000),
 
-            SLog("Triggered Effect: " ..
-                tostring(effectName) ..
-                " on Entity: " ..
-                tostring(entityToEffect) ..
-                " by adding " ..
-                tostring(EFFECT_ENTITIES[entityToEffect][effectName].endTime) .. "secs to the current effect time")
-            return
-        elseif effectData.Flags:isSet(2) then -- Flag 2, If already active than cancel
-            SLog("Unable to trigger effect: " .. effectName .. ". Flag 2 is set, and effect is already active.")
-            return
-        end
-    end
+        ---@type function
+        endConditions = effectData.functions.endConditions,
+        onStart = effectData.functions.OnStart,
+        perFrame = effectData.functions.perFrame,
+        onEnd = effectData.functions.onEnd,
 
-    -- Push Data
-    if effectData.GetDuration(hitData) == -1 then
-        EFFECT_ENTITIES[entityToEffect][effectName] = {
-            endTime = -1,
-            hitData = hitData,
-        }
-    else
-        EFFECT_ENTITIES[entityToEffect][effectName] = {
-            endTime = GetGameTimer() + (effectData.GetDuration(hitData) or 30000),
-            hitData = hitData,
-        }
-    end
+        ---@type table
+        flagsSet = {
+            -- TODO: Setup all flags
+        },
+        storage = effectData.storage or {}
+    }
+
+    -- Set the new effects data
+    activeEffects.data[activeEffects.nextId] = activeEffectData
 
     -- Call OnStart
-    if EFFECT_ENTITIES[entityToEffect][effectName] ~= nil and effectData.OnStart ~= nil then
-        effectData.OnStart(entityToEffect, hitData)
+    if activeEffectData.onStart then
+        activeEffectData.onStart(entityToEffect, hitData)
+        SLog("Triggering onStart for effect: " .. effectName:lower() .. ", " .. activeEffects.nextId - 1)
     end
+
+    SLog("Triggered effect: " .. effectName:lower() .. ". ID: " .. activeEffects.nextId - 1)
 end
-
-function GetEntityEffects(entity)
-    return EFFECT_ENTITIES[entity]
-end
-
-function GetEffectEntities()
-    return EFFECT_ENTITIES
-end
-
-Citizen.CreateThread(function()
-    while true do
-        Wait(0)
-
-        for entity, effects in pairs(EFFECT_ENTITIES) do
-            if GetNITableCount(effects) > 0 then
-                for effectName, effectData in pairs(effects) do
-                    if effectData.endTime ~= -1 and GetGameTimer() >= effectData.endTime then
-                        EFFECT_ENTITIES[entity][effectName] = nil
-                        SLog("Terminated effect: " .. effectName .. " due to timeout")
-                    elseif EFFECT_REGISTRY[effectName].EndCond(entity, effectData.hitData) == true then
-                        EFFECT_ENTITIES[entity][effectName] = nil
-                        SLog("Terminated effect: " .. effectName .. " due to end conditions")
-                    else
-                        EFFECT_REGISTRY[effectName].PerFrame(entity, effectData.hitData)
-
-                        goto not_ending_effect
-                    end
-
-                    -- Effect is Ending, call onEnd if onEnd is registered
-                    if EFFECT_REGISTRY[effectName].OnEnd ~= nil then
-                        EFFECT_REGISTRY[effectName].OnEnd(entity, effectData.hitData)
-                    end
-
-                    ::not_ending_effect::
-                end
-            else
-                EFFECT_ENTITIES[entity] = nil
-            end
-        end
-    end
-end)

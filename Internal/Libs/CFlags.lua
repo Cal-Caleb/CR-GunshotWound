@@ -4,6 +4,7 @@ CFlags = {}
 ---@return table flag_object
 function CFlags:new()
     local flagObj = {
+        ---@type number
         flag = 0
     }
 
