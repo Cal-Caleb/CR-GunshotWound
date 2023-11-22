@@ -237,6 +237,11 @@ local function validateFlags(flags)
     if flags.addDuration and flags.onlyCallOnce then
         error("Flag 'addDuration' and flag 'onlyCallOnce' both set true, despite being incompatible.")
     end
+
+    -- Custom Combine and Add Duration
+    if flags.customCombine and flags.addDuration then
+        error("Flag 'customCombine' and flag 'addDuration' both set true, despite being incompatible.")
+    end
 end
 
 ---Checks for which flags are set to on
@@ -258,10 +263,8 @@ local function checkFlags(effectDataFlags)
     --  rather than create a new effect instance.
     flags.addDuration = effectDataFlags:isOn(4) or false
 
-    -- Also couldn't fully write this one out due to length, but
-    --  simply calls onStart, and than cancels the rest of the effect
-    --  (if no other instance of the effect is active).
-    --  This is mainly used by bleedout, to custom handle multi-effect merging.
+    -- If another instance of this effect is active on entity, than it'll
+    --  call the function "customCombiner" within effectStorage.
     flags.customCombine = effectDataFlags:isOn(5) or false
 
     -- Log
@@ -328,6 +331,9 @@ local function handleFlags(effectData)
         -- Set Should Terminate
         shouldTerminate = true
     end
+
+    -- Custom Merger
+    -- TODO: Implement
 
     -- Return shouldTerminate
     return shouldTerminate

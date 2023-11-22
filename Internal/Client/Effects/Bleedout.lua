@@ -1,10 +1,4 @@
-local BLEEDING_ENTITIES = {}
-
-local function getDuration()
-    return -1
-end
-
-local function onStart(ped, hitData)
+local function onStart(ped, hitData, effectStorage)
     -- Default the table
     BLEEDING_ENTITIES[ped] = BLEEDING_ENTITIES[ped] or {
         blood_levels = EFTCFG_BLEEDOUT.DefaultBloodLevels,
@@ -47,7 +41,7 @@ local function onStart(ped, hitData)
     }
 end
 
-local function perFrame(ped)
+local function perFrame(ped, hitData, effectStorage)
     local entityData = BLEEDING_ENTITIES[ped]
 
     -- Verify data exists
@@ -79,7 +73,8 @@ local function perFrame(ped)
         end
     end
 end
----------------------------------------------------------------------------
+
+
 
 ---Start Conditions for the Effect
 ---@param hitData table
@@ -121,6 +116,5 @@ end
 CEffects:new("Bleedout", startConditions, perFrame)
     :setOnStart(onStart)
     :setEndConditions(endConditions)
-    :setGetDuration(getDuration)
     :setFlags(CFlags:new():setOn(5))
     :updateRegister()
