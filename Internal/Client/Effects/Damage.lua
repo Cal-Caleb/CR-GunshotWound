@@ -1,7 +1,7 @@
 ---Calculate the Damage Amount
 ---@param woundData table
 ---@param boneGroup number
----@param armorMulti number
+---@param armorMulti number|boolean
 ---@param ammoData table
 ---@param firingDistance number
 ---@return number damage

@@ -294,8 +294,8 @@ function GetArmorData(Entity)
                             if value and value[1] > returnTable[boneGroup][woundName][1] then
                                 returnTable[boneGroup][woundName] = value
                                 SLog("Found Armor for Bone Group #" ..
-                                tostring(boneGroup) ..
-                                ", and Wound " .. tostring(woundName) .. ". Divider: " .. tostring(value[1]))
+                                    tostring(boneGroup) ..
+                                    ", and Wound " .. tostring(woundName) .. ". Divider: " .. tostring(value[1]))
                             end
                         end
                     end
@@ -319,8 +319,8 @@ function GetArmorData(Entity)
                             if value and value[1] > returnTable[boneGroup][woundName][1] then
                                 returnTable[boneGroup][woundName] = value
                                 SLog("Found Armor for Bone Group #" ..
-                                tostring(boneGroup) ..
-                                ", and Wound " .. tostring(woundName) .. ". Divider: " .. tostring(value[1]))
+                                    tostring(boneGroup) ..
+                                    ", and Wound " .. tostring(woundName) .. ". Divider: " .. tostring(value[1]))
                             end
                         end
                     end
@@ -339,8 +339,8 @@ function GetArmorData(Entity)
                     if value and value[1] > returnTable[boneGroup][woundName][1] then
                         returnTable[boneGroup][woundName] = value
                         SLog("Found Armor for Bone Group #" ..
-                        tostring(boneGroup) ..
-                        ", and Wound " .. tostring(woundName) .. ". Divider: " .. tostring(value[1]))
+                            tostring(boneGroup) ..
+                            ", and Wound " .. tostring(woundName) .. ". Divider: " .. tostring(value[1]))
                     end
                 end
             end
@@ -350,6 +350,11 @@ function GetArmorData(Entity)
     return returnTable
 end
 
+---Check if the Armor is Active, and if it is, returns the armor damage multi
+---@param ArmorData table
+---@param BoneGroup number
+---@param WoundName string
+---@return number|boolean
 function IsArmorActive(ArmorData, BoneGroup, WoundName)
     if ArmorData and ArmorData[BoneGroup] and ArmorData[BoneGroup][WoundName] then
         return ArmorData[BoneGroup][WoundName][1]
