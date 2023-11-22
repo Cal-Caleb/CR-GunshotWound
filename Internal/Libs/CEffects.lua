@@ -452,7 +452,35 @@ Citizen.CreateThread(function()
 
             -- Duration termination check
             if effectData.flagsSet.endOnDurationReach then
-                -- TODO: THIS
+                if effectData.storage.endTime == nil then
+                    -- warn, as the flag is on, but no data is stored?
+                    warn("Effect: " ..
+                        effectData.name ..
+                        " has flag 'endOnDurationReach' on, but never set endTime? Terminated as a precaution.")
+
+                    -- Call for a onEnd
+                    callOnEnd(effectData)
+
+                    -- Nillify the current data
+                    activeEffects.data[effectId] = nil
+
+                    -- And skip to the next effect
+                    goto skip
+                end
+
+                if GetGameTimer() >= effectData.storage.endTime then
+                    -- Log the termination
+                    SLog("Terminating effect #: " .. effectId .. " due to flag 'endOnDurationReach', and time expiring.")
+
+                    -- Call for a onEnd
+                    callOnEnd(effectData)
+
+                    -- Nillify the current data
+                    activeEffects.data[effectId] = nil
+
+                    -- And skip to the next effect
+                    goto skip
+                end
             end
 
             -- Handle the perFrame call
