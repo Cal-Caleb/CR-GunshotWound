@@ -19,20 +19,21 @@ setmetatable(activeEffects.data, {
 
 ---Generate a new effect object
 ---@param effectName string
----@param funct function per frame the effect is running
+---@param startConditions function conditions for the effect to start
+---@param perFrame function per frame the effect is running
 ---@return table Effect_Obj
-function CEffects:new(effectName, funct)
+function CEffects:new(effectName, startConditions, perFrame)
     local effectObj = {
         ---@type string
         name = effectName:lower(),
 
         ---@type table
         functions = {
-            startConditions = nil,
+            startConditions = startConditions,
             endConditions = nil,
 
             onStart = nil,
-            perFrame = funct,
+            perFrame = perFrame,
             onEnd = nil,
         },
 
@@ -47,22 +48,6 @@ function CEffects:new(effectName, funct)
     self.__index = self
 
     return effectObj
-end
-
----Set the start conditions funct
----@param funct function
----@return table Effect_Obj
-function CEffects:setStartConditions(funct)
-    -- Validate
-    if funct == nil then
-        error("Attempted to set start conditions for effect to nil")
-    end
-
-    -- Set
-    self.functions.startConditions = funct
-
-    -- Return
-    return self
 end
 
 ---Set the end conditions funct
