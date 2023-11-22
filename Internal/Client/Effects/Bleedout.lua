@@ -80,12 +80,18 @@ local function perFrame(ped)
     end
 end
 
-local function endConditions(ped)
+local function endConditions(ped, hitData, effectStorage)
     if not DoesEntityExist(ped) then
-        return true
+        return "Entity no longer exists"
     end
 
-    if BLEEDING_ENTITIES[ped] == nil then
+    if IsEntityDead(ped) then
+        return "Entity is dead"
+    end
+
+    return false
+
+    --[[if BLEEDING_ENTITIES[ped] == nil then
         return true
     end
 
@@ -97,7 +103,7 @@ local function endConditions(ped)
         return true
     end
 
-    return false
+    return false]]
 end
 
 RegisterEffect("BLEEDOUT", getDuration, EFTCFG_BLEEDOUT, nil, onStart, perFrame, nil, endConditions, CFlags():set(2))
@@ -105,3 +111,13 @@ RegisterEffect("BLEEDOUT", getDuration, EFTCFG_BLEEDOUT, nil, onStart, perFrame,
 function GetBleedDataForEntity(entity)
     return BLEEDING_ENTITIES[entity]
 end
+
+CEffects:new("Bleedout", startConditions, perFrame)
+    :setOnStart(onStart)
+    :setEndConditions(endConditions)
+    :setGetDuration(getDuration)
+    :setFlags(CFlags:new():setOn(1, 2, 4))
+    :setStorage({
+        endTime = nil
+    })
+    :updateRegister()
