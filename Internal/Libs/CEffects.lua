@@ -333,7 +333,9 @@ local function handleFlags(effectData)
     end
 
     -- Custom Merger
-    -- TODO: Implement
+    if effectData.flagsSet.customCombiner then
+        -- TODO: Check if this effect is already active, if it is, than trigger the function "customCombiner" within effect storage, if it exists.
+    end
 
     -- Return shouldTerminate
     return shouldTerminate
