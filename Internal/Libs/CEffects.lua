@@ -144,13 +144,23 @@ end
 ---@param entityToEffect number
 ---@param hitData table
 function TriggerEffect(effectName, entityToEffect, hitData)
+    -- Lower effectName
+    effectName = effectName:lower()
+
     -- Verify the effect is registered, and exists.
-    if registeredEffects[effectName:lower()] == nil then
+    if registeredEffects[effectName] == nil then
         error("Attempting to trigger a effect that is not registered: " .. effectName)
     end
 
     -- Get Effect Data
-    local effectData = registeredEffects[effectName:lower()]
+    local effectData = registeredEffects[effectName]
+
+    -- Try start conditions
+    if not effectData.functions.startConditions(hitData) then
+        return
+    else
+        SLog("Triggering Effect: " .. effectName)
+    end
 
     -- Generate the active data
     local activeEffectData = {
@@ -194,8 +204,20 @@ function TriggerEffect(effectName, entityToEffect, hitData)
     -- Call OnStart
     if activeEffectData.onStart then
         activeEffectData.onStart(entityToEffect, hitData)
-        SLog("Triggering onStart for effect: " .. effectName:lower() .. ", " .. activeEffects.nextId - 1)
+        SLog("Triggering onStart for effect: " .. effectName .. ", " .. activeEffects.nextId - 1)
     end
 
-    SLog("Triggered effect: " .. effectName:lower() .. ". ID: " .. activeEffects.nextId - 1)
+    SLog("Triggered effect: " .. effectName .. ". ID: " .. activeEffects.nextId - 1)
+end
+
+---Get the names of registered effects
+---@return table<number, string> effect_names
+function GetRegisteredEffects()
+    local effectNames = {}
+
+    for effectName, _ in pairs(registeredEffects) do
+        effectNames[#effectNames + 1] = effectName
+    end
+
+    return effectNames
 end

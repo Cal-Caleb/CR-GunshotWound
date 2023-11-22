@@ -12,6 +12,18 @@ end
 
 ---------------------------------------------------------------------------
 
+---Start Conditions for the Effect
+---@param hitData table
+local function startConditions(hitData)
+    local blackoutWoundData = hitData.WoundData.EffectSettings.Blackout
+
+    if blackoutWoundData and blackoutWoundData.Enabled and (not EFTCFG_BLACKOUT.RequiresHeadHit or hitData.BoneData.IsHead) and math.random(1, blackoutWoundData.Odds) == 1 and not hitData.ArmorActive then
+        return true
+    end
+
+    return false
+end
+
 ---The on start function for the effect
 ---@param ped number
 ---@param hitData table
@@ -68,7 +80,7 @@ local function endConditions(ped, effectStorage)
     return false
 end
 
-CEffects:new("Blackout", perFrame)
+CEffects:new("Blackout", startConditions, perFrame)
     :setOnStart(onStart)
     :setEndConditions(endConditions)
     :setFlags(CFlags:new():setOn(1, 2))

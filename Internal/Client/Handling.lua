@@ -5,6 +5,7 @@ function InitWoundHandler(hitData)
 
     SLog("Armor Active: " .. tostring(hitData.ArmorActive) .. " with bone group " .. hitData.BoneGroup)
 
+    -- Check for Special Ammos from MK2 Weapons
     local specialAmmo = GetAmmoData(hitData.Shooter, hitData.DamageHash)
 
     if specialAmmo ~= nil then
@@ -17,23 +18,23 @@ function InitWoundHandler(hitData)
         end
     end
 
+    -- Check for Ped Persistency
     if Config.System.MakeInjuredPedsPersistent then
         SetPedPersistent(hitData.Entity)
         SLog("Set entity to be persistent")
     end
 
+    -- Check for Pain Sounds
     PlayPain(hitData.Entity, 15, 0.0)
     SLog("Played Pain")
 
-    -- Blackout
-    local blackoutWoundData = hitData.WoundData.EffectSettings.Blackout
-
-    if blackoutWoundData and blackoutWoundData.Enabled and (not EFTCFG_BLACKOUT.RequiresHeadHit or hitData.BoneData.IsHead) and math.random(1, blackoutWoundData.Odds) == 1 and not hitData.ArmorActive then
-        TriggerEffect("BLACKOUT", hitData.Entity, hitData)
-        SLog("Blackout Triggered")
+    -- Trigger Effects
+    local effectsToTrigger = GetRegisteredEffects()
+    for _, effectName in pairs(effectsToTrigger) do
+        TriggerEffect(effectName, hitData.Entity, hitData)
     end
 
-    -- Bleedout
+    --[[
     local bleedoutWoundData = hitData.WoundData.EffectSettings.Bleedout
 
     if bleedoutWoundData and bleedoutWoundData.Enabled and math.random(1, bleedoutWoundData.Odds) == 1 then
@@ -104,5 +105,5 @@ function InitWoundHandler(hitData)
     if tunnelVisionWoundData and tunnelVisionWoundData.Enabled and hitData.Entity == PlayerPedId() then
         --TriggerTunnelVision(tunnelVisionWoundData, hitData.BoneGroup)
         SLog("TunnelVision Triggered")
-    end
+    end]]
 end

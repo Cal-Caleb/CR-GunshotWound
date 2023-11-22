@@ -12,6 +12,18 @@ end
 
 ---------------------------------------------------------------------------
 
+---Start Conditions for the Effect
+---@param hitData table
+local function startConditions(hitData)
+    local boneFractureWoundData = hitData.WoundData.EffectSettings.BoneFracture
+
+    if boneFractureWoundData and boneFractureWoundData.Enabled and math.random(1, boneFractureWoundData.Odds) == 1 and IsPedHuman(hitData.Entity) then
+        return true
+    end
+
+    return false
+end
+
 local function onStart(ped, hitData)
     if not hitData.BoneData.BoneFracture then return end
     if hitData.BoneData.BoneFracture.ShouldDoInjuredWalkstyle then
@@ -55,7 +67,7 @@ local function endConditions(ped, hitData)
     return false
 end
 
-CEffects:new("BoneFracture", perFrame)
+CEffects:new("BoneFracture", startConditions, perFrame)
     :setOnStart(onStart)
     :setEndConditions(endConditions)
     :updateRegister()
