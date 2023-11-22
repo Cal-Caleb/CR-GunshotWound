@@ -130,7 +130,7 @@ local function newHitDetected(damagedEntity, perpetratorEntity, damageHash, Impa
     end
 
     -- Sent Hit to Handler
-    RegisterNewHit(hitData)
+    InitWoundHandler(hitData)
 end
 
 AddEventHandler('gameEventTriggered', function(name, args)

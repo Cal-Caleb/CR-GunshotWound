@@ -1,11 +1,16 @@
+---Get the duration of the effect
+---@param hitData table
+---@return integer duration in ms
 local function getDuration(hitData)
-    if hitData == nil then return end
+    if hitData == nil then return 0 end
 
     local times = hitData.WoundData.EffectSettings.BoneFracture.Times[hitData.BoneGroup]
     local w_Time = math.random(times[1], times[2]) * (68 * 1000)
 
     return w_Time
 end
+
+---------------------------------------------------------------------------
 
 local function onStart(ped, hitData)
     if not hitData.BoneData.BoneFracture then return end
@@ -50,5 +55,7 @@ local function endConditions(ped, hitData)
     return false
 end
 
-RegisterEffect("BONE_FRACTURE", getDuration, EFTCFG_BONEFRACTURE, nil, onStart, perFrame, nil, endConditions,
-    CFlags():set(1))
+CEffects:new("BoneFracture", perFrame)
+    :setOnStart(onStart)
+    :setEndConditions(endConditions)
+    :updateRegister()

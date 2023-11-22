@@ -1,5 +1,8 @@
+---Get the duration of the effect
+---@param hitData table
+---@return integer duration in ms
 local function getDuration(hitData)
-    if hitData == nil then return end
+    if hitData == nil then return 0 end
 
     local woundTimings = hitData.WoundData.EffectSettings.Blackout.Times[hitData.BoneGroup]
     local blackoutTime = math.random(woundTimings[1] * (60 * 1000), woundTimings[2] * (60 * 1000))
@@ -7,7 +10,23 @@ local function getDuration(hitData)
     return blackoutTime
 end
 
-local function perFrame(ped)
+---------------------------------------------------------------------------
+
+---The on start function for the effect
+---@param ped number
+---@param hitData table
+---@param effectStorage table
+---@return table
+local function onStart(ped, hitData, effectStorage)
+    effectStorage.endOn = GetGameTimer() + getDuration(hitData)
+
+    return effectStorage
+end
+
+---The per frame function for the effect
+---@param ped number
+---@param effectStorage table
+local function perFrame(ped, effectStorage)
     local eftCfg = EFTCFG_BLACKOUT
 
     --#region Ragdoll
@@ -33,19 +52,24 @@ local function perFrame(ped)
     end
 end
 
-local function endConditions(ped)
+---The end conditional function for the effect
+---@param ped number
+---@param effectStorage table
+---@return string|boolean
+local function endConditions(ped, effectStorage)
     if not DoesEntityExist(ped) then
-        return true
+        return "Entity no longer exists"
     end
 
     if IsEntityDead(ped) then
-        return true
+        return "Entity is dead"
     end
 
     return false
 end
 
 CEffects:new("Blackout", perFrame)
+    :setOnStart(onStart)
     :setEndConditions(endConditions)
-    :setDuration(getDuration)
-    :register()
+    :setFlags(CFlags:new():setOn(1, 2))
+    :updateRegister()

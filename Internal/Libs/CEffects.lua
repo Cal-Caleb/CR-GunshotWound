@@ -31,8 +31,6 @@ function CEffects:new(effectName, funct)
             startConditions = nil,
             endConditions = nil,
 
-            duration = nil,
-
             onStart = nil,
             perFrame = funct,
             onEnd = nil,
@@ -78,22 +76,6 @@ function CEffects:setEndConditions(funct)
 
     -- Set
     self.functions.endConditions = funct
-
-    -- Return
-    return self
-end
-
----Set the duration funct
----@param funct function
----@return table Effect_Obj
-function CEffects:setDuration(funct)
-    -- Validate
-    if funct == nil then
-        error("Attempted to set end conditions for effect to nil")
-    end
-
-    -- Set
-    self.functions.duration = funct
 
     -- Return
     return self
@@ -164,7 +146,7 @@ function CEffects:setFlags(effectFlags)
 end
 
 ---Update the registration for an effect
-function CEffects:register()
+function CEffects:updateRegister()
     -- Update registered effects
     registeredEffects[self.name] = self
 
@@ -191,7 +173,7 @@ function TriggerEffect(effectName, entityToEffect, hitData)
         name = effectData.name,
 
         ---@type number
-        endTime = GetGameTimer() + (effectData.functions.duration(hitData) or 30000),
+        entity = entityToEffect,
 
         ---@type function
         endConditions = effectData.functions.endConditions,
@@ -201,10 +183,25 @@ function TriggerEffect(effectName, entityToEffect, hitData)
 
         ---@type table
         flagsSet = {
-            -- TODO: Setup all flags
+            hasDuration = false,
+            endOnDurationReach = false,
         },
-        storage = effectData.storage or {}
+        storage = effectData.storage or {},
+        dataFromHit = hitData
     }
+
+    -- Check the Flags
+    if type(effectData.flags) == "table" then
+        local effectFlags = effectData.flags
+
+        activeEffectData.flagsSet.hasDuration = effectFlags:isOn(1) or false
+        activeEffectData.flagsSet.endOnDurationReach = effectFlags:isOn(2) or false
+
+        SLog("-> Effect flags: ")
+        for flagName, flagValue in pairs(activeEffectData.flagsSet) do
+            SLog("  Flag: " .. flagName .. " = " .. tostring(flagValue))
+        end
+    end
 
     -- Set the new effects data
     activeEffects.data[activeEffects.nextId] = activeEffectData
