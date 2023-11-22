@@ -450,6 +450,11 @@ Citizen.CreateThread(function()
                 goto skip
             end
 
+            -- Duration termination check
+            if effectData.flagsSet.endOnDurationReach then
+                -- TODO: THIS
+            end
+
             -- Handle the perFrame call
             callPerFrame(effectData)
 

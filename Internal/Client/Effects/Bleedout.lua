@@ -79,7 +79,25 @@ local function perFrame(ped)
         end
     end
 end
+---------------------------------------------------------------------------
 
+---Start Conditions for the Effect
+---@param hitData table
+local function startConditions(hitData)
+    local bleedoutWoundData = hitData.WoundData.EffectSettings.Bleedout
+
+    if bleedoutWoundData and bleedoutWoundData.Enabled and math.random(1, bleedoutWoundData.Odds) == 1 then
+        return true
+    end
+
+    return false
+end
+
+---End Conditions for the bleedout effect
+---@param ped number
+---@param hitData table
+---@param effectStorage table
+---@return string|boolean
 local function endConditions(ped, hitData, effectStorage)
     if not DoesEntityExist(ped) then
         return "Entity no longer exists"
@@ -89,27 +107,15 @@ local function endConditions(ped, hitData, effectStorage)
         return "Entity is dead"
     end
 
+    if effectStorage.blood_level == 0 then
+        return "Entity no longer has blood"
+    end
+
+    if #effectStorage.bleeds == 0 then
+        return "Entity is no longer bleeding"
+    end
+
     return false
-
-    --[[if BLEEDING_ENTITIES[ped] == nil then
-        return true
-    end
-
-    if BLEEDING_ENTITIES[ped].blood_levels == 0 then
-        return true
-    end
-
-    if #BLEEDING_ENTITIES[ped].active_bleeds == 0 then
-        return true
-    end
-
-    return false]]
-end
-
-RegisterEffect("BLEEDOUT", getDuration, EFTCFG_BLEEDOUT, nil, onStart, perFrame, nil, endConditions, CFlags():set(2))
-
-function GetBleedDataForEntity(entity)
-    return BLEEDING_ENTITIES[entity]
 end
 
 CEffects:new("Bleedout", startConditions, perFrame)

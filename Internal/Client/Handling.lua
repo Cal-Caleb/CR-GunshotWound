@@ -38,12 +38,6 @@ function InitWoundHandler(hitData)
     end
 
     --[[
-    local bleedoutWoundData = hitData.WoundData.EffectSettings.Bleedout
-
-    if bleedoutWoundData and bleedoutWoundData.Enabled and math.random(1, bleedoutWoundData.Odds) == 1 then
-        TriggerEffect("BLEEDOUT", hitData.Entity, hitData)
-        SLog("Bleedout Triggered")
-    end
 
     -- Paralyzation
     if hitData.DamageData.Flags.CanPenetrate and not hitData.ArmorActive then
