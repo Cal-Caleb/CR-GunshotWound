@@ -1,40 +1,61 @@
----Generate a Flag Operations Object
----@return table
-function CFlags()
-    local defaultFlags = 0
-    local anySet = false
+CFlags = {}
 
-    return {
-        ---Set Flag (Flag = true)
-        ---@param flag number
-        set = function(_, flag)
-            defaultFlags = defaultFlags | flag
-            anySet = true
-        end,
-
-        ---Unset Flag (Flag = false)
-        ---@param flag number
-        unset = function(_, flag)
-            defaultFlags = defaultFlags & ~flag
-            anySet = true
-        end,
-
-        ---Toggle Flag (Flag = !Flag)
-        ---@param flag number
-        toggle = function(_, flag)
-            defaultFlags = defaultFlags ~ flag
-            anySet = true
-        end,
-
-        ---Is Flag Set (Does Flag = true)
-        ---@param flag number
-        isSet = function(_, flag)
-            return (defaultFlags & flag) == flag
-        end,
-
-        ---Is any flag set
-        isAnySet = function()
-            return anySet
-        end
+---Generate a new CFlags Object
+---@return table flag_object
+function CFlags:new()
+    local flagObj = {
+        flag = 0
     }
+
+    self.__index = self
+
+    return setmetatable(flagObj, self)
+end
+
+---Boolean set for Flags
+---@param bool boolean set flag to this
+---@param ... number flag_num
+---@return table flag_object
+function CFlags:set(bool, ...)
+    -- If statement is here so its not reiterated multiple times
+    if bool then
+        for _, flag in ipairs({ ... }) do
+            self.flag = self.flag | flag
+        end
+    else
+        for _, flag in ipairs({ ... }) do
+            self.flag = self.flag & ~flag
+        end
+    end
+
+    return self
+end
+
+---Set flags on
+---@param ... number flags
+---@return table flag_object
+function CFlags:setOn(...)
+    for _, flag in ipairs({ ... }) do
+        self.flag = self.flag | flag
+    end
+
+    return self
+end
+
+---Set flags off
+---@param ... number flags
+---@return table flag_object
+function CFlags:setOff(...)
+    for _, flag in ipairs({ ... }) do
+        self.flag = self.flag & ~flag
+    end
+
+    return self
+end
+
+---Check if a flag is on
+---@param flagNum number
+---@return boolean isOn
+function CFlags:isOn(flagNum)
+    return (self.flag & flagNum) == flagNum
 end
