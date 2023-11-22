@@ -169,6 +169,41 @@ end
 ---------------------------------------------------------------------------
 ---------------------------------------------------------------------------
 
+---Call the OnStart function of an effect
+---@param effectData table
+local function callOnStart(effectData)
+    if effectData.onStart ~= nil then
+        activeEffects.data[effectData.id].storage = effectData.onStart(effectData.entity, effectData.dataFromHit,
+            effectData.storage) or activeEffects.data[effectData.id].storage
+
+        SLog("Called onStart for effect: " .. effectData.name)
+    end
+end
+
+---Call the PerFrame function of an effect
+---@param effectData table
+local function callPerFrame(effectData)
+    if effectData.perFrame ~= nil then
+        activeEffects.data[effectData.id].storage = effectData.perFrame(effectData.entity, effectData.dataFromHit,
+            effectData.storage) or activeEffects.data[effectData.id].storage
+
+        SLog("Called perFrame for effect: " .. effectData.name)
+    else
+        error("Effect: " .. effectData.name .. " doesnt have a perFrame funct??")
+    end
+end
+
+---Call the OnEnd function of a effect
+---@param effectData table
+local function callOnEnd(effectData)
+    if effectData.onEnd ~= nil then
+        activeEffects.data[effectData.id].storage = effectData.onEnd(effectData.entity, effectData.dataFromHit,
+            effectData.storage) or activeEffects.data[effectData.id].storage
+
+        SLog("Called onEnd for effect: " .. effectData.name)
+    end
+end
+
 ---Validate flags that require other flags
 ---@param flags table
 local function validateFlags(flags)
@@ -259,19 +294,9 @@ local function handleFlags(flags, effectName, entityToEffect, effectData, hitDat
     -- One-time activation
     if flags.onlyCallOnce then
         -- Call the functions
-        if type(effectData.functions.onStart) == "function" then
-            effectData.functions.onStart(entityToEffect, hitData, effectData.storage)
-        end
-
-        if type(effectData.functions.perFrame) == "function" then
-            effectData.functions.perFrame(entityToEffect, hitData, effectData.storage)
-        else
-            error("Effect: " .. effectName .. " doesnt have a perFrame funct??")
-        end
-
-        if type(effectData.functions.onEnd) == "function" then
-            effectData.functions.onEnd(entityToEffect, hitData, effectData.storage)
-        end
+        callOnStart(effectData)
+        callPerFrame(effectData)
+        callOnEnd(effectData)
 
         -- Log
         SLog("Effect: " .. effectName .. " has been called once, and terminated.")
@@ -335,15 +360,14 @@ function TriggerEffect(effectName, entityToEffect, hitData)
         return
     end
 
-    -- Set the new effects data
-    activeEffects.data[activeEffects.nextId] = activeEffectData
+    -- Get effect id and Set the new effects data
+    activeEffectData.id = activeEffects.nextId
+    activeEffects.data[activeEffectData.id] = activeEffectData
 
     -- Call OnStart
-    if activeEffectData.onStart then
-        activeEffectData.onStart(entityToEffect, hitData, activeEffectData.storage)
-        SLog("Triggering onStart for effect: " .. effectName .. ", " .. activeEffects.nextId - 1)
-    end
+    callOnStart(activeEffectData)
 
+    -- Log
     SLog("Triggered effect: " .. effectName .. ". ID: " .. activeEffects.nextId - 1)
 end
 
@@ -372,3 +396,22 @@ function GetEffectActiveOnEntity(effectName, entity)
 
     return false
 end
+
+---------------------------------------------------------------------------
+---------------------------------------------------------------------------
+
+Citizen.CreateThread(function()
+    while true do
+        Wait(0)
+
+        for effectId, effectData in pairs(activeEffects.data) do
+            -- Log
+            SLog("Thread starting work on effect #: " .. effectId)
+
+            -- Check if end conditions are met
+            if type(effectData.functions.onEnd) == "function" then
+                effectData.onEnd(effectData.entity, effectData.dataFromHit, effectData.storage)
+            end
+        end
+    end
+end)
