@@ -1,8 +1,25 @@
+---Start Conditions for the Effect
+---@param hitData table
+local function startConditions(hitData)
+    local bleedoutWoundData = hitData.WoundData.EffectSettings.Bleedout
+
+    if bleedoutWoundData and bleedoutWoundData.Enabled and math.random(1, bleedoutWoundData.Odds) == 1 then
+        return true
+    end
+
+    return false
+end
+
+---On start Function for the effect
+---@param ped number
+---@param hitData table
+---@param effectStorage table
+---@return table
 local function onStart(ped, hitData, effectStorage)
-    -- Default the table
-    BLEEDING_ENTITIES[ped] = BLEEDING_ENTITIES[ped] or {
-        blood_levels = EFTCFG_BLEEDOUT.DefaultBloodLevels,
-        active_bleeds = {}
+    -- Set the table
+    effectStorage = {
+        bloodLevel = EFTCFG_BLEEDOUT.DefaultBloodLevels,
+        bleeds = {}
     }
 
     -- Get Wound Effect Data
@@ -25,13 +42,13 @@ local function onStart(ped, hitData, effectStorage)
     if hitData.ArmorActive then
         if bleedInternalOdds and math.random(1, bleedInternalOdds) == 1 then
             bleedIsInternal = true
-        else
-            return nil, 0, false, false
+            --[[else -- Unknown why this is here, but kept in case important.
+            return nil, 0, false, false]]
         end
     end
 
     -- Add New Bleed Entry
-    BLEEDING_ENTITIES[ped].active_bleeds[#BLEEDING_ENTITIES[ped].active_bleeds + 1] = {
+    effectStorage.bleeds[#effectStorage.bleeds + 1] = {
         Delay = bleedDelay,
         Amount = bleedAmount,
         Draw = not bleedIsInternal,
@@ -39,53 +56,45 @@ local function onStart(ped, hitData, effectStorage)
 
         LastTick = 0,
     }
+
+    return effectStorage
 end
 
+---Per frame function for the effect
+---@param ped number
+---@param hitData table
+---@param effectStorage table
+---@return table
 local function perFrame(ped, hitData, effectStorage)
-    local entityData = BLEEDING_ENTITIES[ped]
+    if not effectStorage.bleeds then return effectStorage end
 
-    -- Verify data exists
-    if not entityData then return end
-
-    for bleedId, bleedData in pairs(entityData.active_bleeds) do
+    for bleedId, bleedData in pairs(effectStorage.bleeds) do
         if GetGameTimer() >= (bleedData.LastTick + bleedData.Delay) then
             -- Set Last Tick
             bleedData.LastTick = GetGameTimer()
 
             -- Update Blood Levels
-            entityData.blood_levels -= bleedData.Amount
+            effectStorage.bloodLevel -= bleedData.Amount
 
             -- Draw Blood
             -- TODO: IMPLEMENT
 
             -- No Blood Check
-            if entityData.blood_levels <= 0 then
-                entityData.blood_levels = 0
-                entityData.active_bleeds = {}
+            if effectStorage.bloodLevel <= 0 then
+                effectStorage.bloodLevel = 0
+                effectStorage.bleeds = {}
 
                 ApplyDamageToPed(ped, 999, false)
 
-                return
+                return effectStorage
             end
 
             -- Low Blood Effects
             -- TODO: IMPLEMENT
         end
     end
-end
 
-
-
----Start Conditions for the Effect
----@param hitData table
-local function startConditions(hitData)
-    local bleedoutWoundData = hitData.WoundData.EffectSettings.Bleedout
-
-    if bleedoutWoundData and bleedoutWoundData.Enabled and math.random(1, bleedoutWoundData.Odds) == 1 then
-        return true
-    end
-
-    return false
+    return effectStorage
 end
 
 ---End Conditions for the bleedout effect
@@ -102,7 +111,7 @@ local function endConditions(ped, hitData, effectStorage)
         return "Entity is dead"
     end
 
-    if effectStorage.blood_level == 0 then
+    if effectStorage.bloodLevel == 0 then
         return "Entity no longer has blood"
     end
 
