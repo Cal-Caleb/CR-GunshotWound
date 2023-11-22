@@ -1,5 +1,8 @@
 CEffects = {}
 
+---------------------------------------------------------------------------
+---------------------------------------------------------------------------
+
 local registeredEffects = {}
 local activeEffects = {
     ---@type number
@@ -9,6 +12,9 @@ local activeEffects = {
     data = {}
 }
 
+---------------------------------------------------------------------------
+---------------------------------------------------------------------------
+
 setmetatable(activeEffects.data, {
     __newindex = function(t, k, v)
         activeEffects.nextId += 1
@@ -16,6 +22,9 @@ setmetatable(activeEffects.data, {
         rawset(t, k, v)
     end
 })
+
+---------------------------------------------------------------------------
+---------------------------------------------------------------------------
 
 ---Generate a new effect object
 ---@param effectName string
@@ -35,6 +44,8 @@ function CEffects:new(effectName, startConditions, perFrame)
             onStart = nil,
             perFrame = perFrame,
             onEnd = nil,
+
+            getDuration = nil,
         },
 
         ---@type table
@@ -98,6 +109,22 @@ function CEffects:setOnEnd(funct)
     return self
 end
 
+---Set the getDuration funct
+---@param funct function
+---@return table Effect_Obj
+function CEffects:setGetDuration(funct)
+    -- Validate
+    if funct == nil then
+        error("Attempted to set get duration for effect to nil")
+    end
+
+    -- Set
+    self.functions.getDuration = funct
+
+    -- Return
+    return self
+end
+
 ---Set effect default storage object
 ---@param storageObject table
 ---@return table Effect_Obj
@@ -139,6 +166,58 @@ function CEffects:updateRegister()
     SLog("Updated register for effect: " .. self.name)
 end
 
+---------------------------------------------------------------------------
+---------------------------------------------------------------------------
+
+---Validate flags that require other flags
+---@param flags table
+local function validateFlags(flags)
+    -- End on Duration without Has Duration
+    if flags.endOnDurationReach and not flags.hasDuration then
+        error("Flag 'end on duration reach' set true, but flag 'has duration' set false.")
+    end
+
+    -- Add Duration without Has Duration
+    if flags.addDuration and not flags.hasDuration then
+        error("Flag 'add duration' set true, but flag 'has duration' set false.")
+    end
+end
+
+---Checks for which flags are set to on
+---@param effectDataFlags table
+---@return table<string, boolean> flags
+local function checkFlags(effectDataFlags)
+    local flags = {}
+
+    -- Does the effect have a duration number within storage?
+    --  Note that it is a requirement for this duration to be called "endTime".
+    flags.hasDuration = effectDataFlags:isOn(1) or false
+    flags.endOnDurationReach = effectDataFlags:isOn(2) or false
+
+    -- For effects such as damage, where the effect will only be called once.
+    flags.onlyCallOnce = effectDataFlags:isOn(3) or false
+
+    -- Couldn't fully write this out due to length, but basically if another of this
+    --  effect is active, it'll simply add to that effects duration,
+    --  rather than create a new effect instance.
+    flags.addDuration = effectDataFlags:isOn(4) or false
+
+    -- Log
+    SLog("-> Effect flags: ")
+    for flagName, flagValue in pairs(flags) do
+        SLog("  Flag: " .. flagName .. " = " .. tostring(flagValue))
+    end
+
+    -- Validate the flags
+    validateFlags(flags)
+
+    -- Return
+    return flags
+end
+
+---------------------------------------------------------------------------
+---------------------------------------------------------------------------
+
 ---Trigger an effect
 ---@param effectName string
 ---@param entityToEffect number
@@ -177,24 +256,44 @@ function TriggerEffect(effectName, entityToEffect, hitData)
         onEnd = effectData.functions.onEnd,
 
         ---@type table
-        flagsSet = {
-            hasDuration = false,
-            endOnDurationReach = false,
-        },
+        flagsSet = checkFlags(effectData.flags),
         storage = effectData.storage or {},
         dataFromHit = hitData
     }
 
-    -- Check the Flags
-    if type(effectData.flags) == "table" then
-        local effectFlags = effectData.flags
+    -- Handle the flags
+    local activeFlags = activeEffectData.flagsSet
 
-        activeEffectData.flagsSet.hasDuration = effectFlags:isOn(1) or false
-        activeEffectData.flagsSet.endOnDurationReach = effectFlags:isOn(2) or false
+    -- Duration Add flag Handler
+    if activeFlags.addDuration then
+        local activeEffectId = GetEffectActiveOnEntity(effectName, entityToEffect)
 
-        SLog("-> Effect flags: ")
-        for flagName, flagValue in pairs(activeEffectData.flagsSet) do
-            SLog("  Flag: " .. flagName .. " = " .. tostring(flagValue))
+        -- GetEffectActiveOnEntity will return the effectId if it locates the effect.
+        if type(activeEffectId) == "number" then
+            local currentEffectData = activeEffects.data[activeEffectId]
+            local getDurationFunct  = registeredEffects[effectName].functions.getDuration
+
+            -- Check that duration has been set by the effect
+            if currentEffectData.storage.endTime == nil then
+                error("Effect: " .. effectName .. " has 'addDuration' flag set, but does not have 'endTime' in storage.")
+            end
+
+            -- Check that the get duration function was set
+            if getDurationFunct == nil then
+                error("Effect: " .. effectName .. " has 'addDuration' flag, but no 'getDuration' function set.")
+            end
+
+            -- Update endTime
+            activeEffects.data[activeEffectId] += effectData.functions.getDuration(hitData)
+
+            -- Log
+            SLog("Effect: " .. effectName .. " has 'addDuration' flag, which was successful.")
+
+            -- Return early
+            return
+        else
+            SLog("Effect: " ..
+                effectName .. " has 'addDuration' flag, but no other " .. effectName .. ' effect was found on entity.')
         end
     end
 
@@ -220,4 +319,18 @@ function GetRegisteredEffects()
     end
 
     return effectNames
+end
+
+---Get the effectId of the effect on entity, or false if it is not active
+---@param effectName string
+---@param entity number
+---@return number|boolean EffectId Will return false if that effect isnt active on the entity
+function GetEffectActiveOnEntity(effectName, entity)
+    for effectId, effectData in pairs(activeEffects.data) do
+        if effectData.name == effectName and effectData.entity == entity then
+            return effectId
+        end
+    end
+
+    return false
 end

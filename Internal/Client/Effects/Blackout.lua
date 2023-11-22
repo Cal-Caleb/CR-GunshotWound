@@ -30,7 +30,7 @@ end
 ---@param effectStorage table
 ---@return table
 local function onStart(ped, hitData, effectStorage)
-    effectStorage.endOn = GetGameTimer() + getDuration(hitData)
+    effectStorage.endTime = GetGameTimer() + getDuration(hitData)
 
     return effectStorage
 end
@@ -83,5 +83,9 @@ end
 CEffects:new("Blackout", startConditions, perFrame)
     :setOnStart(onStart)
     :setEndConditions(endConditions)
-    :setFlags(CFlags:new():setOn(1, 2))
+    :setGetDuration(getDuration)
+    :setFlags(CFlags:new():setOn(1, 2, 4))
+    :setStorage({
+        endTime = nil
+    })
     :updateRegister()

@@ -17,23 +17,29 @@ end
 local function startConditions(hitData)
     local boneFractureWoundData = hitData.WoundData.EffectSettings.BoneFracture
 
-    if boneFractureWoundData and boneFractureWoundData.Enabled and math.random(1, boneFractureWoundData.Odds) == 1 and IsPedHuman(hitData.Entity) then
+    if boneFractureWoundData and boneFractureWoundData.Enabled and math.random(1, boneFractureWoundData.Odds) == 1 and IsPedHuman(hitData.Entity) and hitData.BoneData.BoneFracture then
         return true
     end
 
     return false
 end
 
-local function onStart(ped, hitData)
-    if not hitData.BoneData.BoneFracture then return end
+local function onStart(ped, hitData, effectStorage)
     if hitData.BoneData.BoneFracture.ShouldDoInjuredWalkstyle then
         local anim = 'move_m@injured'
+
         RequestAnimSet(anim)
+
         repeat
             Wait(0)
         until (HasAnimSetLoaded(anim) and not IsPedRagdoll(ped))
+
         SetPedMovementClipset(ped, anim, 1.0)
     end
+
+    effectStorage.endTime = GetGameTimer() + getDuration(hitData)
+
+    return effectStorage
 end
 
 local function perFrame(ped, hitData)
@@ -60,14 +66,15 @@ local function endConditions(ped, hitData)
         return true
     end
 
-    if not hitData.BoneData.BoneFracture then
-        return true
-    end
-
     return false
 end
 
 CEffects:new("BoneFracture", startConditions, perFrame)
     :setOnStart(onStart)
     :setEndConditions(endConditions)
+    :setGetDuration(getDuration)
+    :setFlags(CFlags:new():setOn(1, 2, 4))
+    :setStorage({
+        endTime = nil
+    })
     :updateRegister()
