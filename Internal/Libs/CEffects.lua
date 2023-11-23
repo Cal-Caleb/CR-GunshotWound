@@ -304,9 +304,9 @@ local function handleFlags(effectData)
 
     -- Add Duration Flag
     if effectData.flagsSet.addDuration then
-        local activeEffectId = GetEffectActiveOnEntity(effectData.name, effectData.entity)
+        local activeEffectId = GetIdOfEffectOnEntity(effectData.name, effectData.entity)
 
-        -- GetEffectActiveOnEntity will return the effectId if it locates the effect.
+        -- GetIdOfEffectOnEntity will return the effectId if it locates the effect.
         if type(activeEffectId) == "number" then
             local currentEffectData = activeEffects.data[activeEffectId]
             local getDurationFunct  = registeredEffects[effectData.name].functions.getDuration
@@ -354,7 +354,7 @@ local function handleFlags(effectData)
     -- Custom Merger
     if effectData.flagsSet.customCombine then
         -- Check that the effect isnt already active
-        local activeEffectId = GetEffectActiveOnEntity(effectData.name, effectData.entity)
+        local activeEffectId = GetIdOfEffectOnEntity(effectData.name, effectData.entity)
 
         if type(activeEffectId) == "number" then
             -- Check that storage is set correctly
@@ -458,7 +458,7 @@ end
 ---@param effectName string
 ---@param entity number
 ---@return number|boolean EffectId Will return false if that effect isnt active on the entity
-function GetEffectActiveOnEntity(effectName, entity)
+function GetIdOfEffectOnEntity(effectName, entity)
     for effectId, effectData in pairs(activeEffects.data) do
         if effectData.name == effectName and effectData.entity == entity then
             return effectId
@@ -466,6 +466,42 @@ function GetEffectActiveOnEntity(effectName, entity)
     end
 
     return false
+end
+
+---Get all effects that are active on a entity
+---@param entity number
+---@return table
+function GetAllEffectsOnEntity(entity)
+    local effects = {}
+
+    for _, effectData in pairs(activeEffects.data) do
+        if effectData.entity == entity then
+            effects[#effects + 1] = effectData
+        end
+    end
+
+    return effects
+end
+
+---Returns the first instance of the effect on entity
+---@param effectName string
+---@param entity number
+---@return table|nil
+function GetEffectOnEntity(effectName, entity)
+    for _, effectData in pairs(activeEffects.data) do
+        if effectData.name == effectName and effectData.entity == entity then
+            return effectData
+        end
+    end
+
+    return nil
+end
+
+---Get effect by effect id
+---@param effectId number
+---@return table|nil
+function GetEffectById(effectId)
+    return activeEffects.data[effectId]
 end
 
 ---Terminate a effect by id

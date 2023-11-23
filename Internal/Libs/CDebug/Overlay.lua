@@ -45,8 +45,13 @@ Citizen.CreateThread(function()
 
                     if #(GetEntityCoords(PlayerPedId()) - entityCoords) < 25.0 then
                         local isDead = IsEntityDead(entity)
-                        local bleeds = GetBleedDataForEntity(entity)
-                        local effects = GetEntityEffects(entity)
+
+                        ---@deprecated
+                        local bleeds = GetEffectOnEntity("bleedout", entity)
+
+                        ---@deprecated
+                        local effects = GetAllEffectsOnEntity(entity)
+
                         local offset = 1.0
 
                         drawText3D(entityCoords[1], entityCoords[2], entityCoords[3] + offset,
