@@ -173,8 +173,13 @@ end
 ---@param effectData table
 local function callOnStart(effectData)
     if effectData.onStart ~= nil then
-        activeEffects.data[effectData.id].storage = effectData.onStart(effectData.entity, effectData.dataFromHit,
-            effectData.storage, effectData.id)
+        if effectData.id then
+            activeEffects.data[effectData.id].storage = effectData.onStart(effectData.entity, effectData.dataFromHit,
+                effectData.storage, effectData.id)
+        else
+            effectData.onStart(effectData.entity, effectData.dataFromHit,
+                effectData.storage, effectData.id)
+        end
 
         SLog("Called onStart for effect: " .. effectData.name)
     end
@@ -184,8 +189,13 @@ end
 ---@param effectData table
 local function callPerFrame(effectData)
     if effectData.perFrame ~= nil then
-        activeEffects.data[effectData.id].storage = effectData.perFrame(effectData.entity, effectData.dataFromHit,
-            effectData.storage, effectData.id)
+        if effectData.id then
+            activeEffects.data[effectData.id].storage = effectData.perFrame(effectData.entity, effectData.dataFromHit,
+                effectData.storage, effectData.id)
+        else
+            effectData.perFrame(effectData.entity, effectData.dataFromHit,
+                effectData.storage, effectData.id)
+        end
 
         SLog("Called perFrame for effect: " .. effectData.name)
     else
@@ -197,8 +207,13 @@ end
 ---@param effectData table
 local function callOnEnd(effectData)
     if effectData.onEnd ~= nil then
-        activeEffects.data[effectData.id].storage = effectData.onEnd(effectData.entity, effectData.dataFromHit,
-            effectData.storage, effectData.id)
+        if effectData.id then
+            activeEffects.data[effectData.id].storage = effectData.onEnd(effectData.entity, effectData.dataFromHit,
+                effectData.storage, effectData.id)
+        else
+            effectData.onEnd(effectData.entity, effectData.dataFromHit,
+                effectData.storage, effectData.id)
+        end
 
         SLog("Called onEnd for effect: " .. effectData.name)
     end
