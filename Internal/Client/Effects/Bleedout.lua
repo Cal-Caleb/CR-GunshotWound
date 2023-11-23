@@ -1,24 +1,9 @@
 if EFTCFG_BLEEDOUT.UNIVERSAL_OFF then return end
 
----Start Conditions for the Effect
+---Get the bleed data for a hit
 ---@param hitData table
-local function startConditions(hitData)
-    local bleedoutWoundData = hitData.WoundData.EffectSettings.Bleedout
-
-    if bleedoutWoundData and bleedoutWoundData.Enabled and math.random(1, bleedoutWoundData.Odds) == 1 then
-        return true
-    end
-
-    return false
-end
-
----On start Function for the effect
----@param ped number
----@param hitData table
----@param effectStorage table
----@param effectId number
 ---@return table|nil
-local function onStart(ped, hitData, effectStorage, effectId)
+local function getBleedData(hitData)
     -- Get Wound Effect Data
     local woundEffectData = hitData.WoundData.EffectSettings.Bleedout
     local woundBGEffectData = woundEffectData.Normal[hitData.BoneGroup]
@@ -40,13 +25,11 @@ local function onStart(ped, hitData, effectStorage, effectId)
         if bleedInternalOdds and math.random(1, bleedInternalOdds) == 1 then
             bleedIsInternal = true
         else
-            TerminateEffectById(effectId)
             return nil
         end
     end
 
-    -- Add New Bleed Entry
-    effectStorage.bleeds[#effectStorage.bleeds + 1] = {
+    return {
         Delay = bleedDelay,
         Amount = bleedAmount,
         Draw = not bleedIsInternal,
@@ -54,6 +37,33 @@ local function onStart(ped, hitData, effectStorage, effectId)
 
         LastTick = 0,
     }
+end
+
+---Start Conditions for the Effect
+---@param hitData table
+local function startConditions(hitData)
+    local bleedoutWoundData = hitData.WoundData.EffectSettings.Bleedout
+
+    if bleedoutWoundData and bleedoutWoundData.Enabled and math.random(1, bleedoutWoundData.Odds) == 1 then
+        return true
+    end
+
+    return false
+end
+
+---On start Function for the effect
+---@param ped number
+---@param hitData table
+---@param effectStorage table
+---@param effectId number
+---@return table|nil
+local function onStart(ped, hitData, effectStorage, effectId)
+    local bleedData = getBleedData(hitData)
+
+    if bleedData == nil then return nil end
+
+    -- Add New Bleed Entry
+    effectStorage.bleeds[#effectStorage.bleeds + 1] = bleedData
 
     return effectStorage
 end
@@ -126,7 +136,9 @@ CEffects:new("Bleedout", startConditions, perFrame)
     :setFlags(CFlags:new():setOn(16))
     :setStorage({
         customCombiner = function(currentEffectData, newEffectData)
+            currentEffectData.storage.bleeds[#currentEffectData.storage.bleeds + 1] = getBleedData(newEffectData)
 
+            return currentEffectData
         end,
         bloodLevel = EFTCFG_BLEEDOUT.DefaultBloodLevels,
         bleeds = {}
