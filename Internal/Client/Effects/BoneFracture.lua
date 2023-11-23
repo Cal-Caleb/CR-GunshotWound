@@ -1,3 +1,5 @@
+if EFTCFG_BONEFRACTURE.UNIVERSAL_OFF then return end
+
 ---Get the duration of the effect
 ---@param hitData table
 ---@return integer duration in ms

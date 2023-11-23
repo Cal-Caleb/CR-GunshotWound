@@ -1,3 +1,5 @@
+if EFTCFG_BLEEDOUT.UNIVERSAL_OFF then return end
+
 ---Start Conditions for the Effect
 ---@param hitData table
 local function startConditions(hitData)
