@@ -29,7 +29,6 @@ function InitWoundHandler(hitData)
 
     -- Check for Pain Sounds
     PlayPain(hitData.Entity, 15, 0.0)
-    SLog("Played Pain")
 
     -- Trigger Effects
     local effectsToTrigger = GetRegisteredEffects()

@@ -276,7 +276,9 @@ local function checkFlags(effectDataFlags, effectName)
     -- Log
     CLog("blue", "-> Effect flags: ")
     for flagName, flagValue in pairs(flags) do
-        SLog("  Flag: " .. flagName .. " = " .. tostring(flagValue))
+        if flagValue == true then
+            SLog("-->" .. flagName)
+        end
     end
 
     -- Validate the flags
@@ -372,7 +374,6 @@ end
 ---@param entityToEffect number
 ---@param hitData table
 function TriggerEffect(effectName, entityToEffect, hitData)
-    SLog("")
     -- Lower effectName
     effectName = effectName:lower()
 
@@ -519,7 +520,8 @@ end
 
 ---Terminate a effect by id
 ---@param effectId number
-function TerminateEffectById(effectId)
+---@param reason string
+function TerminateEffectById(effectId, reason)
     -- Call for a onEnd
     callOnEnd(activeEffects.data[effectId])
 
@@ -527,7 +529,7 @@ function TerminateEffectById(effectId)
     activeEffects.data[effectId] = nil
 
     -- Log
-    CLog("dark_red", "Terminated Effect #: " .. effectId)
+    CLog("dark_red", "Terminated Effect #: " .. effectId .. ", reason: " .. reason)
 end
 
 ---Update Storage for an Effect
@@ -587,7 +589,7 @@ Citizen.CreateThread(function()
                     effectId .. " has been terminated by end conditions, with message: " .. endConditionsValue)
 
                 -- Terminate
-                TerminateEffectById(effectId)
+                TerminateEffectById(effectId, "see above termination log.")
 
                 -- And skip to the next effect
                 goto skip
@@ -602,7 +604,7 @@ Citizen.CreateThread(function()
                         " has flag 'endOnDurationReach' on, but never set endTime? Terminated as a precaution.")
 
                     -- Terminate
-                    TerminateEffectById(effectId)
+                    TerminateEffectById(effectId, "precautionary, see warn.")
 
                     -- And skip to the next effect
                     goto skip
@@ -614,7 +616,7 @@ Citizen.CreateThread(function()
                         "Terminating effect #: " .. effectId .. " due to flag 'endOnDurationReach', and time expiring.")
 
                     -- Terminate
-                    TerminateEffectById(effectId)
+                    TerminateEffectById(effectId, "duration reached")
 
                     -- And skip to the next effect
                     goto skip

@@ -147,7 +147,7 @@ Citizen.CreateThread(function()
             local offset = 0.01
             local offset2 = 0.25
 
-            for i = 1, 200 do
+            for i = 1, 300 do
                 local log = logs[#logs - i]
 
                 SetTextFont(0)
