@@ -19,6 +19,8 @@ end
 local function startConditions(hitData)
     local ragdollWoundData = hitData.WoundData.EffectSettings.Ragdoll
 
+    if not ragdollWoundData.Times[hitData.BoneGroup] then return false end
+
     if ragdollWoundData and ragdollWoundData.Enabled and (math.random(1, ragdollWoundData.Odds) == 1 or hitData.BoneData.InstaRagdoll) then
         return true
     end
