@@ -196,8 +196,6 @@ local function callPerFrame(effectData)
             effectData.perFrame(effectData.entity, effectData.dataFromHit,
                 effectData.storage, effectData.id)
         end
-
-        SLog("Called perFrame for effect: " .. effectData.name)
     else
         error("Effect: " .. effectData.name .. " doesnt have a perFrame funct??")
     end
@@ -491,9 +489,6 @@ Citizen.CreateThread(function()
         Wait(0)
 
         for effectId, effectData in pairs(activeEffects.data) do
-            -- Log
-            SLog("Thread starting work on effect #: " .. effectId)
-
             -- Handle the End Conditions
             local endConditionsValue = checkEndConditions(effectData)
 
