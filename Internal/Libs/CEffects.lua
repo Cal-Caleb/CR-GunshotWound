@@ -418,7 +418,7 @@ function TriggerEffect(effectName, entityToEffect, hitData)
 
         ---@type function
         endConditions = effectData.functions.endConditions,
-        onStart = effectData.functions.OnStart,
+        onStart = effectData.functions.onStart,
         perFrame = effectData.functions.perFrame,
         onEnd = effectData.functions.onEnd,
 
