@@ -174,7 +174,7 @@ end
 local function callOnStart(effectData)
     if effectData.onStart ~= nil then
         activeEffects.data[effectData.id].storage = effectData.onStart(effectData.entity, effectData.dataFromHit,
-            effectData.storage)
+            effectData.storage, effectData.id)
 
         SLog("Called onStart for effect: " .. effectData.name)
     end
@@ -185,7 +185,7 @@ end
 local function callPerFrame(effectData)
     if effectData.perFrame ~= nil then
         activeEffects.data[effectData.id].storage = effectData.perFrame(effectData.entity, effectData.dataFromHit,
-            effectData.storage)
+            effectData.storage, effectData.id)
 
         SLog("Called perFrame for effect: " .. effectData.name)
     else
@@ -198,7 +198,7 @@ end
 local function callOnEnd(effectData)
     if effectData.onEnd ~= nil then
         activeEffects.data[effectData.id].storage = effectData.onEnd(effectData.entity, effectData.dataFromHit,
-            effectData.storage)
+            effectData.storage, effectData.id)
 
         SLog("Called onEnd for effect: " .. effectData.name)
     end
@@ -334,7 +334,27 @@ local function handleFlags(effectData)
 
     -- Custom Merger
     if effectData.flagsSet.customCombiner then
-        -- TODO: Check if this effect is already active, if it is, than trigger the function "customCombiner" within effect storage, if it exists.
+        -- Check that the effect isnt already active
+        local activeEffectId = GetEffectActiveOnEntity(effectData.name, effectData.entity)
+
+        if type(activeEffectId) == "number" then
+            -- Check that storage is set correctly
+            if type(effectData.storage.setStorage) == "function" then
+                -- Handle the Custom Combiner
+                local customEffectData = effectData.storage.customCombiner(activeEffects.data[activeEffectId], effectData)
+
+                -- Set updated effect data
+                activeEffects[activeEffectId] = customEffectData
+
+                -- Log
+                SLog("Effect: " .. effectData.name .. " has been called, and handed to a custom combiner.")
+
+                -- Set Should Terminate
+                shouldTerminate = true
+            else
+                warn("Flag 'customCombiner' set, but 'customCombiner' function is not in storage.")
+            end
+        end
     end
 
     -- Return shouldTerminate
@@ -429,6 +449,19 @@ function GetEffectActiveOnEntity(effectName, entity)
     return false
 end
 
+---Terminate a effect by id
+---@param effectId number
+function TerminateEffectById(effectId)
+    -- Call for a onEnd
+    callOnEnd(activeEffects.data[effectId])
+
+    -- Nillify the current data
+    activeEffects.data[effectId] = nil
+
+    -- Log
+    SLog("Terminated Effect #: " .. effectId)
+end
+
 ---------------------------------------------------------------------------
 ---------------------------------------------------------------------------
 
@@ -448,11 +481,8 @@ Citizen.CreateThread(function()
                 SLog("Effect #: " ..
                     effectId .. " has been terminated by end conditions, with message: " .. endConditionsValue)
 
-                -- Call for a onEnd
-                callOnEnd(effectData)
-
-                -- Nillify the current data
-                activeEffects.data[effectId] = nil
+                -- Terminate
+                TerminateEffectById(effectId)
 
                 -- And skip to the next effect
                 goto skip
@@ -466,11 +496,8 @@ Citizen.CreateThread(function()
                         effectData.name ..
                         " has flag 'endOnDurationReach' on, but never set endTime? Terminated as a precaution.")
 
-                    -- Call for a onEnd
-                    callOnEnd(effectData)
-
-                    -- Nillify the current data
-                    activeEffects.data[effectId] = nil
+                    -- Terminate
+                    TerminateEffectById(effectId)
 
                     -- And skip to the next effect
                     goto skip
@@ -480,11 +507,8 @@ Citizen.CreateThread(function()
                     -- Log the termination
                     SLog("Terminating effect #: " .. effectId .. " due to flag 'endOnDurationReach', and time expiring.")
 
-                    -- Call for a onEnd
-                    callOnEnd(effectData)
-
-                    -- Nillify the current data
-                    activeEffects.data[effectId] = nil
+                    -- Terminate
+                    TerminateEffectById(effectId)
 
                     -- And skip to the next effect
                     goto skip

@@ -14,8 +14,9 @@ end
 ---@param ped number
 ---@param hitData table
 ---@param effectStorage table
----@return table
-local function onStart(ped, hitData, effectStorage)
+---@param effectId number
+---@return table|nil
+local function onStart(ped, hitData, effectStorage, effectId)
     -- Set the table
     effectStorage = {
         bloodLevel = EFTCFG_BLEEDOUT.DefaultBloodLevels,
@@ -42,8 +43,9 @@ local function onStart(ped, hitData, effectStorage)
     if hitData.ArmorActive then
         if bleedInternalOdds and math.random(1, bleedInternalOdds) == 1 then
             bleedIsInternal = true
-            --[[else -- Unknown why this is here, but kept in case important.
-            return nil, 0, false, false]]
+        else
+            TerminateEffectById(effectId)
+            return nil
         end
     end
 
@@ -126,4 +128,9 @@ CEffects:new("Bleedout", startConditions, perFrame)
     :setOnStart(onStart)
     :setEndConditions(endConditions)
     :setFlags(CFlags:new():setOn(5))
+    :setStorage({
+        customCombiner = function(currentEffectData, newEffectData)
+
+        end
+    })
     :updateRegister()
