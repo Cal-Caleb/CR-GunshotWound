@@ -111,7 +111,8 @@ Citizen.CreateThread(function()
             SetTextDropShadow()
             SetTextOutline()
             SetTextEntry("STRING")
-            AddTextComponentString("Effects In Registry: " .. GetNITableCount(effects))
+            AddTextComponentString("Effects In Registry: " ..
+                GetNITableCount(effects) .. " / " .. (GetNextEffectId() - 1))
             DrawText(0.1, 0.0)
 
             for effectId, effectData in pairs(effects) do

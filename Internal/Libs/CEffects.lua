@@ -510,6 +510,12 @@ function GetAllEffects()
     return activeEffects.data
 end
 
+---Get the next effect id
+---@return number
+function GetNextEffectId()
+    return activeEffects.nextId
+end
+
 ---Terminate a effect by id
 ---@param effectId number
 function TerminateEffectById(effectId)
