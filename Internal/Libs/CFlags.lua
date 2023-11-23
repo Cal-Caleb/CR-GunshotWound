@@ -1,5 +1,20 @@
 CFlags = {}
 
+---Check that the number is a power of 2
+---@param num number
+---@return boolean
+local function isPowerOf2(num)
+    return num > 0 and (num & (num - 1)) == 0
+end
+
+---Check that the flag is valid
+---@param flag number
+local function flagCheck(flag)
+    if not isPowerOf2(flag) then
+        error("Flag #: " .. flag .. " is not a power of 2.")
+    end
+end
+
 ---Generate a new CFlags Object
 ---@return table flag_object
 function CFlags:new()
@@ -22,10 +37,14 @@ function CFlags:set(bool, ...)
     -- If statement is here so its not reiterated multiple times
     if bool then
         for _, flag in ipairs({ ... }) do
+            flagCheck(flag)
+
             self.flag = self.flag | flag
         end
     else
         for _, flag in ipairs({ ... }) do
+            flagCheck(flag)
+
             self.flag = self.flag & ~flag
         end
     end
@@ -60,4 +79,10 @@ end
 ---@return boolean isOn
 function CFlags:isOn(flagNum)
     return (self.flag & flagNum) == flagNum
+end
+
+---Get the current flag hash
+---@return number
+function CFlags:getHash()
+    return self.flag
 end

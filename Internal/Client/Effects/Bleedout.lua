@@ -129,7 +129,7 @@ end
 CEffects:new("Bleedout", startConditions, perFrame)
     :setOnStart(onStart)
     :setEndConditions(endConditions)
-    :setFlags(CFlags:new():setOn(5))
+    :setFlags(CFlags:new():setOn(16))
     :setStorage({
         customCombiner = function(currentEffectData, newEffectData)
 

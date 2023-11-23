@@ -262,16 +262,16 @@ local function checkFlags(effectDataFlags, effectName)
     flags.endOnDurationReach = effectDataFlags:isOn(2) or false
 
     -- For effects such as damage, where the effect will only be called once.
-    flags.onlyCallOnce = effectDataFlags:isOn(3) or false
+    flags.onlyCallOnce = effectDataFlags:isOn(4) or false
 
     -- Couldn't fully write this out due to length, but basically if another of this
     --  effect is active, it'll simply add to that effects duration,
     --  rather than create a new effect instance.
-    flags.addDuration = effectDataFlags:isOn(4) or false
+    flags.addDuration = effectDataFlags:isOn(8) or false
 
     -- If another instance of this effect is active on entity, than it'll
     --  call the function "customCombiner" within effectStorage.
-    flags.customCombine = effectDataFlags:isOn(5) or false
+    flags.customCombine = effectDataFlags:isOn(16) or false
 
     -- Log
     SLog("-> Effect flags: ")
