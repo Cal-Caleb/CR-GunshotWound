@@ -8,9 +8,10 @@ function CFlags:new()
         flag = 0
     }
 
+    setmetatable(flagObj, self)
     self.__index = self
 
-    return setmetatable(flagObj, self)
+    return flagObj
 end
 
 ---Boolean set for Flags
