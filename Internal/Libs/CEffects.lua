@@ -5,6 +5,7 @@ CEffects = {}
 
 local registeredEffects = {}
 local activeEffects = {}
+local effectStorage = {}
 
 ---------------------------------------------------------------------------
 ---------------------------------------------------------------------------
@@ -156,7 +157,7 @@ end
 ---@param effectData table
 local function callOnStart(effectData)
     if effectData.onStart ~= nil then
-        effectData.onStart(effectData.entity, effectData.dataFromHit, effectData.storage, effectData.id)
+        effectData.onStart(effectData.entity, effectData.dataFromHit, effectStorage[effectData.id], effectData.id)
 
         CLog("green", "Called onStart for effect: " .. effectData.name)
     end
@@ -166,7 +167,7 @@ end
 ---@param effectData table
 local function callPerFrame(effectData)
     if effectData.perFrame ~= nil then
-        effectData.perFrame(effectData.entity, effectData.dataFromHit, effectData.storage, effectData.id)
+        effectData.perFrame(effectData.entity, effectData.dataFromHit, effectStorage[effectData.id], effectData.id)
     else
         error("Effect: " .. effectData.name .. " doesnt have a perFrame funct??")
     end
@@ -176,7 +177,7 @@ end
 ---@param effectData table
 local function callOnEnd(effectData)
     if effectData.onEnd ~= nil then
-        effectData.onEnd(effectData.entity, effectData.dataFromHit, effectData.storage, effectData.id)
+        effectData.onEnd(effectData.entity, effectData.dataFromHit, effectStorage[effectData.id], effectData.id)
 
         CLog("green", "Called onEnd for effect: " .. effectData.name)
     end
@@ -189,7 +190,7 @@ local function checkEndConditions(effectData)
     -- Check if endConditions function is even set
     if effectData.endConditions ~= nil then
         -- Get and return the value of endConditions returned
-        return effectData.endConditions(effectData.entity, effectData.dataFromHit, effectData.storage)
+        return effectData.endConditions(effectData.entity, effectData.dataFromHit, effectStorage[effectData.id])
     else
         warn("Effect: " ..
             effectData.name ..
@@ -278,7 +279,7 @@ local function handleFlags(effectData)
             local currentEffectData = activeEffects[activeEffectId]
 
             -- Check that duration has been set by the effect
-            if currentEffectData.storage.endTime == nil then
+            if effectStorage[activeEffectId].endTime == nil then
                 error("Effect: " ..
                     effectData.name .. " has 'addDuration' flag set, but does not have 'endTime' in storage.")
             end
@@ -289,7 +290,7 @@ local function handleFlags(effectData)
             end
 
             -- Update endTime
-            activeEffects[activeEffectId].storage.endTime = currentEffectData.storage.endTime
+            effectStorage[activeEffectId].endTime = effectStorage[activeEffectId].endTime
                 + effectData.duration(effectData.dataFromHit)
 
             -- Log
@@ -325,9 +326,9 @@ local function handleFlags(effectData)
 
         if type(activeEffectId) == "number" and activeEffects[activeEffectId] then
             -- Check that storage is set correctly
-            if type(effectData.storage.customCombiner) == "function" then
+            if type(effectStorage[effectData.id].customCombiner) == "function" then
                 -- Call the Custom Combiner
-                effectData.storage.customCombiner(activeEffects[activeEffectId], effectData)
+                effectStorage[effectData.id].customCombiner(activeEffects[activeEffectId], effectData)
 
                 -- Log
                 CLog("yellow", "Effect: " .. effectData.name .. " has been called, and handed to a custom combiner.")
@@ -387,7 +388,6 @@ function TriggerEffect(effectName, entityToEffect, hitData)
 
         ---@type table
         flagsSet = checkFlags(effectData.flags, effectName),
-        storage = effectData.storage or {},
         dataFromHit = hitData
     }
 
@@ -400,6 +400,9 @@ function TriggerEffect(effectName, entityToEffect, hitData)
     -- Get effect id and Set the new effects data
     activeEffectData.id = #activeEffects + 1
     activeEffects[activeEffectData.id] = activeEffectData
+
+    -- Set Storage
+    effectStorage[activeEffectData.id] = effectData.storage or {}
 
     -- Call OnStart
     callOnStart(activeEffectData)
@@ -518,7 +521,7 @@ function UpdateStorageForEffectId(effectId, newStorage)
     if effectId == nil then return end
     if activeEffects[effectId] == nil then return end
 
-    activeEffects[effectId].storage = newStorage
+    effectStorage[effectId] = newStorage
 end
 
 ---Update Storage Value for an Effect
@@ -530,7 +533,7 @@ function UpdateStorageValueForEffectId(effectId, key, value)
     if activeEffects[effectId] == nil then return end
     if key == nil then return end
 
-    activeEffects[effectId].storage[key] = value
+    effectStorage[effectId][key] = value
 end
 
 ---Update Storage Value for an Effect (for k,v pairs)
@@ -542,7 +545,7 @@ function UpdateEffectStorageTableWithNew(effectId, key, value)
     if activeEffects[effectId] == nil then return end
     if key == nil then return end
 
-    activeEffects[effectId].storage[key][#activeEffects[effectId].storage[key] + 1] = value
+    effectStorage[effectId][key][#effectStorage[effectId][key] + 1] = value
 end
 
 ---------------------------------------------------------------------------
@@ -571,7 +574,7 @@ Citizen.CreateThread(function()
 
             -- Duration termination check
             if effectData.flagsSet.endOnDurationReach then
-                if effectData.storage.endTime == nil then
+                if effectStorage[effectData.id].endTime == nil then
                     -- warn, as the flag is on, but no data is stored?
                     warn("Effect: " ..
                         effectData.name ..
@@ -584,7 +587,7 @@ Citizen.CreateThread(function()
                     goto skip
                 end
 
-                if GetGameTimer() >= effectData.storage.endTime then
+                if GetGameTimer() >= effectStorage[effectData.id].endTime then
                     -- Log the termination
                     CLog("dark_red",
                         "Terminating effect #: " .. effectId .. " due to flag 'endOnDurationReach', and time expiring.")
