@@ -17,6 +17,8 @@ end
 ---Start Conditions for the Effect
 ---@param hitData table
 local function startConditions(hitData)
+    if IsEntityDead(hitData.Entity) then return false end
+
     local ragdollWoundData = hitData.WoundData.EffectSettings.Ragdoll
 
     if not ragdollWoundData.Times[hitData.BoneGroup] then return false end
@@ -31,16 +33,13 @@ end
 ---Ragdoll call (or per-frame in reference)
 ---@param ped number
 ---@param hitData table
----@param effectStorage table
----@return table effectStorage
-local function ragdollCall(ped, hitData, effectStorage)
+---@param _ table
+local function ragdollCall(ped, hitData, _)
     local time = calculateRagdollTime(hitData.WoundData.EffectSettings.Ragdoll, hitData.BoneGroup, hitData.ArmorData,
         hitData.DamageData.Wound)
     local timeFloored = math.floor(time)
 
     SetPedToRagdoll(ped, timeFloored, timeFloored, 0, true, true, true)
-
-    return effectStorage
 end
 
 CEffects:new("Ragdoll", startConditions, ragdollCall)

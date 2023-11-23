@@ -32,6 +32,8 @@ end
 ---Start Conditions for the Effect
 ---@param hitData table
 local function startConditions(hitData)
+    if IsEntityDead(hitData.Entity) then return false end
+
     local damageWoundData = hitData.WoundData.EffectSettings.Damage
 
     if damageWoundData and damageWoundData.Enabled and math.random(1, damageWoundData.Odds) == 1 then
@@ -44,9 +46,8 @@ end
 ---Damage call (or per-frame in reference)
 ---@param ped number
 ---@param hitData table
----@param effectStorage table
----@return table effectStorage
-local function damageCall(ped, hitData, effectStorage)
+---@param _ table
+local function damageCall(ped, hitData, _)
     local armorMulti = IsArmorActive(hitData.ArmorData, hitData.BoneGroup, hitData.DamageData.Wound)
     local damageAmount = math.floor(calculateDamageAmount(hitData.WoundData.EffectSettings.Damage, hitData.BoneGroup,
         armorMulti,
@@ -59,8 +60,6 @@ local function damageCall(ped, hitData, effectStorage)
     else
         ApplyDamageToPed(ped, damageAmount, false)
     end
-
-    return effectStorage
 end
 
 CEffects:new("Damage", startConditions, damageCall)

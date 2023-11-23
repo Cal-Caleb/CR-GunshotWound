@@ -17,6 +17,8 @@ end
 ---Start Conditions for the Effect
 ---@param hitData table
 local function startConditions(hitData)
+    if IsEntityDead(hitData.Entity) then return false end
+
     local concussionWoundData = hitData.WoundData.EffectSettings.Concussion
 
     if concussionWoundData and concussionWoundData.Enabled and (not EFTCFG_CONCUSSION.RequiresHeadHit or hitData.BoneData.IsHead) and math.random(1, concussionWoundData.Odds) == 1 then
@@ -26,7 +28,7 @@ local function startConditions(hitData)
     return false
 end
 
-local function onStart(ped, hitData, effectStorage)
+local function onStart(ped, hitData, _, effectId)
     local anim = 'move_m@injured'
 
     RequestAnimSet(anim)
@@ -41,32 +43,26 @@ local function onStart(ped, hitData, effectStorage)
         ShakeGameplayCam('DRUNK_SHAKE', 0.45)
     end
 
-    effectStorage.endTime = GetGameTimer() + getDuration(hitData)
-
-    return effectStorage
+    UpdateStorageValueForEffectId(effectId, "endTime", GetGameTimer() + getDuration(hitData))
 end
 
-local function perFrame(ped, hitData, effectStorage)
+local function perFrame(ped, _, _)
     local odds = math.random(1, 30)
 
     if odds == 1 then
         SetPedToRagdoll(ped, 10000, 10000, 0, false, false, false)
     end
-
-    return effectStorage
 end
 
-local function onEnd(ped, hitData, effectStorage)
+local function onEnd(ped, _, _)
     ResetPedMovementClipset(ped, 0.0)
 
     if ped == PlayerPedId then
         StopGameplayCamShaking(false)
     end
-
-    return effectStorage
 end
 
-local function endConditions(ped, hitData, effectStorage)
+local function endConditions(ped, _, _)
     if not DoesEntityExist(ped) then
         return "Entity no longer exists"
     end

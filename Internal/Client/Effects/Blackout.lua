@@ -17,6 +17,8 @@ end
 ---Start Conditions for the Effect
 ---@param hitData table
 local function startConditions(hitData)
+    if IsEntityDead(hitData.Entity) then return false end
+
     local blackoutWoundData = hitData.WoundData.EffectSettings.Blackout
 
     if blackoutWoundData and blackoutWoundData.Enabled and (not EFTCFG_BLACKOUT.RequiresHeadHit or hitData.BoneData.IsHead) and math.random(1, blackoutWoundData.Odds) == 1 and not hitData.ArmorActive then
@@ -27,21 +29,15 @@ local function startConditions(hitData)
 end
 
 ---The on start function for the effect
----@param ped number
 ---@param hitData table
----@param effectStorage table
----@return table
-local function onStart(ped, hitData, effectStorage)
-    effectStorage.endTime = GetGameTimer() + getDuration(hitData)
-
-    return effectStorage
+---@param effectId number
+local function onStart(_, hitData, _, effectId)
+    UpdateStorageValueForEffectId(effectId, "endTime", GetGameTimer() + getDuration(hitData))
 end
 
 ---The per frame function for the effect
 ---@param ped number
----@param hitData table
----@param effectStorage table
-local function perFrame(ped, hitData, effectStorage)
+local function perFrame(ped, _, _)
     local eftCfg = EFTCFG_BLACKOUT
 
     --#region Ragdoll
@@ -65,8 +61,6 @@ local function perFrame(ped, hitData, effectStorage)
             SetAudioSpecialEffectMode(2)
         end
     end
-
-    return effectStorage
 end
 
 ---The end conditional function for the effect

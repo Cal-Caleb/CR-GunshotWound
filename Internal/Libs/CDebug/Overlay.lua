@@ -125,7 +125,9 @@ Citizen.CreateThread(function()
                 SetTextDropShadow()
                 SetTextOutline()
                 SetTextEntry("STRING")
-                AddTextComponentString(effectId .. " - " .. effectData.name .. " - " .. effectData.entity)
+                AddTextComponentString(effectId ..
+                    " - " ..
+                    effectData.name .. " - " .. effectData.entity .. " (" .. (effectData.mergeCount or "n/m") .. ")")
                 DrawText(0.1, 0.0 + offset)
 
                 offset += 0.025
@@ -142,14 +144,15 @@ Citizen.CreateThread(function()
             Wait(0)
 
             local logs = GetLogs()
-            local offset = 0.025
+            local offset = 0.01
+            local offset2 = 0.25
 
-            for i = 1, 30 do
+            for i = 1, 200 do
                 local log = logs[#logs - i]
 
                 SetTextFont(0)
                 SetTextProportional(true)
-                SetTextScale(0.35, 0.35)
+                SetTextScale(0.2, 0.2)
 
                 if log == nil or log.colorData == nil then
                     SetTextColour(255, 255, 255, 255)
@@ -166,14 +169,22 @@ Citizen.CreateThread(function()
                 SetTextEntry("STRING")
 
                 if log == nil then
-                    AddTextComponentString("")
+                    goto skip
                 else
                     AddTextComponentString(log.timeStamp .. " | " .. log.message)
                 end
-                DrawText(0.2, -0.025 + offset)
 
-                offset = offset + 0.025
+                DrawText(offset2, 0.0 + offset)
+
+                if i % 75 == 0 then
+                    offset = 0.01
+                    offset2 = offset2 + 0.15
+                else
+                    offset = offset + 0.01
+                end
             end
+
+            ::skip::
         else
             Wait(1000)
         end

@@ -1,15 +1,51 @@
 ---@type table<number, table>
 local logs = {}
 
----see https://docs.fivem.net/docs/game-references/hud-colors/
+---see https://forum.cfx.re/t/chat-formatting-colors-bold-underline/67641
 ---@type table<string, table>
 local struct_colors = {
     ["RED"] = {
         consoleString = "^1",
         rgb = {
-            224, 50, 50
+            242, 66, 66
         }
-    }
+    },
+    ["DARK_RED"] = {
+        consoleString = "^8",
+        rgb = {
+            185, 6, 6
+        }
+    },
+    ["GREEN"] = {
+        consoleString = "^2",
+        rgb = {
+            155, 199, 2
+        }
+    },
+    ["YELLOW"] = {
+        consoleString = "^3",
+        rgb = {
+            248, 182, 51
+        }
+    },
+    ["BLUE"] = {
+        consoleString = "^5",
+        rgb = {
+            51, 175, 221
+        }
+    },
+    ["DARK_BLUE"] = {
+        consoleString = "^4",
+        rgb = {
+            0, 153, 204
+        }
+    },
+    ["PINK"] = {
+        consoleString = "^9",
+        rgb = {
+            185, 6, 97
+        }
+    },
 }
 
 -----------------------------------------------------------------------------------------------------

@@ -17,6 +17,7 @@ end
 ---Start Conditions for the Effect
 ---@param hitData table
 local function startConditions(hitData)
+    if IsEntityDead(hitData.Entity) then return false end
     if not hitData.BoneData.BoneFracture then return false end
 
     local boneFractureWoundData = hitData.WoundData.EffectSettings.BoneFracture
@@ -31,9 +32,9 @@ end
 ---On Start for the Effect
 ---@param ped number
 ---@param hitData table
----@param effectStorage table
----@return table
-local function onStart(ped, hitData, effectStorage)
+---@param _ table
+---@param effectId number
+local function onStart(ped, hitData, _, effectId)
     if hitData.BoneData.BoneFracture.ShouldDoInjuredWalkstyle then
         local anim = 'move_m@injured'
 
@@ -46,15 +47,13 @@ local function onStart(ped, hitData, effectStorage)
         SetPedMovementClipset(ped, anim, 1.0)
     end
 
-    effectStorage.endTime = GetGameTimer() + getDuration(hitData)
-
-    return effectStorage
+    UpdateStorageValueForEffectId(effectId, "endTime", GetGameTimer() + getDuration(hitData))
 end
 
 ---Per Frame Function for the Effect
 ---@param ped any
 ---@param hitData any
-local function perFrame(ped, hitData, effectStorage)
+local function perFrame(ped, hitData, _)
     if not hitData.BoneData.BoneFracture then return end
     if ped == PlayerPedId() then
         local actions = hitData.BoneData.BoneFracture.DisabledControls
@@ -67,16 +66,13 @@ local function perFrame(ped, hitData, effectStorage)
             SetCurrentPedWeapon(ped, `WEAPON_UNARMED`, true)
         end
     end
-
-    return effectStorage
 end
 
 ---End Conditions Function for the Effect
 ---@param ped number
----@param hitData table
----@param effectStorage table
+---@param _ table
 ---@return string|boolean
-local function endConditions(ped, hitData, effectStorage)
+local function endConditions(ped, _, _)
     if not DoesEntityExist(ped) then
         return "Entity no longer exists"
     end
