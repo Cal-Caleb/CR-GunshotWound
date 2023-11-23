@@ -352,7 +352,7 @@ local function handleFlags(effectData)
     end
 
     -- Custom Merger
-    if effectData.flagsSet.customCombiner then
+    if effectData.flagsSet.customCombine then
         -- Check that the effect isnt already active
         local activeEffectId = GetEffectActiveOnEntity(effectData.name, effectData.entity)
 
