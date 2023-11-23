@@ -42,5 +42,5 @@ local function ragdollCall(ped, hitData, effectStorage)
 end
 
 CEffects:new("Ragdoll", startConditions, ragdollCall)
-    :setFlags(CFlags:new():setOn(3))
+    :setFlags(CFlags:new():setOn(4))
     :updateRegister()

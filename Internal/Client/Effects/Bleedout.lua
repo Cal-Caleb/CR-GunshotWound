@@ -19,12 +19,6 @@ end
 ---@param effectId number
 ---@return table|nil
 local function onStart(ped, hitData, effectStorage, effectId)
-    -- Set the table
-    effectStorage = {
-        bloodLevel = EFTCFG_BLEEDOUT.DefaultBloodLevels,
-        bleeds = {}
-    }
-
     -- Get Wound Effect Data
     local woundEffectData = hitData.WoundData.EffectSettings.Bleedout
     local woundBGEffectData = woundEffectData.Normal[hitData.BoneGroup]
@@ -133,6 +127,8 @@ CEffects:new("Bleedout", startConditions, perFrame)
     :setStorage({
         customCombiner = function(currentEffectData, newEffectData)
 
-        end
+        end,
+        bloodLevel = EFTCFG_BLEEDOUT.DefaultBloodLevels,
+        bleeds = {}
     })
     :updateRegister()
