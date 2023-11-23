@@ -136,7 +136,8 @@ CEffects:new("Bleedout", startConditions, perFrame)
     :setFlags(CFlags:new():setOn(16))
     :setStorage({
         customCombiner = function(currentEffectData, newEffectData)
-            currentEffectData.storage.bleeds[#currentEffectData.storage.bleeds + 1] = getBleedData(newEffectData)
+            currentEffectData.storage.bleeds[#currentEffectData.storage.bleeds + 1] = getBleedData(newEffectData
+            .dataFromHit)
 
             return currentEffectData
         end,
