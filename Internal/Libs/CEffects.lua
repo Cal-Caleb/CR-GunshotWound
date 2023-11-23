@@ -222,32 +222,38 @@ end
 
 ---Validate flags that require other flags
 ---@param flags table
-local function validateFlags(flags)
+---@param effectName string
+local function validateFlags(flags, effectName)
     -- End on Duration without Has Duration
     if flags.endOnDurationReach and not flags.hasDuration then
-        error("Flag 'end on duration reach' set true, but flag 'has duration' set false.")
+        error("Effect: " ..
+            effectName .. " has Flag 'end on duration reach' set true, but flag 'has duration' set false.")
     end
 
     -- Add Duration without Has Duration
     if flags.addDuration and not flags.hasDuration then
-        error("Flag 'add duration' set true, but flag 'has duration' set false.")
+        error("Effect: " ..
+            effectName .. " has Flag 'add duration' set true, but flag 'has duration' set false.")
     end
 
     -- Has Duration and Call Once
     if flags.addDuration and flags.onlyCallOnce then
-        error("Flag 'addDuration' and flag 'onlyCallOnce' both set true, despite being incompatible.")
+        error("Effect: " ..
+            effectName .. " has Flag 'addDuration' and flag 'onlyCallOnce' both set true, despite being incompatible.")
     end
 
     -- Custom Combine and Add Duration
     if flags.customCombine and flags.addDuration then
-        error("Flag 'customCombine' and flag 'addDuration' both set true, despite being incompatible.")
+        error("Effect: " ..
+            effectName .. " has Flag 'customCombine' and flag 'addDuration' both set true, despite being incompatible.")
     end
 end
 
 ---Checks for which flags are set to on
 ---@param effectDataFlags table
+---@param effectName string
 ---@return table<string, boolean> flags
-local function checkFlags(effectDataFlags)
+local function checkFlags(effectDataFlags, effectName)
     local flags = {}
 
     -- Does the effect have a duration number within storage?
@@ -274,7 +280,7 @@ local function checkFlags(effectDataFlags)
     end
 
     -- Validate the flags
-    validateFlags(flags)
+    validateFlags(flags, effectName)
 
     -- Return
     return flags
@@ -402,7 +408,7 @@ function TriggerEffect(effectName, entityToEffect, hitData)
         onEnd = effectData.functions.onEnd,
 
         ---@type table
-        flagsSet = checkFlags(effectData.flags),
+        flagsSet = checkFlags(effectData.flags, effectName),
         storage = effectData.storage or {},
         dataFromHit = hitData
     }
