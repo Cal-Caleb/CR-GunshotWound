@@ -64,5 +64,5 @@ local function damageCall(ped, hitData, effectStorage)
 end
 
 CEffects:new("Damage", startConditions, damageCall)
-    :setFlags(CFlags:new():setOn(3))
+    :setFlags(CFlags:new():setOn(4))
     :updateRegister()

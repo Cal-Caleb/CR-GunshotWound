@@ -85,7 +85,7 @@ CEffects:new("Concussion", startConditions, perFrame)
     :setOnEnd(onEnd)
     :setEndConditions(endConditions)
     :setGetDuration(getDuration)
-    :setFlags(CFlags:new():setOn(1, 2, 4))
+    :setFlags(CFlags:new():setOn(1, 2, 8))
     :setStorage({
         endTime = nil
     })
