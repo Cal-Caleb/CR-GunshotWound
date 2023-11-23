@@ -116,23 +116,21 @@ Citizen.CreateThread(function()
             DrawText(0.1, 0.0)
 
             for effectId, effectData in pairs(effects) do
-                if type(effectData) ~= "number" then
-                    SetTextFont(0)
-                    SetTextProportional(true)
-                    SetTextScale(0.35, 0.35)
-                    SetTextColour(255, 255, 255, 255)
-                    SetTextDropshadow(0, 0, 0, 0, 255)
-                    SetTextEdge(2, 0, 0, 0, 150)
-                    SetTextDropShadow()
-                    SetTextOutline()
-                    SetTextEntry("STRING")
-                    AddTextComponentString(effectId ..
-                        " - " ..
-                        effectData.name .. " - " .. effectData.entity .. " (" .. (effectData.mergeCount or "n/m") .. ")")
-                    DrawText(0.1, 0.0 + offset)
+                SetTextFont(0)
+                SetTextProportional(true)
+                SetTextScale(0.35, 0.35)
+                SetTextColour(255, 255, 255, 255)
+                SetTextDropshadow(0, 0, 0, 0, 255)
+                SetTextEdge(2, 0, 0, 0, 150)
+                SetTextDropShadow()
+                SetTextOutline()
+                SetTextEntry("STRING")
+                AddTextComponentString(effectId ..
+                    " - " ..
+                    effectData.name .. " - " .. effectData.entity .. " (" .. (effectData.mergeCount or "n/m") .. ")")
+                DrawText(0.1, 0.0 + offset)
 
-                    offset += 0.025
-                end
+                offset += 0.025
             end
         else
             Wait(1000)
