@@ -115,10 +115,6 @@ local function endConditions(ped, hitData, effectStorage)
         return "Entity no longer exists"
     end
 
-    if IsEntityDead(ped) then
-        return "Entity is dead"
-    end
-
     if effectStorage.bloodLevel == 0 then
         return "Entity no longer has blood"
     end
@@ -137,7 +133,7 @@ CEffects:new("Bleedout", startConditions, perFrame)
     :setStorage({
         customCombiner = function(currentEffectData, newEffectData)
             currentEffectData.storage.bleeds[#currentEffectData.storage.bleeds + 1] = getBleedData(newEffectData
-            .dataFromHit)
+                .dataFromHit)
 
             return currentEffectData
         end,
