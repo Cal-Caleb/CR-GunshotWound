@@ -1,0 +1,23 @@
+Citizen.CreateThread(function()
+    repeat
+        Wait(100)
+    until DoesEntityExist(PlayerPedId())
+
+    StopGameplayCamShaking(false)
+    ResetPedMovementClipset(PlayerPedId(), 0.0)
+    AnimpostfxStop('Dont_tazeme_bro')
+    --exports.spawnmanager:setAutoSpawn(false)
+
+    while true do
+        Wait(5000)
+        if Config.Misc.DisableDefaultWeaponDamage then
+            for hash, _ in pairs(Damages) do
+                SetWeaponDamageModifierThisFrame(hash, 0.000001)
+            end
+        end
+
+        if Config.Misc.DisableHealthRegen then
+            SetPlayerHealthRechargeMultiplier(PlayerId(), 0.0)
+        end
+    end
+end)
