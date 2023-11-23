@@ -17,6 +17,8 @@ end
 ---Start Conditions for the Effect
 ---@param hitData table
 local function startConditions(hitData)
+    if not hitData.BoneData.BoneFracture then return false end
+
     local boneFractureWoundData = hitData.WoundData.EffectSettings.BoneFracture
 
     if boneFractureWoundData and boneFractureWoundData.Enabled and math.random(1, boneFractureWoundData.Odds) == 1 and IsPedHuman(hitData.Entity) then

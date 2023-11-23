@@ -358,7 +358,7 @@ local function handleFlags(effectData)
 
         if type(activeEffectId) == "number" then
             -- Check that storage is set correctly
-            if type(effectData.storage.setStorage) == "function" then
+            if type(effectData.storage.customCombiner) == "function" then
                 -- Handle the Custom Combiner
                 local customEffectData = effectData.storage.customCombiner(activeEffects.data[activeEffectId], effectData)
 
