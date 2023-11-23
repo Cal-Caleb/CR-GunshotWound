@@ -46,10 +46,7 @@ Citizen.CreateThread(function()
                     if #(GetEntityCoords(PlayerPedId()) - entityCoords) < 25.0 then
                         local isDead = IsEntityDead(entity)
 
-                        ---@deprecated
                         local bleeds = GetEffectOnEntity("bleedout", entity)
-
-                        ---@deprecated
                         local effects = GetAllEffectsOnEntity(entity)
 
                         local offset = 1.0
@@ -63,15 +60,11 @@ Citizen.CreateThread(function()
                             drawText3D(entityCoords[1], entityCoords[2], entityCoords[3] + offset, "> EFFECTS:", isDead)
                             offset -= 0.075
 
-                            for effectName, effectData in pairs(effects) do
-                                local text = effectName
+                            for _, effectData in pairs(effects) do
+                                local text = effectData.name
 
-                                if effectData.endTime ~= nil then
-                                    if effectData.endTime == -1 then
-                                        text = text .. " - " .. "INF"
-                                    else
-                                        text = text .. " - " .. ((effectData.endTime - GetGameTimer()) / 1000) .. "s"
-                                    end
+                                if effectData.storage.endTime ~= nil then
+                                    text = text .. " - " .. ((effectData.storage.endTime - GetGameTimer()) / 1000) .. "s"
                                 end
 
                                 drawText3D(entityCoords[1], entityCoords[2], entityCoords[3] + offset, text, isDead)
@@ -86,10 +79,10 @@ Citizen.CreateThread(function()
                             offset -= 0.075
 
                             drawText3D(entityCoords[1], entityCoords[2], entityCoords[3] + offset,
-                                "Blood Amount: " .. bleeds.blood_levels, isDead)
+                                "Blood Amount: " .. bleeds.storage.bloodLevel, isDead)
                             offset -= 0.075
                             drawText3D(entityCoords[1], entityCoords[2], entityCoords[3] + offset,
-                                "# Of Bleeds: " .. #bleeds.active_bleeds, isDead)
+                                "# Of Bleeds: " .. #bleeds.storage.bleeds, isDead)
                             offset -= 0.075
                         end
                     end
@@ -106,7 +99,7 @@ Citizen.CreateThread(function()
         if GLOBAL_FLAG_DEBUG_OVERLAY then
             Wait(0)
 
-            local effectEntities = GetEffectEntities()
+            local effects = GetAllEffects()
             local offset = 0.025
 
             SetTextFont(0)
@@ -118,10 +111,10 @@ Citizen.CreateThread(function()
             SetTextDropShadow()
             SetTextOutline()
             SetTextEntry("STRING")
-            AddTextComponentString("Entities In Registry: " .. GetNITableCount(effectEntities))
+            AddTextComponentString("Effects In Registry: " .. GetNITableCount(effects))
             DrawText(0.1, 0.0)
 
-            for entity, effects in pairs(effectEntities) do
+            for effectId, effectData in pairs(effects) do
                 SetTextFont(0)
                 SetTextProportional(true)
                 SetTextScale(0.35, 0.35)
@@ -131,7 +124,7 @@ Citizen.CreateThread(function()
                 SetTextDropShadow()
                 SetTextOutline()
                 SetTextEntry("STRING")
-                AddTextComponentString("Entity (" .. entity .. ") # of Effects: " .. GetNITableCount(effects))
+                AddTextComponentString(effectId .. " - " .. effectData.name .. " - " .. effectData.entity)
                 DrawText(0.1, 0.0 + offset)
 
                 offset += 0.025

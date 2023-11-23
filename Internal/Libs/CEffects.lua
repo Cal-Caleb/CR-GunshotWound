@@ -504,6 +504,12 @@ function GetEffectById(effectId)
     return activeEffects.data[effectId]
 end
 
+---Get all the active effects
+---@return table
+function GetAllEffects()
+    return activeEffects.data
+end
+
 ---Terminate a effect by id
 ---@param effectId number
 function TerminateEffectById(effectId)
