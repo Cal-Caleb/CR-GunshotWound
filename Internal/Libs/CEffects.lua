@@ -3,6 +3,8 @@ CEffects = {}
 ---------------------------------------------------------------------------
 ---------------------------------------------------------------------------
 
+--TODO: Either the something is completly broken. Either its effectId, or its effectStorage. Idk which.
+
 local registeredEffects = {}
 local activeEffects = {
     ---@type number
@@ -73,6 +75,8 @@ function CEffects:setEndConditions(funct)
     -- Validate
     if funct == nil then
         error("Attempted to set end conditions for effect to nil")
+    else
+        CLog("blue", "Effect " .. self.name .. " endConditions set to " .. tostring(funct) .. " (" .. type(funct) .. ")")
     end
 
     -- Set
@@ -89,6 +93,8 @@ function CEffects:setOnStart(funct)
     -- Validate
     if funct == nil then
         error("Attempted to set end conditions for effect to nil")
+    else
+        CLog("blue", "Effect " .. self.name .. " onStart set to " .. tostring(funct) .. " (" .. type(funct) .. ")")
     end
 
     -- Set
@@ -105,6 +111,8 @@ function CEffects:setOnEnd(funct)
     -- Validate
     if funct == nil then
         error("Attempted to set end conditions for effect to nil")
+    else
+        CLog("blue", "Effect " .. self.name .. " onEnd set to " .. tostring(funct) .. " (" .. type(funct) .. ")")
     end
 
     -- Set
@@ -121,6 +129,8 @@ function CEffects:setGetDuration(funct)
     -- Validate
     if funct == nil then
         error("Attempted to set get duration for effect to nil")
+    else
+        CLog("blue", "Effect " .. self.name .. " getDuration set to " .. tostring(funct) .. " (" .. type(funct) .. ")")
     end
 
     -- Set
@@ -137,6 +147,10 @@ function CEffects:setStorage(storageObject)
     -- Validate
     if storageObject == nil then
         error("Attempted to set end conditions for effect to nil")
+    else
+        CLog("blue",
+            "Effect " ..
+            self.name .. " defaultStorage set to " .. tostring(storageObject) .. " (" .. type(storageObject) .. ")")
     end
 
     -- Set
@@ -153,6 +167,8 @@ function CEffects:setFlags(effectFlags)
     -- Validate
     if effectFlags == nil then
         error("Attempted to set end conditions for effect to nil")
+    else
+        CLog("blue", "Effect " .. self.name .. " flags set to " .. effectFlags:getHash())
     end
 
     -- Set
