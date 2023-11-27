@@ -1,6 +1,18 @@
-local __config = Config.Effects.TunnelVision
+if EFTCFG_TUNNELVISION.UNIVERSAL_OFF then return end
+
 local CurrentAlpha = 0
 
+local function startConditions(hitData)
+    if IsEntityDead(hitData.Entity) then return false end
+
+    local tunnelVisionWoundData = hitData.WoundData.EffectSettings.TunnelVision
+
+    if tunnelVisionWoundData and tunnelVisionWoundData.Enabled and hitData.Entity == PlayerPedId() then
+        return true
+    end
+
+    return false
+end
 
 function TriggerTunnelVision(woundData, boneGroup)
     local woundTimes = woundData.Times
@@ -53,3 +65,13 @@ function TriggerTunnelVision(woundData, boneGroup)
         UID = "E8-1"
     })
 end
+
+CEffects:new("TunnelVision", startConditions, perFrame)
+    :setOnStart(onStart)
+    :setEndConditions(endConditions)
+    :setGetDuration(getDuration)
+    :setFlags(CFlags:new():setOn(1, 2, 8))
+    :setStorage({
+        endTime = nil
+    })
+    :updateRegister()

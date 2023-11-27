@@ -1,5 +1,17 @@
 local __config = Config.Effects.Shock
 
+local function startConditions(hitData)
+    if IsEntityDead(hitData.Entity) then return false end
+
+    local shockWoundData = hitData.WoundData.EffectSettings.Shock
+
+    if shockWoundData and shockWoundData.Enabled and math.random(1, shockWoundData.Odds) == 1 and not hitData.ArmorActive then
+        return true
+    end
+
+    return false
+end
+
 function DoShockToPed(ped, wepData)
     if GetState(ped, "InShock", false) == false then
         SetState(ped, "InShock", true)

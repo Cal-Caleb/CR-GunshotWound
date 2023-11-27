@@ -18,6 +18,16 @@ local function IsGoodHit(hitCoords)
     end
 end
 
+local function startConditions(hitData)
+    if IsEntityDead(hitData.Entity) then return false end
+
+    if hitData.DamageData.Flags.CanPenetrate and not hitData.ArmorActive and IsGoodHit(hitData.LocalHitCoords) then
+        return true
+    end
+
+    return false
+end
+
 function DoParalyzationToPed(ped, isDeepPenetration, hitCoords)
     local isHit = IsGoodHit(hitCoords)
     local isParalyzed = GetState(ped, "IsParalyzed", false)

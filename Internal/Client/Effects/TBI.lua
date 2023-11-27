@@ -6,6 +6,18 @@ local function CalculateTBITime(wepData, boneGroup)
     return tbiDuration
 end
 
+local function startConditions(hitData)
+    if IsEntityDead(hitData.Entity) then return false end
+
+    local tbiWoundData = hitData.WoundData.EffectSettings.TBI
+
+    if tbiWoundData and tbiWoundData.Enabled and (not Config.Effects.TBI.RequiresHeadHit or hitData.BoneData.IsHead) and math.random(1, tbiWoundData.Odds) == 1 then
+        return true
+    end
+
+    return false
+end
+
 function DoTBIToPed(p1, p2, p3)
     if GetState(p1, "IsTBI", false) == false then
         SetState(p1, "IsTBI", true)
