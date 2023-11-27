@@ -20,8 +20,8 @@ local function onStart(effectData)
         AnimpostfxPlay('Dont_tazeme_bro', 0, true)
     end
 
-    effectStorage.endTime = GetGameTimer() + 60000
     effectStorage.intensity = hitData.WoundData.EffectSettings.Shock.Intensity
+    effectStorage.endTime = GetGameTimer() + (120000 / (effectStorage.intensity + 1))
 
     return effectStorage
 end
@@ -30,14 +30,14 @@ local function perFrame(effectData)
     local effectStorage = effectData.storage
 
     -- Ragdoll
-    local ragdollOdds = math.random(1, (90000 / effectStorage.intensity))
+    local ragdollOdds = math.random(1, (90000 / (effectStorage.intensity + 1)))
 
     if ragdollOdds == 1 then
         SetPedToRagdoll(effectData.entity, 10000, 10000, 0, true, true, true)
     end
 
     -- Blackout
-    local blackoutOdds = math.random(1, (10000 / effectStorage.intensity))
+    local blackoutOdds = math.random(1, (10000 / (effectStorage.intensity + 1)))
 
     if blackoutOdds == 1 then
         SetPedToRagdoll(effectData.entity, 10000, 10000, 0, true, true, true)
@@ -75,7 +75,7 @@ end
 
 local function onEnd(effectData)
     if effectData.isPlayer then
-        AnimpostfxStop('Dont_tazeme_bro')
+        AnimpostfxStopAll()
     end
 end
 
