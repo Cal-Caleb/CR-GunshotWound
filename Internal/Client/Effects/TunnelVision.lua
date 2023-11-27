@@ -1,8 +1,22 @@
 if EFTCFG_TUNNELVISION.UNIVERSAL_OFF then return end
 
-local CurrentAlpha = 0
+local function getEffectEndTime(effectData)
+    local hitData = effectData.dataFromHit
+    local woundData = hitData.WoundData.EffectSettings.TunnelVision
+
+    if woundData.Times == nil then
+        warn("No Times Table for TunnelVision.")
+        return
+    end
+
+    local woundBoneTimes = woundData.Times[hitData.BoneGroup]
+    local endTime = math.random(woundBoneTimes[1], woundBoneTimes[2])
+
+    return endTime
+end
 
 local function startConditions(hitData)
+    if hitData.Entity ~= PlayerPedId() then return false end
     if IsEntityDead(hitData.Entity) then return false end
 
     local tunnelVisionWoundData = hitData.WoundData.EffectSettings.TunnelVision
@@ -14,64 +28,80 @@ local function startConditions(hitData)
     return false
 end
 
-function TriggerTunnelVision(woundData, boneGroup)
-    local woundTimes = woundData.Times
-    if woundTimes == nil then error("No Times Table for TunnelVision.") end
+local function onStart(effectData)
+    local effectStorage = effectData.storage
 
-    local woundBoneTimes = woundTimes[boneGroup]
-    if woundBoneTimes == nil then error("No Times Table for TunnelVision and Bone Group " .. boneGroup) end
+    effectStorage.endTimes = {}
+    effectStorage.endTimes[#effectStorage.endTimes + 1] = GetGameTimer() + (getEffectEndTime(effectData) or 0)
+    effectStorage.blackoutAt = 255 / EFTCFG_TUNNELVISION.AlphaChange
 
-    local tA = math.random(woundBoneTimes[1], woundBoneTimes[2])
-    local EndTime = GetGameTimer() + tA
+    return effectStorage
+end
 
-    NewThread(0, function(Vars)
-        DrawRect(0.0, 0.0, 2.0, 2.0, 50, 0, 0, __config.AlphaChange)
+local function perFrame(effectData)
+    local effectStorage = effectData.storage
+    local currentAlpha = EFTCFG_TUNNELVISION.AlphaChange * #effectStorage.endTimes
 
-        if CurrentAlpha >= 255 then
-            local bEndTime = GetGameTimer() + 60000
-
-            NewThread(0, function(vars)
-                SetPedToRagdoll(Vars.ped, 10000, 10000, 0, true, true, true)
-                DrawRect(0.0, 0.0, 2.0, 2.0, 0, 0, 0, 255)
-
-                if __config.BlackoutDisableControls then
-                    DisableAllControlActions(0)
-                end
-                if __config.BlackoutEnableAuditoryEffects then
-                    SetAudioSpecialEffectMode(2)
-                end
-
-                if GetGameTimer() >= vars.endTime then return "Max Duration Reached." end
-            end, {
-                ped = PlayerPedId(),
-                endTime = bEndTime
-            }, {
-                ThreadEntity = PlayerPedId(),
-                TerminateOnDeath = true,
-                TerminateOnDespawn = true,
-
-                UID = "E8-2"
-            })
+    if #effectStorage.endTimes >= effectStorage.blackoutAt then
+        if not effectStorage.blackoutEndTime then
+            effectStorage.blackoutEndTime = GetGameTimer() + 60000
         end
 
-        if GetGameTimer() >= Vars.endTime then return "Max Duration Reached." end
-    end, {
-        endTime = EndTime
-    }, {
-        ThreadEntity = PlayerPedId(),
-        TerminateOnDeath = true,
-        TerminateOnDespawn = true,
+        if GetGameTimer() < effectStorage.blackoutEndTime then
+            SetPedToRagdoll(effectData.entity, 10000, 10000, 0, true, true, true)
+            DrawRect(0.0, 0.0, 2.0, 2.0, 0, 0, 0, 255)
 
-        UID = "E8-1"
-    })
+            if EFTCFG_TUNNELVISION.BlackoutDisableControls then
+                DisableAllControlActions(0)
+            end
+            if EFTCFG_TUNNELVISION.BlackoutEnableAuditoryEffects then
+                SetAudioSpecialEffectMode(2)
+            end
+        else
+            effectStorage.blackoutEndTime = nil
+        end
+    else
+        DrawRect(0.0, 0.0, 2.0, 2.0, 50, 0, 0, currentAlpha)
+
+        for i, endTime in pairs(effectStorage.endTimes) do
+            if GetGameTimer() >= endTime then
+                effectStorage.endTimes[i] = nil
+            end
+        end
+    end
+
+    return effectStorage
 end
+
+local function endConditions(effectData)
+    if not DoesEntityExist(effectData.entity) then
+        return "Entity no longer exists"
+    end
+
+    if IsEntityDead(effectData.entity) then
+        return "Entity is dead"
+    end
+
+    if #effectData.storage.endTimes == 0 then
+        return "Tunnel Vision is no longer in effect"
+    end
+
+    return false
+end
+
 
 CEffects:new("TunnelVision", startConditions, perFrame)
     :setOnStart(onStart)
     :setEndConditions(endConditions)
-    :setGetDuration(getDuration)
-    :setFlags(CFlags:new():setOn(1, 2, 8))
+    :setFlags(CFlags:new():setOn(16))
     :setStorage({
-        endTime = nil
+        customCombiner = function(currentEffectData, newEffectData)
+            local currentStorage = currentEffectData.storage
+
+            currentStorage.endTimes[#currentStorage.endTimes + 1] = getEffectEndTime(newEffectData)
+            currentEffectData.storage = currentStorage
+
+            return currentEffectData
+        end,
     })
     :updateRegister()
