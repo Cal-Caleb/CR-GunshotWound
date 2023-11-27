@@ -31,15 +31,14 @@ local function startConditions(hitData)
 end
 
 ---Ragdoll call (or per-frame in reference)
----@param ped number
----@param hitData table
----@param _ table
-local function ragdollCall(ped, hitData, _)
+---@param effectData table
+local function ragdollCall(effectData)
+    local hitData = effectData.dataFromHit
     local time = calculateRagdollTime(hitData.WoundData.EffectSettings.Ragdoll, hitData.BoneGroup, hitData.ArmorData,
         hitData.DamageData.Wound)
     local timeFloored = math.floor(time)
 
-    SetPedToRagdoll(ped, timeFloored, timeFloored, 0, true, true, true)
+    SetPedToRagdoll(effectData.entity, timeFloored, timeFloored, 0, true, true, true)
 end
 
 CEffects:new("Ragdoll", startConditions, ragdollCall)

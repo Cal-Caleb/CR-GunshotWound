@@ -5,20 +5,67 @@ local activeEffects = {
     ---@type table
     data = {}
 }
+local generatedNumbers = {}
+
+local function generateRandomUniqueNumber()
+    local number
+
+    repeat
+        number = math.random(1, 999999)
+    until number ~= nil and generatedNumbers[number] == nil
+
+    generatedNumbers[number] = true
+
+    return number
+end
+
+local function shallowCopy(original)
+    local copy = {}
+    for key, value in pairs(original) do
+        copy[key] = value
+    end
+    return copy
+end
+
+local function deepCopy(original)
+    local function copyTable(originalTable)
+        local copiedTable = {}
+        for key, value in pairs(originalTable) do
+            if type(value) == "table" then
+                copiedTable[key] = copyTable(value)
+            else
+                copiedTable[key] = value
+            end
+        end
+        return copiedTable
+    end
+
+    return copyTable(original)
+end
 
 ---------------------------------------------------------------------------
 ---------------------------------------------------------------------------
 
 setmetatable(activeEffects.data, {
     __newindex = function(t, k, v)
+        local storageUID = generateRandomUniqueNumber()
+
         -- Increment nextId forward
         activeEffects.nextId = activeEffects.nextId + 1
 
         -- Update table with the Id
         v.id = activeEffects.nextId
+        v.storageUID = storageUID
+
+        -- This is for debugging
+        v.storage.__UID__ = storageUID
+        v.storage.__LUS__ = "Default"
 
         -- Set the data
         rawset(t, activeEffects.nextId, v)
+
+        -- Log
+        SLog("Placed effect " .. v.name .. " at id: " .. activeEffects.nextId)
     end
 })
 
@@ -41,8 +88,13 @@ function TriggerEffect(effectName, entityToEffect, hitData)
         error("Attempting to trigger a effect that is not registered: " .. effectName)
     end
 
+    -- Verify the entity
+    if entityToEffect == nil or not DoesEntityExist(entityToEffect) then
+        error("Attempted to trigger a effect on a non-exsistent entity.")
+    end
+
     -- Get Effect Data
-    local effectData = registeredEffects[effectName]
+    local effectData = deepCopy(registeredEffects[effectName])
 
     -- Try start conditions
     if not effectData.functions.startConditions(hitData) then
@@ -59,6 +111,9 @@ function TriggerEffect(effectName, entityToEffect, hitData)
         ---@type number
         entity = entityToEffect,
 
+        ---@type boolean
+        isPlayer = entityToEffect == PlayerPedId(),
+
         ---@type function
         endConditions = effectData.functions.endConditions,
         onStart = effectData.functions.onStart,
@@ -66,8 +121,46 @@ function TriggerEffect(effectName, entityToEffect, hitData)
         onEnd = effectData.functions.onEnd,
         getDuration = effectData.functions.getDuration,
 
+        ---@type function
+        callOnStart = function(self)
+            if not self.onStart then return end
+
+            local storageReturn = self.onStart(self)
+
+            if not self.id or not activeEffects.data[self.id] then return end
+
+            if (storageReturn or self.flagsSet.allowNilStorage) then
+                activeEffects.data[self.id].storage = storageReturn
+                activeEffects.data[self.id].storage.__LUS__ = "OnStart for " .. self.name
+            end
+        end,
+        callPerFrame = function(self)
+            if not self.perFrame then return end
+
+            local storageReturn = self.perFrame(self)
+
+            if not self.id or not activeEffects.data[self.id] then return end
+
+            if storageReturn or self.flagsSet.allowNilStorage then
+                activeEffects.data[self.id].storage = storageReturn
+                activeEffects.data[self.id].storage.__LUS__ = "PerFrame for " .. self.name
+            end
+        end,
+        callOnEnd = function(self)
+            if not self.onEnd then return end
+
+            local storageReturn = self.onEnd(self)
+
+            if not self.id or not activeEffects.data[self.id] then return end
+
+            if storageReturn or self.flagsSet.allowNilStorage then
+                activeEffects.data[self.id].storage = storageReturn
+                activeEffects.data[self.id].storage.__LUS__ = "OnEnd for " .. self.name
+            end
+        end,
+
         ---@type table
-        flagsSet = GetEffectFlagsSet(effectData.flags, effectName),
+        flagsSet = GetEffectFlagsSet(CFlags:new(effectData.flags.flag or 0), effectName),
         storage = effectData.storage or {},
         dataFromHit = hitData
     }
@@ -95,6 +188,8 @@ function TriggerEffect(effectName, entityToEffect, hitData)
             -- Update endTime
             activeEffects.data[activeEffectId].storage.endTime = activeEffectData.storage.endTime
                 + effectData.getDuration(effectData.dataFromHit)
+            activeEffects.data[activeEffectId].storage.__LUS__ = "DurationAdd for " ..
+                activeEffectData.name .. "/" .. newEffectData.name
 
             -- Log
             CLog("yellow", "Effect: " .. effectData.name .. " has 'addDuration' flag, which was successful.")
@@ -111,15 +206,9 @@ function TriggerEffect(effectName, entityToEffect, hitData)
     -- One-time activation
     if newEffectData.flagsSet.onlyCallOnce then
         -- Call the functions
-        if newEffectData.onStart then
-            newEffectData.onStart(newEffectData)
-        end
-
-        newEffectData.perFrame(newEffectData)
-
-        if newEffectData.onEnd then
-            newEffectData.onEnd(newEffectData)
-        end
+        newEffectData.callOnStart(newEffectData)
+        newEffectData.callPerFrame(newEffectData)
+        newEffectData.callOnEnd(newEffectData)
 
         -- Log
         CLog("yellow", "Effect: " .. effectData.name .. " has been called once, and terminated.")
@@ -140,21 +229,31 @@ function TriggerEffect(effectName, entityToEffect, hitData)
             local activeEffectData = activeEffects.data[activeEffectId]
 
             -- Call the Custom Combiner
-            activeEffectData.storage.customCombiner(activeEffectData, newEffectData)
+            local modifiedEffectData = activeEffectData.storage.customCombiner(activeEffectData, newEffectData)
 
-            -- Log
-            CLog("yellow", "Effect: " .. effectData.name .. " has been called, and handed to a custom combiner.")
+            if modifiedEffectData then
+                -- Set
+                activeEffects.data[activeEffectId] = modifiedEffectData
+                activeEffects.data[activeEffectId].storage.__LUS__ = "CustomCombiner for " ..
+                    activeEffectData.name .. "/" .. newEffectData.name
 
-            -- Early return
-            return
+                -- Log
+                CLog("yellow", "Effect: " .. effectData.name .. " has been called, and handed to a custom combiner.")
+
+                -- Early return
+                return
+            else
+                warn("Attempted to utilize custom combiner for effect #:" ..
+                    activeEffectId .. ", but the combiner returned a nil value.")
+            end
         end
     end
 
     -- Get effect id and Set the new effects data
-    activeEffects.data[activeEffects.nextId] = newEffectData
+    activeEffects.data[0] = newEffectData
 
     -- Call OnStart
-    newEffectData.onStart(newEffectData)
+    newEffectData.callOnStart(newEffectData)
 
     -- Log
     CLog("blue", "Triggered effect: " .. effectName .. ". ID: " .. activeEffects.nextId - 1)
@@ -164,4 +263,55 @@ end
 ---@return table<number, table>
 function GetActiveEffects()
     return activeEffects.data
+end
+
+------------------
+-- These functions are a test to see if this is going to work
+function GetActiveEffectIdByEntity(effectName, entity)
+    for effectId, effectData in pairs(activeEffects.data) do
+        if effectData.name == effectName and effectData.entity == entity then
+            return effectId
+        end
+    end
+
+    return nil
+end
+
+function TerminateEffectById(effectId, terminationReason)
+    local effectData = activeEffects.data[effectId]
+
+    if effectData then
+        effectData.callOnEnd(effectData)
+        activeEffects.data[effectId] = nil
+
+        CLog("red", "Terminated Effect #" .. effectId .. " for: " .. terminationReason)
+    else
+        warn("Attempted to terminate effect id: " .. effectId .. ", which does not exist.")
+    end
+end
+
+function GetNextEffectId()
+    return activeEffects.nextId
+end
+
+function GetEffectOnEntity(effectName, entity)
+    local effectId = GetActiveEffectIdByEntity(effectName, entity)
+
+    if effectId then
+        return activeEffects.data[effectId]
+    else
+        return nil
+    end
+end
+
+function GetAllEffectsOnEntity(entity)
+    local effects = {}
+
+    for _, effectData in pairs(activeEffects.data) do
+        if effectData.entity == entity then
+            effects[#effects + 1] = effectData
+        end
+    end
+
+    return effects
 end

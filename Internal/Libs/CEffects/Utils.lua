@@ -54,6 +54,10 @@ function GetEffectFlagsSet(effectDataFlags, effectName)
     --  call the function "customCombiner" within effectStorage.
     flags.customCombine = effectDataFlags:isOn(16) or false
 
+    -- If nil storage should be allowed as the storage for the effect.
+    -- When off, if a onStart, perFrame, or onEnd function return nil, it'll ignore it.
+    flags.allowNilStorage = effectDataFlags:isOn(32) or false
+
     -- Log
     CLog("blue", "-> Effect flags: ")
     for flagName, flagValue in pairs(flags) do

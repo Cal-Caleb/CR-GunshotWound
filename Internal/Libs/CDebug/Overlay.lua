@@ -99,7 +99,7 @@ Citizen.CreateThread(function()
         if GLOBAL_FLAG_DEBUG_OVERLAY then
             Wait(0)
 
-            local effects = GetAllEffects()
+            local effects = GetActiveEffects()
             local offset = 0.025
 
             SetTextFont(0)
@@ -112,7 +112,7 @@ Citizen.CreateThread(function()
             SetTextOutline()
             SetTextEntry("STRING")
             AddTextComponentString("Effects In Registry: " ..
-                GetNITableCount(effects) .. " / " .. (GetNextEffectId() - 1))
+                GetNITableCount(effects) .. " / " .. GetNextEffectId())
             DrawText(0.1, 0.0)
 
             for effectId, effectData in pairs(effects) do
@@ -125,9 +125,7 @@ Citizen.CreateThread(function()
                 SetTextDropShadow()
                 SetTextOutline()
                 SetTextEntry("STRING")
-                AddTextComponentString(effectId ..
-                    " - " ..
-                    effectData.name .. " - " .. effectData.entity .. " (" .. (effectData.mergeCount or "n/m") .. ")")
+                AddTextComponentString(effectId .. " - " .. effectData.name .. " - " .. effectData.entity)
                 DrawText(0.1, 0.0 + offset)
 
                 offset += 0.025

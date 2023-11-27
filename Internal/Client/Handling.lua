@@ -32,8 +32,8 @@ function InitWoundHandler(hitData)
 
     -- Trigger Effects
     local effectsToTrigger = GetRegisteredEffects()
-    for _, effectName in pairs(effectsToTrigger) do
-        TriggerEffect(effectName, hitData.Entity, hitData)
+    for _, effectData in pairs(effectsToTrigger) do
+        TriggerEffect(effectData.name, hitData.Entity, hitData)
     end
 
     --[[

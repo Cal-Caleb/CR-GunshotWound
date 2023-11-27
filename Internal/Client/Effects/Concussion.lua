@@ -28,7 +28,7 @@ local function startConditions(hitData)
     return false
 end
 
-local function onStart(ped, hitData, _, effectId)
+local function onStart(effectData)
     local anim = 'move_m@injured'
 
     RequestAnimSet(anim)
@@ -37,37 +37,39 @@ local function onStart(ped, hitData, _, effectId)
         Wait(0)
     until (HasAnimSetLoaded(anim))
 
-    SetPedMovementClipset(ped, anim, 1.0)
+    SetPedMovementClipset(effectData.entity, anim, 1.0)
 
-    if ped == PlayerPedId() then
+    if effectData.isPlayer then
         ShakeGameplayCam('DRUNK_SHAKE', 0.45)
     end
 
-    UpdateStorageValueForEffectId(effectId, "endTime", GetGameTimer() + getDuration(hitData))
+    effectData.storage.endTime = GetGameTimer() + getDuration(effectData.dataFromHit)
+
+    return effectData.storage
 end
 
-local function perFrame(ped, _, _)
+local function perFrame(effectData)
     local odds = math.random(1, 30)
 
     if odds == 1 then
-        SetPedToRagdoll(ped, 10000, 10000, 0, false, false, false)
+        SetPedToRagdoll(effectData.entity, 10000, 10000, 0, false, false, false)
     end
 end
 
-local function onEnd(ped, _, _)
-    ResetPedMovementClipset(ped, 0.0)
+local function onEnd(effectData)
+    ResetPedMovementClipset(effectData.entity, 0.0)
 
-    if ped == PlayerPedId then
+    if effectData.isPlayer then
         StopGameplayCamShaking(false)
     end
 end
 
-local function endConditions(ped, _, _)
-    if not DoesEntityExist(ped) then
+local function endConditions(effectData)
+    if not DoesEntityExist(effectData.entity) then
         return "Entity no longer exists"
     end
 
-    if IsEntityDead(ped) then
+    if IsEntityDead(effectData.entity) then
         return "Entity is dead"
     end
 

@@ -5,6 +5,16 @@ Citizen.CreateThread(function()
         local activeEffects = GetActiveEffects()
 
         for effectId, effectData in pairs(activeEffects) do
+            -- Data Verification
+            if effectData.storage.__UID__ ~= effectData.storageUID then
+                error("Effect #" ..
+                    effectId ..
+                    " has differing storageUIDs. Effect is supposed to have UID " ..
+                    effectData.storageUID ..
+                    ", but instead storage has " ..
+                    effectData.storage.__UID__ .. ". Last Updater was " .. effectData.storage.__LUS__)
+            end
+
             -- Handle the End Conditions
             if effectData.endConditions then
                 local endConditionsValue = effectData.endConditions(effectData)
@@ -56,7 +66,7 @@ Citizen.CreateThread(function()
             end
 
             -- Handle the perFrame call
-            effectData.perFrame(effectData)
+            effectData.callPerFrame(effectData)
 
             -- Skip goto so we can skip to the next effect
             ::skip::

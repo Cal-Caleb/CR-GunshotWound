@@ -30,54 +30,55 @@ local function startConditions(hitData)
 end
 
 ---On Start for the Effect
----@param ped number
----@param hitData table
----@param _ table
----@param effectId number
-local function onStart(ped, hitData, _, effectId)
-    if hitData.BoneData.BoneFracture.ShouldDoInjuredWalkstyle then
+---@param effectData table
+local function onStart(effectData)
+    if effectData.dataFromHit.BoneData.BoneFracture.ShouldDoInjuredWalkstyle then
         local anim = 'move_m@injured'
 
         RequestAnimSet(anim)
 
         repeat
             Wait(0)
-        until (HasAnimSetLoaded(anim) and not IsPedRagdoll(ped))
+        until (HasAnimSetLoaded(anim) and not IsPedRagdoll(effectData.entity))
 
-        SetPedMovementClipset(ped, anim, 1.0)
+        SetPedMovementClipset(effectData.entity, anim, 1.0)
     end
 
-    UpdateStorageValueForEffectId(effectId, "endTime", GetGameTimer() + getDuration(hitData))
+    local effectStorage = effectData.storage
+
+    effectStorage.actions = effectData.dataFromHit.BoneData.BoneFracture.DisabledControls
+    effectStorage.shouldAiDropWeapon = effectData.dataFromHit.BoneData.BoneFracture.ShouldAIDropWeapon
+    effectStorage.endTime = GetGameTimer() + getDuration(effectData.dataFromHit)
+
+    return effectStorage
 end
 
 ---Per Frame Function for the Effect
----@param ped any
----@param hitData any
-local function perFrame(ped, hitData, _)
-    if not hitData.BoneData.BoneFracture then return end
-    if ped == PlayerPedId() then
-        local actions = hitData.BoneData.BoneFracture.DisabledControls
+---@param effectData table
+local function perFrame(effectData)
+    if not effectData.dataFromHit.BoneData.BoneFracture then return end
+
+    if effectData.isPlayer then
+        local actions = effectData.storage.disabledControls
 
         for _, v in pairs(actions) do
             DisableControlAction(0, v, true)
         end
     else
-        if hitData.BoneData.BoneFracture.ShouldAIDropWeapon then
-            SetCurrentPedWeapon(ped, `WEAPON_UNARMED`, true)
+        if effectData.storage.shouldAiDropWeapon then
+            SetCurrentPedWeapon(effectData.entity, `WEAPON_UNARMED`, true)
         end
     end
 end
 
 ---End Conditions Function for the Effect
----@param ped number
----@param _ table
----@return string|boolean
-local function endConditions(ped, _, _)
-    if not DoesEntityExist(ped) then
+---@param effectData table
+local function endConditions(effectData)
+    if not DoesEntityExist(effectData.entity) then
         return "Entity no longer exists"
     end
 
-    if IsEntityDead(ped) then
+    if IsEntityDead(effectData.entity) then
         return "Entity is dead"
     end
 
