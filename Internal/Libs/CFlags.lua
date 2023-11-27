@@ -16,11 +16,12 @@ local function flagCheck(flag)
 end
 
 ---Generate a new CFlags Object
+---@param defaultFlag number Specify a default flag num
 ---@return table flag_object
-function CFlags:new()
+function CFlags:new(defaultFlag)
     local flagObj = {
         ---@type number
-        flag = 0
+        flag = defaultFlag or 0
     }
 
     setmetatable(flagObj, self)

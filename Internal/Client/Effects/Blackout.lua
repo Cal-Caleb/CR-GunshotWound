@@ -29,22 +29,23 @@ local function startConditions(hitData)
 end
 
 ---The on start function for the effect
----@param hitData table
----@param effectId number
-local function onStart(_, hitData, _, effectId)
-    UpdateStorageValueForEffectId(effectId, "endTime", GetGameTimer() + getDuration(hitData))
+---@param effectData table
+local function onStart(effectData)
+    effectData.storage.endTime = GetGameTimer() + getDuration(effectData.dataFromHit)
+
+    return effectData.storage
 end
 
 ---The per frame function for the effect
----@param ped number
-local function perFrame(ped, _, _)
+---@param effectData table
+local function perFrame(effectData)
     local eftCfg = EFTCFG_BLACKOUT
 
     --#region Ragdoll
-    SetPedToRagdoll(ped, 10000, 10000, 0, true, true, true)
+    SetPedToRagdoll(effectData.entity, 10000, 10000, 0, true, true, true)
     --#endregion
 
-    if ped == PlayerPedId() then
+    if effectData.isPlayer then
         -- Screen Overlay
         if eftCfg.ScreenOverlay ~= nil then
             DrawRect(0, 0, 5.0, 5.0, eftCfg.ScreenOverlay[1], eftCfg.ScreenOverlay[2],
@@ -64,16 +65,14 @@ local function perFrame(ped, _, _)
 end
 
 ---The end conditional function for the effect
----@param ped number
----@param hitData table
----@param effectStorage table
+---@param effectData table
 ---@return string|boolean
-local function endConditions(ped, hitData, effectStorage)
-    if not DoesEntityExist(ped) then
+local function endConditions(effectData)
+    if not DoesEntityExist(effectData.entity) then
         return "Entity no longer exists"
     end
 
-    if IsEntityDead(ped) then
+    if IsEntityDead(effectData.entity) then
         return "Entity is dead"
     end
 

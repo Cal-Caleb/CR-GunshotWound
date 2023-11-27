@@ -44,10 +44,9 @@ local function startConditions(hitData)
 end
 
 ---Damage call (or per-frame in reference)
----@param ped number
----@param hitData table
----@param _ table
-local function damageCall(ped, hitData, _)
+---@param effectData table
+local function damageCall(effectData)
+    local hitData = effectData.dataFromHit
     local armorMulti = IsArmorActive(hitData.ArmorData, hitData.BoneGroup, hitData.DamageData.Wound)
     local damageAmount = math.floor(calculateDamageAmount(hitData.WoundData.EffectSettings.Damage, hitData.BoneGroup,
         armorMulti,
@@ -56,9 +55,9 @@ local function damageCall(ped, hitData, _)
     SLog("Damage Amount being Applied: " .. damageAmount)
 
     if hitData.ArmorActive then
-        ApplyDamageToPed(ped, damageAmount, true)
+        ApplyDamageToPed(effectData.entity, damageAmount, true)
     else
-        ApplyDamageToPed(ped, damageAmount, false)
+        ApplyDamageToPed(effectData.entity, damageAmount, false)
     end
 end
 

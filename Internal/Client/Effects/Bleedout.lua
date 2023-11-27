@@ -54,23 +54,26 @@ local function startConditions(hitData)
 end
 
 ---On start Function for the effect
----@param hitData table
----@param effectId number
+---@param effectData table
 ---@return table|nil
-local function onStart(_, hitData, _, effectId)
-    local bleedData = getBleedData(hitData)
+local function onStart(effectData)
+    local bleedData = getBleedData(effectData.dataFromHit)
+    local effectStorage = effectData.storage
 
     if bleedData == nil then return nil end
 
-    UpdateEffectStorageTableWithNew(effectId, "bleeds", bleedData)
+    effectStorage.bleeds = effectStorage.bleeds or {}
+    effectStorage.bleeds[#effectStorage.bleeds + 1] = bleedData
+
+    return effectStorage
 end
 
 ---Per frame function for the effect
----@param ped number
----@param effectStorage table
----@param effectId number
-local function perFrame(ped, _, effectStorage, effectId)
-    if not effectStorage.bleeds then return effectStorage end
+---@param effectData table
+local function perFrame(effectData)
+    local effectStorage = effectData.storage
+
+    if not effectStorage.bleeds then return end
 
     for bleedId, bleedData in pairs(effectStorage.bleeds) do
         if GetGameTimer() >= (bleedData.LastTick + bleedData.Delay) then
@@ -88,7 +91,7 @@ local function perFrame(ped, _, effectStorage, effectId)
                 effectStorage.bloodLevel = 0
                 effectStorage.bleeds = {}
 
-                ApplyDamageToPed(ped, 999, false)
+                ApplyDamageToPed(effectData.entity, 999, false)
 
                 goto update
             end
@@ -97,30 +100,29 @@ local function perFrame(ped, _, effectStorage, effectId)
             -- TODO: IMPLEMENT
 
             ::update::
-            UpdateStorageValueForEffectId(effectId, "bloodLevel", effectStorage.bloodLevel)
-            UpdateStorageValueForEffectId(effectId, "bleeds", effectStorage.bleeds)
         end
     end
+
+    return effectStorage
 end
 
 ---End Conditions for the bleedout effect
----@param ped number
----@param effectStorage table
+---@param effectData table
 ---@return string|boolean
-local function endConditions(ped, _, effectStorage)
-    if not DoesEntityExist(ped) then
+local function endConditions(effectData)
+    if not DoesEntityExist(effectData.entity) then
         return "Entity no longer exists"
     end
 
-    if IsEntityDead(ped) then
+    if IsEntityDead(effectData.entity) then
         return "Entity is dead"
     end
 
-    if effectStorage.bloodLevel == 0 then
+    if effectData.storage.bloodLevel == 0 then
         return "Entity no longer has blood"
     end
 
-    if #effectStorage.bleeds == 0 then
+    if #effectData.storage.bleeds == 0 then
         return "Entity is no longer bleeding"
     end
 
@@ -137,7 +139,10 @@ CEffects:new("Bleedout", startConditions, perFrame)
 
             if bleedData == nil then return end
 
-            UpdateEffectStorageTableWithNew(currentEffectData.effectId, "bleeds", bleedData)
+            currentEffectData.storage.bleeds = currentEffectData.storage.bleeds or {}
+            currentEffectData.storage.bleeds[#currentEffectData.storage.bleeds + 1] = bleedData
+
+            return currentEffectData
         end,
         bloodLevel = EFTCFG_BLEEDOUT.DefaultBloodLevels,
         bleeds = {}
