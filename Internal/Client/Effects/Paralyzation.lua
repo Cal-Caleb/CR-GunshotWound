@@ -1,3 +1,5 @@
+if EFTCFG_PARALYZATION.UNIVERSAL_OFF then return end
+
 ---Checks if a Hit was within the proper box
 ---@diagnostic disable-next-line: undefined-doc-name
 ---@param hitCoords vector3

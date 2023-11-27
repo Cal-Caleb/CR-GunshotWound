@@ -1,4 +1,4 @@
-local __config = Config.Effects.TBI
+if EFTCFG_TBI.UNIVERSAL_OFF then return end
 
 local function CalculateTBITime(wepData, boneGroup)
     local tbiDuration = wepData.Times[boneGroup]*1000
