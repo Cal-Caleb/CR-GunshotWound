@@ -194,7 +194,7 @@ function TriggerEffect(effectName, entityToEffect, hitData)
             end
 
             -- Check that the get duration function was set
-            if activeEffectData.getDuration == nil then
+            if effectData.getDuration == nil then
                 error("Effect: " .. effectData.name .. " has 'addDuration' flag, but no 'getDuration' function set.")
             end
 
