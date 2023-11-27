@@ -20,6 +20,7 @@ local function onStart(effectData)
         AnimpostfxPlay('Dont_tazeme_bro', 0, true)
     end
 
+    effectStorage.endTime = GetGameTimer() + 60000
     effectStorage.intensity = hitData.WoundData.EffectSettings.Shock.Intensity
 
     return effectStorage
@@ -53,6 +54,11 @@ local function perFrame(effectData)
             end
         end
     end
+
+    -- Death
+    if GetGameTimer() >= effectStorage.endTime then
+        ApplyDamageToPed(effectData.entity, 200, false)
+    end
 end
 
 local function endConditions(effectData)
@@ -67,8 +73,15 @@ local function endConditions(effectData)
     return false
 end
 
+local function onEnd(effectData)
+    if effectData.isPlayer then
+        AnimpostfxStop('Dont_tazeme_bro')
+    end
+end
+
 CEffects:new("Shock", startConditions, perFrame)
     :setOnStart(onStart)
+    :setOnEnd(onEnd)
     :setEndConditions(endConditions)
     :setFlags(CFlags:new():setOn(64))
     :updateRegister()
