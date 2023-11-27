@@ -113,6 +113,7 @@ function TriggerEffect(effectName, entityToEffect, hitData)
 
         ---@type boolean
         isPlayer = entityToEffect == PlayerPedId(),
+        perFrameReady = false,
 
         ---@type function
         endConditions = effectData.functions.endConditions,
@@ -126,6 +127,10 @@ function TriggerEffect(effectName, entityToEffect, hitData)
             if not self.onStart then return end
 
             local storageReturn = self.onStart(self)
+            SLog("Called onStart for effect: " ..
+                self.name .. " (" .. (self.id or -1) .. ")")
+
+            self.perFrameReady = true
 
             if not self.id or not activeEffects.data[self.id] then return end
 
@@ -152,6 +157,8 @@ function TriggerEffect(effectName, entityToEffect, hitData)
             local storageReturn = self.onEnd(self)
 
             if not self.id or not activeEffects.data[self.id] then return end
+            SLog("Called onEnd for effect: " ..
+                self.name .. " (" .. (self.id or -1) .. ")" )
 
             if storageReturn or self.flagsSet.allowNilStorage then
                 activeEffects.data[self.id].storage = storageReturn

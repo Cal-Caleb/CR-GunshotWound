@@ -15,6 +15,11 @@ Citizen.CreateThread(function()
                     effectData.storage.__UID__ .. ". Last Updater was " .. effectData.storage.__LUS__)
             end
 
+            -- Check that perFrame is ready
+            if not effectData.perFrameReady then
+                goto skip
+            end
+
             -- Handle the End Conditions
             if effectData.endConditions then
                 local endConditionsValue = effectData.endConditions(effectData)
