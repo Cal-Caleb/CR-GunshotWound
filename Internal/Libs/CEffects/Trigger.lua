@@ -5,6 +5,7 @@ local activeEffects = {
     ---@type table
     data = {}
 }
+local previouslyActiveEffects = {}
 local oneTimeActivations = {}
 local generatedNumbers = {}
 
@@ -281,6 +282,10 @@ function GetOneTimeActivations()
     return oneTimeActivations
 end
 
+function GetPreviouslyActiveEffects()
+    return previouslyActiveEffects
+end
+
 ------------------
 -- These functions are a test to see if this is going to work
 function GetActiveEffectIdByEntity(effectName, entity)
@@ -298,6 +303,8 @@ function TerminateEffectById(effectId, terminationReason)
 
     if effectData then
         effectData.callOnEnd(effectData)
+        previouslyActiveEffects[effectId] = activeEffects.data[effectId]
+        previouslyActiveEffects[effectId].__TERMREAS__ = terminationReason
         activeEffects.data[effectId] = nil
 
         CLog("red", "Terminated Effect #" .. effectId .. " for: " .. terminationReason)
