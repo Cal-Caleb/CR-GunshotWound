@@ -23,52 +23,36 @@ end
 local function startConditions(hitData)
     if IsEntityDead(hitData.Entity) then return false end
 
-    if hitData.DamageData.Flags.CanPenetrate and not hitData.ArmorActive and IsGoodHit(hitData.LocalHitCoords) then
-        return true
+    if hitData.DamageData.Flags.CanPenetrate and not hitData.ArmorActive then
+        local hitType = IsGoodHit(hitData.LocalHitCoords)
+
+        if hitType == 2 then
+            return true
+        elseif hitType == 1 and hitData.DamageData.Flags.IsDeepPen then
+            return true
+        end
     end
 
     return false
 end
 
-function DoParalyzationToPed(ped, isDeepPenetration, hitCoords)
-    local isHit = IsGoodHit(hitCoords)
-    local isParalyzed = GetState(ped, "IsParalyzed", false)
-
-    if isHit == 0 then return end
-    if isParalyzed then return end
-
-    SetState(ped, "IsParalyzed", true)
-
-    if isHit == 1 then
-        if isDeepPenetration then
-            print("Paralyzed!")
-            NewThread(1000, function(vars)
-                local aped = vars.aped
-
-                SetPedToRagdoll(aped, 30000, 30000, 0, true, true, true)
-            end, {
-                aped = ped
-            }, {
-                ThreadEntity = ped,
-                TerminateOnDespawn = true,
-
-                UID = "E5-1"
-            })
-        end
-    else
-        print("Paralyzed!")
-        NewThread(1000, function(vars)
-            local aped = vars.aped
-
-            SetPedToRagdoll(aped, 30000, 30000, 0, true, true, true)
-        end, {
-            aped = ped
-        }, {
-            ThreadEntity = ped,
-            TerminateOnDespawn = true,
-
-            UID = "E5-2"
-        })
-    end
+local function perFrame(effectData)
+    SetPedToRagdoll(effectData.entity, 30000, 30000, 0, true, true, true)
 end
------------------------------------------------------------------
+
+local function endConditions(effectData)
+    if not DoesEntityExist(effectData.entity) then
+        return "Entity no longer exists"
+    end
+
+    if IsEntityDead(effectData.entity) then
+        return "Entity is dead"
+    end
+
+    return false
+end
+
+CEffects:new("Paralyzation", startConditions, perFrame)
+    :setEndConditions(endConditions)
+    :setFlags(CFlags:new():setOn(64))
+    :updateRegister()
