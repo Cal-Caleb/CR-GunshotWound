@@ -100,8 +100,9 @@ Citizen.CreateThread(function()
             Wait(0)
 
             local effects = GetActiveEffects()
-            local offset = 0.025
+            local offset = 0.05
 
+            -- Draw how many effects are in registry
             SetTextFont(0)
             SetTextProportional(true)
             SetTextScale(0.35, 0.35)
@@ -113,9 +114,39 @@ Citizen.CreateThread(function()
             SetTextEntry("STRING")
             AddTextComponentString("Effects In Registry: " ..
                 GetNITableCount(effects) .. " / " .. GetNextEffectId())
-            DrawText(0.1, 0.0)
+            DrawText(0.0, 0.0)
+
+            -- Draw the data headers
+            local header = string.format(
+                "%-3s | %-10s | %-7s | %-6s | %-25s",
+                "Effect Id",
+                "Effect Name",
+                "Effect Entity",
+                "Effect Storage UID",
+                "Effect Storage Last Updater"
+            )
+            SetTextFont(0)
+            SetTextProportional(true)
+            SetTextScale(0.35, 0.35)
+            SetTextColour(255, 255, 255, 255)
+            SetTextDropshadow(0, 0, 0, 0, 255)
+            SetTextEdge(2, 0, 0, 0, 150)
+            SetTextDropShadow()
+            SetTextOutline()
+            SetTextEntry("STRING")
+            AddTextComponentString(header)
+            DrawText(0.0, 0.025)
 
             for effectId, effectData in pairs(effects) do
+                local line = string.format(
+                    "%-3s | %-10s | %-7s | %-6s | %-25s",
+                    effectId,
+                    effectData.name,
+                    effectData.entity,
+                    effectData.storage.__UID__,
+                    effectData.storage.__LUS__
+                )
+
                 SetTextFont(0)
                 SetTextProportional(true)
                 SetTextScale(0.35, 0.35)
@@ -125,8 +156,8 @@ Citizen.CreateThread(function()
                 SetTextDropShadow()
                 SetTextOutline()
                 SetTextEntry("STRING")
-                AddTextComponentString(effectId .. " - " .. effectData.name .. " - " .. effectData.entity)
-                DrawText(0.1, 0.0 + offset)
+                AddTextComponentString(line)
+                DrawText(0.0, 0.0 + offset)
 
                 offset += 0.025
             end
