@@ -19,6 +19,7 @@ end
 local function startConditions(hitData)
     if IsEntityDead(hitData.Entity) then return false end
     if not hitData.BoneData.BoneFracture then return false end
+    if not hitData.BoneData.BoneFracture.DisabledControls then return false end
 
     local boneFractureWoundData = hitData.WoundData.EffectSettings.BoneFracture
 
