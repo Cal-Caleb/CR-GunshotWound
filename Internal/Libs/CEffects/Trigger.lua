@@ -264,6 +264,18 @@ function TriggerEffect(effectName, entityToEffect, hitData)
         end
     end
 
+    -- No More than 1
+    if newEffectData.flagsSet.noMoreThanOne then
+        local activeEffectId = GetActiveEffectIdByEntity(newEffectData.name, entityToEffect)
+
+        if activeEffectId then
+            SLog("Attempted to trigger effect: " ..
+                newEffectData.name .. ", but noMoreThanOne flag is set on, and located an instance")
+
+            return
+        end
+    end
+
     -- Get effect id and Set the new effects data
     activeEffects.data[0] = newEffectData
 
