@@ -5,7 +5,11 @@ local activeEffects = {
     ---@type table
     data = {}
 }
+local oneTimeActivations = {}
 local generatedNumbers = {}
+
+---------------------------------------------------------------------------
+---------------------------------------------------------------------------
 
 local function generateRandomUniqueNumber()
     local number
@@ -158,7 +162,7 @@ function TriggerEffect(effectName, entityToEffect, hitData)
 
             if not self.id or not activeEffects.data[self.id] then return end
             SLog("Called onEnd for effect: " ..
-                self.name .. " (" .. (self.id or -1) .. ")" )
+                self.name .. " (" .. (self.id or -1) .. ")")
 
             if storageReturn or self.flagsSet.allowNilStorage then
                 activeEffects.data[self.id].storage = storageReturn
@@ -219,6 +223,7 @@ function TriggerEffect(effectName, entityToEffect, hitData)
 
         -- Log
         CLog("yellow", "Effect: " .. effectData.name .. " has been called once, and terminated.")
+        oneTimeActivations[#oneTimeActivations + 1] = newEffectData
 
         -- Early return
         return
@@ -270,6 +275,10 @@ end
 ---@return table<number, table>
 function GetActiveEffects()
     return activeEffects.data
+end
+
+function GetOneTimeActivations()
+    return oneTimeActivations
 end
 
 ------------------

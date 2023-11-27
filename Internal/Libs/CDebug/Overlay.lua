@@ -31,6 +31,20 @@ local function drawText3D(x, y, z, text, isDead)
     end
 end
 
+local function combineEffectsTables(active, oneTime)
+    local effects = {}
+
+    for i, v in pairs(active) do
+        effects["AT-" .. i] = v
+    end
+
+    for i, v in pairs(oneTime) do
+        effects["OT-" .. i] = v
+    end
+
+    return effects
+end
+
 -----------------------------------------------------------------------------------------------------
 -----------------------------------------------------------------------------------------------------
 
@@ -99,7 +113,7 @@ Citizen.CreateThread(function()
         if GLOBAL_FLAG_DEBUG_OVERLAY then
             Wait(0)
 
-            local effects = GetActiveEffects()
+            local effects = combineEffectsTables(GetActiveEffects(), GetOneTimeActivations())
             local offset = 0.05
 
             -- Draw how many effects are in registry
