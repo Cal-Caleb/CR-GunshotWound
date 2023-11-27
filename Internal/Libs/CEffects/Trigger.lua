@@ -259,7 +259,8 @@ function TriggerEffect(effectName, entityToEffect, hitData)
                 return
             else
                 warn("Attempted to utilize custom combiner for effect #:" ..
-                    activeEffectId .. ", but the combiner returned a nil value.")
+                    activeEffectId .. ", but the combiner returned a nil value.\nTerminating the hit, as a precaution")
+                return
             end
         end
     end
