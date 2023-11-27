@@ -35,36 +35,4 @@ function InitWoundHandler(hitData)
     for _, effectData in pairs(effectsToTrigger) do
         TriggerEffect(effectData.name, hitData.Entity, hitData)
     end
-
-    --[[
-
-    -- Paralyzation
-    if hitData.DamageData.Flags.CanPenetrate and not hitData.ArmorActive then
-        --DoParalyzationToPed(hitData.Entity, hitData.DamageData.Flags.IsDeepPen, hitData.LocalHitCoords)
-        SLog("Sent paralyzation request")
-    end
-
-    -- Shock
-    local shockWoundData = hitData.WoundData.EffectSettings.Shock
-
-    if shockWoundData and shockWoundData.Enabled and math.random(1, shockWoundData.Odds) == 1 and not hitData.ArmorActive then
-        --DoShockToPed(hitData.Entity, shockWoundData)
-        SLog("Shock Triggered")
-    end
-
-    -- TBI
-    local tbiWoundData = hitData.WoundData.EffectSettings.TBI
-
-    if tbiWoundData and tbiWoundData.Enabled and (not Config.Effects.TBI.RequiresHeadHit or hitData.BoneData.IsHead) and math.random(1, tbiWoundData.Odds) == 1 then
-        --DoTBIToPed(hitData.Entity, tbiWoundData, hitData.BoneGroup)
-        SLog("TBI Triggered")
-    end
-
-    -- Tunnel Vision
-    local tunnelVisionWoundData = hitData.WoundData.EffectSettings.TunnelVision
-
-    if tunnelVisionWoundData and tunnelVisionWoundData.Enabled and hitData.Entity == PlayerPedId() then
-        --TriggerTunnelVision(tunnelVisionWoundData, hitData.BoneGroup)
-        SLog("TunnelVision Triggered")
-    end]]
 end
