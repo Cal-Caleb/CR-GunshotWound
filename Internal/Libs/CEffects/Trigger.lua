@@ -188,8 +188,9 @@ function TriggerEffect(effectName, entityToEffect, hitData)
 
             -- Check that duration has been set by the effect
             if activeEffectData.storage.endTime == nil then
-                error("Effect: " ..
+                warn("Effect: " ..
                     effectData.name .. " has 'addDuration' flag set, but does not have 'endTime' in storage.")
+                goto addDuration_skip
             end
 
             -- Check that the get duration function was set
@@ -214,6 +215,7 @@ function TriggerEffect(effectName, entityToEffect, hitData)
                 " has 'addDuration' flag, but no other " .. effectData.name .. ' effect was found on entity.')
         end
     end
+    ::addDuration_skip::
 
     -- One-time activation
     if newEffectData.flagsSet.onlyCallOnce then
