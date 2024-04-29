@@ -2,10 +2,10 @@
 
 ---Gets the Nearested Ped to an Entity
 ---@diagnostic disable-next-line: undefined-doc-name
----@param referenceEntity Entity
+---@param referenceEntity number
 ---@param shouldBeDead ?boolean
 ---@diagnostic disable-next-line: undefined-doc-name
----@return Entity
+---@return number|nil
 function GetNearestPed(referenceEntity, shouldBeDead)
     local pCoords = GetEntityCoords(referenceEntity)
     local minDist = Config.System.MinimumPedInteractionDistance
@@ -30,12 +30,12 @@ end
 
 ---Gets the Nearested Ped to an Entity
 ---@diagnostic disable-next-line: undefined-doc-name
----@param ignoredPed Entity
+---@param ignoredPed number
 ---@diagnostic disable-next-line: undefined-doc-name
 ---@param referenceCoords ?vector3
 ---@param shouldBeDead ?boolean
 ---@diagnostic disable-next-line: undefined-doc-name
----@return Entity
+---@return number|nil
 function GetNearestPedToCoords(ignoredPed, referenceCoords, shouldBeDead)
     local pCoords = referenceCoords or GetEntityCoords(ignoredPed)
     local minDist = Config.System.MinimumPedInteractionDistance
@@ -59,7 +59,7 @@ function GetNearestPedToCoords(ignoredPed, referenceCoords, shouldBeDead)
 end
 
 ---@diagnostic disable-next-line: undefined-doc-name
----@param Entity Entity
+---@param Entity number
 ---@return integer|nil NetworkID
 function NetIDFromEntity(Entity)
     local r = NetworkGetNetworkIdFromEntity(Entity)
@@ -68,7 +68,7 @@ end
 
 ---Get the Network Id From an Entity.
 ---@diagnostic disable-next-line: undefined-doc-name
----@param Entity Entity
+---@param Entity number
 ---@return integer|nil NetworkID
 function NetIdFromEntity(Entity)
     local r = NetworkGetNetworkIdFromEntity(Entity)
@@ -78,7 +78,7 @@ end
 ---Get the Entity from an Network ID.
 ---@param NetID integer
 ---@diagnostic disable-next-line: undefined-doc-name
----@return Entity|nil Entity
+---@return number|nil Entity
 function NetEntityFromID(NetID)
     local r = NetworkGetEntityFromNetworkId(NetID)
     if r == nil or r == 0 then return nil else return r end
@@ -87,7 +87,7 @@ end
 ---Get the Entity from an Network ID.
 ---@param NetID integer
 ---@diagnostic disable-next-line: undefined-doc-name
----@return Entity|nil Entity
+---@return number|nil Entity
 function NetEntityFromId(NetID)
     local r = NetworkGetEntityFromNetworkId(NetID)
     if r == nil or r == 0 then return nil else return r end
@@ -95,7 +95,7 @@ end
 
 ---Get Ground Coords at a Entitys Location
 ---@diagnostic disable-next-line: undefined-doc-name
----@param entity Entity
+---@param entity number
 ---@diagnostic disable-next-line: undefined-doc-name
 ---@return vector3 Position
 function GetGroundCoordsAtEntity(entity)
@@ -111,7 +111,7 @@ end
 
 ---Set Entities Walkstyle
 ---@diagnostic disable-next-line: undefined-doc-name
----@param entity Entity
+---@param entity number
 ---@param animationset string
 function SetPedWalkStyle(entity, animationset)
     if GetPedMovementClipset(entity) == -650503762 then return end
@@ -122,7 +122,7 @@ function SetPedWalkStyle(entity, animationset)
 
     repeat
         Wait(0)
-    until GetVehiclePedIsIn(entity) == 0
+    until GetVehiclePedIsIn(entity, false) == 0
 
     RequestAnimSet(animationset)
 
@@ -135,7 +135,7 @@ end
 
 ---Set Player Drunk Screenshake Intensity
 ---@diagnostic disable-next-line: undefined-doc-name
----@param entity Entity
+---@param entity number
 ---@param intensity number
 function SetPlayerDrunkShake(entity, intensity)
     if entity == PlayerPedId() and not IsEntityDead(entity) then
@@ -145,7 +145,7 @@ end
 
 ---Set Ped to Chanced Ragdoll with Variable Timings.
 ---@diagnostic disable-next-line: undefined-doc-name
----@param entity Entity
+---@param entity number
 ---@param chance number
 ---@param timings table
 function SetPedChancedRagdoll(entity, chance, timings)
@@ -226,7 +226,7 @@ end
 
 ---Set Entity to be Persistent throughout the Map
 ---@diagnostic disable-next-line: undefined-doc-name
----@param ped Entity The Entity to Set Persistent
+---@param ped number The Entity to Set Persistent
 function SetPedPersistent(ped)
     local id = PedToNet(ped)
 
