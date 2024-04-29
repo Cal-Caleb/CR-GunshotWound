@@ -4,3 +4,7 @@
 [ ] make math random float, not random int
 [ ] make ped model config, so certain ped models can have overwrites
 [ ] make yaml interpetor
+[ ] think up new effects
+[ ] shock requires a direct shot to the heart, not a estimate
+[ ] standardized configuration options (example seconds and not seconds and miliseconds)
+[ ] think up new effects
