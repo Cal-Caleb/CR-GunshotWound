@@ -28,6 +28,7 @@ end
 
 local function perFrame(effectData)
     local effectStorage = effectData.storage
+    print(effectStorage.intensity)
 
     -- Ragdoll
     local ragdollOdds = math.random(1, (90000 / (effectStorage.intensity + 1)))
