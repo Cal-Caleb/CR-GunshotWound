@@ -1,0 +1,18 @@
+name: CI
+on: push
+jobs:
+  CodeLinter:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@master
+      - uses: leafo/gh-actions-lua@v10
+        with:
+          luaVersion: "5.4"
+      - uses: leafo/gh-actions-luarocks@v4
+
+      - name: Install Dependencies
+        run: |
+          luarocks install luacheck
+    
+      - name: Code Linting
+        run: luacheck --no-global --max-line-length=240 $(find . -name "*.lua" ! -path "./.luarocks/*" ! -name "fxmanifest.lua")
