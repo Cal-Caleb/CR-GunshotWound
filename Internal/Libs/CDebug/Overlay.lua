@@ -54,7 +54,7 @@ end
 
 Citizen.CreateThread(function()
     while true do
-        if GLOBAL_FLAG_DEBUG_OVERLAY then
+        if GLOBAL_FLAG_DEBUG_OVERLAY_ENTITY_OVERHEAD then
             Wait(0)
 
             for _, entity in pairs(GetGamePool("CPed")) do
@@ -114,7 +114,7 @@ end)
 
 Citizen.CreateThread(function()
     while true do
-        if GLOBAL_FLAG_DEBUG_OVERLAY then
+        if GLOBAL_FLAG_DEBUG_OVERLAY_EFFECTS_LIST then
             Wait(0)
 
             local effects = combineEffectsTables(GetActiveEffects(), GetOneTimeActivations(),
@@ -188,7 +188,7 @@ end)
 
 Citizen.CreateThread(function()
     while true do
-        if GLOBAL_FLAG_DEBUG_OVERLAY then
+        if GLOBAL_FLAG_DEBUG_OVERLAY_GUI_LOGS then
             Wait(0)
 
             local logs = GetLogs()

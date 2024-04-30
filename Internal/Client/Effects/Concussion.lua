@@ -49,7 +49,7 @@ local function onStart(effectData)
 end
 
 local function perFrame(effectData)
-    local odds = math.random(1, 30)
+    local odds = math.random(1, 30000)
 
     if odds == 1 then
         SetPedToRagdoll(effectData.entity, 10000, 10000, 0, false, false, false)

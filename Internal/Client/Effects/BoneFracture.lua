@@ -19,6 +19,7 @@ end
 local function startConditions(hitData)
     if IsEntityDead(hitData.Entity) then return false end
     if not hitData.BoneData.BoneFracture then return false end
+    if not hitData.BoneData.BoneFracture.DisabledControls then return false end
 
     local boneFractureWoundData = hitData.WoundData.EffectSettings.BoneFracture
 
@@ -89,7 +90,7 @@ CEffects:new("BoneFracture", startConditions, perFrame)
     :setOnStart(onStart)
     :setEndConditions(endConditions)
     :setGetDuration(getDuration)
-    :setFlags(CFlags:new():setOn(1, 2, 8))
+    :setFlags(CFlags:new():setOn(1, 2))
     :setStorage({
         endTime = nil
     })

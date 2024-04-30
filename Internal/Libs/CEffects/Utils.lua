@@ -58,6 +58,9 @@ function GetEffectFlagsSet(effectDataFlags, effectName)
     -- When off, if a onStart, perFrame, or onEnd function return nil, it'll ignore it.
     flags.allowNilStorage = effectDataFlags:isOn(32) or false
 
+    -- Simply dont allow more than 1 instance of this effect per entity
+    flags.noMoreThanOne = effectDataFlags:isOn(64) or false
+
     -- Log
     CLog("blue", "-> Effect flags: ")
     for flagName, flagValue in pairs(flags) do

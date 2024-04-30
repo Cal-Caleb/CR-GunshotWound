@@ -188,12 +188,13 @@ function TriggerEffect(effectName, entityToEffect, hitData)
 
             -- Check that duration has been set by the effect
             if activeEffectData.storage.endTime == nil then
-                error("Effect: " ..
+                warn("Effect: " ..
                     effectData.name .. " has 'addDuration' flag set, but does not have 'endTime' in storage.")
+                goto addDuration_skip
             end
 
             -- Check that the get duration function was set
-            if activeEffectData.getDuration == nil then
+            if effectData.getDuration == nil then
                 error("Effect: " .. effectData.name .. " has 'addDuration' flag, but no 'getDuration' function set.")
             end
 
@@ -214,6 +215,7 @@ function TriggerEffect(effectName, entityToEffect, hitData)
                 " has 'addDuration' flag, but no other " .. effectData.name .. ' effect was found on entity.')
         end
     end
+    ::addDuration_skip::
 
     -- One-time activation
     if newEffectData.flagsSet.onlyCallOnce then
@@ -257,8 +259,21 @@ function TriggerEffect(effectName, entityToEffect, hitData)
                 return
             else
                 warn("Attempted to utilize custom combiner for effect #:" ..
-                    activeEffectId .. ", but the combiner returned a nil value.")
+                    activeEffectId .. ", but the combiner returned a nil value.\nTerminating the hit, as a precaution")
+                return
             end
+        end
+    end
+
+    -- No More than 1
+    if newEffectData.flagsSet.noMoreThanOne then
+        local activeEffectId = GetActiveEffectIdByEntity(newEffectData.name, entityToEffect)
+
+        if activeEffectId then
+            SLog("Attempted to trigger effect: " ..
+                newEffectData.name .. ", but noMoreThanOne flag is set on, and located an instance")
+
+            return
         end
     end
 
