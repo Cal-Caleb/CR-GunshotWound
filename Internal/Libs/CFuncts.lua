@@ -1,9 +1,3 @@
----@diagnostic disable: err-nonstandard-symbol
-
----Gets the Nearested Ped to an Entity
----@param referenceEntity number
----@param shouldBeDead ?boolean
----@return number|nil
 function GetNearestPed(referenceEntity, shouldBeDead)
     local pCoords = GetEntityCoords(referenceEntity)
     local minDist = Config.System.MinimumPedInteractionDistance
@@ -26,12 +20,6 @@ function GetNearestPed(referenceEntity, shouldBeDead)
     return rPed
 end
 
----Gets the Nearested Ped to an Entity
----@param ignoredPed number
----@diagnostic disable-next-line: undefined-doc-name
----@param referenceCoords ?vector3
----@param shouldBeDead ?boolean
----@return number
 function GetNearestPedToCoords(ignoredPed, referenceCoords, shouldBeDead)
     local pCoords = referenceCoords or GetEntityCoords(ignoredPed)
     local minDist = Config.System.MinimumPedInteractionDistance
@@ -54,41 +42,26 @@ function GetNearestPedToCoords(ignoredPed, referenceCoords, shouldBeDead)
     return rPed|nil
 end
 
----@param Entity number
----@return integer|nil NetworkID
 function NetIDFromEntity(Entity)
     local r = NetworkGetNetworkIdFromEntity(Entity)
     if r == nil or r == 0 then return nil else return r end
 end
 
----Get the Network Id From an Entity.
----@param Entity number
----@return integer|nil NetworkID
 function NetIdFromEntity(Entity)
     local r = NetworkGetNetworkIdFromEntity(Entity)
     if r == nil or r == 0 then return nil else return r end
 end
 
----Get the Entity from an Network ID.
----@param NetID integer
----@return number|nil Entity
 function NetEntityFromID(NetID)
     local r = NetworkGetEntityFromNetworkId(NetID)
     if r == nil or r == 0 then return nil else return r end
 end
 
----Get the Entity from an Network ID.
----@param NetID integer
----@return number|nil Entity
 function NetEntityFromId(NetID)
     local r = NetworkGetEntityFromNetworkId(NetID)
     if r == nil or r == 0 then return nil else return r end
 end
 
----Get Ground Coords at a Entitys Location
----@param entity number
----@diagnostic disable-next-line: undefined-doc-name
----@return vector3 Position
 function GetGroundCoordsAtEntity(entity)
     local EntityCoords = GetEntityCoords(entity)
     local r, GroundZ = GetGroundZFor_3dCoord(EntityCoords[1], EntityCoords[2], EntityCoords[3], false)
@@ -100,9 +73,6 @@ function GetGroundCoordsAtEntity(entity)
     end
 end
 
----Set Entities Walkstyle
----@param entity number
----@param animationset string
 function SetPedWalkStyle(entity, animationset)
     if GetPedMovementClipset(entity) == -650503762 then return end
 
@@ -123,19 +93,12 @@ function SetPedWalkStyle(entity, animationset)
     SetPedMovementClipset(entity, animationset, 1.0)
 end
 
----Set Player Drunk Screenshake Intensity
----@param entity number
----@param intensity number
 function SetPlayerDrunkShake(entity, intensity)
     if entity == PlayerPedId() and not IsEntityDead(entity) then
         ShakeGameplayCam('DRUNK_SHAKE', intensity)
     end
 end
 
----Set Ped to Chanced Ragdoll with Variable Timings.
----@param entity number
----@param chance number
----@param timings table
 function SetPedChancedRagdoll(entity, chance, timings)
     if math.random(1, chance) == 1 then
         local RTime = math.random(timings[1], timings[2])
@@ -212,8 +175,6 @@ function ColoredSLog(str, color)
     SLog(apndstr .. str)
 end
 
----Set Entity to be Persistent throughout the Map
----@param ped number The Entity to Set Persistent
 function SetPedPersistent(ped)
     local id = PedToNet(ped)
 
