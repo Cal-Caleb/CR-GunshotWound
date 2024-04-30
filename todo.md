@@ -8,3 +8,4 @@
 [ ] shock requires a direct shot to the heart, not a estimate
 [ ] standardized configuration options (example seconds and not seconds and miliseconds)
 [ ] think up new effects
+[ ] client sided settings menu via kvps
