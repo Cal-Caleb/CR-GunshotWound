@@ -194,7 +194,7 @@ function TriggerEffect(effectName, entityToEffect, hitData)
             end
 
             -- Check that the get duration function was set
-            if activeEffectData.getDuration == nil then
+            if effectData.getDuration == nil then
                 error("Effect: " .. effectData.name .. " has 'addDuration' flag, but no 'getDuration' function set.")
             end
 
@@ -259,7 +259,8 @@ function TriggerEffect(effectName, entityToEffect, hitData)
                 return
             else
                 warn("Attempted to utilize custom combiner for effect #:" ..
-                    activeEffectId .. ", but the combiner returned a nil value.")
+                    activeEffectId .. ", but the combiner returned a nil value.\nTerminating the hit, as a precaution")
+                return
             end
         end
     end

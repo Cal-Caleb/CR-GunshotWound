@@ -21,22 +21,24 @@ local function onStart(effectData)
     end
 
     effectStorage.intensity = hitData.WoundData.EffectSettings.Shock.Intensity
+    effectStorage.endTime = GetGameTimer() + (120000 / (effectStorage.intensity + 1))
 
     return effectStorage
 end
 
 local function perFrame(effectData)
     local effectStorage = effectData.storage
+    print(effectStorage.intensity)
 
     -- Ragdoll
-    local ragdollOdds = math.random(1, (90000 / effectStorage.intensity))
+    local ragdollOdds = math.random(1, (90000 / (effectStorage.intensity + 1)))
 
     if ragdollOdds == 1 then
         SetPedToRagdoll(effectData.entity, 10000, 10000, 0, true, true, true)
     end
 
     -- Blackout
-    local blackoutOdds = math.random(1, (10000 / effectStorage.intensity))
+    local blackoutOdds = math.random(1, (10000 / (effectStorage.intensity + 1)))
 
     if blackoutOdds == 1 then
         SetPedToRagdoll(effectData.entity, 10000, 10000, 0, true, true, true)
@@ -53,6 +55,11 @@ local function perFrame(effectData)
             end
         end
     end
+
+    -- Death
+    if GetGameTimer() >= effectStorage.endTime then
+        ApplyDamageToPed(effectData.entity, 200, false)
+    end
 end
 
 local function endConditions(effectData)
@@ -67,8 +74,15 @@ local function endConditions(effectData)
     return false
 end
 
+local function onEnd(effectData)
+    if effectData.isPlayer then
+        AnimpostfxStopAll()
+    end
+end
+
 CEffects:new("Shock", startConditions, perFrame)
     :setOnStart(onStart)
+    :setOnEnd(onEnd)
     :setEndConditions(endConditions)
     :setFlags(CFlags:new():setOn(64))
     :updateRegister()

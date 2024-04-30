@@ -14,7 +14,7 @@ local function startConditions(hitData)
 
     local tbiWoundData = hitData.WoundData.EffectSettings.TBI
 
-    if tbiWoundData and tbiWoundData.Enabled and (not Config.Effects.TBI.RequiresHeadHit or hitData.BoneData.IsHead) and math.random(1, tbiWoundData.Odds) == 1 then
+    if tbiWoundData and tbiWoundData.Enabled and (not EFTCFG_TBI.RequiresHeadHit or hitData.BoneData.IsHead) and math.random(1, tbiWoundData.Odds) == 1 then
         return true
     end
 

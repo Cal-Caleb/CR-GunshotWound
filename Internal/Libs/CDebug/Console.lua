@@ -1,51 +1,110 @@
+local debug_overlay = false
 ---@type table<string, function>
 local consoleOptions = {
     ---Print out logs to the console
-    ["print_logs"] = function(_, _)
-        local logs = GetLogs()
+    {
+        commands = { "printlogs", "plogs", "showlogs", "logconsole" },
+        help = "Print out logs to console",
+        funct = function()
+            local logs = GetLogs()
 
-        for logNumber, logData in pairs(logs) do
-            -- Simple / no coloration logs
-            if logData.colorData == nil then
-                CPrint("^5Log #" .. logNumber .. " | " .. logData.timeStamp .. "^7 | " .. logData.message)
-            else -- Coloration logs
-                CPrint("^5Log #" ..
-                    logNumber ..
-                    " | " .. logData.timeStamp .. "^7 | " .. logData.colorData.ftfString .. logData.message .. " ^7")
+            for logNumber, logData in pairs(logs) do
+                -- Simple / no coloration logs
+                if logData.colorData == nil then
+                    CPrint("^5Log #" .. logNumber .. " | " .. logData.timeStamp .. "^7 | " .. logData.message)
+                else -- Coloration logs
+                    CPrint("^5Log #" ..
+                        logNumber ..
+                        " | " .. logData.timeStamp .. "^7 | " .. logData.colorData.ftfString .. logData.message .. " ^7")
+                end
             end
         end
-    end,
+    },
 
     ---Toggle the global flag for console
-    ["toggf_console"] = function(_, _)
-        GLOBAL_FLAG_CONSOLE = not GLOBAL_FLAG_CONSOLE
+    {
+        commands = { "toggleconsole", "tcon", "tc" },
+        help = "Toggle console logging",
+        funct = function()
+            GLOBAL_FLAG_CONSOLE = not GLOBAL_FLAG_CONSOLE
 
-        -- print instead of cprint for user awareness
-        print("Console Global Flag is now: " .. tostring(GLOBAL_FLAG_CONSOLE))
-    end,
+            -- print instead of cprint for user awareness
+            print("Console Global Flag is now: " .. tostring(GLOBAL_FLAG_CONSOLE))
+        end
+    },
 
     ---Turn the global flag for console on
-    ["conon"] = function(_, _)
-        GLOBAL_FLAG_CONSOLE = true
+    {
+        commands = { "consoleon", "conon", "co" },
+        help = "Turn on console logging",
+        funct = function()
+            GLOBAL_FLAG_CONSOLE = true
 
-        -- print instead of cprint for user awareness
-        print("Console Global Flag is now: " .. tostring(GLOBAL_FLAG_CONSOLE))
-    end,
+            -- print instead of cprint for user awareness
+            print("Console Global Flag is now: " .. tostring(GLOBAL_FLAG_CONSOLE))
+        end
+    },
 
     ---Toggle the global flag for player invincibility
-    ["toggf_player_invincible"] = function(_, _)
-        GLOBAL_FLAG_PLAYER_INVINCIBLE = not GLOBAL_FLAG_PLAYER_INVINCIBLE
+    {
+        commands = { "playerinvincible", "pi", "mi", "plrinv", "meinv", "meinvincible" },
+        help = "Toggle player invincibility",
+        funct = function()
+            GLOBAL_FLAG_PLAYER_INVINCIBLE = not GLOBAL_FLAG_PLAYER_INVINCIBLE
 
-        CPrint("Player Invincibility Global Flag is now: " .. tostring(GLOBAL_FLAG_PLAYER_INVINCIBLE))
-    end,
+            CPrint("Player Invincibility Global Flag is now: " .. tostring(GLOBAL_FLAG_PLAYER_INVINCIBLE))
+        end
+    },
 
     ---Toggle the global flag for debug overlay
-    ["toggf_debug_overlay"] = function(_, _)
-        GLOBAL_FLAG_DEBUG_OVERLAY = not GLOBAL_FLAG_DEBUG_OVERLAY
+    {
+        commands = { "debugoverlay", "do", "deov", "debugover" },
+        help = "Toggle all debug overlays",
+        funct = function()
+            debug_overlay = not debug_overlay
 
-        CPrint("Debug Overlay Global Flag is now: " .. tostring(GLOBAL_FLAG_DEBUG_OVERLAY))
-    end
+            GLOBAL_FLAG_DEBUG_OVERLAY_ENTITY_OVERHEAD = debug_overlay
+            GLOBAL_FLAG_DEBUG_OVERLAY_GUI_LOGS = debug_overlay
+            GLOBAL_FLAG_DEBUG_OVERLAY_EFFECTS_LIST = debug_overlay
+
+            CPrint("Debug Overlay Global Flag is now: " .. tostring(debug_overlay))
+        end
+    },
+
+    ---Toggle the global flag entity overhead debug overlay
+    {
+        commands = { "entitydebug", "entityoverlay", "edo", "edov" },
+        help = "Toggle entity overhead debug overlay",
+        funct = function()
+            GLOBAL_FLAG_DEBUG_OVERLAY_ENTITY_OVERHEAD = not GLOBAL_FLAG_DEBUG_OVERLAY_ENTITY_OVERHEAD
+
+            CPrint("Entity Debug Overlay Global Flag is now: " .. tostring(GLOBAL_FLAG_DEBUG_OVERLAY_ENTITY_OVERHEAD))
+        end
+    },
+
+    ---Toggle the global flag for gui logs debug overlay
+    {
+        commands = { "guidebug", "guioverlay", "gdo", "gdov" },
+        help = "Toggle gui logs overlay",
+        funct = function()
+            GLOBAL_FLAG_DEBUG_OVERLAY_GUI_LOGS = not GLOBAL_FLAG_DEBUG_OVERLAY_GUI_LOGS
+
+            CPrint("GUI Logs Debug Overlay Global Flag is now: " .. tostring(GLOBAL_FLAG_DEBUG_OVERLAY_GUI_LOGS))
+        end
+    },
+
+    ---Toggle the global flag for effect list debug overlay
+    {
+        commands = { "effectdebug", "effectoverlay", "efdo", "efdov" },
+        help = "Toggle effects list overlay",
+        funct = function()
+            GLOBAL_FLAG_DEBUG_OVERLAY_EFFECTS_LIST = not GLOBAL_FLAG_DEBUG_OVERLAY_EFFECTS_LIST
+
+            CPrint("Effect List Debug Overlay Global Flag is now: " .. tostring(GLOBAL_FLAG_DEBUG_OVERLAY_EFFECTS_LIST))
+        end
+    },
 }
+local sortedConsoleOptions = {}
 
 -----------------------------------------------------------------------------------------------------
 -----------------------------------------------------------------------------------------------------
@@ -54,17 +113,36 @@ local consoleOptions = {
 ---@param args table<number, string>
 ---@private
 local function debugCommand(_, args, _)
-    local consoleOption = args[1]
+    if #args == 0 then
+        print("Available commands: ")
 
-    if consoleOption == nil or consoleOptions[consoleOption:lower()] == nil then
-        -- Cprint out all of the console options, as a "help"
-        CPrint("Options:")
-        for option, _ in pairs(consoleOptions) do
-            CPrint("-> " .. option)
+        for name, data in pairs(sortedConsoleOptions) do
+            local text = string.format(
+                "%-25s -> %-50s",
+                name,
+                data.help)
+            print(text)
         end
-    else
-        -- Call the function for the console option
-        consoleOptions[consoleOption:lower()](args[2], args[3])
+
+        return
+    end
+
+    for _, arg in pairs(args) do
+        local consoleOption = arg:lower()
+
+        if sortedConsoleOptions[consoleOption] then
+            sortedConsoleOptions[consoleOption].funct()
+        else
+            print("No such command: " .. consoleOption .. ", available commands: ")
+
+            for name, data in pairs(sortedConsoleOptions) do
+                local text = string.format(
+                    "%-25s -> %-50s",
+                    name,
+                    data.help)
+                print(text)
+            end
+        end
     end
 end
 
@@ -78,6 +156,26 @@ function CPrint(outMessage)
         print(outMessage)
     end
 end
+
+-----------------------------------------------------------------------------------------------------
+-----------------------------------------------------------------------------------------------------
+
+Citizen.CreateThread(function()
+    local numCommands = 0
+
+    for _, data in ipairs(consoleOptions) do
+        for _, command in ipairs(data.commands) do
+            sortedConsoleOptions[command] = {
+                funct = data.funct,
+                help = data.help
+            }
+
+            numCommands = numCommands + 1
+        end
+    end
+
+    SLog("Registered " .. numCommands .. " debug commands.")
+end)
 
 -----------------------------------------------------------------------------------------------------
 -----------------------------------------------------------------------------------------------------
