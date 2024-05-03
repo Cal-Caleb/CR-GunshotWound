@@ -1,11 +1,14 @@
+local ResourceName = GetCurrentResourceName()
+
 ---Load a Yaml File into a Lua Table
 ---@param filePath string
 ---@return table
 function LoadYamlFile(filePath)
-    local file = LoadResourceFile(__RESOURCE_NAME__, filePath .. ".yaml")
+    filePath = filePath .. ".yaml"
+    local file = LoadResourceFile(ResourceName, filePath)
 
     if file == nil then
-        warn("File does not exist " .. filePath)
+        error("File does not exist " .. filePath)
     end
 
     local tinyyaml = GetTinyYaml()
