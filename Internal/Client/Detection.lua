@@ -129,12 +129,7 @@ local function newHitDetected(damagedEntity, perpetratorEntity, damageHash, Impa
         error("Invalid Damage Group: " .. hitData.DamageData.Wound)
     end
 
-    -- Log Marker
-    SLog("")
-    SLog("---------- NEW HIT ON ENTITY " .. damagedEntity .. " ----------")
-
-    -- Sent Hit to Handler
-    InitWoundHandler(hitData)
+    AppendEntityState(damagedEntity, "hits", hitData)
 end
 
 AddEventHandler('gameEventTriggered', function(name, args)
@@ -154,6 +149,8 @@ AddEventHandler('gameEventTriggered', function(name, args)
         end
 
         newHitDetected(damagedEntity, shooterPed, damageHash)
+
+        print(json.encode(args))
     end
 end)
 
