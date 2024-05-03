@@ -1,0 +1,17 @@
+main:
+  debug: false
+  default_weapon_damage: false
+  health_regeneration: false
+
+ped_interaction:
+  injured_peds_persistent: false
+  min_interaction_distance: 2.0
+
+framework:
+  enabled: false
+  resource_name: qb-core
+  core_export: GetCoreObject
+
+blood_trails:
+  enabled: false
+  removal_time: 12h
