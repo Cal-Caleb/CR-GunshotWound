@@ -1,0 +1,71 @@
+BoneGroup0:
+    IsHead: true
+    InstaRagdoll: false
+BoneGroup1:
+    IsHead: false
+    InstaRagdoll: false
+BoneGroup2:
+    IsHead: false
+    InstaRagdoll: false
+BoneGroup3:
+    IsHead: false
+    InstaRagdoll: false
+BoneGroup4:
+    IsHead: false
+    InstaRagdoll: false
+BoneGroup5:
+    IsHead: false
+    InstaRagdoll: false
+BoneGroup6:
+    IsHead: false
+    InstaRagdoll: false
+    BoneFracture:
+      DisabledControls:
+        - 12
+        - 13
+        - 14
+        - 15
+        - 16
+        - 17
+        - 25
+        - 37
+        - 38
+        - 45
+        - 50
+        - 47
+        - 68
+        - 91
+        - 157
+        - 158
+        - 159
+        - 160
+        - 161
+        - 162
+        - 163
+        - 164
+        - 165
+        - 261
+        - 262
+      DropAIWeapon: true
+      ShouldDoInjuredWalkstyle: false
+BoneGroup7:
+    IsHead: false
+    InstaRagdoll: true
+    BoneFracture:
+      DisabledControls:
+        - 21
+        - 22
+      DropAIWeapon: false
+      ShouldDoInjuredWalkstyle: true
+BoneGroup8:
+    IsHead: false
+    InstaRagdoll: true
+    BoneFracture:
+      DisabledControls:
+        - 21
+        - 22
+      DropAIWeapon: false
+      ShouldDoInjuredWalkstyle: true
+BoneGroup9:
+    IsHead: false
+    InstaRagdoll: false

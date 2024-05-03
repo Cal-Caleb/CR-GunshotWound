@@ -1,3 +1,0 @@
-EFTCFG_PARALYZATION = {
-    UNIVERSAL_OFF = false,
-}

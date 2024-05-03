@@ -1,0 +1,3 @@
+WEAPON_UNARMED:
+  DamageGroup: temp
+  Flag: 0
