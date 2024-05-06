@@ -1,7 +1,41 @@
-function EnsureCEntity() end
+local CEntities = {}
 
-function DoesCEntityExist() end
+function EnsureCEntity(entity)
+    if not DoesCEntityExist(entity) then
+        NewCEntity(entity)
 
-function NewCEntity() end
+        return true
+    end
+
+    return false
+end
+
+function DoesCEntityExist(entity)
+    if not CEntities[entity] then return false end
+    return true
+end
+
+function NewCEntity(entity)
+    if DoesCEntityExist(entity) then
+        warn("Attempt to write new CEntity that already exists")
+        return
+    end
+
+    CEntities[entity] = {
+        blood_level = 0,
+        wounds = {},
+        pain_level = 0,
+        treatments = {},
+        vitals = {
+            hr = 0,
+            bp = {0, 0},
+            rr = 0
+        }
+    }
+end
 
 function NewCEntityWound() end
+
+function TransferCEntityOwner() end
+
+function RequestOwnershipOfCEntity() end
