@@ -34,8 +34,11 @@ function NewCEntity(entity)
     }
 end
 
-function NewCEntityWound() end
+function NewCEntityWound(entity, woundData)
+    if not DoesCEntityExist(entity) then
+        warn("Attempt to add wound to CEntity that does not exist")
+        return
+    end
 
-function TransferCEntityOwner() end
-
-function RequestOwnershipOfCEntity() end
+    CEntities[entity].wounds[#CEntities[entity].wounds+1] = woundData
+end
