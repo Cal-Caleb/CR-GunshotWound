@@ -1,4 +1,4 @@
-local CEntities = {}
+CEntities = {}
 
 function EnsureCEntity(entity)
     if not DoesCEntityExist(entity) then
@@ -16,6 +16,11 @@ function DoesCEntityExist(entity)
 end
 
 function NewCEntity(entity)
+    if NetworkGetEntityOwner(entity) ~= PlayerId() then
+        warn("Attempt to write new CEntity that the client does not own")
+        return
+    end
+
     if DoesCEntityExist(entity) then
         warn("Attempt to write new CEntity that already exists")
         return
@@ -28,7 +33,7 @@ function NewCEntity(entity)
         treatments = {},
         vitals = {
             hr = 0,
-            bp = {0, 0},
+            bp = { 0, 0 },
             rr = 0
         }
     }
@@ -40,5 +45,5 @@ function NewCEntityWound(entity, woundData)
         return
     end
 
-    CEntities[entity].wounds[#CEntities[entity].wounds+1] = woundData
+    CEntities[entity].wounds[#CEntities[entity].wounds + 1] = woundData
 end
