@@ -383,3 +383,33 @@ function GetRandomInts(AmountOfInts)
 
     return str
 end
+
+function SetEntityState(entity, state, value)
+    if not entity or not state then
+        error("Invalid parameters provided to SetEntityState")
+    end
+
+    local entityState = Entity(entity).state.GSW or {}
+    entityState[state] = value
+    Entity(entity).state.GSW = entityState
+end
+
+function GetEntityState(entity, state)
+    if not entity or not state then
+        error("Invalid parameters provided to GetEntityState")
+    end
+
+    local entityState = Entity(entity).state.GSW
+    return entityState and entityState[state]
+end
+
+function AppendEntityState(entity, state, appendValue)
+    if not entity or not state or not appendValue then
+        error("Invalid parameters provided to AppendEntityState")
+    end
+
+    local entityState = Entity(entity).state.GSW or {}
+    entityState[state] = entityState[state] or {}
+    entityState[state][#entityState[state] + 1] = appendValue
+    Entity(entity).state.GSW = entityState
+end

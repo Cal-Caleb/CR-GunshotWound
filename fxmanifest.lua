@@ -6,6 +6,10 @@ author "Caleb B."
 description "An Advanced Wounding System"
 version "11.0.0" -- REPLACE ME WITH GITHUB BUILD ID
 
+files {
+    'Configuration/**/*.yaml'
+}
+
 shared_scripts {
     'Configuration/**/*.lua',
 }

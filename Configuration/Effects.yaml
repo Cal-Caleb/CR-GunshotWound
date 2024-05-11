@@ -1,0 +1,149 @@
+# Blackout Settings
+blackout:
+  global_kill: false
+  tick_function: "#blackout_tick"
+  required_head_hit: true
+  disable_controls: true
+  auditory_effects: true
+  overlay_color:
+    r: 0
+    g: 0
+    b: 0
+    a: 200
+
+# Bleedout Settings
+bleedout:
+  global_kill: false
+  tick_function: "#bleedout_tick"
+  default_blood_level: 6700
+  screen_darkening: true
+  thread_frequencies:
+    entity_thread: 5ms
+    wound_thread: 5ms
+  particle_effects:
+    enabled: true
+    dictionary: core
+    effect: ped_blood_drips
+  loss_effects:
+    level_1:
+      takes_effect_at: 80%
+      walkstyle: move_m@injured
+      screen_shake_intensity: 0.1
+      ragdoll:
+        enabled: true
+        odds: 6000
+        timing:
+          min: 0ms
+          max: 500ms
+      should_kill: false
+    level_2:
+      takes_effect_at: 60%
+      walkstyle: move_m@injured
+      screen_shake_intensity: 0.3
+      ragdoll:
+        enabled: true
+        odds: 5000
+        timing:
+          min: 0ms
+          max: 500ms
+      should_kill: false
+    level_3:
+      takes_effect_at: 50%
+      walkstyle: move_m@injured
+      screen_shake_intensity: 0.6
+      ragdoll:
+        enabled: true
+        odds: 4000
+        timing:
+          min: 0ms
+          max: 500ms
+      should_kill: false
+    level_4:
+      takes_effect_at: 40%
+      walkstyle: move_m@injured
+      screen_shake_intensity: 0.9
+      ragdoll:
+        enabled: true
+        odds: 2500
+        timing:
+          min: 0ms
+          max: 500ms
+      should_kill: false
+    level_5:
+      takes_effect_at: 33%
+      walkstyle: move_m@injured
+      screen_shake_intensity: 1.0
+      ragdoll:
+        enabled: true
+        odds: 1000
+        timing:
+          min: 0ms
+          max: 500ms
+      should_kill: true
+
+# Bone Fracture Settings
+bone_fracture:
+  global_kill: false
+  tick_function: "#bone_fracture_tick"
+
+# Concussion Settings
+concussion:
+  global_kill: false
+  tick_function: "#concussion_tick"
+  required_head_hit: true
+
+# Paralyzation Settings
+paralyzation:
+  global_kill: false
+  tick_function: "#paralyze_tick"
+
+# Shock Settings
+shock:
+  global_kill: false
+  tick_function: "#shock_tick"
+  auditory_effects: true
+  disable_controls: true
+
+# Traumatic Brain Injury (TBI) Settings
+# TODO:Fix these
+tbi:
+  global_kill: false
+  tick_function: "#tbi_tick"
+  required_head_hit: true
+  stage_delays:
+    level1: 1s
+    level2: 10s
+    level3: 10s
+  stage_shakes:
+    level1: 0.01
+    level2: 0.1
+    level3: 1.0
+  stage_settings:
+    level1:
+      can_blackout: false
+      can_fall: false
+      walkstyle: false
+    level2:
+      can_blackout: false
+      can_fall: 6000
+      walkstyle: false
+    level3:
+      can_blackout: 9000
+      can_fall: 3000
+      walkstyle: true
+    level_4:
+      can_blackout: 4500
+      can_fall: 1500
+      walkstyle: true
+
+# Tunnel Vision Settings
+# TODO:Fix These
+tunnel_vision:
+  global_kill: false
+  tick_function: "#tunnel_vision_tick"
+  time_multiplier: 2000
+  alpha_change: 20
+  blackout:
+    enabled: true
+    disable_controls: true
+    auditory_effects: true
