@@ -7,7 +7,7 @@ local function SetReferences(table1, table2)
                 if refTable[refKey] then
                     tbl[key] = refTable[refKey]
                 else
-                    print("Warning: Reference key '" .. refKey .. "' not found in reference table.")
+                    warn("Reference key '" .. refKey .. "' not found in reference table.")
                 end
             elseif type(value) == "table" then
                 searchAndReplace(value, refTable)
@@ -35,7 +35,7 @@ local function SetFunctionReferences(table1)
                 if _G[refKey] and type(_G[refKey]) == "function" then
                     tbl[key] = _G[refKey]
                 else
-                    print("Warning: Reference key '" .. refKey .. "' not found in reference table.")
+                    warn("Reference key '" .. refKey .. "' not found in global space.")
                 end
             elseif type(value) == "table" then
                 searchAndReplace(value)
@@ -70,3 +70,9 @@ Weapons = LoadYamlFile("Configuration/Datasets/Weapons")
 Armors = SetReferences(Armors, ArmorGroups)
 Bones = SetReferences(Bones, BoneGroups)
 Weapons = SetReferences(Weapons, Wounds)
+
+-- QuickHasher
+for weaponName, weaponData in pairs(Weapons) do
+    Weapons[GetHashKey(weaponName)] = weaponData
+    Weapons[weaponName] = nil
+end
