@@ -1,20 +1,26 @@
+--- Table containing information about wounded entities
 WoundedEntities = {}
 
+--- Ensures that a wounded entity exists
+---@param entity number The entity ID to check
+---@return boolean Returns true if the entity was newly created, false if it already existed
 function EnsureWoundedEntity(entity)
     if not DoesWoundedEntityExist(entity) then
         NewWoundedEntity(entity)
-
         return true
     end
-
     return false
 end
 
+--- Checks if a wounded entity exists
+---@param entity number The entity ID to check
+---@return boolean Returns true if the entity exists, false otherwise
 function DoesWoundedEntityExist(entity)
-    if not WoundedEntities[entity] then return false end
-    return true
+    return WoundedEntities[entity] ~= nil
 end
 
+--- Creates a new wounded entity
+---@param entity number The entity ID of the new wounded entity
 function NewWoundedEntity(entity)
     if NetworkGetEntityOwner(entity) ~= PlayerId() then
         warn("Attempt to write new WoundedEntity that the client does not own")
@@ -39,6 +45,9 @@ function NewWoundedEntity(entity)
     }
 end
 
+--- Adds a new wound to a wounded entity
+---@param entity number The entity ID of the wounded entity
+---@param woundData table The data representing the new wound
 function NewWoundedEntityWound(entity, woundData)
     if not DoesWoundedEntityExist(entity) then
         warn("Attempt to add wound to WoundedEntity that does not exist")

@@ -1,3 +1,7 @@
+--- Gets the nearest pedestrian entity to the reference entity.
+---@param referenceEntity number The entity ID to use as reference.
+---@param shouldBeDead boolean Optional. Whether the pedestrian should be dead. Default is false.
+---@return number|nil The entity ID of the nearest pedestrian, or nil if none found.
 function GetNearestPed(referenceEntity, shouldBeDead)
     local pCoords = GetEntityCoords(referenceEntity)
     local minDist = Config.System.MinimumPedInteractionDistance
@@ -20,6 +24,11 @@ function GetNearestPed(referenceEntity, shouldBeDead)
     return rPed
 end
 
+--- Gets the nearest pedestrian entity to the specified coordinates.
+---@param ignoredPed number The entity ID to ignore (optional).
+---@param referenceCoords vector3 Optional. The coordinates to use as reference.
+---@param shouldBeDead boolean Optional. Whether the pedestrian should be dead. Default is false.
+---@return number|nil The entity ID of the nearest pedestrian, or nil if none found.
 function GetNearestPedToCoords(ignoredPed, referenceCoords, shouldBeDead)
     local pCoords = referenceCoords or GetEntityCoords(ignoredPed)
     local minDist = Config.System.MinimumPedInteractionDistance
@@ -42,26 +51,41 @@ function GetNearestPedToCoords(ignoredPed, referenceCoords, shouldBeDead)
     return rPed|nil
 end
 
+--- Retrieves the network ID of an entity.
+---@param Entity number The entity ID.
+---@return number|nil The network ID of the entity, or nil if not found.
 function NetIDFromEntity(Entity)
     local r = NetworkGetNetworkIdFromEntity(Entity)
     if r == nil or r == 0 then return nil else return r end
 end
 
+--- Retrieves the network ID of an entity.
+---@param Entity number The entity ID.
+---@return number|nil The network ID of the entity, or nil if not found.
 function NetIdFromEntity(Entity)
     local r = NetworkGetNetworkIdFromEntity(Entity)
     if r == nil or r == 0 then return nil else return r end
 end
 
+--- Retrieves the entity corresponding to a network ID.
+---@param NetID number The network ID.
+---@return number|nil The entity ID corresponding to the network ID, or nil if not found.
 function NetEntityFromID(NetID)
     local r = NetworkGetEntityFromNetworkId(NetID)
     if r == nil or r == 0 then return nil else return r end
 end
 
+--- Retrieves the entity corresponding to a network ID.
+---@param NetID number The network ID.
+---@return number|nil The entity ID corresponding to the network ID, or nil if not found.
 function NetEntityFromId(NetID)
     local r = NetworkGetEntityFromNetworkId(NetID)
     if r == nil or r == 0 then return nil else return r end
 end
 
+--- Gets the ground coordinates at the entity's position.
+---@param entity number The entity ID.
+---@return vector3 The ground coordinates at the entity's position.
 function GetGroundCoordsAtEntity(entity)
     local EntityCoords = GetEntityCoords(entity)
     local r, GroundZ = GetGroundZFor_3dCoord(EntityCoords[1], EntityCoords[2], EntityCoords[3], false)
@@ -73,6 +97,9 @@ function GetGroundCoordsAtEntity(entity)
     end
 end
 
+--- Sets the walk style of a pedestrian entity.
+---@param entity number The entity ID.
+---@param animationset string The name of the animation set.
 function SetPedWalkStyle(entity, animationset)
     if GetPedMovementClipset(entity) == -650503762 then return end
 
@@ -93,12 +120,19 @@ function SetPedWalkStyle(entity, animationset)
     SetPedMovementClipset(entity, animationset, 1.0)
 end
 
+--- Sets the player's screen shake effect if they are alive.
+---@param entity number The entity ID of the player.
+---@param intensity number The intensity of the screen shake effect.
 function SetPlayerDrunkShake(entity, intensity)
     if entity == PlayerPedId() and not IsEntityDead(entity) then
         ShakeGameplayCam('DRUNK_SHAKE', intensity)
     end
 end
 
+--- Sets the chance for a pedestrian entity to go into ragdoll state.
+---@param entity number The entity ID of the pedestrian.
+---@param chance number The chance (1 in X) for the pedestrian to go into ragdoll state.
+---@param timings table The range of ragdoll duration (min and max) in milliseconds.
 function SetPedChancedRagdoll(entity, chance, timings)
     if math.random(1, chance) == 1 then
         local RTime = math.random(timings[1], timings[2])
@@ -108,6 +142,8 @@ function SetPedChancedRagdoll(entity, chance, timings)
 end
 
 local __cache_al = nil
+--- Gets the active localization data.
+---@return table The active localization data.
 function GetActiveLocalization()
     if __cache_al == nil then
         __cache_al = Config.Systems.Localization[Config.Systems.Localization.Active]
@@ -116,6 +152,11 @@ function GetActiveLocalization()
     return __cache_al
 end
 
+--- Localizes a string using the active localization data.
+---@param String string The string to localize.
+---@param Keys table The keys to replace in the string.
+---@param Values table The values to replace with.
+---@return string The localized string.
 function Localize(String, Keys, Values)
     local wString = String
 
@@ -136,11 +177,11 @@ function Localize(String, Keys, Values)
     return wString
 end
 
----Get Localization String
----@param Key integer Localization Number
----@param Keys table Localization Keys
----@param Values table Localization Values
----@return string
+--- Localizes a string using the active localization data.
+---@param Key string The string key to localize.
+---@param Keys table The keys to replace in the string.
+---@param Values table The values to replace with.
+---@return string The localized string.
 function Localization(Key, Keys, Values)
     local str = GetActiveLocalization()[Key]
 
@@ -163,18 +204,17 @@ local ColorCodes = {
     ["dark_purple"] = "^9"
 }
 
----SLogs a Colored Message to the console.
----Colors:
----Red, Green, Yellow, Blue, Purple, White
----Dark blue, Dark Red, Dark Purple
----@param str string
----@param color string
+--- Retrieves a colored message to the console.
+---@param str string The message string.
+---@param color string The color of the message.
 function ColoredSLog(str, color)
     local clrstr = color:lower():gsub(" ", "_")
     local apndstr = ColorCodes[clrstr] or ""
     SLog(apndstr .. str)
 end
 
+--- Makes a pedestrian entity persistent in the network.
+---@param ped number The entity ID of the pedestrian.
 function SetPedPersistent(ped)
     local id = PedToNet(ped)
 
@@ -186,27 +226,31 @@ function SetPedPersistent(ped)
 end
 
 local OSTime = 0
----Get the OS Time in Seconds
----@return number Time in Seconds
+--- Retrieves the OS time in seconds.
+---@return number The OS time in seconds.
 function GetOSTime()
     return OSTime
 end
 
----Set the OS Time in Seconds
----@param Time number in Seconds
+--- Sets the OS time in seconds.
+---@param Time number The time to set in seconds.
 function SetOSTime(Time)
     OSTime = Time
 end
 
----Get the Count of a Table with a Non-Incrementing Indexer
----@param tab table
----@return number
+--- Retrieves the count of a table with a non-incrementing indexer.
+---@param tab table The table to count.
+---@return number The count of the table.
+---@deprecated
 function GetNITableCount(tab)
     local i = 0
     for _, _ in pairs(tab) do i = i + 1 end
     return i
 end
 
+--- Retrieves armor data for a given entity.
+---@param Entity number The entity ID.
+---@return table The armor data.
 function GetArmorData(Entity)
     local returnTable = {}
 
@@ -298,11 +342,11 @@ function GetArmorData(Entity)
     return returnTable
 end
 
----Check if the Armor is Active, and if it is, returns the armor damage multi
----@param ArmorData table
----@param BoneGroup number
----@param WoundName string
----@return number|boolean
+--- Checks if armor is active for a specific bone group and wound type.
+---@param ArmorData table The armor data.
+---@param BoneGroup number The bone group ID.
+---@param WoundName string The name of the wound.
+---@return number|boolean The armor damage multiplier if active, otherwise false.
 function IsArmorActive(ArmorData, BoneGroup, WoundName)
     if ArmorData and ArmorData[BoneGroup] and ArmorData[BoneGroup][WoundName] then
         return ArmorData[BoneGroup][WoundName][1]
@@ -311,6 +355,11 @@ function IsArmorActive(ArmorData, BoneGroup, WoundName)
     end
 end
 
+--- Checks if armor is active for a specific bone group and wound type.
+---@param ArmorData table The armor data.
+---@param BoneGroup number The bone group ID.
+---@param WoundName string The name of the wound.
+---@return number|boolean The armor ragdoll effect multiplier if active, otherwise false.
 function IsArmorActive_Ragdoll(ArmorData, BoneGroup, WoundName)
     if ArmorData and ArmorData[BoneGroup] and ArmorData[BoneGroup][WoundName] then
         return ArmorData[BoneGroup][WoundName][2]
@@ -319,11 +368,21 @@ function IsArmorActive_Ragdoll(ArmorData, BoneGroup, WoundName)
     end
 end
 
+--- Retrieves ammo data for a given shooter entity and weapon hash.
+---@param shooterEntity number The entity ID of the shooter.
+---@param damageHash number The damage hash of the weapon.
+---@return table The ammo data.
 function GetAmmoData(shooterEntity, damageHash)
     return Ammos[GetPedAmmoTypeFromWeapon(shooterEntity, damageHash)]
 end
 
 local currentScreenOverlay = nil
+--- Sets a screen overlay effect.
+---@param r number The red component of the color.
+---@param g number The green component of the color.
+---@param b number The blue component of the color.
+---@param a number The alpha component of the color.
+---@param duration number The duration of the effect in milliseconds.
 function SetScreenOverlay(r, g, b, a, duration)
     if currentScreenOverlay ~= nil then
         local currentRGB = currentScreenOverlay.RGB
@@ -355,6 +414,9 @@ Citizen.CreateThread(function()
     end
 end)
 
+--- Normalizes a vector.
+---@param vec vector3 The vector to normalize.
+---@return vector3 The normalized vector.
 function NormalizeVector(vec)
     local length = math.sqrt(vec.x ^ 2 + vec.y ^ 2 + vec.z ^ 2)
     if length == 0 then
@@ -364,6 +426,9 @@ function NormalizeVector(vec)
     end
 end
 
+--- Generates a string of random characters.
+---@param AmountOfChars number The number of characters to generate.
+---@return string The random string.
 function GetRandomChars(AmountOfChars)
     local str = ""
     for i = 1, AmountOfChars do
@@ -375,6 +440,9 @@ function GetRandomChars(AmountOfChars)
     return str
 end
 
+--- Generates a string of random integers.
+---@param AmountOfInts number The number of integers to generate.
+---@return string The random string of integers.
 function GetRandomInts(AmountOfInts)
     local str = ""
     for i = 1, AmountOfInts do
@@ -384,6 +452,10 @@ function GetRandomInts(AmountOfInts)
     return str
 end
 
+--- Sets the state of an entity.
+---@param entity number The entity ID.
+---@param state string The state key.
+---@param value any The state value.
 function SetEntityState(entity, state, value)
     if not entity or not state then
         error("Invalid parameters provided to SetEntityState")
@@ -394,6 +466,10 @@ function SetEntityState(entity, state, value)
     Entity(entity).state.GSW = entityState
 end
 
+--- Retrieves the state of an entity.
+---@param entity number The entity ID.
+---@param state string The state key.
+---@return any The state value, or nil if not found.
 function GetEntityState(entity, state)
     if not entity or not state then
         error("Invalid parameters provided to GetEntityState")
@@ -403,6 +479,10 @@ function GetEntityState(entity, state)
     return entityState and entityState[state]
 end
 
+--- Appends a value to the state of an entity.
+---@param entity number The entity ID.
+---@param state string The state key.
+---@param appendValue any The value to append.
 function AppendEntityState(entity, state, appendValue)
     if not entity or not state or not appendValue then
         error("Invalid parameters provided to AppendEntityState")
