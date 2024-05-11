@@ -182,3 +182,19 @@ function AppendEntityState(entity, state, appendValue)
     entityState[state][#entityState[state] + 1] = appendValue
     Entity(entity).state.GSW = entityState
 end
+
+--- Sets the table's count function to a slower version using pairs iterator.
+---@param tabl table The table to modify.
+function SetTableSlowCount(tabl)
+    local slowCountMeta = {
+        __len = function(tbl)
+            local count = 0
+            for _, _ in pairs(tbl) do
+                count = count + 1
+            end
+            return count
+        end
+    }
+
+    setmetatable(tabl, slowCountMeta)
+end
