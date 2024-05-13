@@ -48,7 +48,7 @@ end
 --- Adds a new wound to a wounded entity
 ---@param entity number The entity ID of the wounded entity
 ---@param woundData table The data representing the new wound
-function NewWoundedEntityWound(entity, woundData)
+function NewEntityWound(entity, woundData)
     if not DoesWoundedEntityExist(entity) then
         warn("Attempt to add wound to WoundedEntity that does not exist")
         return
