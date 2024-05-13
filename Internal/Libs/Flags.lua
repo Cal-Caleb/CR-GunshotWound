@@ -58,6 +58,8 @@ end
 ---@return table flag_object
 function CFlags:setOn(...)
     for _, flag in ipairs({ ... }) do
+        flagCheck(flag)
+
         self.flag = self.flag | flag
     end
 
@@ -69,6 +71,8 @@ end
 ---@return table flag_object
 function CFlags:setOff(...)
     for _, flag in ipairs({ ... }) do
+        flagCheck(flag)
+
         self.flag = self.flag & ~flag
     end
 
