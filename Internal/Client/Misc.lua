@@ -11,7 +11,7 @@ Citizen.CreateThread(function()
     while true do
         Wait(5000)
         if Config.Misc.DisableDefaultWeaponDamage then
-            for hash, _ in pairs(Weapons) do
+            for hash, _ in pairs(Damages) do
                 SetWeaponDamageModifierThisFrame(hash, 0.000001)
             end
         end

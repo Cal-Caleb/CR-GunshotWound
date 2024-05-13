@@ -65,14 +65,14 @@ Config = LoadYamlFile("Configuration/Config")
 Ammos = LoadYamlFile("Configuration/Datasets/Ammos")
 Armors = LoadYamlFile("Configuration/Datasets/Armors")
 Bones = LoadYamlFile("Configuration/Datasets/Bones")
-Weapons = LoadYamlFile("Configuration/Datasets/Weapons")
+Damages = LoadYamlFile("Configuration/Datasets/Damages")
 
 Armors = SetReferences(Armors, ArmorGroups)
 Bones = SetReferences(Bones, BoneGroups)
-Weapons = SetReferences(Weapons, Wounds)
+Damages = SetReferences(Damages, Wounds)
 
 -- QuickHasher
-for weaponName, weaponData in pairs(Weapons) do
-    Weapons[GetHashKey(weaponName)] = weaponData
-    Weapons[weaponName] = nil
+for weaponName, weaponData in pairs(Damages) do
+    Damages[GetHashKey(weaponName)] = weaponData
+    Damages[weaponName] = nil
 end
