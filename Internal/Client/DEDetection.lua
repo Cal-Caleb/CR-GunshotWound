@@ -14,9 +14,7 @@ AddEventHandler('gameEventTriggered', function(name, args)
             damageHash = args[5]
         end
 
-        if ValidateDamageEvent(damagedEntity, shooterPed, damageHash) then
-            NewDamageEvent(damagedEntity, shooterPed, damageHash)
-        end
+        NewDamageEvent(damagedEntity, shooterPed, damageHash)
     end
 end)
 

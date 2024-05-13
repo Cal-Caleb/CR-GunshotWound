@@ -1,4 +1,4 @@
-function ValidateDamageEvent(damagedEntity, damagerEntity, damageHash)
+local function validateDamageEvent(damagedEntity, damagerEntity, damageHash)
     if damageHash == nil or damageHash == 0 then
         return false
     end
@@ -19,6 +19,10 @@ function ValidateDamageEvent(damagedEntity, damagerEntity, damageHash)
 end
 
 function NewDamageEvent(damagedEntity, damagerEntity, damageHash)
+    if not validateDamageEvent(damagedEntity, damagerEntity, damageHash) then
+        return
+    end
+
     local _, boneHit = GetPedLastDamageBone(damagedEntity)
     local distance = #(GetEntityCoords(damagedEntity) - GetEntityCoords(damagerEntity))
     local hitTime = GetGameTimer()
