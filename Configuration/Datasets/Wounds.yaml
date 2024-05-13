@@ -1,3 +1,38 @@
-temp:
-  bleedout:
-    effectData: $bleedout
+electrical:
+
+gas-smoke:
+
+small-fire:
+
+fire:
+
+# Blunts
+minor-blunt:
+
+mid-blunt:
+
+heavy-blunt:
+
+# Sharps
+minor-sharp:
+
+mid-sharp:
+
+# Explosives
+small-explosive:
+
+large-explosive:
+
+# Firearms
+12g-GSW:
+
+9MM-GSW:
+
+45c-GSW:
+
+556-GSW:
+
+762-GSW:
+
+50c-GSW:
+
