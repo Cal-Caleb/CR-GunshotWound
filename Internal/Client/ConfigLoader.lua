@@ -54,25 +54,68 @@ local function SetFunctionReferences(table1)
     return table1
 end
 
+local function SetFlagReferences(table1, keyword)
+    keyword = keyword:lower()
+
+    -- Helper function to recursively search and replace references
+    local function searchAndReplace(tbl)
+        for key, value in pairs(tbl) do
+            if type(key) == "string" and key:lower() == keyword then
+                tbl[key] = CFlags:new(tonumber(value))
+            elseif type(value) == "table" then
+                searchAndReplace(value)
+            end
+        end
+    end
+
+    -- Check if both tables are provided
+    if not table1 then
+        error("A table must be provided for SetFunctionReferences function.")
+    end
+
+    -- Search and replace references in table1 using table2
+    searchAndReplace(table1)
+
+    return table1
+end
+
+-- Load YAML files
 local Wounds = LoadYamlFile("Configuration/Datasets/Wounds")
 local BoneGroups = LoadYamlFile("Configuration/Datasets/BoneGroups")
 local ArmorGroups = LoadYamlFile("Configuration/Datasets/ArmorGroups")
-local Effects = LoadYamlFile("Configuration/Effects")
-Effects = SetFunctionReferences(Effects)
-Wounds = SetReferences(Wounds, Effects)
-
+Effects = LoadYamlFile("Configuration/Effects")
 Config = LoadYamlFile("Configuration/Config")
 Ammos = LoadYamlFile("Configuration/Datasets/Ammos")
 Armors = LoadYamlFile("Configuration/Datasets/Armors")
 Bones = LoadYamlFile("Configuration/Datasets/Bones")
 Damages = LoadYamlFile("Configuration/Datasets/Damages")
 
+-- Set references for functions in Effects
+Effects = SetFunctionReferences(Effects)
+
+-- Set references for Wounds in Damages
+Wounds = SetReferences(Wounds, Effects)
+
+-- Set references for ArmorGroups in Armors
 Armors = SetReferences(Armors, ArmorGroups)
+
+-- Set references for BoneGroups in Bones
 Bones = SetReferences(Bones, BoneGroups)
+
+-- Set flag references in Damages
+Damages = SetFlagReferences(Damages, "Flag")
+
+-- Set references for Wounds in Damages
 Damages = SetReferences(Damages, Wounds)
 
--- QuickHasher
+-- Hash weapon names in Damages table
 for weaponName, weaponData in pairs(Damages) do
     Damages[GetHashKey(weaponName)] = weaponData
     Damages[weaponName] = nil
+end
+
+-- Hash ammo names in Ammos table
+for ammoName, ammoData in pairs(Ammos) do
+    Ammos[GetHashKey(ammoName)] = ammoData
+    Ammos[ammoName] = nil
 end

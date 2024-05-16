@@ -41,6 +41,7 @@ function NewDamageEvent(damagedEntity, damagerEntity, damageHash)
         Armor = config_Armor,
 
         Distance = distance,
-        LHitCoords = localizedHitCoords
+        LHitCoords = localizedHitCoords,
+        TimeHit = hitTime
     })
 end
