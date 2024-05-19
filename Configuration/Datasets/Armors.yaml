@@ -1,25 +1,19 @@
-Drawables:
-    '8':
-        Male:
-            '97': $ArmorGroup1
-        Female:
-            '1': $ArmorGroup1
-    '9':
-        Male:
-            '1': $ArmorGroup1
-        Female:
-            '1': $ArmorGroup1
+Armor1:
+    ArmorHealth: 10
+    Protections:
+        '9MM-GSW':
+            damage_divider: 4.0
+            ragdoll_mulitplier: 0.1
+            damage_to_armor_health: 1
+    Requires:
+        EUP:
+            Male:
+                "8": ["97", "98", "99", "100"]
 
-Props:
-    '0':
-    Male:
-        '1': $ArmorGroup1
-        '150': $ArmorGroup1
-    Female:
-        '1': $ArmorGroup1
-
-Peds:
-    s_m_y_cop_01: $ArmorGroup1
-    s_m_y_sheriff_01: $ArmorGroup1
-    s_m_y_swat_01: $ArmorGroup1
-    s_m_y_marine_03: $ArmorGroup1
+            Female:
+                "8": ["97"]
+        PED:
+            - "s_m_y_cop_01"
+            - "s_m_y_sheriff_01"
+            - "s_m_y_swat_01"
+            - "s_m_y_marine_03"

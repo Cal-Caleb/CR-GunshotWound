@@ -1,38 +1,94 @@
+__common__:
+  bleedout:
+      effectData: $bleedout
+      effectMetadata:
+        blahblah: false
+
 electrical:
+  tempdata: true
+  effects:
+      - *bleedout
 
 gas-smoke:
+  tempdata: true
+  effects:
+      - *bleedout
 
 small-fire:
+  tempdata: true
+  effects:
+      - *bleedout
 
 fire:
+  tempdata: true
+  effects:
+      - *bleedout
 
 # Blunts
 minor-blunt:
+  tempdata: true
+  effects:
+      - *bleedout
 
 mid-blunt:
+  tempdata: true
+  effects:
+      - *bleedout
 
 heavy-blunt:
+  tempdata: true
+  effects:
+      - *bleedout
 
 # Sharps
 minor-sharp:
+  tempdata: true
+  effects:
+      - *bleedout
 
 mid-sharp:
+  tempdata: true
+  effects:
+      - *bleedout
 
 # Explosives
 small-explosive:
+  tempdata: true
+  effects:
+      - *bleedout
 
 large-explosive:
+  tempdata: true
+  effects:
+      - *bleedout
 
 # Firearms
 12g-GSW:
+  tempdata: true
+  effects:
+      - *bleedout
 
 9MM-GSW:
+  tempdata: true
+  effects:
+      - *bleedout
 
 45c-GSW:
+  tempdata: true
+  effects:
+      - *bleedout
 
 556-GSW:
+  tempdata: true
+  effects:
+      - *bleedout
 
 762-GSW:
+  tempdata: true
+  effects:
+      - *bleedout
 
 50c-GSW:
-
+  tempdata: true
+  effects:
+      - *bleedout

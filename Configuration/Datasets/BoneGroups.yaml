@@ -1,6 +1,8 @@
 BoneGroup0:
     IsHead: true
     InstaRagdoll: false
+    Armors:
+      - $Armor1
 BoneGroup1:
     IsHead: false
     InstaRagdoll: false
