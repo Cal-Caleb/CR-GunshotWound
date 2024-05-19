@@ -198,3 +198,24 @@ function SetTableSlowCount(tabl)
 
     setmetatable(tabl, slowCountMeta)
 end
+
+function BuildArmorDataFromPed(ped)
+    local pedModel = GetEntityModel(ped)
+    local armorData = {
+        
+    }
+
+    local function buildFreemodeArmorData(ped)
+
+    end
+
+    if pedModel == `mp_m_freemode` then
+        local armorData = buildFreemodeArmorData(ped)
+    elseif pedModel == `mp_f_freemode` then
+        local armorData = buildFreemodeArmorData(ped)
+    elseif Armors.Peds[pedModel] then
+        
+    else
+
+    end
+end
