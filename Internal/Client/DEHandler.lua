@@ -32,7 +32,26 @@ function NewDamageEvent(damagedEntity, damagerEntity, damageHash)
 
     local config_Damage = Damages[damageHash]
     local config_Bone = Bones[boneHit]
-    local config_Armor = BuildArmorDataFromEntity(damagedEntity)
+    --local config_Armor = BuildArmorDataFromEntity(damagedEntity)
+
+    --[[
+        Function builds the following
+        [boneId] = {
+            boneData ...
+            Armor = $armorData
+        }
+    ]]
+    local BoneData = BuildBoneData(config_Bone, damagedEntity)
+
+    --[[
+        Function builds the following
+        [damage] = {
+            functions = ...
+            arguments = ...
+            metadatas = ...
+        }
+    ]]
+    local DamageData = BuildDamageData(config_Damage, BoneData)
 
     --[[
         entity = {
@@ -47,7 +66,7 @@ function NewDamageEvent(damagedEntity, damagerEntity, damageHash)
 
     EnsureWoundedEntity(damagedEntity)
     NewEntityWound(damagedEntity, {
-        Damage = config_Damage,
+        Damage = DamageData,
         BoneId = boneHit,
         Bone = config_Bone,
 
