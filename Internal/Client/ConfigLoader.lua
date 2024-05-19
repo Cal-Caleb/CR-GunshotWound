@@ -119,3 +119,9 @@ for ammoName, ammoData in pairs(Ammos) do
     Ammos[GetHashKey(ammoName)] = ammoData
     Ammos[ammoName] = nil
 end
+
+-- Armor hash names in Armor Peds table
+for armoredPed, armoredPedData in pairs(Armors.Ped) do
+    Armors.Ped[GetHashKey(armoredPed)] = armoredPedData
+    Armors.Ped[armoredPed] = nil
+end
