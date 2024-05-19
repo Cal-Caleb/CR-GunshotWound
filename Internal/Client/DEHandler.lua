@@ -32,13 +32,24 @@ function NewDamageEvent(damagedEntity, damagerEntity, damageHash)
 
     local config_Damage = Damages[damageHash]
     local config_Bone = Bones[boneHit]
-    local config_Armor = BuildArmorDataFromEntity(damagedEntity) -- todo: create this
+    local config_Armor = BuildArmorDataFromEntity(damagedEntity)
+
+    --[[
+        entity = {
+            Original idea was to build the bones from boneData, but that would create a bunch of empty indexes
+            [boneId] = {
+                $boneData
+                $damages
+                    $armorData (inside of each damage // honestly doesnt even need to be stored, just remove whats needed from the damage)
+            }
+        }
+    ]]
 
     EnsureWoundedEntity(damagedEntity)
     NewEntityWound(damagedEntity, {
         Damage = config_Damage,
+        BoneId = boneHit,
         Bone = config_Bone,
-        Armor = config_Armor,
 
         Distance = distance,
         LHitCoords = localizedHitCoords,
