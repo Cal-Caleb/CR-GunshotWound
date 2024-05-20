@@ -1,5 +1,6 @@
 Armor1:
     ArmorHealth: 10
+    ArmorLevel: 4
     Protections:
         '9MM-GSW':
             damage_divider: 4.0
