@@ -1,0 +1,29 @@
+# Interal Reference Example
+ammo_properties: &ammo_props
+  data1: true
+  data2: false
+  data3: hello
+  data4: 521
+
+ammo_rifle:
+  data1: 521
+  data2: *ammo_props
+
+# External Reference Example
+armor1:
+  data1: e*ammo_props
+
+# Internal Injection Example
+ammo_pistol:
+  <<: *ammo_props
+
+# External Injection Example
+armor2:
+  e<<: e*ammo_props
+
+# Hashify
+weapon1:
+  weaponHash: +hash1
++weapon1:
+  data1: true
+
