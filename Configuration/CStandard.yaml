@@ -11,7 +11,7 @@ ammo_rifle:
 
 # External Reference Example
 armor1:
-  data1: e*ammo_props
+  data1: $*ammo_props
 
 # Internal Injection Example
 ammo_pistol:
@@ -19,7 +19,7 @@ ammo_pistol:
 
 # External Injection Example
 armor2:
-  e<<: e*ammo_props
+  $<<: $*ammo_props
 
 # Hashify
 weapon1:

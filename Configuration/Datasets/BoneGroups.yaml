@@ -1,73 +1,86 @@
-BoneGroup0:
-    IsHead: true
-    InstaRagdoll: false
-    Armors:
-      - $Armor1
-BoneGroup1:
-    IsHead: false
-    InstaRagdoll: false
-BoneGroup2:
-    IsHead: false
-    InstaRagdoll: false
-BoneGroup3:
-    IsHead: false
-    InstaRagdoll: false
-BoneGroup4:
-    IsHead: false
-    InstaRagdoll: false
-BoneGroup5:
-    IsHead: false
-    InstaRagdoll: false
-BoneGroup6:
-    IsHead: false
-    InstaRagdoll: false
-    BoneFracture:
-      DisabledControls:
-        - 12
-        - 13
-        - 14
-        - 15
-        - 16
-        - 17
-        - 25
-        - 37
-        - 38
-        - 45
-        - 50
-        - 47
-        - 68
-        - 91
-        - 157
-        - 158
-        - 159
-        - 160
-        - 161
-        - 162
-        - 163
-        - 164
-        - 165
-        - 261
-        - 262
-      DropAIWeapon: true
-      ShouldDoInjuredWalkstyle: false
-BoneGroup7:
-    IsHead: false
-    InstaRagdoll: true
-    BoneFracture:
-      DisabledControls:
-        - 21
-        - 22
-      DropAIWeapon: false
-      ShouldDoInjuredWalkstyle: true
-BoneGroup8:
-    IsHead: false
-    InstaRagdoll: true
-    BoneFracture:
-      DisabledControls:
-        - 21
-        - 22
-      DropAIWeapon: false
-      ShouldDoInjuredWalkstyle: true
-BoneGroup9:
-    IsHead: false
-    InstaRagdoll: false
+## Flags:
+# 1st bit = Is Head
+# 2nd bit = Instant Ragdoll
+# 3rd bit = Chanced Ragdoll
+# 4rd bit = Can Fracture
+# 5th bit = Disable Hand Mobility
+# 6th bit = Disable Arm Mobility
+# 7th bit = Disable Leg Mobility
+# 8th bit = Injured Walkstyle
+# 9th bit = Drop Weapon
+# 10th bit = Is Heart
+# 11th bit = Is Lung
+# 12th bit = Is Spinal Cord
+
+## Bone Based Entries
+Head:
+  Flag: 2824
+  FractureChance: 10%
+  RagdollChance: 60%
+  HealingRate: 25%
+  Armors:
+    - $*Armor1
+
+Upper_Torso:
+  Flag: 512
+  RagdollChance: 60%
+  HealingRate: 25%
+  Armors:
+    - $*Armor1
+
+Lower_Torso:
+  Flag: 512
+  RagdollChance: 60%
+  HealingRate: 25%
+  Armors:
+    - $*Armor1
+
+Upper_Arm:
+  Flag: 320
+  FractureChance: 10%
+  HealingRate: 25%
+  Armors:
+    - $*Armor1
+
+Lower_Arm:
+  Flag: 320
+  FractureChance: 10%
+  HealingRate: 25%
+  Armors:
+    - $*Armor1
+
+Hands:
+  Flag: 328
+  FractureChance: 10%
+  HealingRate: 25%
+  Armors:
+    - $*Armor1
+
+Upper_Leg:
+  Flag: 1328
+  FractureChance: 10%
+  HealingRate: 25%
+  Armors:
+    - $*Armor1
+
+Lower_Leg:
+  Flag: 816
+  FractureChance: 10%
+  RagdollChance: 80%
+  HealingRate: 25%
+  Armors:
+    - $*Armor1
+
+Feet:
+  Flag: 1328
+  FractureChance: 10%
+  HealingRate: 25%
+  Armors:
+    - $*Armor1
+
+## Offset based entries
+Heart:
+
+Lungs:
+
+Spinal_Cord:
