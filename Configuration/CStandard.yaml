@@ -27,3 +27,8 @@ weapon1:
 +weapon1:
   data1: true
 
+# LUA Global Reference Example
+effect1:
+  tick: global<functionA>
+effect2:
+  tick: g<functionB>
