@@ -1,0 +1,7 @@
+some_medical_item:
+  TimeToApply: 60s
+  Effects:
+    - $*blackout
+    - $*damage
+    - $*ragdoll
+    - $*shock

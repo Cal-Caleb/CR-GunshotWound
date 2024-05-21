@@ -24,6 +24,8 @@
 
 < [ ] Chemical
 
+< [ ] Pain
+
 [ ] update config loader to automatically decapitalize everything
 
 [ ] update config loader to turn ints, floats, times, and percentages into actual numbers
