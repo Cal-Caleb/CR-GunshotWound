@@ -1,6 +1,6 @@
 [ ] client sided settings ( via kvps )
-    [ ] turn off screen overlays
-    [ ]
+[ ] turn off screen overlays
+[ ]
 [ ] allow the turn off of screen overlays
 [ ] allow the turn off of effects on ai
 [ ] make it so the entity is the damage model, damages are attached
@@ -10,9 +10,10 @@
 [ ] shock requires a direct shot to the heart, not a estimate
 [x] standardized configuration options (example seconds and not seconds and miliseconds)
 [ ] think up new effects
-    [ ] Infections
-    [ ] Burns
-    [ ] Chemical
-
+[ ] Infections
+[ ] Burns
+[ ] Chemical
+[ ] update config loader to automatically decapitalize everything
+[ ] update config loader to turn ints, floats, times, and percentages into actual numbers
 
 idea: make automatic character detection based on face & parental data, but allow player overrides for correction
