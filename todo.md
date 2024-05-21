@@ -34,6 +34,8 @@
 
 < [ ] unknown bone display (displays the model, tracjectory, impact)
 
+< [ ] dataset tree view
+
 [ ] hasher, automatically hashes damages, armors, etc
 
 idea: make automatic character detection based on face & parental data, but allow player overrides for correction
