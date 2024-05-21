@@ -1,99 +1,85 @@
-'0': $*Lower_Torso
-'11816': $*Lower_Torso
-'58271': $*Upper_Leg
-'63931': $*Lower_Leg
-'14201': $*Foot
-'2108': $*Lower_Leg
-'65245': $*Foot
-'57717': $*Foot
-'46078': $*Upper_Leg
-'51826': $*Upper_Leg
-'36864': $*Lower_Leg
-'52301': $*Foot
-'20781': $*Lower_Leg
-'35502': $*Foot
-'24806': $*Foot
-'16335': $*Lower_Leg
-'23639': $*Upper_Leg
-'6442': $*Upper_Leg
-'57597': $*Lower_Torso
-'23553': $*Lower_Torso
-'24816': $*Upper_Torso
-'24817': $*Upper_Torso
-'24818': $*Upper_Torso
-'64729': $*Upper_Arm
-'45509': $*Upper_Arm
-'61163': $*Lower_Arm
-'18905': $*Hand
-'26610': $*Hand
-'4089': $*Hand
-'4090': $*Hand
-'26611': $*Hand
-'4169': $*Hand
-'4170': $*Hand
-'26612': $*Hand
-'4185': $*Hand
-'4186': $*Hand
-'26613': $*Hand
-'4137': $*Hand
-'4138': $*Hand
-'26614': $*Hand
-'4153': $*Hand
-'4154': $*Hand
-'60309': $*Hand
-'36029': $*Lower_Arm
-'5232': $*Upper_Arm
-'22711': $*Lower_Arm
-'10706': $*Upper_Arm
-'40269': $*Upper_Arm
-'28252': $*Lower_Arm
-'57005': $*Hand
-'58866': $*Hand
-'64016': $*Hand
-'64017': $*Hand
-'58867': $*Hand
-'64096': $*Hand
-'64097': $*Hand
-'58868': $*Hand
-'64112': $*Hand
-'64113': $*Hand
-'58869': $*Hand
-'64064': $*Hand
-'64065': $*Hand
-'58870': $*Hand
-'64080': $*Hand
-'64081': $*Hand
-'28422': $*Hand
-'6286': $*Hand
-'43810': $*Hand
-'37119': $*Upper_Arm
-'2992': $*Lower_Arm
-'39317': $*Neck
-'31086': $*Head
-'12844': $*Head
-'65068': $*Head
-'58331': $*Head
-'45750': $*Head
-'25260': $*Head
-'21550': $*Head
-'29868': $*Head
-'43536': $*Head
-'27474': $*Head
-'19336': $*Head
-'1356': $*Head
-'11174': $*Head
-'37193': $*Head
-'20178': $*Head
-'61839': $*Head
-'20279': $*Head
-'17719': $*Head
-'46240': $*Head
-'17188': $*Head
-'20623': $*Head
-'47419': $*Head
-'49979': $*Head
-'47495': $*Head
-'35731': $*Neck
-'56604': $*Upper_Torso
-'17916': $*Lower_Torso
-'842': $*Lower_Torso
+## Flags:
+# 1st bit = Is Head
+# 2nd bit = Is Heart
+# 3rd bit = Is Lung
+# 4th bit = Is Spinal Cord
+# 5th bit = Chanced Ragdoll (Metaflag [1-4])
+# 6th bit = Modified Healing Rate (Metaflag [6-9])
+# 7th bit = Disable Hand Mobility (Full)
+# 8th bit = Disable Hand Mobility (Partial)
+# 9th bit = Disable Arm Mobility (Full)
+# 10th bit = Disable Arm Mobility (Partial)
+# 11th bit = Disable Leg Mobility (Full)
+# 12th bit = Disable Leg Mobility (Partial)
+# 13th bit = Injured Walkstyle
+# 14th bit = Drop Weapon (Metaflag [11-14])
+# 15th bit = Arterial Able (Metaflag [16-19])
+
+## Max: 32767
+
+## Bone Based Entries
+Head:
+  Flag: 17923
+  Metaflag: "080%|025%|060%|075%"
+  Bones: [31086, 12844, 65068, 58331, 45750, 25260, 21550, 29868, 43536, 27474, 19336, 1356, 11174, 37193, 20178, 61839, 20279, 17719, 46240, 17188, 20623, 47419, 49979, 47495]
+
+Neck:
+  Flag: 
+  Metaflag: ""
+  Bones: [39317, 35731]
+
+Upper_Torso:
+  Flag: 
+  Metaflag: ""
+  Bones: [56604, 24816, 24817, 24818]
+
+Lower_Torso:
+  Flag: 
+  Metaflag: ""
+  Bones: [0, 11816, 57597, 23553, 17916, 842]
+
+Upper_Arm:
+  Flag: 
+  Metaflag: ""
+  Bones: [37119, 64729, 45509, 10706, 40269, 5232]
+
+Lower_Arm:
+  Flag: 
+  Metaflag: ""
+  Bones: [36029, 22711, 28252, 2992, 61163]
+
+Hand:
+  Flag: 
+  Metaflag: ""
+  Bones: [18905, 26610, 4089, 4090, 26611, 4169, 4170, 26612, 4185, 4186, 26613, 4137, 4138, 26614, 4153, 4154, 60309, 57005, 58866, 64016, 64017, 58867, 64096, 64097, 58868, 64112, 64113, 58869, 64064, 64065, 58870, 64080, 64081, 28422, 6286, 43810]
+
+Upper_Leg:
+  Flag: 
+  Metaflag: ""
+  Bones: [23639, 6442, 46078, 51826, 58271]
+
+Lower_Leg:
+  Flag: 
+  Metaflag: ""
+  Bones: [16335, 20781, 36864, 2108, 63931]
+
+Foot:
+  Flag: 
+  Metaflag: ""
+  Bones: [14201, 65245, 57717, 52301, 35502, 24806]
+
+## Offset based entries
+Heart:
+  Flag: 
+  Metaflag: ""
+  Zones: []
+
+Lungs:
+  Flag: 
+  Metaflag: ""
+  Zones: []
+
+Spinal_Cord:
+  Flag: 
+  Metaflag: ""
+  Zones: []

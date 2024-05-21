@@ -1,19 +1,35 @@
 [ ] client sided settings ( via kvps )
-[ ] turn off screen overlays
-[ ]
-[ ] allow the turn off of screen overlays
+
+< [ ] turn off screen overlays
+
 [ ] allow the turn off of effects on ai
+
 [ ] make it so the entity is the damage model, damages are attached
+
 [ ] make math random float, not random int
+
 [ ] make ped model config, so certain ped models can have overwrites
+
 [x] make yaml interpetor
+
 [ ] shock requires a direct shot to the heart, not a estimate
+
 [x] standardized configuration options (example seconds and not seconds and miliseconds)
+
 [ ] think up new effects
-[ ] Infections
-[ ] Burns
-[ ] Chemical
+
+< [ ] Infections
+
+< [ ] Burns
+
+< [ ] Chemical
+
 [ ] update config loader to automatically decapitalize everything
+
 [ ] update config loader to turn ints, floats, times, and percentages into actual numbers
+
+[ ] Dev Tools
+
+< [ ] unknown bone display (displays the model, tracjectory, impact)
 
 idea: make automatic character detection based on face & parental data, but allow player overrides for correction

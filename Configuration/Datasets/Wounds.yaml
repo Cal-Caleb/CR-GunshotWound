@@ -18,6 +18,8 @@ electrical:
   Display:
     Name: "Electrical Damage"
     Severity: "Severe"
+  Metadata:
+    Index: 0 # dont know if this is staying or not, may be used to link to damages
 
 gas-smoke:
   tempdata: true
