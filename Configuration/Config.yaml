@@ -4,6 +4,8 @@ main:
   health_regeneration: true
 
 ped_interaction:
+  ai_humans_affected: true
+  ai_animals_affected: true
   injured_peds_persistent: true
   min_interaction_distance: 2.0
 

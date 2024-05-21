@@ -2,13 +2,13 @@
 
 < [ ] turn off screen overlays
 
-[ ] allow the turn off of effects on ai
+[x] allow the turn off of effects on ai
 
-[ ] make it so the entity is the damage model, damages are attached
+[x] make it so the entity is the damage model, damages are attached
 
 [ ] make math random float, not random int
 
-[ ] make ped model config, so certain ped models can have overwrites
+[ ] make ped model config, so certain ped models can have overwrites // what??
 
 [x] make yaml interpetor
 
@@ -37,5 +37,7 @@
 < [ ] dataset tree view
 
 [ ] hasher, automatically hashes damages, armors, etc
+
+[ ] capitalization fixer
 
 idea: make automatic character detection based on face & parental data, but allow player overrides for correction
