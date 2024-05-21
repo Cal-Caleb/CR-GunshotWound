@@ -3,80 +3,73 @@
 # 2nd bit = Instant Ragdoll
 # 3rd bit = Chanced Ragdoll
 # 4rd bit = Can Fracture
-# 5th bit = Disable Hand Mobility
-# 6th bit = Disable Arm Mobility
-# 7th bit = Disable Leg Mobility
-# 8th bit = Injured Walkstyle
-# 9th bit = Drop Weapon
-# 10th bit = Is Heart
-# 11th bit = Is Lung
-# 12th bit = Is Spinal Cord
+# 5th bit = Disable Hand Mobility (Full)
+# 6th bit = Disable Hand Mobility (Partial)
+# 7th bit = Disable Arm Mobility (Full)
+# 8th bit = Disable Arm Mobility (Partial)
+# 9th bit = Disable Leg Mobility (Full)
+# 10th bit = Disable Leg Mobility (Partial)
+# 11th bit = Injured Walkstyle
+# 12th bit = Drop Weapon
+# 13th bit = Is Heart
+# 14th bit = Is Lung
+# 15th bit = Is Spinal Cord
+# 16th bit = Force Arterial
+## Max: 65535
 
 ## Bone Based Entries
 Head:
-  Flag: 2824
+  Flag: 
   FractureChance: 10%
   RagdollChance: 60%
   HealingRate: 25%
-  Armors:
-    - $*Armor1
+
+Neck:
+  Flag: 
+  FractureChance: 10%
+  RagdollChance: 60%
+  HealingRate: 25%
 
 Upper_Torso:
-  Flag: 512
+  Flag: 
   RagdollChance: 60%
   HealingRate: 25%
-  Armors:
-    - $*Armor1
 
 Lower_Torso:
-  Flag: 512
+  Flag: 
   RagdollChance: 60%
   HealingRate: 25%
-  Armors:
-    - $*Armor1
 
 Upper_Arm:
-  Flag: 320
+  Flag: 
   FractureChance: 10%
   HealingRate: 25%
-  Armors:
-    - $*Armor1
 
 Lower_Arm:
-  Flag: 320
+  Flag: 
   FractureChance: 10%
   HealingRate: 25%
-  Armors:
-    - $*Armor1
 
-Hands:
-  Flag: 328
+Hand:
+  Flag: 
   FractureChance: 10%
   HealingRate: 25%
-  Armors:
-    - $*Armor1
 
 Upper_Leg:
-  Flag: 1328
+  Flag: 
   FractureChance: 10%
   HealingRate: 25%
-  Armors:
-    - $*Armor1
 
 Lower_Leg:
-  Flag: 816
+  Flag: 
   FractureChance: 10%
   RagdollChance: 80%
   HealingRate: 25%
-  Armors:
-    - $*Armor1
 
-Feet:
-  Flag: 1328
+Foot:
+  Flag: 
   FractureChance: 10%
   HealingRate: 25%
-  Armors:
-    - $*Armor1
 
 ## Offset based entries
 Heart:

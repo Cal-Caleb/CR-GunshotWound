@@ -1,13 +1,23 @@
-__common__:
-  bleedout:
-      effectData: $bleedout
-      effectMetadata:
-        blahblah: false
-
 electrical:
-  tempdata: true
-  effects:
-      - *bleedout
+  Healing:
+    Natural:
+      Enabled: true
+      Time: 10m
+    Treatment:
+      Enabled: true
+      Required: $*some_medical_item ## MedicalItems.yaml
+    Hospital:
+      Enabled: true
+      Required: true
+      Time: 30s
+  Effects:
+      - $*blackout
+      - $*damage
+      - $*ragdoll
+      - $*shock
+  Display:
+    Name: "Electrical Damage"
+    Severity: "Severe"
 
 gas-smoke:
   tempdata: true

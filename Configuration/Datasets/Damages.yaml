@@ -1,7 +1,8 @@
 ## Flags:
-# 1st Bit Set: HasImpact
-# 2nd Bit Set: CanPenetrate
-# 3rd Bit Set: CanPenetrateDeep
+# 1st Bit = Has Impact
+# 2nd Bit = Can Penetrate (Shallow)
+# 3rd Bit = Can Penetrate (Deep)
+# 4th Bit = Is Explosive (Fragmentation)
 
 WEAPON_UNARMED:
     Wound: $minor-blunt
