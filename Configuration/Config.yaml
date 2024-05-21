@@ -18,5 +18,6 @@ blood_trails:
 
 telementry:
   enabled: true
-  auto_updater: true
+  auto_updater: true # Requires a subscription
+  auto_configuration_updater: true # Requires a subscription
   acknowledge_global_kill: true

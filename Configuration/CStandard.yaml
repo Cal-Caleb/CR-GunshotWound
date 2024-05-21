@@ -21,10 +21,10 @@ ammo_pistol:
 armor2:
   $<<: $*ammo_props
 
-# Hashify
+# Hashify Ignore
 weapon1:
-  weaponHash: +hash1
-+weapon1:
+  weaponHash: "#hash1"
+"#weapon1":
   data1: true
 
 # LUA Global Reference Example
