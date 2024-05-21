@@ -1,8 +1,11 @@
 ## Flags:
-# 1st Bit = Has Impact
-# 2nd Bit = Can Penetrate (Shallow)
-# 3rd Bit = Can Penetrate (Deep)
-# 4th Bit = Is Explosive (Fragmentation)
+# 1st bit = Has Impact
+# 2nd bit = Can Penetrate (Shallow)
+# 3rd bit = Can Penetrate (Deep)
+# 4th bit = Is Explosive (Fragmentation)
+# 5th bit = Multi-Wound
+# 6th bit = Chanced wound (Metaflag [1-3])
+## Max: 63
 
 WEAPON_UNARMED:
     Wound: $minor-blunt

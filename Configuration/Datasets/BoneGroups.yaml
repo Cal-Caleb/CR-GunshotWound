@@ -1,28 +1,26 @@
 ## Flags:
 # 1st bit = Is Head
-# 2nd bit = Instant Ragdoll
-# 3rd bit = Chanced Ragdoll
-# 4rd bit = Can Fracture
-# 5th bit = Disable Hand Mobility (Full)
-# 6th bit = Disable Hand Mobility (Partial)
-# 7th bit = Disable Arm Mobility (Full)
-# 8th bit = Disable Arm Mobility (Partial)
-# 9th bit = Disable Leg Mobility (Full)
-# 10th bit = Disable Leg Mobility (Partial)
-# 11th bit = Injured Walkstyle
-# 12th bit = Drop Weapon
-# 13th bit = Is Heart
-# 14th bit = Is Lung
-# 15th bit = Is Spinal Cord
-# 16th bit = Force Arterial
-## Max: 65535
+# 2nd bit = Is Heart
+# 3rd bit = Is Lung
+# 4th bit = Is Spinal Cord
+# 5th bit = Chanced Ragdoll (Metaflag [1-4])
+# 6th bit = Modified Healing Rate (Metaflag [6-9])
+# 7th bit = Disable Hand Mobility (Full)
+# 8th bit = Disable Hand Mobility (Partial)
+# 9th bit = Disable Arm Mobility (Full)
+# 10th bit = Disable Arm Mobility (Partial)
+# 11th bit = Disable Leg Mobility (Full)
+# 12th bit = Disable Leg Mobility (Partial)
+# 13th bit = Injured Walkstyle
+# 14th bit = Drop Weapon (Metaflag [11-14])
+# 15th bit = Arterial Able (Metaflag [16-19])
+
+## Max: 32767
 
 ## Bone Based Entries
 Head:
-  Flag: 
-  FractureChance: 10%
-  RagdollChance: 60%
-  HealingRate: 25%
+  Flag: 17923
+  Metaflag: "080%|025%|060%|075%"
 
 Neck:
   Flag: 
