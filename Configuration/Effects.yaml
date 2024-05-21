@@ -1,7 +1,7 @@
 # Blackout Settings
 blackout:
-  global_kill: false
-  tick_function: "#Blackout_tick"
+  enabled: true
+  tick_function: "g<Blackout_tick>"
   required_head_hit: true
   disable_controls: true
   auditory_effects: true
@@ -13,8 +13,8 @@ blackout:
 
 # Bleedout Settings
 bleedout:
-  global_kill: false
-  tick_function: "#Bleedout_tick"
+  enabled: true
+  tick_function: "g<Bleedout_tick>"
   default_blood_level: 6700
   screen_darkening: true
   thread_frequencies:
@@ -83,32 +83,32 @@ bleedout:
 
 # Bone Fracture Settings
 bone_fracture:
-  global_kill: false
-  tick_function: "#Bone_fracture_tick"
+  enabled: true
+  tick_function: "g<Bone_fracture_tick>"
 
 # Concussion Settings
 concussion:
-  global_kill: false
-  tick_function: "#Concussion_tick"
+  enabled: true
+  tick_function: "g<Concussion_tick>"
   required_head_hit: true
 
 # Paralyzation Settings
 paralyzation:
-  global_kill: false
-  tick_function: "#Paralyze_tick"
+  enabled: true
+  tick_function: "g<Paralyze_tick>"
 
 # Shock Settings
 shock:
-  global_kill: false
-  tick_function: "#Shock_tick"
+  enabled: true
+  tick_function: "g<Shock_tick>"
   auditory_effects: true
   disable_controls: true
 
 # Traumatic Brain Injury (TBI) Settings
 # TODO:Fix these
 tbi:
-  global_kill: false
-  tick_function: "#Tbi_tick"
+  enabled: true
+  tick_function: "g<Tbi_tick>"
   required_head_hit: true
   stage_delays:
     level1: 1s
@@ -139,8 +139,8 @@ tbi:
 # Tunnel Vision Settings
 # TODO:Fix These
 tunnel_vision:
-  global_kill: false
-  tick_function: "#Tunnel_vision_tick"
+  enabled: true
+  tick_function: "g<Tunnel_vision_tick>"
   time_multiplier: 2000
   alpha_change: 20
   blackout:

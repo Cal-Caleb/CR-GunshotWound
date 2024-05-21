@@ -15,3 +15,8 @@ framework:
 blood_trails:
   enabled: true
   removal_time: 12h
+
+telementry:
+  enabled: true
+  auto_updater: true
+  acknowledge_global_kill: true

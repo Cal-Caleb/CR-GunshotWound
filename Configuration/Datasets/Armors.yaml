@@ -2,7 +2,7 @@ Armor1:
     ArmorHealth: 10
     ArmorLevel: 4
     Weight: 5
-    MobilityPenalty: 10%
+    Mobility: 90%
     CoverageAreas: ["Upper_Torso", "Lower_Torso"]
     Protections:
         '9MM-GSW':

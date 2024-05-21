@@ -1,1 +1,5 @@
 english:
+  wound_names:
+    electrical: "Electrical Damage"
+  wound_severities:
+    severe: "Severe"
