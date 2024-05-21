@@ -433,37 +433,37 @@ WEAPON_COMBATMG:
 WEAPON_COMBATMG_MK2:
     Wound: $762-GSW
     Flag: 7
-"#-1001503935": # Ardent's Guns
+"__ig__-1001503935": # Ardent's Guns
     Wound: $762-GSW
     Flag: 7
-"#-335937730": # Aqua's Guns
+"__ig__-335937730": # Aqua's Guns
     Wound: $762-GSW
     Flag: 7
-"#-358074893": # Comet Safari's Guns
+"__ig__-358074893": # Comet Safari's Guns
     Wound: $762-GSW
     Flag: 7
-"#926602556": # JB700's Guns
+"__ig__926602556": # JB700's Guns
     Wound: $762-GSW
     Flag: 7
-"#-2074769625": # Mule Custom's Guns
+"__ig__-2074769625": # Mule Custom's Guns
     Wound: $762-GSW
     Flag: 7
-"#-1508194956": # Nightshark's Guns
+"__ig__-1508194956": # Nightshark's Guns
     Wound: $762-GSW
     Flag: 7
-"#-1117887894": # Revolter's Guns
+"__ig__-1117887894": # Revolter's Guns
     Wound: $762-GSW
     Flag: 7
-"#-348002226": # Savestra's Guns
+"__ig__-348002226": # Savestra's Guns
     Wound: $762-GSW
     Flag: 7
-"#-939722436": # Speedo Custom's Guns
+"__ig__-939722436": # Speedo Custom's Guns
     Wound: $762-GSW
     Flag: 7
-"#-2019545594": # Viseris's Guns
+"__ig__-2019545594": # Viseris's Guns
     Wound: $762-GSW
     Flag: 7
-"#-354229862": # Buffalo STXs, Champions, Deity, Jubilee, Menacer, Patriot Milspec, Granger 3600LX's Guns
+"__ig__-354229862": # Buffalo STXs, Champions, Deity, Jubilee, Menacer, Patriot Milspec, Granger 3600LX's Guns
     Wound: $762-GSW
     Flag: 7
 WEAPON_SNIPERRIFLE:

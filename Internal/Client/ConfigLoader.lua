@@ -13,7 +13,7 @@ end
 ---@param datasetFilePathOverride boolean|nil
 ---@return table file
 function LoadConfigFile(fileName, datasetFilePathOverride)
-    local filePath = (datasetFilePathOverride and "Configuration/Datasets" or "Configuration/") .. fileName .. ".yaml"
+    local filePath = (datasetFilePathOverride and "Configuration/Datasets/" or "Configuration/") .. fileName .. ".yaml"
     local fileText = LoadResourceFile(ResourceName, filePath)
 
     if fileText == nil or fileText == "" then
@@ -58,4 +58,151 @@ local YAMLFiles = {
     }
 }
 
-print(json.encode(YAMLFiles))
+print("\n\n" .. json.encode(YAMLFiles)) -- So far so correct
+
+
+-- Parse Yaml Files
+
+---Extracts the inner string from the pattern g<{anyString}>
+---@param input string
+---@return string|nil
+local function extractGlobalString(input)
+    return input:match("^g<{(.-)}>$")
+end
+
+---Turns a percentage string into a float
+---@param input string
+---@return number|nil
+local function percentageToDecimal(input)
+    local match = input:match("^(%d+)%%$")
+
+    if match then
+        return tonumber(match) / 100
+    else
+        return nil
+    end
+end
+
+---Turns a time string into milliseconds
+---@param input string
+---@return number|nil
+local function timeToMilliseconds(input)
+    local number, unit = input:match("^(%d+)([ms])$")
+    if not number then
+        number, unit = input:match("^(%d+)([smh])$")
+    end
+
+    if number and unit then
+        number = tonumber(number)
+        if unit == "ms" then
+            return number
+        elseif unit == "s" then
+            return number * 1000
+        elseif unit == "m" then
+            return number * 1000 * 60
+        elseif unit == "h" then
+            return number * 1000 * 60 * 60
+        end
+    end
+
+    return nil
+end
+
+---Placeholder function for internal reference parsing
+---@param input any
+---@return any
+local function internalReference(input)
+    -- Add logic for internal reference parsing
+    return input
+end
+
+---Placeholder function for external reference parsing
+---@param input any
+---@return any
+local function externalReference(input)
+    -- Add logic for external reference parsing
+    return input
+end
+
+---Placeholder function for internal injection
+---@param input any
+---@return any
+local function internalInjection(input)
+    -- Add logic for internal injection
+    return input
+end
+
+---Placeholder function for external injection
+---@param input any
+---@return any
+local function externalInjection(input)
+    -- Add logic for external injection
+    return input
+end
+
+---Placeholder function for hashification
+---@param input any
+---@return any
+local function hashification(input)
+    -- Add logic for hashification
+    return input
+end
+
+---Recursively parses a table and applies multiple transformations
+---@param tbl table
+---@param steps table
+---@return table
+local function parseTable(tbl, steps)
+    for k, v in pairs(tbl) do
+        if type(v) == "table" then
+            tbl[k] = parseTable(v, steps)
+        elseif type(v) == "string" then
+            for _, step in ipairs(steps) do
+                local result = step(v)
+                if result then
+                    tbl[k] = result
+                    break
+                end
+            end
+        end
+    end
+    return tbl
+end
+
+---Parses a Lua table from a YAML file, applying multiple steps
+---@param yamlFile table
+---@return table
+function ParseYAMLFile(yamlFile)
+    local steps = {
+        extractGlobalString,
+        percentageToDecimal,
+        timeToMilliseconds,
+        internalReference,
+        externalReference,
+        internalInjection,
+        externalInjection,
+        hashification
+    }
+
+    return parseTable(yamlFile, steps)
+end
+
+local ParsedYAMLFiles = {
+    config = ParseYAMLFile(YAMLFiles.config),
+    effects,
+    localization,
+    datasets = {
+        AI,
+        Ammos,
+        Armors,
+        Bones,
+        Damages,
+        MedicalItems,
+        Wounds
+    }
+}
+
+print("\n\n" .. json.encode(ParsedYAMLFiles))
+
+-- Globalize Parsed Yaml Files
+Config = ParsedYAMLFiles.config
