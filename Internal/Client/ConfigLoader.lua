@@ -62,6 +62,18 @@ print("\n\n" .. json.encode(YAMLFiles)) -- So far so correct
 
 
 -- Parse Yaml Files
+--[[
+    Steps:
+    Update Numericals
+    Internal Reference
+    Internal Injection
+    External Reference
+    External Injection
+    Lua Global Reference
+    Hashify
+    Resolve Flags
+    Resolve Metaflags
+]]
 
 ---Extracts the inner string from the pattern g<{anyString}>
 ---@param input string
@@ -188,17 +200,17 @@ function ParseYAMLFile(yamlFile)
 end
 
 local ParsedYAMLFiles = {
-    config = ParseYAMLFile(YAMLFiles.config),
-    effects,
-    localization,
-    datasets = {
-        AI,
-        Ammos,
-        Armors,
-        Bones,
-        Damages,
-        MedicalItems,
-        Wounds
+    config       = ParseYAMLFile(YAMLFiles.config),
+    effects      = ParseYAMLFile(YAMLFiles.effects),
+    localization = ParseYAMLFile(YAMLFiles.localization),
+    datasets     = {
+        AI           = ParseYAMLFile(YAMLFiles.datasets.AI),
+        Ammos        = ParseYAMLFile(YAMLFiles.datasets.Ammos),
+        Armors       = ParseYAMLFile(YAMLFiles.datasets.Armors),
+        Bones        = ParseYAMLFile(YAMLFiles.datasets.Bones),
+        Damages      = ParseYAMLFile(YAMLFiles.datasets.Damages),
+        MedicalItems = ParseYAMLFile(YAMLFiles.datasets.MedicalItems),
+        Wounds       = ParseYAMLFile(YAMLFiles.datasets.Wounds)
     }
 }
 
