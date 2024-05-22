@@ -84,22 +84,26 @@ end
 
 ---Turns a percentage string into a float
 ---@param input string
----@return number|nil
-local function percentageToDecimal(input)
+---@return number|string
+local function percentageParse(input)
+    if type(input) ~= "string" then return input end
+
     local match = input:match("^(%d+)%%$")
 
     if match then
         return tonumber(match) / 100
     else
-        return nil
+        return input
     end
 end
 
 ---Turns a time string into milliseconds
 ---@param input string
----@return number|nil
-local function timeToMilliseconds(input)
-    local number, unit = input:match("^(%d+)([ms])$")
+---@return number|string
+local function timeParse(input)
+    if type(input) ~= "string" then return input end
+
+    local number, unit = input:match("^(%d+)(ms)$")
     if not number then
         number, unit = input:match("^(%d+)([smh])$")
     end
@@ -107,7 +111,7 @@ local function timeToMilliseconds(input)
     if number and unit then
         number = tonumber(number)
         if unit == "ms" then
-            return number
+            return number * 1
         elseif unit == "s" then
             return number * 1000
         elseif unit == "m" then
@@ -117,102 +121,28 @@ local function timeToMilliseconds(input)
         end
     end
 
-    return nil
-end
-
----Placeholder function for internal reference parsing
----@param input any
----@return any
-local function internalReference(input)
-    -- Add logic for internal reference parsing
     return input
 end
 
----Placeholder function for external reference parsing
----@param input any
----@return any
-local function externalReference(input)
-    -- Add logic for external reference parsing
-    return input
-end
-
----Placeholder function for internal injection
----@param input any
----@return any
-local function internalInjection(input)
-    -- Add logic for internal injection
-    return input
-end
-
----Placeholder function for external injection
----@param input any
----@return any
-local function externalInjection(input)
-    -- Add logic for external injection
-    return input
-end
-
----Placeholder function for hashification
----@param input any
----@return any
-local function hashification(input)
-    -- Add logic for hashification
-    return input
-end
-
----Recursively parses a table and applies multiple transformations
----@param tbl table
----@param steps table
+---Parses the YAMLFiles table
+---@param yamlFiles table
 ---@return table
-local function parseTable(tbl, steps)
-    for k, v in pairs(tbl) do
-        if type(v) == "table" then
-            tbl[k] = parseTable(v, steps)
-        elseif type(v) == "string" then
-            for _, step in ipairs(steps) do
-                local result = step(v)
-                if result then
-                    tbl[k] = result
-                    break
-                end
-            end
+local function ParseYAMLTable(yamlFiles)
+    for i, v in pairs(yamlFiles) do
+        local vType = type(v)
+
+        if vType == "table" then
+            yamlFiles[i] = ParseYAMLTable(v)
+        elseif vType == "string" then
+            yamlFiles[i] = percentageParse(yamlFiles[i])
+            yamlFiles[i] = timeParse(yamlFiles[i])
         end
     end
-    return tbl
+
+    return yamlFiles
 end
 
----Parses a Lua table from a YAML file, applying multiple steps
----@param yamlFile table
----@return table
-function ParseYAMLFile(yamlFile)
-    local steps = {
-        extractGlobalString,
-        percentageToDecimal,
-        timeToMilliseconds,
-        internalReference,
-        externalReference,
-        internalInjection,
-        externalInjection,
-        hashification
-    }
-
-    return parseTable(yamlFile, steps)
-end
-
-local ParsedYAMLFiles = {
-    config       = ParseYAMLFile(YAMLFiles.config),
-    effects      = ParseYAMLFile(YAMLFiles.effects),
-    localization = ParseYAMLFile(YAMLFiles.localization),
-    datasets     = {
-        AI           = ParseYAMLFile(YAMLFiles.datasets.AI),
-        Ammos        = ParseYAMLFile(YAMLFiles.datasets.Ammos),
-        Armors       = ParseYAMLFile(YAMLFiles.datasets.Armors),
-        Bones        = ParseYAMLFile(YAMLFiles.datasets.Bones),
-        Damages      = ParseYAMLFile(YAMLFiles.datasets.Damages),
-        MedicalItems = ParseYAMLFile(YAMLFiles.datasets.MedicalItems),
-        Wounds       = ParseYAMLFile(YAMLFiles.datasets.Wounds)
-    }
-}
+local ParsedYAMLFiles = ParseYAMLTable(YAMLFiles)
 
 print("\n\n" .. json.encode(ParsedYAMLFiles))
 
