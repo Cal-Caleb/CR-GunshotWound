@@ -134,6 +134,31 @@ local function flagResolveParse(index, input)
     return CFlags:new(input)
 end
 
+local metaflagIndexes = {
+    ["metaflag"] = 1,
+    ["metaflags"] = 1
+}
+local function metaflagParse(index, input)
+    if metaflagIndexes[index] == nil then return input end
+    if type(input) ~= "string" then return input end
+
+    if not string.find(input, "|") then
+        return input
+    end
+
+    local result = {}
+
+    for value in string.gmatch(input, "([^|]+)") do
+        ---@diagnostic disable-next-line: cast-local-type
+        value = percentageParse(value)
+        ---@diagnostic disable-next-line: cast-local-type, param-type-mismatch
+        value = timeParse(value)
+        table.insert(result, value)
+    end
+
+    return result
+end
+
 ---Parses the YAMLFiles table
 ---@param yamlFiles table
 ---@return table
@@ -146,6 +171,7 @@ local function ParseYAMLTable(yamlFiles)
                 yamlFiles[i] = percentageParse(yamlFiles[i])
                 yamlFiles[i] = timeParse(yamlFiles[i])
                 yamlFiles[i] = flagResolveParse(i:lower(), yamlFiles[i])
+                yamlFiles[i] = metaflagParse(i:lower(), yamlFiles[i])
             end
         end
     end
