@@ -58,21 +58,20 @@ local YAMLFiles = {
     }
 }
 
-print("\n\n" .. json.encode(YAMLFiles)) -- So far so correct
-
 
 -- Parse Yaml Files
 --[[
     Steps:
     Update Numericals
+    Resolve Flags
+    Resolve Metaflags
+    Lua Global Reference
+    Hashify
+
     Internal Reference
     Internal Injection
     External Reference
     External Injection
-    Lua Global Reference
-    Hashify
-    Resolve Flags
-    Resolve Metaflags
 ]]
 
 ---Extracts the inner string from the pattern g<{anyString}>
@@ -124,18 +123,30 @@ local function timeParse(input)
     return input
 end
 
+local flagIndexes = {
+    ["flag"] = 1,
+    ["flags"] = 1
+}
+local function flagResolveParse(index, input)
+    if flagIndexes[index] == nil then return input end
+    if type(input) ~= "number" then return input end
+
+    return CFlags:new(input)
+end
+
 ---Parses the YAMLFiles table
 ---@param yamlFiles table
 ---@return table
 local function ParseYAMLTable(yamlFiles)
     for i, v in pairs(yamlFiles) do
-        local vType = type(v)
-
-        if vType == "table" then
-            yamlFiles[i] = ParseYAMLTable(v)
-        elseif vType == "string" then
-            yamlFiles[i] = percentageParse(yamlFiles[i])
-            yamlFiles[i] = timeParse(yamlFiles[i])
+        if type(i) == "string" then
+            if type(v) == "table" then
+                yamlFiles[i] = ParseYAMLTable(v)
+            else
+                yamlFiles[i] = percentageParse(yamlFiles[i])
+                yamlFiles[i] = timeParse(yamlFiles[i])
+                yamlFiles[i] = flagResolveParse(i:lower(), yamlFiles[i])
+            end
         end
     end
 
