@@ -65,20 +65,28 @@ local YAMLFiles = {
     Update Numericals
     Resolve Flags
     Resolve Metaflags
-    Lua Global Reference
-    Hashify
 
     Internal Reference
     Internal Injection
     External Reference
     External Injection
+
+    Lua Global Reference
 ]]
 
 ---Extracts the inner string from the pattern g<{anyString}>
 ---@param input string
 ---@return string|nil
 local function extractGlobalString(input)
-    return input:match("^g<{(.-)}>$")
+    if type(input) ~= "string" then return input end
+
+    local match = input:match("^g<{(.-)}>$")
+
+    if match then
+        return _G[input]
+    else
+        return match
+    end
 end
 
 ---Turns a percentage string into a float
