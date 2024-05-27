@@ -167,19 +167,54 @@ local function metaflagParse(index, input)
     return result
 end
 
+local function FindTableIndex(tabl, index)
+    for i, v in pairs(tabl) do
+        if i == index then
+            return v
+        elseif type(v) == "table" then
+            return FindTableIndex(tabl, index)
+        end
+    end
+end
+
+local function InternalReferenceInjectionResolve(file, rootFile)
+    rootFile = rootFile or file
+
+    for i, v in pairs(file) do
+        if type(v) == "table" then
+            file[i] = InternalReferenceInjectionResolve(v, rootFile)
+        else
+            -- Reference
+            if type(v) == "string" and v:sub(1, 1) == "*" then
+                local referneceKey = string.sub(v, 2)
+
+                file[i] = FindTableIndex(rootFile, referneceKey)
+            end
+        end
+    end
+
+    return file
+end
+
 ---Parses the YAMLFiles table
 ---@param yamlFiles table
 ---@return table
-local function ParseYAMLTable(yamlFiles)
+local function ParseYAMLTable(yamlFiles, rootYamlFiles, path)
+    path = path or "/"
+    rootYamlFiles = rootYamlFiles or yamlFiles
+
+    print(path)
+
     for i, v in pairs(yamlFiles) do
         if type(i) == "string" then
             if type(v) == "table" then
-                yamlFiles[i] = ParseYAMLTable(v)
+                yamlFiles[i] = ParseYAMLTable(v, rootYamlFiles, path .. tostring(i) .. "/")
             else
                 yamlFiles[i] = percentageParse(yamlFiles[i])
                 yamlFiles[i] = timeParse(yamlFiles[i])
                 yamlFiles[i] = flagResolveParse(i:lower(), yamlFiles[i])
                 yamlFiles[i] = metaflagParse(i:lower(), yamlFiles[i])
+                yamlFiles[i] = internalReferenceParse(yamlFiles[i], rootYamlFiles, path)
             end
         end
     end
@@ -187,9 +222,23 @@ local function ParseYAMLTable(yamlFiles)
     return yamlFiles
 end
 
-local ParsedYAMLFiles = ParseYAMLTable(YAMLFiles)
+local ParsedYAMLFiles1 = ParseYAMLTable(YAMLFiles)
+local ParsedYAMLFiles2 = {
+    config       = InternalReferenceInjectionResolve(ParsedYAMLFiles1.config),
+    effects      = InternalReferenceInjectionResolve(ParsedYAMLFiles1.effects),
+    localization = InternalReferenceInjectionResolve(ParsedYAMLFiles1.localization),
+    datasets     = {
+        AI           = InternalReferenceInjectionResolve(ParsedYAMLFiles1.datasets.AI),
+        Ammos        = InternalReferenceInjectionResolve(ParsedYAMLFiles1.datasets.Ammos),
+        Armors       = InternalReferenceInjectionResolve(ParsedYAMLFiles1.datasets.Armors),
+        Bones        = InternalReferenceInjectionResolve(ParsedYAMLFiles1.datasets.Bones),
+        Damages      = InternalReferenceInjectionResolve(ParsedYAMLFiles1.datasets.Damages),
+        MedicalItems = InternalReferenceInjectionResolve(ParsedYAMLFiles1.datasets.MedicalItems),
+        Wounds       = InternalReferenceInjectionResolve(ParsedYAMLFiles1.datasets.Wounds),
+    }
+}
 
-print("\n\n" .. json.encode(ParsedYAMLFiles))
+print("\n\n" .. json.encode(ParsedYAMLFiles1))
+print("\n\n" .. json.encode(ParsedYAMLFiles2))
 
 -- Globalize Parsed Yaml Files
-Config = ParsedYAMLFiles.config
