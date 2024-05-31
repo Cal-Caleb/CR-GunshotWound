@@ -167,15 +167,25 @@ local function metaflagParse(index, input)
     return result
 end
 
-local function FindTableIndex(tabl, index)
+local function findTableIndex(tabl, index)
     for i, v in pairs(tabl) do
         if i == index then
             return v
         elseif type(v) == "table" then
-            local found = FindTableIndex(v, index)
+            local found = findTableIndex(v, index)
             if found then return found end
         end
     end
+end
+
+local function pathToTable(path)
+    local pathTable = {}
+
+    for part in string.gmatch(path, "[^/]+") do
+        table.insert(pathTable, part)
+    end
+
+    return pathTable
 end
 
 local function internalReferenceParse(input, rootYamlFiles, path)
@@ -185,23 +195,38 @@ local function internalReferenceParse(input, rootYamlFiles, path)
     local referenceKey = string.sub(input, 2)
 
     -- Turn path from string to table
-    local pathTable = {}
-
-    for part in string.gmatch(path, "[^/]+") do
-        table.insert(pathTable, part)
-    end
+    local pathTable = pathToTable(path)
 
     -- Get master table
     local masterTable = pathTable[1] == "datasets" and rootYamlFiles.datasets[pathTable[2]] or
         rootYamlFiles[pathTable[1]]
 
-    return FindTableIndex(masterTable, referenceKey) -- could or input, but rather be nil for error validation
+    return findTableIndex(masterTable, referenceKey) -- could or input, but rather be nil for error validation
+end
+
+local function externalReferenceParse(input, rootYamlFiles, path)
+    if type(input) ~= "string" then return input end
+    if input:sub(1, 2) ~= "$*" then return input end
+
+    local referenceKey = string.sub(input, 3)
+
+    -- Turn path from string to table
+    local pathTable = pathToTable(path)
+
+    -- Get master table
+    if pathTable[1] == "datasets" then
+        rootYamlFiles.datasets[pathTable[2]] = nil
+    else
+        rootYamlFiles[pathTable[1]] = nil
+    end
+
+    return findTableIndex(rootYamlFiles, referenceKey) -- could or input, but rather be nil for error validation
 end
 
 ---Parses the YAMLFiles table
 ---@param yamlFiles table
 ---@return table
-local function ParseYAMLTable(yamlFiles, rootYamlFiles, path)
+local function parseYAMLTable(yamlFiles, rootYamlFiles, path)
     path = path or "/"
     rootYamlFiles = rootYamlFiles or yamlFiles
 
@@ -210,13 +235,14 @@ local function ParseYAMLTable(yamlFiles, rootYamlFiles, path)
     for i, v in pairs(yamlFiles) do
         if type(i) == "string" then
             if type(v) == "table" then
-                yamlFiles[i] = ParseYAMLTable(v, rootYamlFiles, path .. tostring(i) .. "/")
+                yamlFiles[i] = parseYAMLTable(v, rootYamlFiles, path .. tostring(i) .. "/")
             else
                 yamlFiles[i] = percentageParse(yamlFiles[i])
                 yamlFiles[i] = timeParse(yamlFiles[i])
                 yamlFiles[i] = flagResolveParse(i:lower(), yamlFiles[i])
                 yamlFiles[i] = metaflagParse(i:lower(), yamlFiles[i])
                 yamlFiles[i] = internalReferenceParse(yamlFiles[i], rootYamlFiles, path)
+                yamlFiles[i] = externalReferenceParse(yamlFiles[i], rootYamlFiles, path)
             end
         end
     end
@@ -224,7 +250,7 @@ local function ParseYAMLTable(yamlFiles, rootYamlFiles, path)
     return yamlFiles
 end
 
-local ParsedYAMLFiles = ParseYAMLTable(YAMLFiles)
+local ParsedYAMLFiles = parseYAMLTable(YAMLFiles)
 print("\n\n" .. json.encode(ParsedYAMLFiles))
 
 -- Globalize Parsed Yaml Files
