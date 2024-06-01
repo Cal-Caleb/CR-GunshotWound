@@ -199,6 +199,8 @@ local function referenceParse(input, rootYamlFiles, path)
         local referenceKey = string.sub(input, 2)
         local searchTable = {}
 
+        print("Internal reference detected, key: " .. referenceKey)
+
         if pathTable[1] == "datasets" then
             searchTable = rootYamlFiles.datasets[pathTable[2]]
         else
@@ -210,6 +212,8 @@ local function referenceParse(input, rootYamlFiles, path)
         local pathTable = pathToTable(path)
         local referenceKey = string.sub(input, 3)
         local searchTable = rootYamlFiles
+
+        print("External reference detected, key: " .. referenceKey)
 
         -- Remove origin from search table
         if pathTable[1] == "datasets" then
@@ -230,8 +234,6 @@ end
 local function parseYAMLTable(yamlFiles, rootYamlFiles, path)
     path = path or "/"
     rootYamlFiles = rootYamlFiles or yamlFiles
-
-    print(path)
 
     for i, v in pairs(yamlFiles) do
         if type(i) == "string" then

@@ -1,14 +1,18 @@
 common_ammo_properties:
+  __discard__: true
   damage_multiplier: 1.0
 
 armor_piercing_properties:
+  __discard__: true
   damage_multiplier: 1.25
   armor_penetration: 4
 
 FMJ_properties:
+  __discard__: true
   damage_multiplier: 1.5
 
 hollow_point_properties:
+  __discard__: true
   damage_multiplier: 2.0
 
 AMMO_RIFLE:
