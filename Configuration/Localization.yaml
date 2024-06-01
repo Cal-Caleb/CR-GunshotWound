@@ -17,3 +17,5 @@ english:
     heart: "Heart"
     lungs: "Lungs"
     spine: "Spine"
+  medical_items:
+    some_medical_item: "Some Medical Item"

@@ -8,510 +8,510 @@
 # Up to 64 bits (Max: 18446744073709551615)
 
 WEAPON_UNARMED:
-    Wound: $minor-blunt
+    Wound: $*minor-blunt
     Flag: 1
     Metaflag: ""
 WEAPON_SNOWBALL:
-    Wound: $minor-blunt
+    Wound: $*minor-blunt
     Flag: 1
 WEAPON_GARBAGEBAG:
-    Wound: $minor-blunt
+    Wound: $*minor-blunt
     Flag: 1
 SNOWBALL:
-    Wound: $minor-blunt
+    Wound: $*minor-blunt
     Flag: 1
 
 WEAPON_NIGHTSTICK:
-    Wound: $mid-blunt
+    Wound: $*mid-blunt
     Flag: 1
 WEAPON_GOLFCLUB:
-    Wound: $mid-blunt
+    Wound: $*mid-blunt
     Flag: 1
 WEAPON_POOLCUE:
-    Wound: $mid-blunt
+    Wound: $*mid-blunt
     Flag: 1
 WEAPON_BRIEFCASE:
-    Wound: $mid-blunt
+    Wound: $*mid-blunt
     Flag: 1
 WEAPON_BRIEFCASE_02:
-    Wound: $mid-blunt
+    Wound: $*mid-blunt
     Flag: 1
 WEAPON_BALL:
-    Wound: $mid-blunt
+    Wound: $*mid-blunt
     Flag: 1
 
 WEAPON_HAMMER:
-    Wound: $heavy-blunt
+    Wound: $*heavy-blunt
     Flag: 1
 WEAPON_BAT:
-    Wound: $heavy-blunt
+    Wound: $*heavy-blunt
     Flag: 1
 WEAPON_KNUCKLE:
-    Wound: $heavy-blunt
+    Wound: $*heavy-blunt
     Flag: 1
 WEAPON_WRENCH:
-    Wound: $heavy-blunt
+    Wound: $*heavy-blunt
     Flag: 1
 WEAPON_CROWBAR:
-    Wound: $heavy-blunt
+    Wound: $*heavy-blunt
     Flag: 1
 WEAPON_FALL:
-    Wound: $heavy-blunt
+    Wound: $*heavy-blunt
     Flag: 1
 WEAPON_HIT_BY_WATER_CANNON:
-    Wound: $heavy-blunt
+    Wound: $*heavy-blunt
     Flag: 1
 WEAPON_RAMMED_BY_CAR:
-    Wound: $heavy-blunt
+    Wound: $*heavy-blunt
     Flag: 1
 WEAPON_RUN_OVER_BY_CAR:
-    Wound: $heavy-blunt
+    Wound: $*heavy-blunt
     Flag: 1
 VEHICLE_WEAPON_WATER_CANNON:
-    Wound: $heavy-blunt
+    Wound: $*heavy-blunt
     Flag: 1
 DIR_WATER_HYDRANT:
-    Wound: $heavy-blunt
+    Wound: $*heavy-blunt
     Flag: 1
 
 WEAPON_KNIFE:
-    Wound: $minor-sharp
+    Wound: $*minor-sharp
     Flag: 3
 WEAPON_ANIMAL:
-    Wound: $minor-sharp
+    Wound: $*minor-sharp
     Flag: 3
 WEAPON_COUGAR:
-    Wound: $minor-sharp
+    Wound: $*minor-sharp
     Flag: 3
 WEAPON_BOTTLE:
-    Wound: $minor-sharp
+    Wound: $*minor-sharp
     Flag: 3
 WEAPON_DAGGER:
-    Wound: $minor-sharp
+    Wound: $*minor-sharp
     Flag: 3
 WEAPON_SWITCHBLADE:
-    Wound: $minor-sharp
+    Wound: $*minor-sharp
     Flag: 3
 
 WEAPON_BATTLEAXE:
-    Wound: $mid-sharp
+    Wound: $*mid-sharp
     Flag: 3
 WEAPON_HATCHET:
-    Wound: $mid-sharp
+    Wound: $*mid-sharp
     Flag: 3
 WEAPON_MACHETE:
-    Wound: $mid-sharp
+    Wound: $*mid-sharp
     Flag: 3
 VEHICLE_WEAPON_ROTORS:
-    Wound: $mid-sharp
+    Wound: $*mid-sharp
     Flag: 7
 
 WEAPON_GRENADELAUNCHER:
-    Wound: $small-explosive
+    Wound: $*small-explosive
     Flag: 1
 WEAPON_GRENADE:
-    Wound: $small-explosive
+    Wound: $*small-explosive
     Flag: 1
 WEAPON_STICKYBOMB:
-    Wound: $small-explosive
+    Wound: $*small-explosive
     Flag: 1
 WEAPON_FIREWORK:
-    Wound: $small-explosive
+    Wound: $*small-explosive
     Flag: 1
 FIREWORK:
-    Wound: $small-explosive
+    Wound: $*small-explosive
     Flag: 1
 WEAPON_PROXMINE:
-    Wound: $small-explosive
+    Wound: $*small-explosive
     Flag: 1
 WEAPON_COMPACTLAUNCHER:
-    Wound: $small-explosive
+    Wound: $*small-explosive
     Flag: 1
 WEAPON_PIPEBOMB:
-    Wound: $small-explosive
+    Wound: $*small-explosive
     Flag: 1
 GRENADE:
-    Wound: $small-explosive
+    Wound: $*small-explosive
     Flag: 1
 GRENADELAUNCHER:
-    Wound: $small-explosive
+    Wound: $*small-explosive
     Flag: 1
 STICKYBOMB:
-    Wound: $small-explosive
+    Wound: $*small-explosive
     Flag: 1
 
 WEAPON_RPG:
-    Wound: $large-explosive
+    Wound: $*large-explosive
     Flag: 7
 WEAPON_PASSENGER_ROCKET:
-    Wound: $large-explosive
+    Wound: $*large-explosive
     Flag: 7
 WEAPON_AIRSTRIKE_ROCKET:
-    Wound: $large-explosive
+    Wound: $*large-explosive
     Flag: 7
 WEAPON_STINGER:
-    Wound: $large-explosive
+    Wound: $*large-explosive
     Flag: 7
 WEAPON_VEHICLE_ROCKET:
-    Wound: $large-explosive
+    Wound: $*large-explosive
     Flag: 7
 WEAPON_EXPLOSION:
-    Wound: $large-explosive
+    Wound: $*large-explosive
     Flag: 7
 WEAPON_HOMINGLAUNCHER:
-    Wound: $large-explosive
+    Wound: $*large-explosive
     Flag: 7
 WEAPON_RAILGUN:
-    Wound: $large-explosive
+    Wound: $*large-explosive
     Flag: 7
 WEAPON_AIR_DEFENCE_GUN:
-    Wound: $large-explosive
+    Wound: $*large-explosive
     Flag: 7
 VEHICLE_WEAPON_TANK:
-    Wound: $large-explosive
+    Wound: $*large-explosive
     Flag: 7
 VEHICLE_WEAPON_SPACE_ROCKET:
-    Wound: $large-explosive
+    Wound: $*large-explosive
     Flag: 7
 VEHICLE_WEAPON_PLANE_ROCKET:
-    Wound: $large-explosive
+    Wound: $*large-explosive
     Flag: 7
 VEHICLE_WEAPON_PLAYER_HUNTER:
-    Wound: $large-explosive
+    Wound: $*large-explosive
     Flag: 7
 ROCKET:
-    Wound: $large-explosive
+    Wound: $*large-explosive
     Flag: 7
 TANKSHELL:
-    Wound: $large-explosive
+    Wound: $*large-explosive
     Flag: 7
 HI_OCTANE:
-    Wound: $large-explosive
+    Wound: $*large-explosive
     Flag: 7
 CAR:
-    Wound: $large-explosive
+    Wound: $*large-explosive
     Flag: 7
 PLANE:
-    Wound: $large-explosive
+    Wound: $*large-explosive
     Flag: 7
 PETROL_PUMP:
-    Wound: $large-explosive
+    Wound: $*large-explosive
     Flag: 7
 BIKE:
-    Wound: $large-explosive
+    Wound: $*large-explosive
     Flag: 7
 BOAT:
-    Wound: $large-explosive
+    Wound: $*large-explosive
     Flag: 7
 SHIP_DESTROY:
-    Wound: $large-explosive
+    Wound: $*large-explosive
     Flag: 7
 TRUCK:
-    Wound: $large-explosive
+    Wound: $*large-explosive
     Flag: 7
 TRAIN:
-    Wound: $large-explosive
+    Wound: $*large-explosive
     Flag: 7
 BARREL:
-    Wound: $large-explosive
+    Wound: $*large-explosive
     Flag: 7
 PROPANE:
-    Wound: $large-explosive
+    Wound: $*large-explosive
     Flag: 7
 BLIMP:
-    Wound: $large-explosive
+    Wound: $*large-explosive
     Flag: 7
 TANKER:
-    Wound: $large-explosive
+    Wound: $*large-explosive
     Flag: 7
 PLANE_ROCKET:
-    Wound: $large-explosive
+    Wound: $*large-explosive
     Flag: 7
 GAS_TANK:
-    Wound: $large-explosive
+    Wound: $*large-explosive
     Flag: 7
 GAS_CANISTER:
-    Wound: $large-explosive
+    Wound: $*large-explosive
     Flag: 7
 PROXMINE:
-    Wound: $large-explosive
+    Wound: $*large-explosive
     Flag: 7
 VALKYRIE_CANNON:
-    Wound: $large-explosive
+    Wound: $*large-explosive
     Flag: 7
 
 WEAPON_MOLOTOV:
-    Wound: $small-fire
+    Wound: $*small-fire
     Flag: 1
 WEAPON_FLARE:
-    Wound: $small-fire
+    Wound: $*small-fire
     Flag: 1
 WEAPON_FLAREGUN:
-    Wound: $small-fire
+    Wound: $*small-fire
     Flag: 1
 MOLOTOV:
-    Wound: $small-fire
+    Wound: $*small-fire
     Flag: 1
 FLARE:
-    Wound: $small-fire
+    Wound: $*small-fire
     Flag: 1
 DIR_STEAM:
-    Wound: $small-fire
+    Wound: $*small-fire
     Flag: 1
 
 WEAPON_FIRE:
-    Wound: $fire
+    Wound: $*fire
     Flag: 1
 DIR_FLAME:
-    Wound: $fire
+    Wound: $*fire
     Flag: 1
 DIR_FLAME_EXPLODE:
-    Wound: $fire
+    Wound: $*fire
     Flag: 1
 
 WEAPON_GRENADELAUNCHER_SMOKE:
-    Wound: $gas-smoke
+    Wound: $*gas-smoke
     Flag: 1
 WEAPON_SMOKEGRENADE:
-    Wound: $gas-smoke
+    Wound: $*gas-smoke
     Flag: 1
 WEAPON_BZGAS:
-    Wound: $gas-smoke
+    Wound: $*gas-smoke
     Flag: 1
 DIR_GAS_CANISTER:
-    Wound: $gas-smoke
+    Wound: $*gas-smoke
     Flag: 1
 SMOKEGRENADELAUNCHER:
-    Wound: $gas-smoke
+    Wound: $*gas-smoke
     Flag: 1
 SMOKEGRENADE:
-    Wound: $gas-smoke
+    Wound: $*gas-smoke
     Flag: 1
 BZGAS:
-    Wound: $gas-smoke
+    Wound: $*gas-smoke
     Flag: 1
 
 WEAPON_BARBED_WIRE:
-    Wound: $minor-sharp
+    Wound: $*minor-sharp
     Flag: 1
 
 WEAPON_STUNGUN:
-    Wound: $electrical
+    Wound: $*electrical
     Flag: 1
 WEAPON_ELECTRIC_FENCE:
-    Wound: $electrical
+    Wound: $*electrical
     Flag: 1
 
 WEAPON_PISTOL:
-    Wound: $9MM-GSW
+    Wound: $*9MM-GSW
     Flag: 7
 WEAPON_PISTOL_MK2:
-    Wound: $9MM-GSW
+    Wound: $*9MM-GSW
     Flag: 7
 WEAPON_COMBATPISTOL:
-    Wound: $9MM-GSW
+    Wound: $*9MM-GSW
     Flag: 7
 WEAPON_APPISTOL:
-    Wound: $9MM-GSW
+    Wound: $*9MM-GSW
     Flag: 7
 WEAPON_COMBATPDW:
-    Wound: $9MM-GSW
+    Wound: $*9MM-GSW
     Flag: 7
 WEAPON_SNSPISTOL:
-    Wound: $9MM-GSW
+    Wound: $*9MM-GSW
     Flag: 7
 WEAPON_SNSPISTOL_MK2:
-    Wound: $9MM-GSW
+    Wound: $*9MM-GSW
     Flag: 7
 WEAPON_MACHINEPISTOL:
-    Wound: $9MM-GSW
+    Wound: $*9MM-GSW
     Flag: 7
 WEAPON_MICROSMG:
-    Wound: $9MM-GSW
+    Wound: $*9MM-GSW
     Flag: 7
 WEAPON_SMG:
-    Wound: $9MM-GSW
+    Wound: $*9MM-GSW
     Flag: 7
 WEAPON_SMG_MK2:
-    Wound: $9MM-GSW
+    Wound: $*9MM-GSW
     Flag: 7
 WEAPON_VINTAGEPISTOL:
-    Wound: $9MM-GSW
+    Wound: $*9MM-GSW
     Flag: 7
 WEAPON_CERAMICPISTOL:
-    Wound: $9MM-GSW
+    Wound: $*9MM-GSW
     Flag: 7
 WEAPON_MINISMG:
-    Wound: $9MM-GSW
+    Wound: $*9MM-GSW
     Flag: 7
 WEAPON_ASSAULTSMG:
-    Wound: $9MM-GSW
+    Wound: $*9MM-GSW
     Flag: 7
 
 
 WEAPON_HEAVYPISTOL:
-    Wound: $45c-GSW
+    Wound: $*45c-GSW
     Flag: 7
 WEAPON_MARKSMANPISTOL:
-    Wound: $45c-GSW
+    Wound: $*45c-GSW
     Flag: 7
 WEAPON_GUSENBERG:
-    Wound: $45c-GSW
+    Wound: $*45c-GSW
     Flag: 7
 WEAPON_NAVYREVOLVER:
-    Wound: $45c-GSW
+    Wound: $*45c-GSW
     Flag: 7
 WEAPON_DOUBLEACTION:
-    Wound: $45c-GSW
+    Wound: $*45c-GSW
     Flag: 7
 WEAPON_REVOLVER:
-    Wound: $45c-GSW
+    Wound: $*45c-GSW
     Flag: 7
 WEAPON_REVOLVER_MK2:
-    Wound: $45c-GSW
+    Wound: $*45c-GSW
     Flag: 7
 
 
 WEAPON_CARBINERIFLE:
-    Wound: $556-GSW
+    Wound: $*556-GSW
     Flag: 7
 WEAPON_CARBINERIFLE_MK2:
-    Wound: $556-GSW
+    Wound: $*556-GSW
     Flag: 7
 WEAPON_SPECIALCARBINE:
-    Wound: $556-GSW
+    Wound: $*556-GSW
     Flag: 7
 WEAPON_SPECIALCARBINE_MK2:
-    Wound: $556-GSW
+    Wound: $*556-GSW
     Flag: 7
 WEAPON_ADVANCEDRIFLE:
-    Wound: $556-GSW
+    Wound: $*556-GSW
     Flag: 7
 WEAPON_TACTICALRIFLE:
-    Wound: $556-GSW
+    Wound: $*556-GSW
     Flag: 7
 WEAPON_MILITARYRIFLE:
-    Wound: $556-GSW
+    Wound: $*556-GSW
     Flag: 7
 WEAPON_BULLPUPRIFLE_MK2:
-    Wound: $556-GSW
+    Wound: $*556-GSW
     Flag: 7
 WEAPON_PRECISIONRIFLE:
-    Wound: $556-GSW
+    Wound: $*556-GSW
     Flag: 7
 
 WEAPON_ASSAULTRIFLE:
-    Wound: $762-GSW
+    Wound: $*762-GSW
     Flag: 7
 WEAPON_ASSAULTRIFLE_MK2:
-    Wound: $762-GSW
+    Wound: $*762-GSW
     Flag: 7
 WEAPON_COMPACTRIFLE:
-    Wound: $762-GSW
+    Wound: $*762-GSW
     Flag: 7
 WEAPON_HEAVYRIFLE:
-    Wound: $762-GSW
+    Wound: $*762-GSW
     Flag: 7
 WEAPON_BULLPUPRIFLE:
-    Wound: $762-GSW
+    Wound: $*762-GSW
     Flag: 7
 WEAPON_MARKSMANRIFLE:
-    Wound: $762-GSW
+    Wound: $*762-GSW
     Flag: 7
 WEAPON_MARKSMANRIFLE_MK2:
-    Wound: $762-GSW
+    Wound: $*762-GSW
     Flag: 7
 WEAPON_MINIGUN:
-    Wound: $762-GSW
+    Wound: $*762-GSW
     Flag: 7
 WEAPON_MG:
-    Wound: $762-GSW
+    Wound: $*762-GSW
     Flag: 7
 WEAPON_COMBATMG:
-    Wound: $762-GSW
+    Wound: $*762-GSW
     Flag: 7
 WEAPON_COMBATMG_MK2:
-    Wound: $762-GSW
+    Wound: $*762-GSW
     Flag: 7
 "__ig__-1001503935": # Ardent's Guns
-    Wound: $762-GSW
+    Wound: $*762-GSW
     Flag: 7
 "__ig__-335937730": # Aqua's Guns
-    Wound: $762-GSW
+    Wound: $*762-GSW
     Flag: 7
 "__ig__-358074893": # Comet Safari's Guns
-    Wound: $762-GSW
+    Wound: $*762-GSW
     Flag: 7
 "__ig__926602556": # JB700's Guns
-    Wound: $762-GSW
+    Wound: $*762-GSW
     Flag: 7
 "__ig__-2074769625": # Mule Custom's Guns
-    Wound: $762-GSW
+    Wound: $*762-GSW
     Flag: 7
 "__ig__-1508194956": # Nightshark's Guns
-    Wound: $762-GSW
+    Wound: $*762-GSW
     Flag: 7
 "__ig__-1117887894": # Revolter's Guns
-    Wound: $762-GSW
+    Wound: $*762-GSW
     Flag: 7
 "__ig__-348002226": # Savestra's Guns
-    Wound: $762-GSW
+    Wound: $*762-GSW
     Flag: 7
 "__ig__-939722436": # Speedo Custom's Guns
-    Wound: $762-GSW
+    Wound: $*762-GSW
     Flag: 7
 "__ig__-2019545594": # Viseris's Guns
-    Wound: $762-GSW
+    Wound: $*762-GSW
     Flag: 7
 "__ig__-354229862": # Buffalo STXs, Champions, Deity, Jubilee, Menacer, Patriot Milspec, Granger 3600LX's Guns
-    Wound: $762-GSW
+    Wound: $*762-GSW
     Flag: 7
 WEAPON_SNIPERRIFLE:
-    Wound: $762-GSW
+    Wound: $*762-GSW
     Flag: 7
 
 
 WEAPON_PISTOL50:
-    Wound: $50c-GSW
+    Wound: $*50c-GSW
     Flag: 7
 WEAPON_HEAVYSNIPER:
-    Wound: $50c-GSW
+    Wound: $*50c-GSW
     Flag: 7
 WEAPON_HEAVYSNIPER_MK2:
-    Wound: $50c-GSW
+    Wound: $*50c-GSW
     Flag: 7
 WEAPON_REMOTESNIPER:
-    Wound: $50c-GSW
+    Wound: $*50c-GSW
     Flag: 7
 
 
 WEAPON_PUMPSHOTGUN:
-    Wound: $12g-GSW
+    Wound: $*12g-GSW
     Flag: 7
 WEAPON_PUMPSHOTGUN_MK2:
-    Wound: $12g-GSW
+    Wound: $*12g-GSW
     Flag: 7
 WEAPON_BULLPUPSHOTGUN:
-    Wound: $12g-GSW
+    Wound: $*12g-GSW
     Flag: 7
 WEAPON_SAWNOFFSHOTGUN:
-    Wound: $12g-GSW
+    Wound: $*12g-GSW
     Flag: 7
 WEAPON_DBSHOTGUN:
-    Wound: $12g-GSW
+    Wound: $*12g-GSW
     Flag: 7
 WEAPON_COMBATSHOTGUN:
-    Wound: $12g-GSW
+    Wound: $*12g-GSW
     Flag: 7
 WEAPON_ASSAULTSHOTGUN:
-    Wound: $12g-GSW
+    Wound: $*12g-GSW
     Flag: 7
 WEAPON_AUTOSHOTGUN:
-    Wound: $12g-GSW
+    Wound: $*12g-GSW
     Flag: 7
 WEAPON_HEAVYSHOTGUN:
-    Wound: $12g-GSW
+    Wound: $*12g-GSW
     Flag: 7
 WEAPON_MUSKET:
-    Wound: $12g-GSW
+    Wound: $*12g-GSW
     Flag: 7
