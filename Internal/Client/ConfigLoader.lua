@@ -243,6 +243,10 @@ local function parseYAMLTable(yamlFiles, rootYamlFiles, path)
                 yamlFiles[i] = flagResolveParse(i:lower(), yamlFiles[i])
                 yamlFiles[i] = metaflagParse(i:lower(), yamlFiles[i])
                 yamlFiles[i] = referenceParse(yamlFiles[i], rootYamlFiles, path)
+
+                if i == "<<" then
+                    print(v)
+                end
             end
         end
     end
