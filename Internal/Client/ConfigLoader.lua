@@ -188,39 +188,40 @@ local function pathToTable(path)
     return pathTable
 end
 
-local function internalReferenceParse(input, rootYamlFiles, path)
+local function referenceParse(input, rootYamlFiles, path)
     if type(input) ~= "string" then return input end
-    if input:sub(1, 1) ~= "*" then return input end
 
-    local referenceKey = string.sub(input, 2)
+    local internalChar = input:sub(1, 1)
+    local externalChar = input:sub(1, 2)
 
-    -- Turn path from string to table
-    local pathTable = pathToTable(path)
+    if internalChar == "*" then
+        local pathTable = pathToTable(path)
+        local referenceKey = string.sub(input, 2)
+        local searchTable = {}
 
-    -- Get master table
-    local masterTable = pathTable[1] == "datasets" and rootYamlFiles.datasets[pathTable[2]] or
-        rootYamlFiles[pathTable[1]]
+        if pathTable[1] == "datasets" then
+            searchTable = rootYamlFiles.datasets[pathTable[2]]
+        else
+            searchTable = rootYamlFiles[pathTable[1]]
+        end
 
-    return findTableIndex(masterTable, referenceKey) -- could or input, but rather be nil for error validation
-end
+        return findTableIndex(searchTable, referenceKey) -- could or input, but rather be nil for error validation
+    elseif externalChar == "$*" then
+        local pathTable = pathToTable(path)
+        local referenceKey = string.sub(input, 3)
+        local searchTable = rootYamlFiles
 
-local function externalReferenceParse(input, rootYamlFiles, path)
-    if type(input) ~= "string" then return input end
-    if input:sub(1, 2) ~= "$*" then return input end
+        -- Remove origin from search table
+        if pathTable[1] == "datasets" then
+            searchTable.datasets[pathTable[2]] = nil
+        else
+            searchTable[pathTable[1]] = nil
+        end
 
-    local referenceKey = string.sub(input, 3)
-
-    -- Turn path from string to table
-    local pathTable = pathToTable(path)
-
-    -- Get master table
-    if pathTable[1] == "datasets" then
-        rootYamlFiles.datasets[pathTable[2]] = nil
+        return findTableIndex(searchTable, referenceKey) -- could or input, but rather be nil for error validation
     else
-        rootYamlFiles[pathTable[1]] = nil
+        return input
     end
-
-    return findTableIndex(rootYamlFiles, referenceKey) -- could or input, but rather be nil for error validation
 end
 
 ---Parses the YAMLFiles table
@@ -241,8 +242,7 @@ local function parseYAMLTable(yamlFiles, rootYamlFiles, path)
                 yamlFiles[i] = timeParse(yamlFiles[i])
                 yamlFiles[i] = flagResolveParse(i:lower(), yamlFiles[i])
                 yamlFiles[i] = metaflagParse(i:lower(), yamlFiles[i])
-                yamlFiles[i] = internalReferenceParse(yamlFiles[i], rootYamlFiles, path)
-                yamlFiles[i] = externalReferenceParse(yamlFiles[i], rootYamlFiles, path)
+                yamlFiles[i] = referenceParse(yamlFiles[i], rootYamlFiles, path)
             end
         end
     end
