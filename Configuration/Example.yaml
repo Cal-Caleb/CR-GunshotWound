@@ -19,7 +19,7 @@ ammo_pistol:
 
 # External Injection Example
 armor2:
-  $<<: $*ammo_properties
+  <<: $*ammo_properties
 
 # Hashify Ignore
 weapon1:
