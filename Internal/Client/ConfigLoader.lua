@@ -58,37 +58,6 @@ local YAMLFiles = {
     }
 }
 
-
--- Parse Yaml Files
---[[
-    Steps:
-    Update Numericals
-    Resolve Flags
-    Resolve Metaflags
-
-    Internal Reference
-    Internal Injection
-    External Reference
-    External Injection
-
-    Lua Global Reference
-]]
-
----Extracts the inner string from the pattern g<{anyString}>
----@param input string
----@return string|nil
-local function extractGlobalString(input)
-    if type(input) ~= "string" then return input end
-
-    local match = input:match("^g<{(.-)}>$")
-
-    if match then
-        return _G[input]
-    else
-        return match
-    end
-end
-
 ---Turns a percentage string into a float
 ---@param input string
 ---@return number|string
@@ -168,6 +137,8 @@ local function metaflagParse(index, input)
 end
 
 local function findTableIndex(tabl, index)
+    if tabl == nil then error("findTableIndex called without a table") end
+
     for i, v in pairs(tabl) do
         if i == index then
             return v
@@ -199,21 +170,17 @@ local function referenceParse(input, rootYamlFiles, path)
         local referenceKey = string.sub(input, 2)
         local searchTable = {}
 
-        print("Internal reference detected, key: " .. referenceKey)
-
         if pathTable[1] == "datasets" then
-            searchTable = rootYamlFiles.datasets[pathTable[2]]
+            searchTable = DeepCopyTable(rootYamlFiles).datasets[pathTable[2]]
         else
-            searchTable = rootYamlFiles[pathTable[1]]
+            searchTable = DeepCopyTable(rootYamlFiles)[pathTable[1]]
         end
 
         return findTableIndex(searchTable, referenceKey) -- could or input, but rather be nil for error validation
     elseif externalChar == "$*" then
         local pathTable = pathToTable(path)
         local referenceKey = string.sub(input, 3)
-        local searchTable = rootYamlFiles
-
-        print("External reference detected, key: " .. referenceKey)
+        local searchTable = DeepCopyTable(rootYamlFiles)
 
         -- Remove origin from search table
         if pathTable[1] == "datasets" then
@@ -235,28 +202,114 @@ local function parseYAMLTable(yamlFiles, rootYamlFiles, path)
     path = path or "/"
     rootYamlFiles = rootYamlFiles or yamlFiles
 
+    -- Parse
     for i, v in pairs(yamlFiles) do
-        if type(i) == "string" then
-            if type(v) == "table" then
-                yamlFiles[i] = parseYAMLTable(v, rootYamlFiles, path .. tostring(i) .. "/")
-            else
-                yamlFiles[i] = percentageParse(yamlFiles[i])
-                yamlFiles[i] = timeParse(yamlFiles[i])
-                yamlFiles[i] = flagResolveParse(i:lower(), yamlFiles[i])
-                yamlFiles[i] = metaflagParse(i:lower(), yamlFiles[i])
-                yamlFiles[i] = referenceParse(yamlFiles[i], rootYamlFiles, path)
+        if type(v) == "table" then
+            yamlFiles[i] = parseYAMLTable(v, rootYamlFiles, path .. tostring(i) .. "/")
+        else
+            -- Custom Functionalities
+            yamlFiles[i] = percentageParse(yamlFiles[i])
+            yamlFiles[i] = timeParse(yamlFiles[i])
+            yamlFiles[i] = flagResolveParse(tostring(i):lower(), yamlFiles[i])
+            yamlFiles[i] = metaflagParse(tostring(i):lower(), yamlFiles[i])
+            yamlFiles[i] = referenceParse(yamlFiles[i], rootYamlFiles, path)
 
-                if i == "<<" then
-                    print(v)
-                end
+            -- Injection Functionality
+            if i == "<<" then
+                print(v)
             end
         end
     end
 
-    return yamlFiles
+    -- Capitalize Indexes
+    local capitalizedIndexes = {}
+
+    for i, v in pairs(yamlFiles) do
+        if type(i) == "string" then
+            capitalizedIndexes[i:upper()] = v
+        end
+    end
+
+    return capitalizedIndexes
 end
 
 local ParsedYAMLFiles = parseYAMLTable(YAMLFiles)
-print("\n\n" .. json.encode(ParsedYAMLFiles))
 
 -- Globalize Parsed Yaml Files
+local function datasetCleanup(datasetTable)
+    datasetTable.Wounds = nil
+    return datasetTable
+end
+
+CONFIG = ParsedYAMLFiles["CONFIG"]
+LOCALIZATION = ParsedYAMLFiles["LOCALIZATION"]["ACTIVE"]
+DATASET = datasetCleanup(ParsedYAMLFiles["DATASETS"])
+
+-- Parse Globalization Tags
+local function globalParse(input)
+    if type(input) ~= "string" then return input end
+
+    local match = input:match("[gG]?%s*<([^>]*)>")
+
+    if match then
+        match = match:upper()
+        print(match)
+
+        if match:find("%.") then
+            local path = {}
+
+            for token in match:gmatch("[^%.]+") do
+                table.insert(path, token)
+            end
+
+            local value = _G
+
+            for _, token in ipairs(path) do
+                value = value[token]
+
+                print(" ", token, json.encode(value))
+
+                if not value then break end
+            end
+
+            print(value)
+
+            return value
+        else
+            print(_G[match])
+            return _G[match]
+        end
+    else
+        return input
+    end
+end
+
+local function parseGlobalizationTag(tabl)
+    for i, v in pairs(tabl) do
+        if type(v) == "table" then
+            tabl[i] = parseGlobalizationTag(v)
+        else
+            tabl[i] = globalParse(v)
+        end
+    end
+
+    return tabl
+end
+
+local globalParsedConfig = parseGlobalizationTag(CONFIG)
+local globalParsedLocal = parseGlobalizationTag(LOCALIZATION)
+local globalParsedDataset = parseGlobalizationTag(DATASET)
+
+CONFIG = globalParsedConfig
+LOCALIZATION = globalParsedLocal
+DATASET = globalParsedDataset
+
+-- Set Global __IS_READY__
+__IS__READY = true
+
+--[[
+   TODO
+
+   Values inside of Localization need to be "Normal Capitalized"
+   Test Index Hashing
+]]

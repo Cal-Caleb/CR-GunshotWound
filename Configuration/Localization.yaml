@@ -1,3 +1,5 @@
+active: *english
+
 english:
   wound_names:
     electrical: "Electrical Damage"

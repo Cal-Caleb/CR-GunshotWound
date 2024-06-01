@@ -32,8 +32,3 @@ effect1:
   tick: global<functionA>
 effect2:
   tick: g<functionB>
-
-# Disard Example
-effect3:
-  tick: g<functionC>
-  __discard__: true # Means that the above table will be discarded, so in this case effect3

@@ -199,10 +199,27 @@ function SetTableSlowCount(tabl)
     setmetatable(tabl, slowCountMeta)
 end
 
-function BuildArmorDataFromPed(ped)
+--- Deep copy a table
+---@param tabl table
+---@return table
+function DeepCopyTable(tabl)
+    local dc_tabl = {}
+
+    for i, v in pairs(tabl) do
+        if type(v) == "table" then
+            dc_tabl[i] = DeepCopyTable(v)
+        else
+            dc_tabl[i] = v
+        end
+    end
+
+    return dc_tabl
+end
+
+--[[function BuildArmorDataFromPed(ped)
     local pedModel = GetEntityModel(ped)
     local armorData = {
-        
+
     }
 
     local function buildFreemodeArmorData(ped)
@@ -214,8 +231,8 @@ function BuildArmorDataFromPed(ped)
     elseif pedModel == `mp_f_freemode` then
         local armorData = buildFreemodeArmorData(ped)
     elseif Armors.Peds[pedModel] then
-        
+
     else
 
     end
-end
+end]]
