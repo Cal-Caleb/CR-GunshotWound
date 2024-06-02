@@ -30,8 +30,8 @@ function NewDamageEvent(damagedEntity, damagerEntity, damageHash)
     local localizedHitCoords = GetOffsetFromEntityGivenWorldCoords(damagedEntity, hitCoords[1], hitCoords[2],
         hitCoords[3])
 
-    local config_Damage = Damages[damageHash]
-    local config_Bone = Bones[boneHit]
+    local config_Damage = DATASET.Damages[damageHash]
+    local config_Bone = DATASET.Bones[boneHit]
     --local config_Armor = BuildArmorDataFromEntity(damagedEntity)
 
     --[[

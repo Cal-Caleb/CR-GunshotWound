@@ -328,6 +328,13 @@ CONFIG = globalParsedConfig
 LOCALIZATION = globalParsedLocal
 DATASET = globalParsedDataset
 
+-- Add bone id indexes
+for boneGroup, boneData in pairs(DeepCopyTable(DATASET.Bones)) do
+    for _, boneId in pairs(boneData.Bones) do
+        DATASET.Bones[boneId] = boneData
+    end
+end
+
 -- Set Global __IS_READY__
 __IS__READY = true
 
@@ -337,3 +344,11 @@ __IS__READY = true
    Values inside of Localization need to be "Normal Capitalized"
    Test Index Hashing
 ]]
+
+local _debug = {
+    CONFIG = CONFIG,
+    LOCALIZATION = LOCALIZATION,
+    DATASET = DATASET
+}
+
+print(json.encode(_debug))
