@@ -1,5 +1,5 @@
 # Interal Reference Example
-ammo_properties: &ammo_props
+ammo_properties:
   data1: true
   data2: false
   data3: hello
@@ -7,24 +7,24 @@ ammo_properties: &ammo_props
 
 ammo_rifle:
   data1: 521
-  data2: *ammo_props
+  data2: *ammo_properties
 
 # External Reference Example
 armor1:
-  data1: $*ammo_props
+  data1: $*ammo_properties
 
 # Internal Injection Example
 ammo_pistol:
-  <<: *ammo_props
+  <<: *ammo_properties
 
 # External Injection Example
 armor2:
-  $<<: $*ammo_props
+  <<: $*ammo_properties
 
 # Hashify Ignore
 weapon1:
-  weaponHash: "#hash1"
-"#weapon1":
+  weaponHash: "__ig__hash1"
+"__ig__weapon1":
   data1: true
 
 # LUA Global Reference Example

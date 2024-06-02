@@ -1,3 +1,5 @@
+active: *english
+
 english:
   wound_names:
     electrical: "Electrical Damage"
@@ -17,3 +19,5 @@ english:
     heart: "Heart"
     lungs: "Lungs"
     spine: "Spine"
+  medical_items:
+    some_medical_item: "Some Medical Item"

@@ -1,7 +1,8 @@
 some_medical_item:
   TimeToApply: 60s
+  DisplayName: "g<Localization.medical_items.some_medical_item>"
   Effects:
-    - $*blackout
-    - $*damage
-    - $*ragdoll
-    - $*shock
+    - blackout
+    - damage
+    - ragdoll
+    - shock

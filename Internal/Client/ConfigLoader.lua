@@ -1,178 +1,339 @@
-------------------- Temp
-function Blackout_tick() end
+ResourceName = ResourceName or GetCurrentResourceName()
+local tinyyaml = GetTinyYaml()
 
-function Bleedout_tick() end
+if tinyyaml == nil then
+    error("TinyYAML module does not exist")
+end
 
-function Bone_fracture_tick() end
+---Returns a YAML file from the Configuration Folder in the form of a LUA table
+---@version 5.4
+---@protected
+---@author Caleb Brodock
+---@param fileName string
+---@param datasetFilePathOverride boolean|nil
+---@return table file
+function LoadConfigFile(fileName, datasetFilePathOverride)
+    local filePath = (datasetFilePathOverride and "Configuration/Datasets/" or "Configuration/") .. fileName .. ".yaml"
+    local fileText = LoadResourceFile(ResourceName, filePath)
 
-function Concussion_tick() end
+    if fileText == nil or fileText == "" then
+        error("File does not exist: " .. filePath)
+    else
+        fileText = fileText:lower() -- Gotta keep an eye on this // and maybe make it upper instead??
+    end
 
-function Paralyze_tick() end
+    local fileParsed = tinyyaml.parse(fileText)
 
-function Shock_tick() end
+    if fileParsed == nil then
+        error("Error converting YAML file to lua table: " .. filePath)
+    end
 
-function Tbi_tick() end
+    return fileParsed
+end
 
-function Tunnel_vision_tick() end
+---Returns a YAML file form the Configuration Dataset Folder in the form of a LUA table
+---@version 5.4
+---@protected
+---@see LoadConfigFile
+---@author Caleb Brodock
+---@param fileName string
+---@return table file
+function LoadDatasetFile(fileName)
+    return LoadConfigFile(fileName, true)
+end
 
-------------------- Temp
+-- Load YAML Files
+local YAMLFiles = {
+    config       = LoadConfigFile("Config"),
+    effects      = LoadConfigFile("Effects"),
+    localization = LoadConfigFile("Localization"),
+    datasets     = {
+        AI           = LoadDatasetFile("AI"),
+        Ammos        = LoadDatasetFile("Ammos"),
+        Armors       = LoadDatasetFile("Armors"),
+        Bones        = LoadDatasetFile("Bones"),
+        Damages      = LoadDatasetFile("Damages"),
+        MedicalItems = LoadDatasetFile("MedicalItems"),
+        Wounds       = LoadDatasetFile("Wounds")
+    }
+}
 
-local function SetReferences(table1, table2)
-    -- Helper function to recursively search and replace references
-    local function searchAndReplace(tbl, refTable)
-        for key, value in pairs(tbl) do
-            if type(value) == "string" and value:sub(1, 1) == "$" then
-                local refKey = value:sub(2)
-                if refTable[refKey] then
-                    tbl[key] = refTable[refKey]
-                else
-                    warn("Reference key '" .. refKey .. "' not found in reference table.")
-                end
-            elseif type(value) == "table" then
-                searchAndReplace(value, refTable)
+---Turns a percentage string into a float
+---@param input string
+---@return number|string
+local function percentageParse(input)
+    if type(input) ~= "string" then return input end
+
+    local match = input:match("^(%d+)%%$")
+
+    if match then
+        return tonumber(match) / 100
+    else
+        return input
+    end
+end
+
+---Turns a time string into milliseconds
+---@param input string
+---@return number|string
+local function timeParse(input)
+    if type(input) ~= "string" then return input end
+
+    local number, unit = input:match("^(%d+)(ms)$")
+    if not number then
+        number, unit = input:match("^(%d+)([smh])$")
+    end
+
+    if number and unit then
+        number = tonumber(number)
+        if unit == "ms" then
+            return number * 1
+        elseif unit == "s" then
+            return number * 1000
+        elseif unit == "m" then
+            return number * 1000 * 60
+        elseif unit == "h" then
+            return number * 1000 * 60 * 60
+        end
+    end
+
+    return input
+end
+
+-- Define flag indexes
+local flagIndexes = {
+    ["flag"] = 1,
+    ["flags"] = 1
+}
+
+---Resolve the flags functionality
+---@param index any
+---@param input any
+---@return any
+local function flagResolveParse(index, input)
+    if flagIndexes[index] == nil then return input end
+    if type(input) ~= "number" then return input end
+
+    return CFlags:new(input)
+end
+
+-- Define metaflag indexes
+local metaflagIndexes = {
+    ["metaflag"] = 1,
+    ["metaflags"] = 1
+}
+
+---Resolve the metaflags functionality
+---@param index any
+---@param input any
+---@return any
+local function metaflagParse(index, input)
+    if metaflagIndexes[index] == nil then return input end
+    if type(input) ~= "string" then return input end
+
+    if not string.find(input, "|") then
+        return input
+    end
+
+    local result = {}
+
+    for value in string.gmatch(input, "([^|]+)") do
+        ---@diagnostic disable-next-line: cast-local-type
+        value = percentageParse(value)
+        ---@diagnostic disable-next-line: cast-local-type, param-type-mismatch
+        value = timeParse(value)
+        table.insert(result, value)
+    end
+
+    return result
+end
+
+---Find the value for a index in a table
+---@param tabl table
+---@param index string|number
+---@return any
+local function findTableIndex(tabl, index)
+    if tabl == nil then error("findTableIndex called without a table") end
+
+    for i, v in pairs(tabl) do
+        if i == index then
+            return v
+        elseif type(v) == "table" then
+            local found = findTableIndex(v, index)
+            if found then return found end
+        end
+    end
+end
+
+---Turns a path string into a table
+---@param path string
+---@return table
+local function pathToTable(path)
+    local pathTable = {}
+
+    for part in string.gmatch(path, "[^/]+") do
+        table.insert(pathTable, part)
+    end
+
+    return pathTable
+end
+
+---Parse references
+---@param input any
+---@param rootYamlFiles any
+---@param path any
+---@return any
+local function referenceParse(input, rootYamlFiles, path)
+    if type(input) ~= "string" then return input end
+
+    local internalChar = input:sub(1, 1)
+    local externalChar = input:sub(1, 2)
+
+    if internalChar == "*" then
+        local pathTable = pathToTable(path)
+        local referenceKey = string.sub(input, 2)
+        local searchTable = {}
+
+        if pathTable[1] == "datasets" then
+            searchTable = DeepCopyTable(rootYamlFiles).datasets[pathTable[2]]
+        else
+            searchTable = DeepCopyTable(rootYamlFiles)[pathTable[1]]
+        end
+
+        return findTableIndex(searchTable, referenceKey) -- could or input, but rather be nil for error validation
+    elseif externalChar == "$*" then
+        local pathTable = pathToTable(path)
+        local referenceKey = string.sub(input, 3)
+        local searchTable = DeepCopyTable(rootYamlFiles)
+
+        -- Remove origin from search table
+        if pathTable[1] == "datasets" then
+            searchTable.datasets[pathTable[2]] = nil
+        else
+            searchTable[pathTable[1]] = nil
+        end
+
+        return findTableIndex(searchTable, referenceKey) -- could or input, but rather be nil for error validation
+    else
+        return input
+    end
+end
+
+---Parses the YAMLFiles table
+---@param yamlFiles table
+---@return table
+local function parseYAMLTable(yamlFiles, rootYamlFiles, path)
+    path = path or "/"
+    rootYamlFiles = rootYamlFiles or yamlFiles
+
+    -- Parse
+    for i, v in pairs(yamlFiles) do
+        if type(v) == "table" then
+            yamlFiles[i] = parseYAMLTable(v, rootYamlFiles, path .. tostring(i) .. "/")
+        else
+            -- Custom Functionalities
+            yamlFiles[i] = percentageParse(yamlFiles[i])
+            yamlFiles[i] = timeParse(yamlFiles[i])
+            yamlFiles[i] = flagResolveParse(tostring(i):lower(), yamlFiles[i])
+            yamlFiles[i] = metaflagParse(tostring(i):lower(), yamlFiles[i])
+            yamlFiles[i] = referenceParse(yamlFiles[i], rootYamlFiles, path)
+
+            -- Injection Functionality
+            if i == "<<" then
+                print(v)
             end
         end
     end
 
-    -- Check if both tables are provided
-    if not table1 or not table2 then
-        error("Both tables must be provided for SetReferences function.")
-    end
+    -- Capitalize Indexes
+    local capitalizedIndexes = {}
 
-    -- Search and replace references in table1 using table2
-    searchAndReplace(table1, table2)
-
-    return table1
-end
-
-local function SetReferencesCustomCharacter(table1, table2, character)
-    -- Helper function to recursively search and replace references
-    local function searchAndReplace(tbl, refTable)
-        for key, value in pairs(tbl) do
-            if type(value) == "string" and value:sub(1, 1) == character then
-                local refKey = value:sub(2)
-                if refTable[refKey] then
-                    tbl[key] = refTable[refKey]
-                else
-                    warn("Reference key '" .. refKey .. "' not found in reference table.")
-                end
-            elseif type(value) == "table" then
-                searchAndReplace(value, refTable)
-            end
+    for i, v in pairs(yamlFiles) do
+        if type(i) == "string" then
+            capitalizedIndexes[i:upper()] = v
         end
     end
 
-    -- Check if both tables are provided
-    if not table1 or not table2 then
-        error("Both tables must be provided for SetReferences function.")
-    end
-
-    -- Search and replace references in table1 using table2
-    searchAndReplace(table1, table2)
-
-    return table1
+    return capitalizedIndexes
 end
 
-local function SetFunctionReferences(table1)
-    -- Helper function to recursively search and replace references
-    local function searchAndReplace(tbl)
-        for key, value in pairs(tbl) do
-            if type(value) == "string" and value:sub(1, 1) == "#" then
-                local refKey = value:sub(2)
-                if _G[refKey] and type(_G[refKey]) == "function" then
-                    tbl[key] = _G[refKey]
-                else
-                    error("Reference key '" .. refKey .. "' not found in global space.")
-                end
-            elseif type(value) == "table" then
-                searchAndReplace(value)
+local ParsedYAMLFiles = parseYAMLTable(YAMLFiles)
+
+-- Globalize Parsed Yaml Files
+local function datasetCleanup(datasetTable)
+    datasetTable.Wounds = nil
+    return datasetTable
+end
+
+CONFIG = ParsedYAMLFiles["CONFIG"]
+LOCALIZATION = ParsedYAMLFiles["LOCALIZATION"]["ACTIVE"]
+DATASET = datasetCleanup(ParsedYAMLFiles["DATASETS"])
+
+-- Parse Globalization Tags
+local function globalParse(input)
+    if type(input) ~= "string" then return input end
+
+    local match = input:match("[gG]?%s*<([^>]*)>")
+
+    if match then
+        match = match:upper()
+        print(match)
+
+        if match:find("%.") then
+            local path = {}
+
+            for token in match:gmatch("[^%.]+") do
+                table.insert(path, token)
             end
+
+            local value = _G
+
+            for _, token in ipairs(path) do
+                value = value[token]
+
+                print(" ", token, json.encode(value))
+
+                if not value then break end
+            end
+
+            print(value)
+
+            return value
+        else
+            print(_G[match])
+            return _G[match]
+        end
+    else
+        return input
+    end
+end
+
+local function parseGlobalizationTag(tabl)
+    for i, v in pairs(tabl) do
+        if type(v) == "table" then
+            tabl[i] = parseGlobalizationTag(v)
+        else
+            tabl[i] = globalParse(v)
         end
     end
 
-    -- Check if both tables are provided
-    if not table1 then
-        error("A table must be provided for SetFunctionReferences function.")
-    end
-
-    -- Search and replace references in table1 using table2
-    searchAndReplace(table1)
-
-    return table1
+    return tabl
 end
 
-local function SetFlagReferences(table1, keyword)
-    keyword = keyword:lower()
+local globalParsedConfig = parseGlobalizationTag(CONFIG)
+local globalParsedLocal = parseGlobalizationTag(LOCALIZATION)
+local globalParsedDataset = parseGlobalizationTag(DATASET)
 
-    -- Helper function to recursively search and replace references
-    local function searchAndReplace(tbl)
-        for key, value in pairs(tbl) do
-            if type(key) == "string" and key:lower() == keyword then
-                tbl[key] = CFlags:new(tonumber(value))
-            elseif type(value) == "table" then
-                searchAndReplace(value)
-            end
-        end
-    end
+CONFIG = globalParsedConfig
+LOCALIZATION = globalParsedLocal
+DATASET = globalParsedDataset
 
-    -- Check if both tables are provided
-    if not table1 then
-        error("A table must be provided for SetFunctionReferences function.")
-    end
+-- Set Global __IS_READY__
+__IS__READY = true
 
-    -- Search and replace references in table1 using table2
-    searchAndReplace(table1)
+--[[
+   TODO
 
-    return table1
-end
-
-local function SetInternalReferences(tab)
-    return SetReferencesCustomCharacter(tab, tab["__common__"], "*")
-end
-
--- Load YAML files
-local effects = SetFunctionReferences(LoadYamlFile("Configuration/Effects"))
-local wounds = SetInternalReferences(SetReferences(LoadYamlFile("Configuration/Datasets/Wounds"), effects))
-local armors = LoadYamlFile("Configuration/Datasets/Armors")
-local boneGroups = SetReferences(LoadYamlFile("Configuration/Datasets/BoneGroups"), armors)
-Config = LoadYamlFile("Configuration/Config")
-Ammos = LoadYamlFile("Configuration/Datasets/Ammos")
-Bones = SetReferences(LoadYamlFile("Configuration/Datasets/Bones"), boneGroups)
-Damages = SetReferences(SetFlagReferences(LoadYamlFile("Configuration/Datasets/Damages"), "Flag"), wounds)
-
--- Hash weapon names in Damages table
-for weaponName, weaponData in pairs(Damages) do
-    Damages[GetHashKey(weaponName)] = weaponData
-    Damages[weaponName] = nil
-end
-
--- Hash ammo names in Ammos table
-for ammoName, ammoData in pairs(Ammos) do
-    Ammos[GetHashKey(ammoName)] = ammoData
-    Ammos[ammoName] = nil
-end
-
--- Link Bones to Armors
-for boneId, boneData in pairs(Bones) do
-
-end
-
-local function nfjsonencode(tab)
-    local function recfsearch(tab2)
-        for i, v in pairs(tab2) do
-            if type(v) == "function" then
-                tab2[i] = "$function"
-            elseif type(v) == "table" then
-                -- Correctly recurse into the nested table
-                tab2[i] = recfsearch(v)
-            end
-        end
-        return tab2
-    end
-
-    -- Ensure to return the encoded JSON string
-    return json.encode(recfsearch(tab))
-end
-
-print("\nBones\n")
-print(nfjsonencode(Bones))
+   Values inside of Localization need to be "Normal Capitalized"
+   Test Index Hashing
+]]
