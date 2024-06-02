@@ -100,10 +100,16 @@ local function timeParse(input)
     return input
 end
 
+-- Define flag indexes
 local flagIndexes = {
     ["flag"] = 1,
     ["flags"] = 1
 }
+
+---Resolve the flags functionality
+---@param index any
+---@param input any
+---@return any
 local function flagResolveParse(index, input)
     if flagIndexes[index] == nil then return input end
     if type(input) ~= "number" then return input end
@@ -111,10 +117,16 @@ local function flagResolveParse(index, input)
     return CFlags:new(input)
 end
 
+-- Define metaflag indexes
 local metaflagIndexes = {
     ["metaflag"] = 1,
     ["metaflags"] = 1
 }
+
+---Resolve the metaflags functionality
+---@param index any
+---@param input any
+---@return any
 local function metaflagParse(index, input)
     if metaflagIndexes[index] == nil then return input end
     if type(input) ~= "string" then return input end
@@ -136,6 +148,10 @@ local function metaflagParse(index, input)
     return result
 end
 
+---Find the value for a index in a table
+---@param tabl table
+---@param index string|number
+---@return any
 local function findTableIndex(tabl, index)
     if tabl == nil then error("findTableIndex called without a table") end
 
@@ -149,6 +165,9 @@ local function findTableIndex(tabl, index)
     end
 end
 
+---Turns a path string into a table
+---@param path string
+---@return table
 local function pathToTable(path)
     local pathTable = {}
 
@@ -159,6 +178,11 @@ local function pathToTable(path)
     return pathTable
 end
 
+---Parse references
+---@param input any
+---@param rootYamlFiles any
+---@param path any
+---@return any
 local function referenceParse(input, rootYamlFiles, path)
     if type(input) ~= "string" then return input end
 
