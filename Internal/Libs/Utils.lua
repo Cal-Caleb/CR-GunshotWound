@@ -216,23 +216,37 @@ function DeepCopyTable(tabl)
     return dc_tabl
 end
 
---[[function BuildArmorDataFromPed(ped)
-    local pedModel = GetEntityModel(ped)
-    local armorData = {
-
-    }
-
-    local function buildFreemodeArmorData(ped)
-
+function ContainsValue(tabl, value)
+    for _, v in pairs(tabl) do
+        if v == value then
+            return true
+        end
     end
 
-    if pedModel == `mp_m_freemode` then
-        local armorData = buildFreemodeArmorData(ped)
-    elseif pedModel == `mp_f_freemode` then
-        local armorData = buildFreemodeArmorData(ped)
-    elseif Armors.Peds[pedModel] then
+    return false
+end
 
-    else
+function ArmorSearch(entity, requiresTable)
+    local entityModel = GetEntityModel(entity)
+    local eupSearch
 
+    if entityModel == `mp_m_freemode_01` then
+        eupSearch = requiresTable.EUP.Male
+    elseif entityModel == `mp_f_freemode_01` then
+        eupSearch = requiresTable.EUP.Female
+    elseif ContainsValue(requiresTable.PED, entityModel) then
+        return true
     end
-end]]
+
+    if eupSearch ~= nil then
+        for componentId, eupIds in pairs(eupSearch) do
+            local equipedEupId = GetPedDrawableVariation(entity, componentId)
+
+            if ContainsValue(eupIds, equipedEupId) then
+                return true
+            end
+        end
+    end
+
+    return false
+end

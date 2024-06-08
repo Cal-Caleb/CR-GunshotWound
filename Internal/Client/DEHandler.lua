@@ -56,7 +56,8 @@ function NewDamageEvent(damagedEntity, damagerEntity, damageHash)
         Armor = config_Armor,
 
         __METADATA = {
-            damageMultiplier = 1,
+            damagePassthrough = 1,
+            ragdollPassthrough = 1,
             penetratingPowerMultiplier = 1,
             isArmorProtected = false,
             hitBoneId = boneHit,

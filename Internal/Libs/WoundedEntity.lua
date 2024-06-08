@@ -57,8 +57,8 @@ function NewEntityWound(entity, woundData)
     -- Start to trim woundData
     -- Ammo
     if woundData.Ammo ~= nil then
-        woundData.__METADATA.damageMultiplier = woundData.__METADATA.damageMultiplier +
-            (woundData.Ammo["damage_multiplier"] or 0)
+        woundData.__METADATA.damagePassthrough = woundData.__METADATA.damagePassthrough +
+            (woundData.Ammo["damagePassthrough"] or 0)
 
         woundData.__METADATA.penetratingPowerMultiplier = woundData.__METADATA.penetratingPowerMultiplier +
             (woundData.Ammo["penetrating_power_multiplier"] or 0)
@@ -69,9 +69,27 @@ function NewEntityWound(entity, woundData)
     -- Armor
     if woundData.Armor ~= nil then
         -- Blah blah, do stuff here
+        local armorData = woundData.Armor
+        local boneCovered = armorData.Covers[woundData.Bone.Group] ~= nil
+        local hasRequired = ArmorSearch(entity)
 
-        woundData.__METADATA.isArmorProtected = true
-        woundData.Armor = nil
+        if boneCovered and hasRequired and armorData.PenetratingPowerRequired > (woundData.Damage.PenetratingPower * woundData.__METADATA.penetratingPowerMultiplier) then
+            woundData.__METADATA.damagePassthrough = woundData.__METADATA.damagePassthrough +
+                (armorData.damagePassthrough or 0)
+
+            woundData.__METADATA.ragdollPassthrough = woundData.__METADATA.ragdollPassthrough +
+                (armorData.ragdollPassthrough or 0)
+
+            woundData.__METADATA.isArmorProtected = true
+            woundData.Armor = nil
+        end
+    end
+
+    -- Wound effects
+    for effectIndex, effectData in pairs(woundData.Effects) do
+        if effectData.enabled ~= true then
+            woundData.Effects[effectIndex] = nil
+        end
     end
 
     -- Tick
@@ -81,26 +99,24 @@ function NewEntityWound(entity, woundData)
         local entityWoundChanges = {}
 
         for effectIndex, effectData in pairs(entityWound.Effects) do
-            if effectData.enabled then
-                local dataChanges, woundChanges = effectData.tick_function(entityData, entityWound)
+            local dataChanges, woundChanges = effectData.tick_function(entityData, entityWound)
 
-                if dataChanges ~= nil then
-                    for i, v in pairs(dataChanges) do
-                        if entityDataChanges[i] ~= nil then
-                            error("Attempt to overwrite entity data change index " .. tostring(i))
-                        else
-                            entityDataChanges[i] = v
-                        end
+            if dataChanges ~= nil then
+                for i, v in pairs(dataChanges) do
+                    if entityDataChanges[i] ~= nil then
+                        error("Attempt to overwrite entity data change index " .. tostring(i))
+                    else
+                        entityDataChanges[i] = v
                     end
                 end
+            end
 
-                if woundChanges ~= nil then
-                    for i, v in pairs(woundChanges) do
-                        if entityWoundChanges[i] ~= nil then
-                            error("Attempt to overwrite entity wound change index " .. tostring(i))
-                        else
-                            entityWoundChanges[i] = v
-                        end
+            if woundChanges ~= nil then
+                for i, v in pairs(woundChanges) do
+                    if entityWoundChanges[i] ~= nil then
+                        error("Attempt to overwrite entity wound change index " .. tostring(i))
+                    else
+                        entityWoundChanges[i] = v
                     end
                 end
             end
