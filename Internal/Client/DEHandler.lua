@@ -31,44 +31,17 @@ function NewDamageEvent(damagedEntity, damagerEntity, damageHash)
         hitCoords[3])
 
     local config_Damage = DATASET.Damages[damageHash]
+    local config_Ammo
     local config_Bone = DATASET.Bones[boneHit]
-    --local config_Armor = BuildArmorDataFromEntity(damagedEntity)
-
-    --[[
-        Function builds the following
-        [boneId] = {
-            boneData ...
-            Armor = $armorData
-        }
-    ]]
-    local BoneData = BuildBoneData(config_Bone, damagedEntity)
-
-    --[[
-        Function builds the following
-        [damage] = {
-            functions = ...
-            arguments = ...
-            metadatas = ...
-        }
-    ]]
-    local DamageData = BuildDamageData(config_Damage, BoneData)
-
-    --[[
-        entity = {
-            Original idea was to build the bones from boneData, but that would create a bunch of empty indexes
-            [boneId] = {
-                $boneData
-                $damages
-                    $armorData (inside of each damage // honestly doesnt even need to be stored, just remove whats needed from the damage)
-            }
-        }
-    ]]
+    local config_Armor
 
     EnsureWoundedEntity(damagedEntity)
     NewEntityWound(damagedEntity, {
-        Damage = DamageData,
+        Damage = config_Damage,
         BoneId = boneHit,
         Bone = config_Bone,
+        Ammo = config_Ammo,
+        Armor = config_Armor,
 
         Distance = distance,
         LHitCoords = localizedHitCoords,
