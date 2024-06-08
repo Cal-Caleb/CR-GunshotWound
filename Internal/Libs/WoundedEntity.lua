@@ -75,11 +75,38 @@ function NewEntityWound(entity, woundData)
     end
 
     -- Tick
-    woundData.tick = function(data)
-        --[[
-            Execute all effect ticks
-            Effect ticks return a table of what data to modify, and if to remove this wound
-        ]]
+    woundData.tick = function(entityData, woundId)
+        local entityWound = entityData.wounds[woundId]
+        local entityDataChanges = {}
+        local entityWoundChanges = {}
+
+        for effectIndex, effectData in pairs(entityWound.Effects) do
+            if effectData.enabled then
+                local dataChanges, woundChanges = effectData.tick_function(entityData, entityWound)
+
+                if dataChanges ~= nil then
+                    for i, v in pairs(dataChanges) do
+                        if entityDataChanges[i] ~= nil then
+                            error("Attempt to overwrite entity data change index " .. tostring(i))
+                        else
+                            entityDataChanges[i] = v
+                        end
+                    end
+                end
+
+                if woundChanges ~= nil then
+                    for i, v in pairs(woundChanges) do
+                        if entityWoundChanges[i] ~= nil then
+                            error("Attempt to overwrite entity wound change index " .. tostring(i))
+                        else
+                            entityWoundChanges[i] = v
+                        end
+                    end
+                end
+            end
+        end
+
+        return entityDataChanges, entityWoundChanges
     end
 
 
