@@ -5,6 +5,7 @@
 # 4th bit = Is Explosive (Fragmentation)
 # 5th bit = Multi-Wound
 # 6th bit = Chanced wound (Metaflag [1-3])
+# 7th bit = Has Ammo
 # Up to 64 bits (Max: 18446744073709551615)
 
 WEAPON_UNARMED:

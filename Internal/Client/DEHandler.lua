@@ -31,20 +31,38 @@ function NewDamageEvent(damagedEntity, damagerEntity, damageHash)
         hitCoords[3])
 
     local config_Damage = DATASET.Damages[damageHash]
-    local config_Ammo
     local config_Bone = DATASET.Bones[boneHit]
     local config_Armor
+    local config_Ammo = nil -- Is set below or left nil
+
+    if config_Damage.Flag:isSet(128) then
+        local baseAmmoType = GetPedAmmoTypeFromWeapon_2(damagerEntity, damageHash)
+        local mk2AmmoType = GetPedAmmoTypeFromWeapon(damagerEntity, damageHash)
+
+        local config_BaseAmmo = DATASET.Ammos[baseAmmoType]
+
+        if config_BaseAmmo ~= nil then
+            local config_MK2AmmoType = config_BaseAmmo[mk2AmmoType]
+
+            config_Ammo = config_MK2AmmoType
+        end
+    end
 
     EnsureWoundedEntity(damagedEntity)
     NewEntityWound(damagedEntity, {
         Damage = config_Damage,
-        BoneId = boneHit,
         Bone = config_Bone,
         Ammo = config_Ammo,
         Armor = config_Armor,
 
-        Distance = distance,
-        LHitCoords = localizedHitCoords,
-        TimeHit = hitTime
+        __METADATA = {
+            damageMultiplier = 1,
+            penetratingPowerMultiplier = 1,
+            isArmorProtected = false,
+            hitBoneId = boneHit,
+            timeHit = hitTime,
+            localizedHitCoords = localizedHitCoords,
+            distance = distance
+        }
     })
 end

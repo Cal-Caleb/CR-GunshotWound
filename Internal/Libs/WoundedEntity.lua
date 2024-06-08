@@ -33,7 +33,7 @@ function NewWoundedEntity(entity)
     end
 
     WoundedEntities[entity] = {
-        blood_level = 0,
+        blood_level = CONFIG.EFFECTS.default_blood_level,
         wounds = {},
         pain_level = 0,
         treatments = {},
@@ -53,6 +53,35 @@ function NewEntityWound(entity, woundData)
         warn("Attempt to add wound to WoundedEntity that does not exist")
         return
     end
+
+    -- Start to trim woundData
+    -- Ammo
+    if woundData.Ammo ~= nil then
+        woundData.__METADATA.damageMultiplier = woundData.__METADATA.damageMultiplier +
+            (woundData.Ammo["damage_multiplier"] or 0)
+
+        woundData.__METADATA.penetratingPowerMultiplier = woundData.__METADATA.penetratingPowerMultiplier +
+            (woundData.Ammo["penetrating_power_multiplier"] or 0)
+
+        woundData.Ammo = nil
+    end
+
+    -- Armor
+    if woundData.Armor ~= nil then
+        -- Blah blah, do stuff here
+
+        woundData.__METADATA.isArmorProtected = true
+        woundData.Armor = nil
+    end
+
+    -- Tick
+    woundData.tick = function(data)
+        --[[
+            Execute all effect ticks
+            Effect ticks return a table of what data to modify, and if to remove this wound
+        ]]
+    end
+
 
     WoundedEntities[entity].wounds[#WoundedEntities[entity].wounds + 1] = woundData
 end

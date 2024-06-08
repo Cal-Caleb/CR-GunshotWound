@@ -86,6 +86,13 @@ function CFlags:isOn(flagNum)
     return (self.flag & flagNum) == flagNum
 end
 
+---Check if a flag is set
+---@param flagNum number
+---@return boolean isOn
+function CFlags:isSet(flagNum)
+    return (self.flag & flagNum) == flagNum
+end
+
 ---Get the current flag hash
 ---@return number
 function CFlags:getHash()
