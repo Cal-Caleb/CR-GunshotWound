@@ -1,4 +1,5 @@
 main:
+  update_channel: "Production" #, Preview, and Edge (if granted access)
   debug: true
   default_weapon_damage: true
   health_regeneration: true
@@ -20,6 +21,6 @@ blood_trails:
 
 telementry:
   enabled: true
-  auto_updater: true # Requires a subscription
-  auto_configuration_updater: true # Requires a subscription
+  auto_updater: true
+  auto_configuration_updater: true
   acknowledge_global_kill: true
