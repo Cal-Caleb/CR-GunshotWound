@@ -20,6 +20,7 @@ electrical:
     Severity: "g<Localization.wound_severities.severe>"
   Metadata:
     Index: 0 # dont know if this is staying or not, may be used to link to damages
+    PenetratingPower: 0
 
 gas-smoke:
   tempdata: true

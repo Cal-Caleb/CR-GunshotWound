@@ -4,11 +4,10 @@ Armor1:
     Weight: 5
     Mobility: 90%
     CoverageAreas: ["Upper_Torso", "Lower_Torso"]
-    Protections:
-        '9MM-GSW':
-            DamageDivider: 4.0
-            RagdollMultiplier: 0.1
-            DamageToArmor: 1
+    Protection:
+        PenetrationResistance: 10
+        DamageTransfer: 40%
+        RagdollTransfer: 25%
     Requires:
         EUP:
             Male:
