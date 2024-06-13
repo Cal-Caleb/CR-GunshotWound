@@ -1,18 +1,8 @@
 AddEventHandler('gameEventTriggered', function(name, args)
     if name == 'CEventNetworkEntityDamage' then
-        local damagedEntity
-        local shooterPed
-        local damageHash
-
-        if GetGameBuildNumber() >= 2189 then
-            damagedEntity = args[1]
-            shooterPed = args[2]
-            damageHash = args[7]
-        else
-            damagedEntity = args[1]
-            shooterPed = args[2]
-            damageHash = args[5]
-        end
+        local damagedEntity = args[1]
+        local shooterPed = args[2]
+        local damageHash = args[7]
 
         NewDamageEvent(damagedEntity, shooterPed, damageHash)
     end
