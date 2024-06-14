@@ -1,90 +1,85 @@
-WEntity = {
-    trackedEntities = {},
+--#region WEntityFuncts
+local WEntityFuncts = {}
 
-    ---Ensures that a WEntity exists
-    ---@param entity number
-    ---@return boolean
-    EnsureWEntity = function(entity)
-        --[[
-            returns true if the WEntity already existed, and false if it didnt exist.
-        ]]
+---Instance method to register a new wound
+---@param self table
+---@param woundData table
+function WEntityFuncts:NewWound(woundData)
+    table.insert(self.wounds, Utils.ProcessWoundData(self.entity, woundData))
+end
 
-        if not WEntity.DoesWEntityExist(entity) then
-            WEntity.New(entity)
+---Instance method to get entity vitals
+---@return table
+function WEntityFuncts:GetVitals()
+    return self.vitals
+end
 
-            return false
-        end
+---Instance method to update entity vitals
+---@param self table
+---@param newVitals table
+function WEntityFuncts:SetVitals(newVitals)
+    self.vitals = newVitals
+end
 
-        return true
-    end,
+--#endregion
 
-    ---Does WEntity Exist
-    ---@param entity number
-    ---@return boolean
-    DoesWEntityExist = function(entity)
-        if WEntity.trackedEntities[entity] then return true else return false end
-    end,
+--#region WEntity
+WEntity = {}
+WEntity.__index = WEntity
+WEntity.trackedEntities = {}
 
-    ---Create a new WEntity
-    ---@param entity number
-    New = function(entity)
-        if Utils.DoesPlayerOwnEntity(entity) then
-            warn("Attempt to write new WoundedEntity that the client does not own")
-            return
-        end
+---WEntity Constructor
+---@param entity number
+---@return table?
+function WEntity.New(entity)
+    local self = setmetatable({}, WEntity)
 
-        if WEntity.DoesWoundedEntityExist(entity) then
-            warn("Attempt to write new WoundedEntity that already exists")
-            return
-        end
-
-        WEntity.trackedEntities[entity] = {
-            data = {
-                wounds = {},
-                treatments = {},
-
-                -- TODO: Default vitals
-                vitals = {
-                    hr = 0,
-                    bp = { 0, 0 },
-                    rr = 0,
-                    sp02 = 0.0,
-                    -- kinda not vitals but for org
-                    painLevel = 0.0,          -- 0.0 - 1.0
-                    consciousnessLevel = 0.0, -- 0.0 - 1.0
-                    bloodLevel = 0,
-                }
-            },
-            functs = {
-                ---Register a new wound
-                ---@param self self
-                ---@param woundData table
-                NewWound = function(self, woundData)
-                    table.insert(self.data.wounds, Utils.ProcessWoundData(self.metadata.entity, woundData))
-                end
-            },
-            metadata = {
-                entity = entity
-            }
-        }
-    end,
-
-    ---Get a WEntity
-    ---@param entity number
-    ---@return table?
-    Get = function(entity)
-        return WEntity.trackedEntities[entity]
-    end,
-
-    ---Overwrite a WEntity
-    ---@param entity number
-    ---@param overwriteData table
-    Set = function(entity, overwriteData)
-        if Utils.DoesPlayerOwnEntity(entity) then
-            warn("Attempt to write new WoundedEntity that the client does not own")
-            return
-        end
-
-        WEntity.trackedEntities[entity] = overwriteData
+    if Utils.DoesPlayerOwnEntity(entity) then
+        warn("Attempt to write new WoundedEntity that the client does not own")
+        return nil
     end
-}
+
+    self.entity = entity
+    self.wounds = {}
+    self.treatments = {}
+    self.vitals = {
+        hr = 0,
+        bp = { 0, 0 },
+        rr = 0,
+        sp02 = 0.0,
+        painLevel = 0.0,          -- 0.0 - 1.0
+        consciousnessLevel = 0.0, -- 0.0 - 1.0
+        bloodLevel = 0
+    }
+
+    setmetatable(self, { __index = WEntityFuncts })
+    WEntity.trackedEntities[entity] = self
+    return self
+end
+
+---Ensure WEntity exists
+---@param entity number
+---@return boolean
+function WEntity.EnsureWEntity(entity)
+    if not WEntity.DoesWEntityExist(entity) then
+        WEntity.New(entity)
+        return false
+    end
+    return true
+end
+
+---Does WEntity exist
+---@param entity number
+---@return boolean
+function WEntity.DoesWEntityExist(entity)
+    return WEntity.trackedEntities[entity] ~= nil
+end
+
+---Get WEntity Object
+---@param entity number
+---@return table
+function WEntity.Get(entity)
+    return WEntity.trackedEntities[entity]
+end
+
+--#endregion
