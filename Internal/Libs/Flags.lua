@@ -1,3 +1,10 @@
+--[[
+    TODO: Modify flag system so its based on bit
+    Example: isSet(bitNum) instead of having to do the power of 2 calculation yourself, its is 1st bit set, or is 2nd bit set
+
+    Also, add handler for CMetaFlag, and update its syntax / handling
+]]
+
 CFlags = {}
 
 ---Check that the number is a power of 2
