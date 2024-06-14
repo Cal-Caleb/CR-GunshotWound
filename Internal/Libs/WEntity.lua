@@ -60,8 +60,11 @@ WEntity = {
                 ---@param self self
                 ---@param woundData table
                 NewWound = function(self, woundData)
-                    table.insert(self.data.wounds, Utils.ProcessWoundData(woundData))
+                    table.insert(self.data.wounds, Utils.ProcessWoundData(self.metadata.entity, woundData))
                 end
+            },
+            metadata = {
+                entity = entity
             }
         }
     end,
