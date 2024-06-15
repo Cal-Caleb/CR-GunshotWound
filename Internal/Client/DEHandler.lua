@@ -67,3 +67,4 @@ function NewDamageEvent(damagedEntity, damagerEntity, damageHash)
         }
     })
 end
+--
