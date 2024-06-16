@@ -195,16 +195,16 @@ local function referenceParse(input, rootYamlFiles, path)
         local searchTable = {}
 
         if pathTable[1] == "datasets" then
-            searchTable = DeepCopyTable(rootYamlFiles).datasets[pathTable[2]]
+            searchTable = Utils.TableDeepCopy(rootYamlFiles).datasets[pathTable[2]]
         else
-            searchTable = DeepCopyTable(rootYamlFiles)[pathTable[1]]
+            searchTable = Utils.TableDeepCopy(rootYamlFiles)[pathTable[1]]
         end
 
         return findTableIndex(searchTable, referenceKey) -- could or input, but rather be nil for error validation
     elseif externalChar == "$*" then
         local pathTable = pathToTable(path)
         local referenceKey = string.sub(input, 3)
-        local searchTable = DeepCopyTable(rootYamlFiles)
+        local searchTable = Utils.TableDeepCopy(rootYamlFiles)
 
         -- Remove origin from search table
         if pathTable[1] == "datasets" then
@@ -329,7 +329,7 @@ LOCALIZATION = globalParsedLocal
 DATASET = globalParsedDataset
 
 -- Add bone id indexes
-for boneGroup, boneData in pairs(DeepCopyTable(DATASET.Bones)) do
+for boneGroup, boneData in pairs(Utils.TableDeepCopy(DATASET.Bones)) do
     for _, boneId in pairs(boneData.Bones) do
         DATASET.Bones[boneId] = boneData
     end
