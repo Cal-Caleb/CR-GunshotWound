@@ -57,9 +57,14 @@ WEntity = {
     ---Add WEntity wound
     ---@param entity number
     ---@param woundData table
+    ---@return table
     AddWound = function(entity, woundData)
         ensureWEntity(entity)
 
-        table.insert(trackedEntities[entity].wounds, woundData)
+        table.insert(trackedEntities[entity].wounds, Utils.ProcessWoundData(entity, woundData))
+
+        print(json.encode(trackedEntities))
+
+        return trackedEntities[entity].wounds
     end
 }
