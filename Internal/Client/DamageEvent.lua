@@ -42,8 +42,8 @@ function NewDamageEvent(damagedEntity, damagerEntity, damageHash)
     local localizedHitCoords = GetOffsetFromEntityGivenWorldCoords(damagedEntity, hitCoords[1], hitCoords[2],
         hitCoords[3])
 
-    local config_Damage = DATASET.Damages[damageHash]
-    local config_Bone = DATASET.Bones[boneHit]
+    local config_Damage = DATASET.DAMAGES[damageHash]
+    local config_Bone = DATASET.BONES[boneHit]
     local config_Armor
     local config_Ammo = nil -- Is set below or left nil
 
@@ -51,7 +51,7 @@ function NewDamageEvent(damagedEntity, damagerEntity, damageHash)
         local baseAmmoType = GetPedAmmoTypeFromWeapon_2(damagerEntity, damageHash)
         local mk2AmmoType = GetPedAmmoTypeFromWeapon(damagerEntity, damageHash)
 
-        local config_BaseAmmo = DATASET.Ammos[baseAmmoType]
+        local config_BaseAmmo = DATASET.AMMOS[baseAmmoType]
 
         if config_BaseAmmo ~= nil then
             local config_MK2AmmoType = config_BaseAmmo[mk2AmmoType]
