@@ -230,4 +230,38 @@ Utils = {
 
         return nil
     end,
+
+    ---Build Armor Data for an entity
+    ---@param entity number
+    ---@return table
+    BuildArmorData = function(entity)
+        local entityModel = GetEntityModel(entity)
+        local armorDatas = {}
+
+        if ArmorDataset == nil then error("Armor Dataset is nil?") end
+
+        for armorId, armorData in pairs(ArmorDataset) do
+            if entityModel == `mp_m_freemode_01` then
+                for componentId, clothingIds in pairs(armorData.Clothing.Male) do
+                    local entityClothingId = GetPedDrawableVariation(entity, componentId)
+
+                    if Utils.TableIncludesValue(clothingIds, entityClothingId) then
+                        table.insert(armorDatas, { armorId, armorData })
+                    end
+                end
+            elseif entityModel == `mp_f_freemode_01` then
+                for componentId, clothingIds in pairs(armorData.Clothing.Female) do
+                    local entityClothingId = GetPedDrawableVariation(entity, componentId)
+
+                    if Utils.TableIncludesValue(clothingIds, entityClothingId) then
+                        table.insert(armorDatas, { armorId, armorData })
+                    end
+                end
+            elseif Utils.TableIncludesValue(armorData.Model, entityModel) then
+                table.insert(armorDatas, { armorId, armorData })
+            end
+        end
+
+        return armorDatas
+    end,
 }
