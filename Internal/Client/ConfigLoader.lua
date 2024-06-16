@@ -5,58 +5,6 @@ if tinyyaml == nil then
     error("TinyYAML module does not exist")
 end
 
----Returns a YAML file from the Configuration Folder in the form of a LUA table
----@version 5.4
----@protected
----@author Caleb Brodock
----@param fileName string
----@param datasetFilePathOverride boolean|nil
----@return table file
-function LoadConfigFile(fileName, datasetFilePathOverride)
-    local filePath = (datasetFilePathOverride and "Configuration/Datasets/" or "Configuration/") .. fileName .. ".yaml"
-    local fileText = LoadResourceFile(ResourceName, filePath)
-
-    if fileText == nil or fileText == "" then
-        error("File does not exist: " .. filePath)
-    else
-        fileText = fileText:lower() -- Gotta keep an eye on this // and maybe make it upper instead??
-    end
-
-    local fileParsed = tinyyaml.parse(fileText)
-
-    if fileParsed == nil then
-        error("Error converting YAML file to lua table: " .. filePath)
-    end
-
-    return fileParsed
-end
-
----Returns a YAML file form the Configuration Dataset Folder in the form of a LUA table
----@version 5.4
----@protected
----@see LoadConfigFile
----@author Caleb Brodock
----@param fileName string
----@return table file
-function LoadDatasetFile(fileName)
-    return LoadConfigFile(fileName, true)
-end
-
--- Load YAML Files
-local YAMLFiles = {
-    config       = LoadConfigFile("Config"),
-    effects      = LoadConfigFile("Effects"),
-    localization = LoadConfigFile("Localization"),
-    datasets     = {
-        AI           = LoadDatasetFile("AI"),
-        Ammos        = LoadDatasetFile("Ammos"),
-        Armors       = LoadDatasetFile("Armors"),
-        Bones        = LoadDatasetFile("Bones"),
-        Damages      = LoadDatasetFile("Damages"),
-        MedicalItems = LoadDatasetFile("MedicalItems"),
-        Wounds       = LoadDatasetFile("Wounds")
-    }
-}
 
 ---Turns a percentage string into a float
 ---@param input string
@@ -102,8 +50,8 @@ end
 
 -- Define flag indexes
 local flagIndexes = {
-    ["flag"] = 1,
-    ["flags"] = 1
+    ["Flag"] = 1,
+    ["flag"] = 1
 }
 
 ---Resolve the flags functionality
@@ -115,37 +63,6 @@ local function flagResolveParse(index, input)
     if type(input) ~= "number" then return input end
 
     return CFlags:new(input)
-end
-
--- Define metaflag indexes
-local metaflagIndexes = {
-    ["metaflag"] = 1,
-    ["metaflags"] = 1
-}
-
----Resolve the metaflags functionality
----@param index any
----@param input any
----@return any
-local function metaflagParse(index, input)
-    if metaflagIndexes[index] == nil then return input end
-    if type(input) ~= "string" then return input end
-
-    if not string.find(input, "|") then
-        return input
-    end
-
-    local result = {}
-
-    for value in string.gmatch(input, "([^|]+)") do
-        ---@diagnostic disable-next-line: cast-local-type
-        value = percentageParse(value)
-        ---@diagnostic disable-next-line: cast-local-type, param-type-mismatch
-        value = timeParse(value)
-        table.insert(result, value)
-    end
-
-    return result
 end
 
 ---Find the value for a index in a table
@@ -178,94 +95,52 @@ local function pathToTable(path)
     return pathTable
 end
 
+local function buildIncludesTable(includesTable, referenceKey)
+    for _, filePath in pairs(includesTable) do
+        local fileTable = LoadYamlFile(filePath)
+
+        if Utils.TableIncludesIndex(referenceKey) then
+            local parsedFileTable = CustomYamlParse(fileTable, fileTable, referenceKey)
+
+            if parsedFileTable == nil then error("Unable to parse yaml file while building includes table") end
+
+            return Utils.GetTableValueAtIndex(parsedFileTable, referenceKey)
+        end
+    end
+end
+
 ---Parse references
 ---@param input any
----@param rootYamlFiles any
----@param path any
+---@param rootTable table
 ---@return any
-local function referenceParse(input, rootYamlFiles, path)
+local function referenceParse(input, rootTable)
     if type(input) ~= "string" then return input end
 
     local internalChar = input:sub(1, 1)
     local externalChar = input:sub(1, 2)
 
     if internalChar == "*" then
-        local pathTable = pathToTable(path)
         local referenceKey = string.sub(input, 2)
-        local searchTable = {}
 
-        if pathTable[1] == "datasets" then
-            searchTable = Utils.TableDeepCopy(rootYamlFiles).datasets[pathTable[2]]
-        else
-            searchTable = Utils.TableDeepCopy(rootYamlFiles)[pathTable[1]]
-        end
-
-        return findTableIndex(searchTable, referenceKey) -- could or input, but rather be nil for error validation
+        return Utils.GetTableValueAtIndex(rootTable, referenceKey) -- could or input, but rather be nil for error validation
     elseif externalChar == "$*" then
-        local pathTable = pathToTable(path)
-        local referenceKey = string.sub(input, 3)
-        local searchTable = Utils.TableDeepCopy(rootYamlFiles)
+        if rootTable["__INCLUDES__"] then
+            local referenceKey = string.sub(input, 3)
+            local includesTableReturn = buildIncludesTable(rootTable["__INCLUDES__"], referenceKey)
 
-        -- Remove origin from search table
-        if pathTable[1] == "datasets" then
-            searchTable.datasets[pathTable[2]] = nil
+            return includesTableReturn
         else
-            searchTable[pathTable[1]] = nil
+            error("Yaml file includes external references but does not have a __INCLUDES__ index")
         end
-
-        return findTableIndex(searchTable, referenceKey) -- could or input, but rather be nil for error validation
     else
         return input
     end
 end
 
----Parses the YAMLFiles table
----@param yamlFiles table
----@return table
-local function parseYAMLTable(yamlFiles, rootYamlFiles, path)
-    path = path or "/"
-    rootYamlFiles = rootYamlFiles or yamlFiles
-
-    -- Parse
-    for i, v in pairs(yamlFiles) do
-        if type(v) == "table" then
-            yamlFiles[i] = parseYAMLTable(v, rootYamlFiles, path .. tostring(i) .. "/")
-        else
-            -- Custom Functionalities
-            yamlFiles[i] = percentageParse(yamlFiles[i])
-            yamlFiles[i] = timeParse(yamlFiles[i])
-            yamlFiles[i] = flagResolveParse(tostring(i):lower(), yamlFiles[i])
-            yamlFiles[i] = metaflagParse(tostring(i):lower(), yamlFiles[i])
-            yamlFiles[i] = referenceParse(yamlFiles[i], rootYamlFiles, path)
-        end
-    end
-
-    -- Capitalize Indexes
-    local capitalizedIndexes = {}
-
-    for i, v in pairs(yamlFiles) do
-        if type(i) == "string" then
-            capitalizedIndexes[i:upper()] = v
-        end
-    end
-
-    return capitalizedIndexes
-end
-
-local ParsedYAMLFiles = parseYAMLTable(YAMLFiles)
-
--- Globalize Parsed Yaml Files
-local function datasetCleanup(datasetTable)
-    datasetTable.Wounds = nil
-    return datasetTable
-end
-
-CONFIG = ParsedYAMLFiles["CONFIG"]
-LOCALIZATION = ParsedYAMLFiles["LOCALIZATION"]["ACTIVE"]
-DATASET = datasetCleanup(ParsedYAMLFiles["DATASETS"])
-
--- Parse Globalization Tags
-local function globalParse(input)
+---Parse the global tag
+---@param input any
+---@return any
+local function parseGlobalTag(input)
     if type(input) ~= "string" then return input end
 
     local match = input:match("[gG]?%s*<([^>]*)>")
@@ -297,34 +172,96 @@ local function globalParse(input)
     end
 end
 
-local function parseGlobalizationTag(tabl)
+---Load a YAML File into a LUA table
+---@param filePath any
+---@return table|unknown
+function LoadYamlFile(filePath)
+    filePath = "Configuration/" .. filePath
+
+    local fileText = LoadResourceFile(ResourceName, filePath)
+
+    if fileText == nil or fileText == "" then
+        error("File does not exist: " .. filePath)
+    else
+        fileText = fileText:lower() -- Gotta keep an eye on this // and maybe make it upper instead??
+    end
+
+    local fileParsed = tinyyaml.parse(fileText)
+
+    if fileParsed == nil then
+        error("Error converting YAML file to lua table: " .. filePath)
+    end
+
+    return fileParsed
+end
+
+---Custom parse a yaml file
+---@param targetFilePath any
+---@param rootTable any
+---@param startIndex any
+function CustomYamlParse(targetFilePath, rootTable, startIndex)
+    local yamlTable
+    if type(targetFilePath) == "string" then
+        yamlTable = LoadYamlFile(targetFilePath)
+
+        if startIndex ~= nil and yamlTable[startIndex] ~= nil then
+            yamlTable = yamlTable[startIndex]
+        end
+    elseif type(targetFilePath) == "table" then
+        yamlTable = targetFilePath
+    else
+        error("Known targetFilePath type " .. type(targetFilePath))
+    end
+
+    rootTable = rootTable or yamlTable
+
+    -- Parse
+    for i, v in pairs(yamlTable) do
+        if type(v) == "table" then
+            yamlTable[i] = CustomYamlParse(v, rootTable)
+        else
+            -- Custom Functionalities
+            yamlTable[i] = percentageParse(yamlTable[i])
+            yamlTable[i] = timeParse(yamlTable[i])
+            yamlTable[i] = flagResolveParse(tostring(i):lower(), yamlTable[i])
+            yamlTable[i] = referenceParse(yamlTable[i], rootTable)
+        end
+    end
+end
+
+---Parse Global for Parsed YAML file
+---@param tabl any
+---@return any
+function GlobalYamlParse(tabl)
     for i, v in pairs(tabl) do
         if type(v) == "table" then
-            tabl[i] = parseGlobalizationTag(v)
+            tabl[i] = GlobalYamlParse(v)
         else
-            tabl[i] = globalParse(v)
+            tabl[i] = parseGlobalTag(v)
         end
     end
 
     return tabl
 end
 
-local globalParsedConfig = parseGlobalizationTag(CONFIG)
-local globalParsedLocal = parseGlobalizationTag(LOCALIZATION)
-local globalParsedDataset = parseGlobalizationTag(DATASET)
+Config             = CustomYamlParse("Config.yaml")
+Effects            = CustomYamlParse("Effects.yaml")
+Localization       = CustomYamlParse("Localization.yaml")
+AIDataset          = CustomYamlParse("Datasets/AI.yaml")
+AmmoDataset        = CustomYamlParse("Datasets/Ammos.yaml")
+ArmorDataset       = CustomYamlParse("Datasets/Armors.yaml")
+BoneDataset        = CustomYamlParse("Datasets/Bones.yaml")
+DamageDataset      = CustomYamlParse("Datasets/Damages.yaml")
+MedicalItemDataset = CustomYamlParse("Datasets/MedicalItems.yaml")
+WoundDataset       = CustomYamlParse("Datasets/Wounds.yaml")
 
-CONFIG = globalParsedConfig
-LOCALIZATION = globalParsedLocal
-DATASET = globalParsedDataset
-
--- Add bone id indexes
-for boneGroup, boneData in pairs(Utils.TableDeepCopy(DATASET["BONES"])) do
-    if boneData.BONES ~= nil then
-        for _, boneId in pairs(boneData.BONES) do
-            DATASET.BONES[boneId] = boneData
-        end
-    end
-end
-
--- Set Global __IS_READY__
-__IS__READY = true
+Config             = GlobalYamlParse(Config)
+Effects            = GlobalYamlParse(Effects)
+Localization       = GlobalYamlParse(Localization)
+AIDataset          = GlobalYamlParse(AIDataset)
+AmmoDataset        = GlobalYamlParse(AmmoDataset)
+ArmorDataset       = GlobalYamlParse(ArmorDataset)
+BoneDataset        = GlobalYamlParse(BoneDataset)
+DamageDataset      = GlobalYamlParse(DamageDataset)
+MedicalItemDataset = GlobalYamlParse(MedicalItemDataset)
+WoundDataset       = GlobalYamlParse(WoundDataset)
