@@ -46,7 +46,7 @@ function WEntity.New(entity)
         hr = 0,
         bp = { 0, 0 },
         rr = 0,
-        sp02 = 0.0,
+        sp02 = 0.0,               -- 0.0 - 1.0
         painLevel = 0.0,          -- 0.0 - 1.0
         consciousnessLevel = 0.0, -- 0.0 - 1.0
         bloodLevel = 0
