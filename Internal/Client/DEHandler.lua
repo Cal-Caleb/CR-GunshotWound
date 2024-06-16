@@ -48,8 +48,13 @@ function NewDamageEvent(damagedEntity, damagerEntity, damageHash)
         end
     end
 
-    EnsureWoundedEntity(damagedEntity)
-    NewEntityWound(damagedEntity, {
+    local _, wEntity = WEntity.Ensure(damagedEntity)
+
+    if wEntity == nil then
+        error("Error while ensuring WEntity")
+    end
+
+    wEntity:NewWound({
         Damage = config_Damage,
         Bone = config_Bone,
         Ammo = config_Ammo,
@@ -66,4 +71,6 @@ function NewDamageEvent(damagedEntity, damagerEntity, damageHash)
             distance = distance
         }
     })
+
+    
 end

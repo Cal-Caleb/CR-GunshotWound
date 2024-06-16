@@ -59,19 +59,20 @@ end
 
 ---Ensure WEntity exists
 ---@param entity number
----@return boolean
-function WEntity.EnsureWEntity(entity)
-    if not WEntity.DoesWEntityExist(entity) then
-        WEntity.New(entity)
-        return false
+---@return boolean, table?
+function WEntity.Ensure(entity)
+    if not WEntity.Exists(entity) then
+        local wEntity = WEntity.New(entity)
+
+        return false, wEntity
     end
-    return true
+    return true, WEntity.Get(entity)
 end
 
 ---Does WEntity exist
 ---@param entity number
 ---@return boolean
-function WEntity.DoesWEntityExist(entity)
+function WEntity.Exists(entity)
     return WEntity.trackedEntities[entity] ~= nil
 end
 
