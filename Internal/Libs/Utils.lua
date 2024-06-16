@@ -119,13 +119,35 @@ Utils = {
         return false
     end,
 
-    ---Does Table Contain Value
+    ---Does a value within a table via key
     ---@param tabl table
-    ---@param value any
+    ---@param value string|number
+    ---@return any
+    GetTableValueAtIndex = function(tabl, value)
+        for i, v in pairs(tabl) do
+            if type(v) == "table" then
+                local deepSearch = Utils.GetTableValueAtIndex(v, value)
+
+                if deepSearch then return deepSearch end
+            elseif i == value then
+                return v
+            end
+        end
+
+        return false
+    end,
+
+    ---Does Table Include Value key
+    ---@param tabl table
+    ---@param key string|number
     ---@return boolean
-    TableContainsValue = function(tabl, value)
-        for _, v in pairs(tabl) do
-            if v == value then
+    TableIncludesValue = function(tabl, key)
+        for i, v in pairs(tabl) do
+            if type(v) == "table" then
+                local deeperIncludes = Utils.TableIncludesValue(v, key)
+
+                if deeperIncludes then return true end
+            elseif i == key then
                 return true
             end
         end
