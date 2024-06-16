@@ -278,7 +278,6 @@ end
 
 local function checkdupekey(map, key)
     if rawget(map, key) ~= nil then
-        -- print("found a duplicate key '"..key.."' in line: "..line)
         local suffix = 1
         while rawget(map, key .. '_' .. suffix) do
             suffix = suffix + 1

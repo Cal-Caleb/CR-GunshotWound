@@ -237,11 +237,6 @@ local function parseYAMLTable(yamlFiles, rootYamlFiles, path)
             yamlFiles[i] = flagResolveParse(tostring(i):lower(), yamlFiles[i])
             yamlFiles[i] = metaflagParse(tostring(i):lower(), yamlFiles[i])
             yamlFiles[i] = referenceParse(yamlFiles[i], rootYamlFiles, path)
-
-            -- Injection Functionality
-            if i == "<<" then
-                print(v)
-            end
         end
     end
 
@@ -277,7 +272,6 @@ local function globalParse(input)
 
     if match then
         match = match:upper()
-        print(match)
 
         if match:find("%.") then
             local path = {}
@@ -291,16 +285,11 @@ local function globalParse(input)
             for _, token in ipairs(path) do
                 value = value[token]
 
-                print(" ", token, json.encode(value))
-
                 if not value then break end
             end
 
-            print(value)
-
             return value
         else
-            print(_G[match])
             return _G[match]
         end
     else
@@ -337,18 +326,3 @@ end
 
 -- Set Global __IS_READY__
 __IS__READY = true
-
---[[
-   TODO
-
-   Values inside of Localization need to be "Normal Capitalized"
-   Test Index Hashing
-]]
-
-local _debug = {
-    CONFIG = CONFIG,
-    LOCALIZATION = LOCALIZATION,
-    DATASET = DATASET
-}
-
-print(json.encode(_debug))
