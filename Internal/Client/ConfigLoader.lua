@@ -264,8 +264,7 @@ CONFIG = ParsedYAMLFiles["CONFIG"]
 LOCALIZATION = ParsedYAMLFiles["LOCALIZATION"]["ACTIVE"]
 DATASET = datasetCleanup(ParsedYAMLFiles["DATASETS"])
 
--- Parse Globalization Tags
-local function globalParse(input)
+local function parseGlobalTag(input)
     if type(input) ~= "string" then return input end
 
     local match = input:match("[gG]?%s*<([^>]*)>")
@@ -297,34 +296,59 @@ local function globalParse(input)
     end
 end
 
-local function parseGlobalizationTag(tabl)
+function CustomYamlParse(targetFilePath, searchPath, depth, rootTable)
+    local yamlTable = type(targetFilePath) == "table" and targetFilePath or
+    type(targetFilePath) == "string" and LoadYamlFile(targetFilePath)
+
+    searchPath = searchPath or "/"
+    rootTable = rootTable or yamlTable
+    depth = depth or 0
+
+    -- Parse
+    for i, v in pairs(yamlTable) do
+        if type(v) == "table" then
+            yamlTable[i] = CustomYamlParse(v, searchPath .. tostring(i) .. "/", depth + 1, rootTable)
+        else
+            -- Custom Functionalities
+            yamlTable[i] = percentageParse(yamlTable[i])
+            yamlTable[i] = timeParse(yamlTable[i])
+            yamlTable[i] = flagResolveParse(tostring(i):lower(), yamlTable[i])
+            yamlTable[i] = metaflagParse(tostring(i):lower(), yamlTable[i])
+            yamlTable[i] = referenceParse(yamlTable[i], rootTable, searchPath)
+        end
+    end
+end
+
+function GlobalYamlParse(tabl)
     for i, v in pairs(tabl) do
         if type(v) == "table" then
-            tabl[i] = parseGlobalizationTag(v)
+            tabl[i] = GlobalYamlParse(v)
         else
-            tabl[i] = globalParse(v)
+            tabl[i] = parseGlobalTag(v)
         end
     end
 
     return tabl
 end
 
-local globalParsedConfig = parseGlobalizationTag(CONFIG)
-local globalParsedLocal = parseGlobalizationTag(LOCALIZATION)
-local globalParsedDataset = parseGlobalizationTag(DATASET)
+Config             = CustomYamlParse("Config.yaml")
+Effects            = CustomYamlParse("Effects.yaml")
+Localization       = CustomYamlParse("Localization.yaml")
+AIDataset          = CustomYamlParse("Datasets/AI.yaml")
+AmmoDataset        = CustomYamlParse("Datasets/Ammos.yaml")
+ArmorDataset       = CustomYamlParse("Datasets/Armors.yaml")
+BoneDataset        = CustomYamlParse("Datasets/Bones.yaml")
+DamageDataset      = CustomYamlParse("Datasets/Damages.yaml")
+MedicalItemDataset = CustomYamlParse("Datasets/MedicalItems.yaml")
+WoundDataset       = CustomYamlParse("Datasets/Wounds.yaml")
 
-CONFIG = globalParsedConfig
-LOCALIZATION = globalParsedLocal
-DATASET = globalParsedDataset
-
--- Add bone id indexes
-for boneGroup, boneData in pairs(Utils.TableDeepCopy(DATASET["BONES"])) do
-    if boneData.BONES ~= nil then
-        for _, boneId in pairs(boneData.BONES) do
-            DATASET.BONES[boneId] = boneData
-        end
-    end
-end
-
--- Set Global __IS_READY__
-__IS__READY = true
+Config             = GlobalYamlParse(Config)
+Effects            = GlobalYamlParse(Effects)
+Localization       = GlobalYamlParse(Localization)
+AIDataset          = GlobalYamlParse(AIDataset)
+AmmoDataset        = GlobalYamlParse(AmmoDataset)
+ArmorDataset       = GlobalYamlParse(ArmorDataset)
+BoneDataset        = GlobalYamlParse(BoneDataset)
+DamageDataset      = GlobalYamlParse(DamageDataset)
+MedicalItemDataset = GlobalYamlParse(MedicalItemDataset)
+WoundDataset       = GlobalYamlParse(WoundDataset)
