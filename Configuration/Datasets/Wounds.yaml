@@ -18,8 +18,7 @@ electrical:
   Display:
     Name: "g<Localization.wound_names.electrical>"
     Severity: "g<Localization.wound_severities.severe>"
-  Metadata:
-    Index: 0 # dont know if this is staying or not, may be used to link to damages
+  Data:
     PenetratingPower: 0
 
 gas-smoke:
@@ -39,9 +38,26 @@ fire:
 
 # Blunts
 minor-blunt:
-  tempdata: true
-  effects:
-      - *bleedout
+  Effects:
+    1:
+      Data: $*blackout
+      Params: {}
+      Odds: 5%
+      # 1st bit = Requires head hit
+      # 2nd bit = Requires leg hit
+      # 3rd bit = Odds doubled with leg hit
+      # 4th bit = If this effect odds is successful, break instead of try next effect
+      Flag: 2147483648
+    2:
+      Data: $*ragdoll
+      Params: {}
+      Odds: 10%
+      Flag: 536870912
+  Name: "g<Localization.wound_names.minor-blunt>"
+  Severity: "g<Localization.wound_severities.severe>"
+  PenetratingPower: 0
+  NaturalHealTime: [10m, 15m]
+  HospitalHealTime: [5s, 10s]
 
 mid-blunt:
   tempdata: true
