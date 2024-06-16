@@ -318,9 +318,11 @@ LOCALIZATION = globalParsedLocal
 DATASET = globalParsedDataset
 
 -- Add bone id indexes
-for boneGroup, boneData in pairs(Utils.TableDeepCopy(DATASET.Bones)) do
-    for _, boneId in pairs(boneData.Bones) do
-        DATASET.Bones[boneId] = boneData
+for boneGroup, boneData in pairs(Utils.TableDeepCopy(DATASET["BONES"])) do
+    if boneData.BONES ~= nil then
+        for _, boneId in pairs(boneData.BONES) do
+            DATASET.BONES[boneId] = boneData
+        end
     end
 end
 
