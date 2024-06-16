@@ -209,4 +209,25 @@ Utils = {
 
         return str
     end,
+
+    ---Builds ammo data
+    ---@param config_Damage table
+    ---@param damagerEntity number
+    ---@param damageHash number
+    ---@return table?
+    BuildAmmoData = function(config_Damage, damagerEntity, damageHash)
+        if config_Damage.Flag:isSet(128) then
+            local baseAmmoType = GetPedAmmoTypeFromWeapon_2(damagerEntity, damageHash)
+            local mk2AmmoType = GetPedAmmoTypeFromWeapon(damagerEntity, damageHash)
+            local config_BaseAmmo = AmmoDataset[baseAmmoType]
+
+            if config_BaseAmmo ~= nil then
+                local config_MK2AmmoType = config_BaseAmmo[mk2AmmoType]
+
+                return config_MK2AmmoType
+            end
+        end
+
+        return nil
+    end,
 }
