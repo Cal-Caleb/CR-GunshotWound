@@ -10,18 +10,12 @@ files {
     'Configuration/**/*.yaml'
 }
 
-shared_scripts {
-    'Configuration/**/*.lua',
-}
 client_scripts {
     'Internal/Libs/**/*.lua',
     'Internal/Client/**/*.lua',
 }
 server_scripts {
     'Internal/Server/**/*.lua',
-}
-escrow_ignore {
-    'Configuration/**/*.lua',
 }
 
 dependencies {
