@@ -1,3 +1,8 @@
+__INCLUDES__:
+  - "Localization.yaml"
+  - "Effects.yaml"
+  - "Datasets/MedicalItems.yaml"
+
 electrical:
   Healing:
     Natural:
@@ -42,7 +47,7 @@ minor-blunt:
     1:
       Data: $*blackout
       Params: {}
-      Odds: 5%
+      Odds: 1%
       # 1st bit = Requires head hit
       # 2nd bit = Requires leg hit
       # 3rd bit = Odds doubled with leg hit

@@ -1,3 +1,6 @@
+__INCLUDES__:
+    - "Datasets/Wounds.yaml"
+
 WEAPON_UNARMED:
     Wounds:
         1:
