@@ -28,4 +28,4 @@ dependencies {
     '/gameBuild:2189',
     '/onesync'
 }
-provide 'cr-gsw:v1100'
+provide 'cr-gsw:v11'
