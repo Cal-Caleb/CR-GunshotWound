@@ -56,3 +56,4 @@ Effect_Consciousness = {
 }
 
 AppendEntityData("conciousness_level", "float", 0.0, 1.0)
+RegisterEffect("Conciousness", Effect_Consciousness)
