@@ -119,13 +119,35 @@ Utils = {
         return false
     end,
 
-    ---Does Table Contain Value
+    ---Does a value within a table via key
     ---@param tabl table
-    ---@param value any
+    ---@param value string|number
+    ---@return any
+    GetTableValueAtIndex = function(tabl, value)
+        for i, v in pairs(tabl) do
+            if type(v) == "table" then
+                local deepSearch = Utils.GetTableValueAtIndex(v, value)
+
+                if deepSearch then return deepSearch end
+            elseif i == value then
+                return v
+            end
+        end
+
+        return false
+    end,
+
+    ---Does Table Include Value key
+    ---@param tabl table
+    ---@param key string|number
     ---@return boolean
-    TableContainsValue = function(tabl, value)
-        for _, v in pairs(tabl) do
-            if v == value then
+    TableIncludesValue = function(tabl, key)
+        for i, v in pairs(tabl) do
+            if type(v) == "table" then
+                local deeperIncludes = Utils.TableIncludesValue(v, key)
+
+                if deeperIncludes then return true end
+            elseif i == key then
                 return true
             end
         end
@@ -186,5 +208,60 @@ Utils = {
         end
 
         return str
+    end,
+
+    ---Builds ammo data
+    ---@param config_Damage table
+    ---@param damagerEntity number
+    ---@param damageHash number
+    ---@return table?
+    BuildAmmoData = function(config_Damage, damagerEntity, damageHash)
+        if config_Damage.Flag:isSet(128) then
+            local baseAmmoType = GetPedAmmoTypeFromWeapon_2(damagerEntity, damageHash)
+            local mk2AmmoType = GetPedAmmoTypeFromWeapon(damagerEntity, damageHash)
+            local config_BaseAmmo = AmmoDataset[baseAmmoType]
+
+            if config_BaseAmmo ~= nil then
+                local config_MK2AmmoType = config_BaseAmmo[mk2AmmoType]
+
+                return config_MK2AmmoType
+            end
+        end
+
+        return nil
+    end,
+
+    ---Build Armor Data for an entity
+    ---@param entity number
+    ---@return table
+    BuildArmorData = function(entity)
+        local entityModel = GetEntityModel(entity)
+        local armorDatas = {}
+
+        if ArmorDataset == nil then error("Armor Dataset is nil?") end
+
+        for armorId, armorData in pairs(ArmorDataset) do
+            if entityModel == `mp_m_freemode_01` then
+                for componentId, clothingIds in pairs(armorData.Clothing.Male) do
+                    local entityClothingId = GetPedDrawableVariation(entity, componentId)
+
+                    if Utils.TableIncludesValue(clothingIds, entityClothingId) then
+                        table.insert(armorDatas, { armorId, armorData })
+                    end
+                end
+            elseif entityModel == `mp_f_freemode_01` then
+                for componentId, clothingIds in pairs(armorData.Clothing.Female) do
+                    local entityClothingId = GetPedDrawableVariation(entity, componentId)
+
+                    if Utils.TableIncludesValue(clothingIds, entityClothingId) then
+                        table.insert(armorDatas, { armorId, armorData })
+                    end
+                end
+            elseif Utils.TableIncludesValue(armorData.Model, entityModel) then
+                table.insert(armorDatas, { armorId, armorData })
+            end
+        end
+
+        return armorDatas
     end,
 }

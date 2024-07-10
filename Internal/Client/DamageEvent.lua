@@ -1,3 +1,15 @@
+AddEventHandler('gameEventTriggered', function(name, args)
+    if name == 'CEventNetworkEntityDamage' then
+        local damagedEntity = args[1]
+        local shooterPed = args[2]
+        local damageHash = args[7]
+
+        NewDamageEvent(damagedEntity, shooterPed, damageHash)
+    end
+end)
+
+-- TODO: Death Detection, or just general all new detection system
+
 local function validateDamageEvent(damagedEntity, damagerEntity, damageHash)
     if damageHash == nil or damageHash == 0 then
         return false
@@ -23,30 +35,18 @@ function NewDamageEvent(damagedEntity, damagerEntity, damageHash)
         return
     end
 
+    local damagedEntityCoords, damagerEntityCoords = GetEntityCoords(damagedEntity), GetEntityCoords(damagerEntity)
     local _, boneHit = GetPedLastDamageBone(damagedEntity)
-    local distance = #(GetEntityCoords(damagedEntity) - GetEntityCoords(damagerEntity))
+    local distance = #(damagedEntityCoords - damagerEntityCoords)
     local hitTime = GetGameTimer()
     local _, hitCoords = GetPedLastWeaponImpactCoord(damagerEntity)
     local localizedHitCoords = GetOffsetFromEntityGivenWorldCoords(damagedEntity, hitCoords[1], hitCoords[2],
         hitCoords[3])
 
-    local config_Damage = DATASET.Damages[damageHash]
-    local config_Bone = DATASET.Bones[boneHit]
-    local config_Armor
-    local config_Ammo = nil -- Is set below or left nil
-
-    if config_Damage.Flag:isSet(128) then
-        local baseAmmoType = GetPedAmmoTypeFromWeapon_2(damagerEntity, damageHash)
-        local mk2AmmoType = GetPedAmmoTypeFromWeapon(damagerEntity, damageHash)
-
-        local config_BaseAmmo = DATASET.Ammos[baseAmmoType]
-
-        if config_BaseAmmo ~= nil then
-            local config_MK2AmmoType = config_BaseAmmo[mk2AmmoType]
-
-            config_Ammo = config_MK2AmmoType
-        end
-    end
+    local config_Damage = DamageDataset[damageHash]
+    local config_Bone = BoneDataset[boneHit]
+    local config_Armor = Utils.BuildArmorData(damagedEntity)
+    local config_Ammo = Utils.BuildAmmoData(config_Damage, damagerEntity, damageHash)
 
     WEntity.AddWound(damagedEntity, {
         Damage = config_Damage,
@@ -55,14 +55,13 @@ function NewDamageEvent(damagedEntity, damagerEntity, damageHash)
         Armor = config_Armor,
 
         __METADATA = {
-            damagePassthrough = 1,
-            ragdollPassthrough = 1,
-            penetratingPowerMultiplier = 1,
-            isArmorProtected = false,
             hitBoneId = boneHit,
             timeHit = hitTime,
             localizedHitCoords = localizedHitCoords,
-            distance = distance
+            distance = distance,
+            damagedEntityCoords = damagedEntityCoords,
+            damagerEntityCoords = damagerEntityCoords,
+            damagerEntity = damagerEntity
         }
     })
 end

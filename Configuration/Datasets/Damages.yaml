@@ -1,17 +1,26 @@
-## Flags:
-# 1st bit = Has Impact
-# 2nd bit = Can Penetrate (Shallow)
-# 3rd bit = Can Penetrate (Deep)
-# 4th bit = Is Explosive (Fragmentation)
-# 5th bit = Multi-Wound
-# 6th bit = Chanced wound (Metaflag [1-3])
-# 7th bit = Has Ammo
-# Up to 64 bits (Max: 18446744073709551615)
+__INCLUDES__:
+    - "Datasets/Wounds.yaml"
 
 WEAPON_UNARMED:
-    Wound: $*minor-blunt
-    Flag: 1
-    Metaflag: ""
+    Wounds:
+        1:
+            Data: $*mid-blunt
+            Params: {}
+            Odds: 20%
+
+            # 1st bit = If odds are successful, break instead of trying next wound
+            Flag: 2147483648
+        2:
+            Data: $*minor-blunt
+            Params: {}
+            Odds: 60%
+            Flag: 2147483648
+
+    # 1st bit = Has impact
+    # 2nd bit = Shallow Penetration
+    # 3rd bit = Deep Penetration
+    # 4th bit = Has ammo defined in Ammos.yaml
+    Flag: 0
 WEAPON_SNOWBALL:
     Wound: $*minor-blunt
     Flag: 1
