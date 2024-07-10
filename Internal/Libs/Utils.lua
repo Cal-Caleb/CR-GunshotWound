@@ -264,4 +264,14 @@ Utils = {
 
         return armorDatas
     end,
+
+    ---Disable controls from a controls table
+    ---@param controlsTable table
+    DisableControlsTable = function(controlsTable)
+        if type(controlsTable) == "table" then
+            for _, controlId in pairs(controlsTable) do
+                DisableControlAction(0, controlId, true)
+            end
+        end
+    end
 }

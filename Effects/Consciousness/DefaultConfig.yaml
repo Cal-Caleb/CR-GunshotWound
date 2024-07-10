@@ -1,0 +1,7 @@
+enabled: true
+version: 2.0 # Original: Blackout.lua
+
+required_head_hit: true
+disable_controls: [0, 5, 10]
+auditory_effects: true
+max_alpha: 200
