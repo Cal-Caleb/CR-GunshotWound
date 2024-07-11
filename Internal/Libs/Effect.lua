@@ -11,5 +11,11 @@ CEffect = {
 
     GetAll = function()
         return RegisteredEffects
+    end,
+
+    ForEach = function(forEachFunct)
+        for index, data in pairs(RegisteredEffects) do
+            forEachFunct(index, data)
+        end
     end
 }

@@ -48,13 +48,14 @@ function NewDamageEvent(damagedEntity, damagerEntity, damageHash)
     local config_Armor = Utils.BuildArmorData(damagedEntity)
     local config_Ammo = Utils.BuildAmmoData(config_Damage, damagerEntity, damageHash)
 
-    WEntity.AddWound(damagedEntity, {
-        Damage = config_Damage,
-        Bone = config_Bone,
-        Ammo = config_Ammo,
-        Armor = config_Armor,
-
-        __METADATA = {
+    CEffect.ForEach(function(effectName, effectData)
+        local entityData = CEntity.GetData(damagedEntity)
+        local triggered, entityEffectDataIndex, effectEntityData = effectData.Start(damagedEntity, entityData, {
+            Damage = config_Damage,
+            Bone = config_Bone,
+            Ammo = config_Ammo,
+            Armor = config_Armor,
+            -- Primary metadata below
             hitBoneId = boneHit,
             timeHit = hitTime,
             localizedHitCoords = localizedHitCoords,
@@ -62,6 +63,10 @@ function NewDamageEvent(damagedEntity, damagerEntity, damageHash)
             damagedEntityCoords = damagedEntityCoords,
             damagerEntityCoords = damagerEntityCoords,
             damagerEntity = damagerEntity
-        }
-    })
+        })
+
+        if triggered then
+            entityData.effectData[entityEffectDataIndex] = effectEntityData
+        end
+    end)
 end
