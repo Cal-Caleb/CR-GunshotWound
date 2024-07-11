@@ -7,5 +7,9 @@ CEffect = {
         else
             RegisteredEffects[index] = data
         end
+    end,
+
+    GetAll = function()
+        return RegisteredEffects
     end
 }
