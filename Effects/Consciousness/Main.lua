@@ -55,5 +55,5 @@ Effect_Consciousness = {
     end,
 }
 
-AppendEntityData("conciousness_level", "float", 0.0, 1.0)
-RegisterEffect("Conciousness", Effect_Consciousness)
+WEntity.AppendEntityData("conciousness_level", 1.0)
+CEffect.Register("Conciousness", Effect_Consciousness)

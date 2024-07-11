@@ -1,4 +1,5 @@
 local trackedEntities = {}
+local effectEntityData = {}
 
 ---Ensures WEntity exists
 ---@param entity number
@@ -7,15 +8,7 @@ local function ensureWEntity(entity)
         trackedEntities[entity] = {
             wounds = {},
             treatments = {},
-            vitals = {
-                hr = 0,
-                bp = { 0, 0 },
-                rr = 0,
-                sp02 = 0.0,               -- 0.0 - 1.0
-                painLevel = 0.0,          -- 0.0 - 1.0
-                consciousnessLevel = 0.0, -- 0.0 - 1.0
-                bloodLevel = 0
-            }
+            effectData = effectEntityData
         }
     end
 end
@@ -66,5 +59,16 @@ WEntity = {
         print(json.encode(trackedEntities))
 
         return trackedEntities[entity].wounds
+    end,
+
+    ---Appends data to entityData
+    ---@param index string
+    ---@param defaultValue any
+    AppendEntityData = function(index, defaultValue)
+        effectEntityData[index] = defaultValue
+
+        for _, entityData in pairs(trackedEntities) do
+            entityData.effectData[index] = defaultValue
+        end
     end
 }
