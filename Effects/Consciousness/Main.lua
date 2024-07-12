@@ -3,8 +3,24 @@
 ]]
 local EffectConfig = {}
 
+local function updateEntityConciousnessLevel(entityConciousnessData)
+    local level = entityConciousnessData.level
+    local goal = entityConciousnessData.goal
+    local accl = entityConciousnessData.accl
+
+    if level ~= goal then
+        local delta = (goal > level) and accl or -accl
+        level = level + delta
+        if (delta > 0 and level > goal) or (delta < 0 and level < goal) then
+            level = goal
+        end
+    end
+
+    return math.min(math.max(level, 0.0), 1.0)
+end
+
 Effect_Consciousness = {
-    Start = function(entityHandle, entityData, damageEventData)
+    OnDamageEvent = function(entityHandle, entityData, damageEventData)
         if not EffectConfig.enabled then return false, nil end
 
         return true, "consciousness", {
@@ -14,17 +30,19 @@ Effect_Consciousness = {
         }
     end,
 
-    Update = function(entityHandle, entityData, effectData, gameTimer)
-        local shouldContinue = true
-        local conciousnessLevel = entityData.conciousness_level
+    OnEntityUpate = function(entityHandle, entityData, entityEffectData, gameTimer)
+        local entityConciousnessData = entityData.conciousness
+
+        -- Update consciousness level
+        local conciousnessLevel = updateEntityConciousnessLevel(entityConciousnessData)
 
         if conciousnessLevel <= 0.0 then
             conciousnessLevel = 0.0
 
             if entityData.isPlayer then
                 -- In the future can add a animation here
-                DrawRect(0.0, 0.0, 5.0, 5.0, 0, 0, 0, effectData.max_alpha)
-                Utils.DisableControlsTable(effectData.disabled_controls)
+                DrawRect(0.0, 0.0, 5.0, 5.0, 0, 0, 0, entityEffectData.max_alpha)
+                Utils.DisableControlsTable(entityEffectData.disabled_controls)
 
                 if EffectConfig.auditory_effects then
                     SetAudioSpecialEffectMode(2)
@@ -34,26 +52,21 @@ Effect_Consciousness = {
             SetPedToRagdoll(entityHandle, 10, 10, 2, true, true, true)
         elseif conciousnessLevel <= 0.5 then
             if entityData.isPlayer then
-                DrawRect(0.0, 0.0, 5.0, 5.0, 0, 0, 0, effectData.max_alpha * (1 - (conciousnessLevel / 0.5)))
+                DrawRect(0.0, 0.0, 5.0, 5.0, 0, 0, 0, entityEffectData.max_alpha * (1 - (conciousnessLevel / 0.5)))
             end
         elseif conciousnessLevel > 1.0 then
             conciousnessLevel = 1.0
         end
 
-        -- In the future can add a animation here
-        if gameTimer >= effectData.duration then
-            shouldContinue = false
+        if gameTimer >= entityEffectData.duration then
+            entityConciousnessData.goal = 1.0
         end
-
-        return entityData, shouldContinue
-    end,
-
-    Terminate = function(entityHandle, entityData)
-        entityData.conciousness_level = 1.0
-
-        return entityData
     end,
 }
 
-WEntity.AppendEntityData("conciousness_level", 1.0)
+WEntity.AppendEntityData("conciousness", {
+    level = 1.0, -- Current level of conciousness
+    goal = 1.0,  -- Goal to move the current level towards
+    accl = 0.01  -- Rate at which the current level moves towards goal
+})
 CEffect.Register("Conciousness", Effect_Consciousness)
