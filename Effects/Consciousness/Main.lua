@@ -19,12 +19,26 @@ end
 Effect_Consciousness = {
     OnDamageEvent = function(entityHandle, entityData, damageEventData)
         if not EffectConfig.enabled then return false, nil end
+        local triggerEffect, duration = false, nil
 
-        return true, {
-            max_alpha = EffectConfig.max_alpha,                -- Move this to a which is lesser, Server Effect Config or Client Effect Config
-            disabled_controls = EffectConfig.disable_controls, -- Move this to a, if client has config, than client, else server
-            duration = 10000,                                  -- Move this to a calculation
-        }
+        for woundId, woundData in pairs(damageEventData.Wounds) do
+            local ucWoundData = woundData["Unconsciousness"]
+
+            if ucWoundData ~= nil then
+                triggerEffect = true
+                duration = (duration or 0) + math.random(ucWoundData.duration[1], ucWoundData.duration[2])
+            end
+        end
+
+        if triggerEffect == true then
+            return true, {
+                max_alpha = EffectConfig.max_alpha,                -- Move this to a which is lesser, Server Effect Config or Client Effect Config
+                disabled_controls = EffectConfig.disable_controls, -- Move this to a, if client has config, than client, else server
+                duration = duration,                               -- Move this to a calculation
+            }
+        else
+            return false, nil
+        end
     end,
 
     OnEntityUpate = function(entityHandle, entityData, effectData, gameTimer)

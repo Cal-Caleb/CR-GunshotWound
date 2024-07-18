@@ -277,5 +277,17 @@ Utils = {
 
     IsEntityPlayer = function(entity)
         if IsPedAPlayer(entity) then return true else return false end
+    end,
+
+    GetPlayerOwnedPeds = function()
+        local ret = {}
+
+        for _, v in pairs(GetGamePool("CPed")) do
+            if Utils.DoesPlayerOwnEntity(v) then
+                ret[#ret + 1] = v
+            end
+        end
+
+        return ret
     end
 }
