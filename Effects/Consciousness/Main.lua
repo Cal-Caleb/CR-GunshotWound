@@ -1,6 +1,3 @@
---[[
-    In the future may want to swap EffectConfig references to something attached to entityData
-]]
 local EffectConfig = {}
 
 local function updateEntityConciousnessLevel(entityConciousnessData)
@@ -30,7 +27,7 @@ Effect_Consciousness = {
         }
     end,
 
-    OnEntityUpate = function(entityHandle, entityData, entityEffectData, gameTimer)
+    OnEntityUpate = function(entityHandle, entityData, effectData, gameTimer)
         local entityConciousnessData = entityData.conciousness
 
         -- Update consciousness level
@@ -41,8 +38,8 @@ Effect_Consciousness = {
 
             if entityData.isPlayer then
                 -- In the future can add a animation here
-                DrawRect(0.0, 0.0, 5.0, 5.0, 0, 0, 0, entityEffectData.max_alpha)
-                Utils.DisableControlsTable(entityEffectData.disabled_controls)
+                DrawRect(0.0, 0.0, 5.0, 5.0, 0, 0, 0, effectData.max_alpha)
+                Utils.DisableControlsTable(effectData.disabled_controls)
 
                 if EffectConfig.auditory_effects then
                     SetAudioSpecialEffectMode(2)
@@ -52,13 +49,13 @@ Effect_Consciousness = {
             SetPedToRagdoll(entityHandle, 10, 10, 2, true, true, true)
         elseif conciousnessLevel <= 0.5 then
             if entityData.isPlayer then
-                DrawRect(0.0, 0.0, 5.0, 5.0, 0, 0, 0, entityEffectData.max_alpha * (1 - (conciousnessLevel / 0.5)))
+                DrawRect(0.0, 0.0, 5.0, 5.0, 0, 0, 0, effectData.max_alpha * (1 - (conciousnessLevel / 0.5)))
             end
         elseif conciousnessLevel > 1.0 then
             conciousnessLevel = 1.0
         end
 
-        if gameTimer >= entityEffectData.duration then
+        if gameTimer >= effectData.duration then
             entityConciousnessData.goal = 1.0
         end
     end,
