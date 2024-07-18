@@ -61,7 +61,7 @@ Effect_Consciousness = {
     end,
 }
 
-WEntity.AppendEntityData("conciousness", {
+CEntity.AppendEntityData("conciousness", {
     level = 1.0, -- Current level of conciousness
     goal = 1.0,  -- Goal to move the current level towards
     accl = 0.01  -- Rate at which the current level moves towards goal

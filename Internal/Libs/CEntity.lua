@@ -13,7 +13,7 @@ local function ensureWEntity(entity)
     end
 end
 
-WEntity = {
+CEntity = {
     ---Get WEntity
     ---@param entity number
     ---@return table
