@@ -28,7 +28,7 @@ Effect_Consciousness = {
     end,
 
     OnEntityUpate = function(entityHandle, entityData, effectData, gameTimer)
-        local entityConciousnessData = entityData.effectData.conciousness
+        local entityConciousnessData = entityData.conciousness
 
         -- Update consciousness level
         local conciousnessLevel = updateEntityConciousnessLevel(entityConciousnessData)
@@ -61,7 +61,7 @@ Effect_Consciousness = {
     end,
 }
 
-CEntity.AppendEffectData("conciousness", {
+CEntity.AppendData("conciousness", {
     level = 1.0, -- Current level of conciousness
     goal = 1.0,  -- Goal to move the current level towards
     accl = 0.01  -- Rate at which the current level moves towards goal

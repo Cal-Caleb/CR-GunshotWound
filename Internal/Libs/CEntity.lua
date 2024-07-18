@@ -68,17 +68,6 @@ CEntity = {
         return trackedEntities[entity].wounds
     end,
 
-    ---Appends effect data to entityData.effectData
-    ---@param index string
-    ---@param defaultValue any
-    AppendEffectData = function(index, defaultValue)
-        effectEntityData[index] = defaultValue
-
-        for _, entityData in pairs(trackedEntities) do
-            entityData.effectData[index] = defaultValue
-        end
-    end,
-
     ---Appends data to entityData
     ---@param index string
     ---@param defaultValue any
