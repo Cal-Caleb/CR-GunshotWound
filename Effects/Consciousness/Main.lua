@@ -28,7 +28,7 @@ Effect_Consciousness = {
     end,
 
     OnEntityUpate = function(entityHandle, entityData, effectData, gameTimer)
-        local entityConciousnessData = entityData.conciousness
+        local entityConciousnessData = entityData.effectData.conciousness
 
         -- Update consciousness level
         local conciousnessLevel = updateEntityConciousnessLevel(entityConciousnessData)

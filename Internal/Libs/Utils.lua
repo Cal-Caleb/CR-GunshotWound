@@ -273,5 +273,9 @@ Utils = {
                 DisableControlAction(0, controlId, true)
             end
         end
+    end,
+
+    IsEntityPlayer = function(entity)
+        if IsPedAPlayer(entity) then return true else return false end
     end
 }

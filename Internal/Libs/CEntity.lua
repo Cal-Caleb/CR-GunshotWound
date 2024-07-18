@@ -9,7 +9,9 @@ local function ensureWEntity(entity)
         trackedEntities[entity] = {
             wounds = {},
             treatments = {},
-            effectData = Utils.TableDeepCopy(effectEntityData)
+            effectData = Utils.TableDeepCopy(effectEntityData),
+            -- Metadata
+            isPlayer = Utils.IsEntityPlayer(entity)
         }
 
         for i, v in pairs(Utils.TableDeepCopy(extraEntityData)) do
