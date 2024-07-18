@@ -50,7 +50,7 @@ function NewDamageEvent(damagedEntity, damagerEntity, damageHash)
 
     CEffect.ForEach(function(effectName, effectData)
         local entityData = CEntity.GetData(damagedEntity)
-        local triggered, entityEffectDataIndex, effectEntityData = effectData.Start(damagedEntity, entityData, {
+        local triggered, effectEntityData = effectData.Start(damagedEntity, entityData, {
             Damage = config_Damage,
             Bone = config_Bone,
             Ammo = config_Ammo,
@@ -66,7 +66,8 @@ function NewDamageEvent(damagedEntity, damagerEntity, damageHash)
         })
 
         if triggered then
-            entityData.effectData[entityEffectDataIndex] = effectEntityData
+            CEntity.AddEffectData(damagedEntity, effectName, effectEntityData)
+            CEntity.AddEffectActive(damagedEntity, effectName)
         end
     end)
 end

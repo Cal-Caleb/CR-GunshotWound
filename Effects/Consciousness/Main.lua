@@ -20,7 +20,7 @@ Effect_Consciousness = {
     OnDamageEvent = function(entityHandle, entityData, damageEventData)
         if not EffectConfig.enabled then return false, nil end
 
-        return true, "consciousness", {
+        return true, {
             max_alpha = EffectConfig.max_alpha,                -- Move this to a which is lesser, Server Effect Config or Client Effect Config
             disabled_controls = EffectConfig.disable_controls, -- Move this to a, if client has config, than client, else server
             duration = 10000,                                  -- Move this to a calculation

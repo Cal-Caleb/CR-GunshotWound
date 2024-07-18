@@ -10,6 +10,7 @@ local function ensureWEntity(entity)
             wounds = {},
             treatments = {},
             effectData = Utils.TableDeepCopy(effectEntityData),
+            activeEffects = {},
             -- Metadata
             isPlayer = Utils.IsEntityPlayer(entity)
         }
@@ -77,5 +78,20 @@ CEntity = {
         for _, entityData in pairs(trackedEntities) do
             entityData[index] = defaultValue
         end
+    end,
+
+    AddEffectData = function(entity, effectName, effectData)
+        trackedEntities[entity].effectData[effectName] = effectData
+    end,
+
+    AddEffectActive = function(entity, effectName)
+        trackedEntities[entity].activeEffects[effectName] = (trackedEntities[entity].activeEffects[effectName] or 0) + 1
+    end,
+
+    RemoveEffectActive = function(entity, effectName)
+        if not trackedEntities[entity].activeEffects[effectName] then
+            warn("Attempt to Remove Effect Active, effect was not active.")
+        end
+        trackedEntities[entity].activeEffects[effectName] = trackedEntities[entity].activeEffects[effectName] - 1
     end
 }
