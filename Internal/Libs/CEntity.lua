@@ -1,5 +1,6 @@
 local trackedEntities = {}
 local effectEntityData = {}
+local extraEntityData = {}
 
 ---Ensures WEntity exists
 ---@param entity number
@@ -8,8 +9,12 @@ local function ensureWEntity(entity)
         trackedEntities[entity] = {
             wounds = {},
             treatments = {},
-            effectData = effectEntityData
+            effectData = Utils.TableDeepCopy(effectEntityData)
         }
+
+        for i, v in pairs(Utils.TableDeepCopy(extraEntityData)) do
+            trackedEntities[entity][i] = v
+        end
     end
 end
 
@@ -61,14 +66,25 @@ CEntity = {
         return trackedEntities[entity].wounds
     end,
 
-    ---Appends data to entityData
+    ---Appends effect data to entityData.effectData
     ---@param index string
     ---@param defaultValue any
-    AppendEntityData = function(index, defaultValue)
+    AppendEffectData = function(index, defaultValue)
         effectEntityData[index] = defaultValue
 
         for _, entityData in pairs(trackedEntities) do
             entityData.effectData[index] = defaultValue
+        end
+    end,
+
+    ---Appends data to entityData
+    ---@param index string
+    ---@param defaultValue any
+    AppendData = function(index, defaultValue)
+        extraEntityData[index] = defaultValue
+
+        for _, entityData in pairs(trackedEntities) do
+            entityData[index] = defaultValue
         end
     end
 }
