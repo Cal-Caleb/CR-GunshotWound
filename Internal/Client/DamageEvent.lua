@@ -51,7 +51,7 @@ function NewDamageEvent(damagedEntity, damagerEntity, damageHash)
     CEffect.ForEach(function(effectName, effectData)
         local entityData = CEntity.GetData(damagedEntity)
         local triggered, effectEntityData = effectData.Start(damagedEntity, entityData, {
-            Damage = config_Damage,
+            Wounds = config_Damage, -- Need to update this to be based on the wounds defined in Damages
             Bone = config_Bone,
             Ammo = config_Ammo,
             Armor = config_Armor,
