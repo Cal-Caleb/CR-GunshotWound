@@ -19,14 +19,14 @@ end
 Effect_Consciousness = {
     OnDamageEvent = function(entityHandle, entityData, damageEventData)
         if not EffectConfig.enabled then return false, nil end
-        local triggerEffect, duration = false, nil
+        local triggerEffect, duration = false, entityData.effectData["Conciousness"].duration or 0
 
         for woundId, woundData in pairs(damageEventData.Wounds) do
             local ucWoundData = woundData["Unconsciousness"]
 
             if ucWoundData ~= nil then
                 triggerEffect = true
-                duration = (duration or 0) + math.random(ucWoundData.duration[1], ucWoundData.duration[2])
+                duration = duration + math.random(ucWoundData.duration[1], ucWoundData.duration[2])
             end
         end
 
