@@ -1,0 +1,34 @@
+# Interal Reference Example
+ammo_properties:
+  data1: true
+  data2: false
+  data3: hello
+  data4: 521
+
+ammo_rifle:
+  data1: 521
+  data2: *ammo_properties
+
+# External Reference Example
+armor1:
+  data1: $*ammo_properties
+
+# Internal Injection Example
+ammo_pistol:
+  <<: *ammo_properties
+
+# External Injection Example
+armor2:
+  <<: $*ammo_properties
+
+# Hashify Ignore
+weapon1:
+  weaponHash: "__ig__hash1"
+"__ig__weapon1":
+  data1: true
+
+# LUA Global Reference Example
+effect1:
+  tick: global<functionA>
+effect2:
+  tick: g<functionB>

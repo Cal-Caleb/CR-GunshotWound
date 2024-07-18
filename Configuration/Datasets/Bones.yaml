@@ -1,0 +1,97 @@
+## Flags:
+# 1st bit = Is Head
+# 2nd bit = Is Heart
+# 3rd bit = Is Lung
+# 4th bit = Is Spinal Cord
+# 5th bit = Chanced Ragdoll (Metaflag [1-4])
+# 6th bit = Modified Healing Rate (Metaflag [6-9])
+# 7th bit = Disable Hand Mobility (Full)
+# 8th bit = Disable Hand Mobility (Partial)
+# 9th bit = Disable Arm Mobility (Full)
+# 10th bit = Disable Arm Mobility (Partial)
+# 11th bit = Disable Leg Mobility (Full)
+# 12th bit = Disable Leg Mobility (Partial)
+# 13th bit = Injured Walkstyle
+# 14th bit = Drop Weapon (Metaflag [11-14])
+# 15th bit = Arterial Able (Metaflag [16-19])
+# Up to 64 bits (Max: 18446744073709551615)
+
+## Bone Based Entries
+Head:
+  Flag: 17923
+  Metaflag: "080%|025%|060%|075%"
+  Bones: [31086, 12844, 65068, 58331, 45750, 25260, 21550, 29868, 43536, 27474, 19336, 1356, 11174, 37193, 20178, 61839, 20279, 17719, 46240, 17188, 20623, 47419, 49979, 47495]
+  DisplayName: "g<Localization.bone_names.head>"
+
+Neck:
+  Flag: 
+  Metaflag: ""
+  Bones: [39317, 35731]
+  DisplayName: "g<Localization.bone_names.neck>"
+
+Upper_Torso:
+  Flag: 
+  Metaflag: ""
+  Bones: [56604, 24816, 24817, 24818]
+  DisplayName: "g<Localization.bone_names.upper_torso>"
+
+Lower_Torso:
+  Flag: 
+  Metaflag: ""
+  Bones: [0, 11816, 57597, 23553, 17916, 842]
+  DisplayName: "g<Localization.bone_names.lower_torso>"
+
+Upper_Arm:
+  Flag: 
+  Metaflag: ""
+  Bones: [37119, 64729, 45509, 10706, 40269, 5232]
+  DisplayName: "g<Localization.bone_names.upper_arm>"
+
+Lower_Arm:
+  Flag: 
+  Metaflag: ""
+  Bones: [36029, 22711, 28252, 2992, 61163]
+  DisplayName: "g<Localization.bone_names.lower_arm>"
+
+Hand:
+  Flag: 
+  Metaflag: ""
+  Bones: [18905, 26610, 4089, 4090, 26611, 4169, 4170, 26612, 4185, 4186, 26613, 4137, 4138, 26614, 4153, 4154, 60309, 57005, 58866, 64016, 64017, 58867, 64096, 64097, 58868, 64112, 64113, 58869, 64064, 64065, 58870, 64080, 64081, 28422, 6286, 43810]
+  DisplayName: "g<Localization.bone_names.hand>"
+
+Upper_Leg:
+  Flag: 
+  Metaflag: ""
+  Bones: [23639, 6442, 46078, 51826, 58271]
+  DisplayName: "g<Localization.bone_names.upper_leg>"
+
+Lower_Leg:
+  Flag: 
+  Metaflag: ""
+  Bones: [16335, 20781, 36864, 2108, 63931]
+  DisplayName: "g<Localization.bone_names.lower_leg>"
+
+Foot:
+  Flag: 
+  Metaflag: ""
+  Bones: [14201, 65245, 57717, 52301, 35502, 24806]
+  DisplayName: "g<Localization.bone_names.foot>"
+
+## Offset based entries
+Heart:
+  Flag: 
+  Metaflag: ""
+  Zones: []
+  DisplayName: "g<Localization.bone_names.heart>"
+
+Lungs:
+  Flag: 
+  Metaflag: ""
+  Zones: []
+  DisplayName: "g<Localization.bone_names.lungs>"
+
+Spinal_Cord:
+  Flag: 
+  Metaflag: ""
+  Zones: []
+  DisplayName: "g<Localization.bone_names.spine>"

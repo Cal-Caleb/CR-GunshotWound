@@ -2,13 +2,14 @@ fx_version "cerulean"
 games { "gta5" }
 lua54 "yes"
 
-author "Caleb B."
+author "Caleb B. <https://discord.gg/aR2vvpURFA>"
 description "An Advanced Wounding System"
-version "BRANCH: RELEASE | VERSION: 10.0.26"
+version "11.0.0" -- REPLACE ME WITH GITHUB BUILD ID
 
-shared_scripts {
-    'Configuration/**/*.lua',
+files {
+    'Configuration/**/*.yaml'
 }
+
 client_scripts {
     'Internal/Libs/**/*.lua',
     'Internal/Client/**/*.lua',
@@ -16,6 +17,9 @@ client_scripts {
 server_scripts {
     'Internal/Server/**/*.lua',
 }
-escrow_ignore {
-    'Configuration/**/*.lua',
+
+dependencies {
+    '/gameBuild:2189',
+    '/onesync'
 }
+provide 'cr-gsw:v11'

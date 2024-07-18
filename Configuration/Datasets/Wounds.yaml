@@ -1,0 +1,128 @@
+__INCLUDES__:
+  - "Localization.yaml"
+  - "Effects.yaml"
+  - "Datasets/MedicalItems.yaml"
+
+electrical:
+  Healing:
+    Natural:
+      Enabled: true
+      Time: 10m
+    Treatment:
+      Enabled: true
+      Required: $*some_medical_item ## MedicalItems.yaml
+    Hospital:
+      Enabled: true
+      Required: true
+      Time: 30s
+  Effects:
+      - $*blackout
+      - $*damage
+      - $*ragdoll
+      - $*shock
+  Display:
+    Name: "g<Localization.wound_names.electrical>"
+    Severity: "g<Localization.wound_severities.severe>"
+  Data:
+    PenetratingPower: 0
+
+gas-smoke:
+  tempdata: true
+  effects:
+      - *bleedout
+
+small-fire:
+  tempdata: true
+  effects:
+      - *bleedout
+
+fire:
+  tempdata: true
+  effects:
+      - *bleedout
+
+# Blunts
+minor-blunt:
+  Effects:
+    1:
+      Data: $*blackout
+      Params: {}
+      Odds: 1%
+      # 1st bit = Requires head hit
+      # 2nd bit = Requires leg hit
+      # 3rd bit = Odds doubled with leg hit
+      # 4th bit = If this effect odds is successful, break instead of try next effect
+      Flag: 2147483648
+    2:
+      Data: $*ragdoll
+      Params: {}
+      Odds: 10%
+      Flag: 536870912
+  Name: "g<Localization.wound_names.minor-blunt>"
+  Severity: "g<Localization.wound_severities.severe>"
+  PenetratingPower: 0
+  NaturalHealTime: [10m, 15m]
+  HospitalHealTime: [5s, 10s]
+
+mid-blunt:
+  tempdata: true
+  effects:
+      - *bleedout
+
+heavy-blunt:
+  tempdata: true
+  effects:
+      - *bleedout
+
+# Sharps
+minor-sharp:
+  tempdata: true
+  effects:
+      - *bleedout
+
+mid-sharp:
+  tempdata: true
+  effects:
+      - *bleedout
+
+# Explosives
+small-explosive:
+  tempdata: true
+  effects:
+      - *bleedout
+
+large-explosive:
+  tempdata: true
+  effects:
+      - *bleedout
+
+# Firearms
+12g-GSW:
+  tempdata: true
+  effects:
+      - *bleedout
+
+9MM-GSW:
+  tempdata: true
+  effects:
+      - *bleedout
+
+45c-GSW:
+  tempdata: true
+  effects:
+      - *bleedout
+
+556-GSW:
+  tempdata: true
+  effects:
+      - *bleedout
+
+762-GSW:
+  tempdata: true
+  effects:
+      - *bleedout
+
+50c-GSW:
+  tempdata: true
+  effects:
+      - *bleedout

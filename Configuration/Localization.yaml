@@ -1,0 +1,23 @@
+active: *english
+
+english:
+  wound_names:
+    electrical: "Electrical Damage"
+  wound_severities:
+    severe: "Severe"
+  bone_names:
+    head: "Head"
+    neck: "Neck"
+    upper_torso: "Upper Torso"
+    lower_torso: "Lower Torso"
+    upper_arm: "Upper Arm"
+    lower_arm: "Lower Arm"
+    hand: "Hand"
+    upper_leg: "Upper Leg"
+    lower_leg: "Lower Leg"
+    foot: "Foot"
+    heart: "Heart"
+    lungs: "Lungs"
+    spine: "Spine"
+  medical_items:
+    some_medical_item: "Some Medical Item"

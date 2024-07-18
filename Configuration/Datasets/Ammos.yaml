@@ -1,0 +1,43 @@
+common_ammo_properties:
+  damage_multiplier: 1.0
+
+armor_piercing_properties:
+  damage_multiplier: 1.25
+  penetrating_power_multiplier: 4
+
+FMJ_properties:
+  damage_multiplier: 1.5
+
+hollow_point_properties:
+  damage_multiplier: 2.0
+
+AMMO_RIFLE:
+  ARMORPIERCING: *armor_piercing_properties
+  FMJ: *FMJ_properties
+  INCENDIARY: *common_ammo_properties
+  TRACER: *common_ammo_properties
+
+AMMO_SNIPER:
+  ARMORPIERCING: *armor_piercing_properties
+  EXPLOSIVE:
+    damage_multiplier: 5.0
+  INCENDIARY: *common_ammo_properties
+  HOLLOWPOINT: *hollow_point_properties
+
+AMMO_PISTOL:
+  ARMORPIERCING: *armor_piercing_properties
+  FMJ: *FMJ_properties
+  INCENDIARY: *common_ammo_properties
+  HOLLOWPOINT: *hollow_point_properties
+
+AMMO_MG:
+  ARMORPIERCING: *armor_piercing_properties
+  FMJ: *FMJ_properties
+  INCENDIARY: *common_ammo_properties
+  TRACER: *common_ammo_properties
+
+AMMO_SMG:
+  ARMORPIERCING: *armor_piercing_properties
+  FMJ: *FMJ_properties
+  INCENDIARY: *common_ammo_properties
+  HOLLOWPOINT: *hollow_point_properties

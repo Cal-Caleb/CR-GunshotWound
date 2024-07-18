@@ -1,0 +1,3 @@
+# Wounds.yaml
+Unconsciousness:
+  duration: ["1m", "10m"] # Min, Max
