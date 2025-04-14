@@ -14,12 +14,12 @@ function DoShockToPed(ped, wepData)
 
             if not DoesEntityExist(ped1) then return "Self term for non exist" end
 
-            local o1 = math.random(1,3)
+            local o1 = math.random(1, 3)
             if o1 == 1 then
                 SetPedToRagdoll(ped1, 10000, 10000, 0, true, true, true)
             end
 
-            local o2 = math.random(1,10)
+            local o2 = math.random(1, 10)
             if o2 == 1 then
                 NewThread(0, function(vars2)
                     local ped2 = vars2.ped2
@@ -48,6 +48,7 @@ function DoShockToPed(ped, wepData)
                 }, {
                     ThreadEntity = ped,
                     TerminateOnDespawn = true,
+                    TerminateOnDeath = true,
                     EndAt = GetGameTimer() + 30000,
 
                     UID = "E6-2"
@@ -59,10 +60,17 @@ function DoShockToPed(ped, wepData)
             end
         end, {
             ped1 = ped,
-            endTime = GetGameTimer() + 60000*3
+            endTime = GetGameTimer() + 60000 * 3
         }, {
             ThreadEntity = ped,
             TerminateOnDespawn = true,
+            TerminateOnDeath = true,
+            OnTerminate = function(ped)
+                if ped == PlayerPedId() then
+                    AnimpostfxStop('Dont_tazeme_bro')
+                end
+                SetState(ped, "InShock", false)
+            end,
 
             UID = "E6-1"
         })

@@ -182,7 +182,7 @@ Wounds = {
 
             Shock = {
                 Enabled = true,
-                Odds = 50,
+                Odds = 1,
                 Intensity = 0.1
             },
 
