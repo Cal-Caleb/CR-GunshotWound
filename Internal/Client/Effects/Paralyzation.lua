@@ -29,7 +29,7 @@ function DoParalyzationToPed(ped, isDeepPenetration, hitCoords)
 
     if isHit == 1 then
         if isDeepPenetration then
-            print("Paralyzed!")
+            --print("Paralyzed!")
             NewThread(1000, function(vars)
                 local aped = vars.aped
 
@@ -44,7 +44,7 @@ function DoParalyzationToPed(ped, isDeepPenetration, hitCoords)
             })
         end
     else
-        print("Paralyzed!")
+        --print("Paralyzed!")
         NewThread(1000, function(vars)
             local aped = vars.aped
 
@@ -59,4 +59,5 @@ function DoParalyzationToPed(ped, isDeepPenetration, hitCoords)
         })
     end
 end
+
 -----------------------------------------------------------------

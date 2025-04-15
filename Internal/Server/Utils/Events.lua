@@ -11,7 +11,7 @@ RegisterNetEvent("CR-GunshotWound_UpdateStates", function(Data)
             Entity(entity).state.GSW = Entity(entity).state.GSW or {}
             Entity(entity).state.GSW[DataIndex] = DataValue
 
-            print("Updated " .. tostring(DataIndex) .. " to " .. tostring(DataValue) .. " for Entity " .. tostring(EntityNet))
+            --print("Updated " .. tostring(DataIndex) .. " to " .. tostring(DataValue) .. " for Entity " .. tostring(EntityNet))
         end
     end
 end)

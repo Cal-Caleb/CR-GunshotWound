@@ -1,37 +1,37 @@
 ---Initiate Wound Handler to Trigger Effects
 ---@param hitData table Wound Data
 function InitWoundHandler(hitData)
-    print("\n\nNew Hit!")
+    --print("\n\nNew Hit!")
 
     local isArmorActive = IsArmorActive(hitData.ArmorData, hitData.BoneGroup, hitData.DamageData.Wound) ~= 1.0
     local specialAmmo = GetAmmoData(hitData.Shooter, hitData.DamageHash)
 
-    print("Armor Active: " .. tostring(isArmorActive) .. " with bone group " .. hitData.BoneGroup)
+    --print("Armor Active: " .. tostring(isArmorActive) .. " with bone group " .. hitData.BoneGroup)
 
     if specialAmmo ~= nil then
-        print("Special Ammo!")
+        --print("Special Ammo!")
 
         if specialAmmo.AvoidAllArmor ~= nil and specialAmmo.AvoidAllArmor == true then
             isArmorActive = false
 
-            print("Special Ammos voids armor!")
+            --print("Special Ammos voids armor!")
         end
     end
 
     if Config.System.MakeInjuredPedsPersistent then
         SetPedPersistent(hitData.Entity)
-        print("Set entity to be persistent")
+        --print("Set entity to be persistent")
     end
 
     PlayPain(hitData.Entity, 15, 0.0, true)
-    print("Played Pain")
+    --print("Played Pain")
 
     -- Blackout
     local blackoutWoundData = hitData.WoundData.EffectSettings.Blackout
 
     if blackoutWoundData and blackoutWoundData.Enabled and (not Config.Effects.Blackout.RequiresHeadHit or hitData.BoneData.IsHead) and math.random(1, blackoutWoundData.Odds) == 1 and not isArmorActive then
         DoBlackoutToPed(hitData.Entity, blackoutWoundData, hitData.BoneGroup)
-        print("Blackout Triggered")
+        --print("Blackout Triggered")
     end
 
     -- Bleedout
@@ -39,7 +39,7 @@ function InitWoundHandler(hitData)
 
     if bleedoutWoundData and bleedoutWoundData.Enabled and math.random(1, bleedoutWoundData.Odds) == 1 then
         DoBleedoutToPed(hitData.Entity, bleedoutWoundData, hitData.BoneGroup, hitData.LocalHitCoords, isArmorActive)
-        print("Bleedout Triggered")
+        --print("Bleedout Triggered")
     end
 
     -- Bone Fracture
@@ -47,7 +47,7 @@ function InitWoundHandler(hitData)
 
     if boneFractureWoundData and boneFractureWoundData.Enabled and math.random(1, boneFractureWoundData.Odds) == 1 and IsPedHuman(hitData.Entity) then
         DoBoneFractureToPed(hitData.Entity, boneFractureWoundData, hitData.BoneData, hitData.BoneGroup)
-        print("Sent bone fracture request")
+        --print("Sent bone fracture request")
     end
 
     -- Concussion
@@ -55,21 +55,22 @@ function InitWoundHandler(hitData)
 
     if concussionWoundData and concussionWoundData.Enabled and (not Config.Effects.Concussion.RequiresHeadHit or hitData.BoneData.IsHead) and math.random(1, concussionWoundData.Odds) == 1 then
         DoConcussionToPed(hitData.Entity, concussionWoundData, hitData.BoneGroup)
-        print("Concussion Triggered")
+        --print("Concussion Triggered")
     end
 
     -- Damage
     local damageWoundData = hitData.WoundData.EffectSettings.Damage
 
     if damageWoundData and damageWoundData.Enabled and math.random(1, damageWoundData.Odds) == 1 then
-        DoDamageToPed(hitData.Entity, damageWoundData, hitData.ArmorData, hitData.BoneGroup, hitData.DamageData.Wound, specialAmmo, isArmorActive, hitData.Distance)
-        print("Damage Triggered")
+        DoDamageToPed(hitData.Entity, damageWoundData, hitData.ArmorData, hitData.BoneGroup, hitData.DamageData.Wound,
+            specialAmmo, isArmorActive, hitData.Distance)
+        --print("Damage Triggered")
     end
 
     -- Paralyzation
     if hitData.DamageData.Flags.CanPenetrate and not isArmorActive then
         DoParalyzationToPed(hitData.Entity, hitData.DamageData.Flags.IsDeepPen, hitData.LocalHitCoords)
-        print("Sent paralyzation request")
+        --print("Sent paralyzation request")
     end
 
     -- Ragdoll
@@ -77,7 +78,7 @@ function InitWoundHandler(hitData)
 
     if ragdollWoundData and ragdollWoundData.Enabled and (math.random(1, ragdollWoundData.Odds) == 1 or hitData.BoneData.InstaRagdoll) then
         DoRagdollToPed(hitData.Entity, ragdollWoundData, hitData.BoneGroup, hitData.ArmorData, hitData.DamageData.Wound)
-        print("Ragdoll Triggered")
+        --print("Ragdoll Triggered")
     end
 
     -- Shock
@@ -85,7 +86,7 @@ function InitWoundHandler(hitData)
 
     if shockWoundData and shockWoundData.Enabled and math.random(1, shockWoundData.Odds) == 1 and not isArmorActive then
         DoShockToPed(hitData.Entity, shockWoundData)
-        print("Shock Triggered")
+        --print("Shock Triggered")
     end
 
     -- TBI
@@ -93,7 +94,7 @@ function InitWoundHandler(hitData)
 
     if tbiWoundData and tbiWoundData.Enabled and (not Config.Effects.TBI.RequiresHeadHit or hitData.BoneData.IsHead) and math.random(1, tbiWoundData.Odds) == 1 then
         DoTBIToPed(hitData.Entity, tbiWoundData, hitData.BoneGroup)
-        print("TBI Triggered")
+        --print("TBI Triggered")
     end
 
     -- Tunnel Vision
@@ -101,6 +102,6 @@ function InitWoundHandler(hitData)
 
     if tunnelVisionWoundData and tunnelVisionWoundData.Enabled and hitData.Entity == PlayerPedId() then
         TriggerTunnelVision(tunnelVisionWoundData, hitData.BoneGroup)
-        print("TunnelVision Triggered")
+        --print("TunnelVision Triggered")
     end
 end

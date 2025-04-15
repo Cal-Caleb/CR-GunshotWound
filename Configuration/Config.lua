@@ -9,7 +9,7 @@ Config = {
     -- System Settings
     System = {
         DebugMode = true,
-        MakeInjuredPedsPersistent = true,
+        MakeInjuredPedsPersistent = false,
         MinimumPedInteractionDistance = 2.0
     },
 
@@ -27,7 +27,7 @@ Config = {
             ShouldHaveAuditoryEffects = true,
 
             ScreenOverlay = {
-                RGBA = {0, 0, 0, 255}
+                RGBA = { 0, 0, 0, 255 }
             }
         },
 
@@ -36,86 +36,108 @@ Config = {
         },
 
         Bleedout = {
-            DefaultBloodLevels = 6700.0,
-            DarkenAsBloodLevelsFall = true,
+            DefaultBloodLevels = 5000,      -- Starting blood level (arbitrary units)
+            EntityFrequency = 50,           -- Wait time (ms) per entity in the main loop
+            WoundFrequency = 10,            -- Wait time (ms) per wound for an entity
+            DarkenAsBloodLevelsFall = true, -- Enable screen darkening for the player
+            MuffleAudio = true,             -- Enable audio muffling for the player
+            ApplyVisualEffects = true,      -- Enable Animpostfx/Timecycle effects for the player
+            ApplyMovementPenalty = true,    -- Enable movement speed reduction for the player
 
-            BloodLossEffects = {
-                [1] = 0.8,                                              -- What Percentage of Blood does a Entity have to loose for Minimal Woozy Effects. 0.0 is 100%, 1.0 is 0%
-                [2] = 0.6,                                              -- What Percentage of Blood does a Entity have to loose for Moderate Woozy/Slight Darken Effects. 0.0 is 100%, 1.0 is 0%
-                [3] = 0.5,                                              -- What Percentage of Blood does a Entity have to loose for Moderate Woozy/Heavy Darken Effects. 0.0 is 100%, 1.0 is 0%
-                [4] = 0.4,                                              -- What Percentage of Blood does a Entity have to loose for Blackout Effects. 0.0 is 100%, 1.0 is 0%
-                [5] = 0.33,                                             -- What Percentage of Blood does a Entity have to loose to die. 0.0 is 100%, 1.0 is 0%
+            -- Blood Loss Thresholds (Percentages of DefaultBloodLevels)
+            -- Effects trigger when blood level drops BELOW this percentage
+            BloodLossThresholds = {
+                [1] = 0.90, -- 90% (Minor effects start)
+                [2] = 0.70, -- 70%
+                [3] = 0.50, -- 50%
+                [4] = 0.30, -- 30% (Severe effects / Near blackout)
+                [5] = 0.10, -- 10% (Fatal threshold)
             },
 
+            -- Settings corresponding to the thresholds above
             BloodLossEffectsSettings = {
-                [1] = {
-                    WalkstyleAnimation      = 'move_m@injured',         -- Walkstyle Animation for Blood Loss Effect Severity 1. (Lowest)
-                    ScreenShakeIntensity    = 0.1,                      -- Screenshake Intensity for Blood Loss Effect Severity 1.
-                    ShouldRagdoll           = true,                     -- Ragdoll Toggle for this Severity.
-                    RagdollOdds             = 6000,                     -- 1 in X Ragdoll Odds.
-                    RagdollTiming           = {0, 500},                 -- Min & Max Values for Ragdoll Time, in miliseconds.
-                    --ShouldDarkenScreen      = true                      -- If the screen should begin darkening with blood loss at this level. << NOTE: At Level 1, this will not take place.
+                [1] = {                                                                                                        -- Minor Effects (e.g., below 90%)
+                    Walkstyle = "move_injured_generic",                                                                        -- Optional: Injured walk style
+                    ShakeCam = { Name = "DRUNK_SHAKE", Intensity = 0.1 },                                                      -- Camera shake
+                    VisualEffect = { Name = "RaceTurbo", Duration = 1000, Looped = false },                                    -- Subtle visual effect
+                    Timecycle = { Name = "CAMERA_BW", Intensity = 0.1, FadeTime = 2000 },                                      -- Slight desaturation
+                    AudioEffect = { Mode = 0, FadeTime = 2000 },                                                               -- Reset audio effect (or subtle muffle)
+                    MovementPenalty = 0.95,                                                                                    -- Slightly slower move rate
+                    Ragdoll = { Should = false },                                                                              -- Don't ragdoll at this stage
+                    Stumble = { Should = true, Chance = 10, Anim = { "move_injured_generic", "generic_injured_fall_front" } }, -- Chance to play stumble anim
+                    ScreenDarkenAlpha = 50,                                                                                    -- Screen overlay alpha (0-255)
+                    Sound = { Play = false }                                                                                   -- Placeholder for heartbeat/cough sounds
                 },
-                [2] = {
-                    WalkstyleAnimation      = 'move_m@injured',         -- Walkstyle Animation for Blood Loss Effect Severity 2. (Lowest)
-                    ScreenShakeIntensity    = 0.3,                      -- Screenshake Intensity for Blood Loss Effect Severity 2.
-                    ShouldRagdoll           = true,                     -- Ragdoll Toggle for this Severity.
-                    RagdollOdds             = 5000,                     -- 1 in X Ragdoll Odds.
-                    RagdollTiming           = {0, 500},                 -- Min & Max Values for Ragdoll Time, in miliseconds.
-                    --ShouldDarkenScreen      = true                      -- If the screen should begin darkening with blood loss at this level.
+                [2] = {                                                                                                        -- Moderate Effects (e.g., below 70%)
+                    Walkstyle = "move_injured_heavy",
+                    ShakeCam = { Name = "DRUNK_SHAKE", Intensity = 0.3 },
+                    VisualEffect = { Name = "FocusOut", Duration = 2000, Looped = false },   -- Blur edges
+                    Timecycle = { Name = "CAMERA_BW", Intensity = 0.3, FadeTime = 2000 },    -- More desaturation
+                    AudioEffect = { Mode = 2, FadeTime = 2000 },                             -- Muffled audio (e.g., SPECIAL_EFFECT_MASHED_UP)
+                    MovementPenalty = 0.85,
+                    Ragdoll = { Should = true, Chance = 15, MinTime = 500, MaxTime = 1500 }, -- Low chance to ragdoll briefly
+                    Stumble = { Should = true, Chance = 5, Anim = { "move_injured_generic", "generic_injured_fall_front" } },
+                    ScreenDarkenAlpha = 100,
+                    Sound = { Play = false, Name = "Heartbeat_Slow", Interval = 1500 } -- Example
                 },
-                [3] = {
-                    WalkstyleAnimation      = 'move_m@injured',         -- Walkstyle Animation for Blood Loss Effect Severity 3. (Lowest)
-                    ScreenShakeIntensity    = 0.6,                      -- Screenshake Intensity for Blood Loss Effect Severity 3.
-                    ShouldRagdoll           = true,                     -- Ragdoll Toggle for this Severity.
-                    RagdollOdds             = 4000,                     -- 1 in X Ragdoll Odds.
-                    RagdollTiming           = {0, 500},                 -- Min & Max Values for Ragdoll Time, in miliseconds.
-                    --ShouldDarkenScreen      = true                      -- If the screen should begin darkening with blood loss at this level.
+                [3] = {                                                                -- Significant Effects (e.g., below 50%)
+                    Walkstyle = "move_injured_heavy",
+                    ShakeCam = { Name = "ROAD_VIBRATION_SHAKE", Intensity = 0.5 },
+                    VisualEffect = { Name = "Damage", Duration = 0, Looped = true },      -- Persistent damage effect overlay
+                    Timecycle = { Name = "CAMERA_BW", Intensity = 0.6, FadeTime = 1500 }, -- Heavy desaturation
+                    AudioEffect = { Mode = 2, FadeTime = 1500 },
+                    MovementPenalty = 0.70,
+                    Ragdoll = { Should = true, Chance = 8, MinTime = 1000, MaxTime = 3000 }, -- Higher chance to ragdoll longer
+                    Stumble = { Should = true, Chance = 3, Anim = { "move_injured_generic", "generic_injured_fall_back" } },
+                    ScreenDarkenAlpha = 180,
+                    Sound = { Play = false, Name = "Heartbeat_Fast", Interval = 800 }             -- Example
                 },
-                [4] = {
-                    WalkstyleAnimation      = 'move_m@injured',         -- Walkstyle Animation for Blood Loss Effect Severity 4. (Lowest)
-                    ScreenShakeIntensity    = 0.9,                      -- Screenshake Intensity for Blood Loss Effect Severity 4.
-                    ShouldRagdoll           = true,                     -- Ragdoll Toggle for this Severity.
-                    RagdollOdds             = 2500,                     -- 1 in X Ragdoll Odds.
-                    RagdollTiming           = {0, 500},                 -- Min & Max Values for Ragdoll Time, in miliseconds.
-                    --ShouldDarkenScreen      = true                      -- If the screen should begin darkening with blood loss at this level.
+                [4] = {                                                                           -- Severe Effects / Blackout (e.g., below 30%)
+                    Walkstyle = "move_injured_heavy",                                             -- May not be visible if ragdolled/down
+                    ShakeCam = { Name = "VIBRATION_SHAKE", Intensity = 0.8 },
+                    VisualEffect = { Name = "ExplosionScreenBlur", Duration = 0, Looped = true }, -- Heavy blur
+                    Timecycle = { Name = "CAMERA_BW", Intensity = 0.9, FadeTime = 1000 },         -- Almost B&W
+                    AudioEffect = { Mode = 2, FadeTime = 1000 },
+                    MovementPenalty = 0.50,                                                       -- Very slow if still controllable
+                    Ragdoll = { Should = true, Chance = 2, MinTime = 5000, MaxTime = 10000 },     -- High chance of long ragdoll (blackout)
+                    Stumble = { Should = false },                                                 -- Ragdoll likely takes precedence
+                    ScreenDarkenAlpha = 230,
+                    Sound = { Play = false, Name = "Tinnitus_High", Interval = 0 }                -- Example ringing
                 },
-                [5] = {
-                    WalkstyleAnimation      = 'move_m@injured',         -- Walkstyle Animation for Blood Loss Effect Severity 5. (Lowest)
-                    ScreenShakeIntensity    = 1.0,                      -- Screenshake Intensity for Blood Loss Effect Severity 5.
-                    ShouldRagdoll           = false,                    -- Ragdoll Toggle for this Severity.
-                    RagdollOdds             = 1000,                     -- 1 in X Ragdoll Odds.
-                    RagdollTiming           = {0, 500},                 -- Min & Max Values for Ragdoll Time, in miliseconds.
-                    --ShouldDarkenScreen      = true                      -- If the screen should begin darkening with blood loss at this level.
+                [5] = {                                                                           -- Fatal (e.g., below 10%)
+                    -- Settings here are less critical as the ped will be killed,
+                    -- but can define the final moments.
+                    Walkstyle = nil,
+                    ShakeCam = { Name = "DEATH_FAIL_IN_EFFECT_SHAKE", Intensity = 1.0 },
+                    VisualEffect = { Name = "DeathFailOut", Duration = 2000, Looped = false }, -- Fade to black effect
+                    Timecycle = { Name = "DeathFailNeutralIn", Intensity = 1.0, FadeTime = 500 },
+                    AudioEffect = { Mode = 2, FadeTime = 500 },
+                    MovementPenalty = 0.1,
+                    Ragdoll = { Should = true, Chance = 1, MinTime = 1000, MaxTime = 1000 }, -- Final collapse
+                    Stumble = { Should = false },
+                    ScreenDarkenAlpha = 255,
+                    Sound = { Play = false }
                 }
-            },
-
-            EntityFrequency = 5,                                        -- Delay between Bleedout Effect Entities. Lower means more Accurate, but more client cpu usage.
-            WoundFrequency = 5,                                         -- Delay between Bleedout Effect Wounds. Lower means more Accurate, but more client cpu usage.
-
-            ParticleFx = {
-                Dict = "core",                                          -- Particle Fx Dictionary for Bleeding Fx
-                Ptfx = "ped_blood_drips"                                -- Particle Fx Name for Bleeding Fx
             }
         },
 
         Shock = {
-            AuditoryEffects = true,                                     -- Enable Auditory Effects?
-            DisableControls = true,                                     -- Disable Player Controls?
+            AuditoryEffects = true, -- Enable Auditory Effects?
+            DisableControls = true, -- Disable Player Controls?
         },
 
         TBI = {
             RequiresHeadHit = true,
-            S1Delay = 1000,                                             -- Execution Delay for Stage 1
-            S2Delay = 10000,                                            -- Execution Delay for Stage 2
-            S3Delay = 10000,                                            -- Execution Delay for Stage 3
+            S1Delay = 1000,  -- Execution Delay for Stage 1
+            S2Delay = 10000, -- Execution Delay for Stage 2
+            S3Delay = 10000, -- Execution Delay for Stage 3
         },
 
         TunnelVision = {
-            TimeMultiplier = 2000,                                      -- Time Multiplier, Default = 2000, Lower = Less Time, Higher = More Time.
-            AlphaChange = 20,                                           -- Alpha to add upon call, Higher Values = Quicker Darken.
-            BlackoutDisableControls = true,                             -- Disable Controls if the player blacks out from this effect.
-            BlackoutEnableAuditoryEffects = true,                       -- Enable Audio Effects if the player blacks out from this effect.
+            TimeMultiplier = 2000,                -- Time Multiplier, Default = 2000, Lower = Less Time, Higher = More Time.
+            AlphaChange = 20,                     -- Alpha to add upon call, Higher Values = Quicker Darken.
+            BlackoutDisableControls = true,       -- Disable Controls if the player blacks out from this effect.
+            BlackoutEnableAuditoryEffects = true, -- Enable Audio Effects if the player blacks out from this effect.
         }
     },
 

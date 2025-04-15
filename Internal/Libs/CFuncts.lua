@@ -297,7 +297,7 @@ function GetArmorData(Entity)
                         for woundName, value in pairs(protectionTable) do
                             if value and value[1] > returnTable[boneGroup][woundName][1] then
                                 returnTable[boneGroup][woundName] = value
-                                print("1Found Armor for Bone Group #" .. tostring(boneGroup) .. ", and Wound " .. tostring(woundName) .. ". Divider: " .. tostring(value[1]))
+                                --print("1Found Armor for Bone Group #" .. tostring(boneGroup) .. ", and Wound " .. tostring(woundName) .. ". Divider: " .. tostring(value[1]))
                             end
                         end
                     end
@@ -321,7 +321,7 @@ function GetArmorData(Entity)
                         for woundName, value in pairs(protectionTable) do
                             if value and value[1] > returnTable[boneGroup][woundName][1] then
                                 returnTable[boneGroup][woundName] = value
-                                print("2Found Armor for Bone Group #" .. tostring(boneGroup) .. ", and Wound " .. tostring(woundName) .. ". Divider: " .. tostring(value[1]))
+                                --print("2Found Armor for Bone Group #" .. tostring(boneGroup) .. ", and Wound " .. tostring(woundName) .. ". Divider: " .. tostring(value[1]))
                             end
                         end
                     end
@@ -340,7 +340,7 @@ function GetArmorData(Entity)
                 for woundName, value in pairs(protectionTable) do
                     if value and value[1] > returnTable[boneGroup][woundName][1] then
                         returnTable[boneGroup][woundName] = value
-                        print("3Found Armor for Bone Group #" .. tostring(boneGroup) .. ", and Wound " .. tostring(woundName) .. ". Divider: " .. tostring(value[1]))
+                        --print("3Found Armor for Bone Group #" .. tostring(boneGroup) .. ", and Wound " .. tostring(woundName) .. ". Divider: " .. tostring(value[1]))
                     end
                 end
             end

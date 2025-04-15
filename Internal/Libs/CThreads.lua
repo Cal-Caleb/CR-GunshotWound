@@ -17,7 +17,7 @@ end
 
 
 function NewThread(ThreadDelay, ThreadFunction, ThreadVariables, ThreadInputs)
-    print("\nCreating new thread")
+    --print("\nCreating new thread")
 
     local ThreadId = GetUninqueThreadId()
 
@@ -44,7 +44,7 @@ function NewThread(ThreadDelay, ThreadFunction, ThreadVariables, ThreadInputs)
             LastTickTime = 0,
         }
 
-        print("Created a new thread, with a id of " .. threadId)
+        --print("Created a new thread, with a id of " .. threadId)
 
         while true do
             Wait(0)

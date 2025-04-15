@@ -20,5 +20,7 @@ CLib:onReady(function()
     ResetPedMovementClipset(PlayerPedId(), 0.0)
     AnimpostfxStop('Dont_tazeme_bro')
 
+    Bleedout_ResetPlayerEffects()
+
     --exports.spawnmanager:setAutoSpawn(false)
 end)
