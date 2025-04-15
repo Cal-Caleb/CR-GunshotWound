@@ -33,7 +33,7 @@ function DoParalyzationToPed(ped, isDeepPenetration, hitCoords)
             NewThread(1000, function(vars)
                 local aped = vars.aped
 
-                SetPedToRagdoll(aped, 30000, 30000, 0, true, true, true)
+                SetPedToRagdoll(aped, 3000, 3000, 0, true, true, true)
             end, {
                 aped = ped
             }, {
@@ -48,7 +48,7 @@ function DoParalyzationToPed(ped, isDeepPenetration, hitCoords)
         NewThread(1000, function(vars)
             local aped = vars.aped
 
-            SetPedToRagdoll(aped, 30000, 30000, 0, true, true, true)
+            SetPedToRagdoll(aped, 3000, 3000, 0, true, true, true)
         end, {
             aped = ped
         }, {

@@ -41,7 +41,7 @@ Config = {
             WoundFrequency = 10,            -- Wait time (ms) per wound for an entity
             DarkenAsBloodLevelsFall = true, -- Enable screen darkening for the player
             MuffleAudio = true,             -- Enable audio muffling for the player
-            ApplyVisualEffects = true,      -- Enable Animpostfx/Timecycle effects for the player
+            ApplyVisualEffects = false,      -- Enable Animpostfx/Timecycle effects for the player
             ApplyMovementPenalty = true,    -- Enable movement speed reduction for the player
 
             -- Blood Loss Thresholds (Percentages of DefaultBloodLevels)

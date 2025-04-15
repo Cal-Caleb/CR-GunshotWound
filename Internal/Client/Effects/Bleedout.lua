@@ -311,12 +311,12 @@ local function ApplyBleedoutEffects(entity, bloodLevel, maxBlood)
 
             -- Screen Darkening
             if BEConfig.DarkenAsBloodLevelsFall then
-                local alpha = settings.ScreenDarkenAlpha or 0
+                local alpha = (maxBlood > 0 and math.min(255, math.max(0, math.floor(255.0 - ((math.max(0, math.min(bloodLevel, maxBlood)) / maxBlood) * 255.0) + 0.5))) or 255)
                 Citizen.CreateThread(function()
                     local timeout = GetGameTimer() + 5000
                     while GetGameTimer() < timeout do
                         Wait(0)
-                        DrawRect(0.0, 0.0, 5.0, 5.0, 0.0, 0.0, 0.0, math.min(255, math.max(0, alpha)))
+                        DrawRect(0.0, 0.0, 5.0, 5.0, 0.0, 0.0, 0.0, alpha)
                     end
                 end)
             end
