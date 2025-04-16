@@ -12,6 +12,34 @@ local TActivePlayerEffects = { -- Track persistent effects applied to the player
     CurrentEffectLevel = 0 -- Track the highest level of effects currently applied
 }
 
+local function calculate_darkness_alpha(bloodLevel, maxBlood)
+    local alpha = 0 -- Default to no darkness
+
+    if maxBlood > 0 then
+        -- Calculate current blood percentage, clamped between 0.0 and 1.0
+        local bloodPercent = math.max(0, math.min(1.0, bloodLevel / maxBlood))
+
+        -- Only apply darkness if blood is below 80%
+        if bloodPercent < 0.8 then
+            -- Calculate how far into the <80% range we are (0.0 to 1.0)
+            -- Factor = (Threshold - Current) / RangeSize
+            local darknessFactor = (0.8 - bloodPercent) / 0.8
+
+            -- Scale the factor to the target alpha range (0-200)
+            local rawAlpha = darknessFactor * 200.0
+
+            -- Round to nearest integer and clamp to the final 0-200 range
+            alpha = math.max(0, math.min(200, math.floor(rawAlpha + 0.5)))
+        end
+    else
+        -- maxBlood is invalid, default to 0 darkness.
+        -- Change to `alpha = 200` if max darkness is desired on invalid input.
+        alpha = 0
+    end
+
+    return alpha
+end
+
 --[[ =================================================================
      WOUND CREATION & MANAGEMENT
      ================================================================= ]]
@@ -311,7 +339,7 @@ local function ApplyBleedoutEffects(entity, bloodLevel, maxBlood)
 
             -- Screen Darkening
             if BEConfig.DarkenAsBloodLevelsFall then
-                local alpha = (maxBlood > 0 and math.min(255, math.max(0, math.floor(255.0 - ((math.max(0, math.min(bloodLevel, maxBlood)) / maxBlood) * 255.0) + 0.5))) or 255)
+                local alpha = calculate_darkness_alpha(bloodLevel, maxBlood)
                 Citizen.CreateThread(function()
                     local timeout = GetGameTimer() + 5000
                     while GetGameTimer() < timeout do
