@@ -71,10 +71,10 @@ function NewHit(damagedEntity, perpetratorEntity, damageHash, ImpactCoords)
     end
 
     -- Verify perpetratorEntity
-    if not DoesEntityExist(perpetratorEntity) or IsEntityDead(perpetratorEntity) then
+    --[[if not DoesEntityExist(perpetratorEntity) or IsEntityDead(perpetratorEntity) then
         warn("Shooter Entity doesn't exist or is dead.")
         return
-    end
+    end]]
 
     -- Get Hit Bone
     local _, hitBone = GetPedLastDamageBone(damagedEntity)
