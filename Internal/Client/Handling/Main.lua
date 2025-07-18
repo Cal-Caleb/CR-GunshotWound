@@ -23,6 +23,7 @@ function InitWoundHandler(hitData)
         --print("Set entity to be persistent")
     end
 
+    NewWoundToEntity(hitData.Entity, hitData, isArmorActive, specialAmmo)
     PlayPain(hitData.Entity, 15, 0.0, true)
     --print("Played Pain")
 
@@ -37,7 +38,7 @@ function InitWoundHandler(hitData)
     -- Bleedout
     local bleedoutWoundData = hitData.WoundData.EffectSettings.Bleedout
 
-    if bleedoutWoundData and bleedoutWoundData.Enabled and math.random(1, bleedoutWoundData.Odds) == 1 then
+    if bleedoutWoundData and bleedoutWoundData.Enabled and math.random(1, bleedoutWoundData.Odds) == 1 and not isArmorActive then
         DoBleedoutToPed(hitData.Entity, bleedoutWoundData, hitData.BoneGroup, hitData.LocalHitCoords, isArmorActive)
         --print("Bleedout Triggered")
     end

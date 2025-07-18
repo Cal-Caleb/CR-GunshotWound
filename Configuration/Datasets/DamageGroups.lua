@@ -1399,6 +1399,146 @@ Wounds = {
             }
         }
     },
+	
+	["57-GSW"] = { -- Larger pistol round, more stopping power than 9mm.
+        EffectSettings = {
+			Blackout = {
+				Enabled = true,
+				Odds = 20,          -- Slightly higher odds than .45c due to high-velocity shock
+				Times = {
+					[0] = { 2, 10 }, -- Head
+					[1] = { 1, 8 },  -- Neck
+					[2] = { 1, 6 },  -- Upper Chest
+					[3] = { 0, 5 },  -- Lower Chest
+					[4] = { 0, 3 },  -- Upper Arms
+					[5] = { 0, 2 },  -- Lower Arms
+					[6] = { 0, 1 },  -- Hands
+					[7] = { 0, 3 },  -- Upper Legs
+					[8] = { 0, 2 },  -- Lower Legs
+					[9] = { 0, 1 }   -- Unknown/Feet
+				}
+			},
+			Bleedout = {
+				Enabled = true,
+				Odds = 1,
+				ArtieralDivider = 3,  -- Lower divider for a higher chance of arterial bleeding due to tumbling
+				InternalChange = 3.0, -- Higher potential for internal bleeding from high-velocity tumbling
+				Normal = {
+					-- { BloodLoss_ML, Interval_ms, Arterial_Odds, InternalBleed_ArmorHit_Odds }
+					[0] = { 20, 1300, 6, 5 },   -- Head
+					[1] = { 17, 1600, 4, 7 },   -- Neck
+					[2] = { 14, 2000, 6, 3 },   -- Upper Chest
+					[3] = { 12, 2300, 8, 2 },   -- Lower Chest
+					[4] = { 9, 2800, 12, 9 },   -- Upper Arms
+					[5] = { 8, 3300, 17, 12 },  -- Lower Arms
+					[6] = { 6, 3800, 21, 17 },  -- Hands
+					[7] = { 10, 2600, 10, 7 },  -- Upper Legs
+					[8] = { 8, 3000, 15, 11 },  -- Lower Legs
+					[9] = { 6, 3600, 19, 15 }   -- Unknown/Feet
+				},
+			},
+			BoneFracture = {
+				Enabled = true,
+				Odds = 18,          -- Lower odds than .45c as the smaller round is less likely to shatter bone
+				Times = {
+					[0] = { 30, 90 },   -- Head
+					[1] = { 45, 120 },  -- Neck
+					[2] = { 60, 180 },  -- Upper Chest
+					[3] = { 60, 180 },  -- Lower Chest
+					[4] = { 80, 200 },  -- Upper Arms
+					[5] = { 70, 190 },  -- Lower Arms
+					[6] = { 50, 150 },  -- Hands
+					[7] = { 90, 220 },  -- Upper Legs
+					[8] = { 80, 210 },  -- Lower Legs
+					[9] = { 60, 160 }   -- Unknown/Feet
+				}
+			},
+			Concussion = {
+				Enabled = true,
+				Odds = 25,          -- Higher odds due to the high-velocity impact
+				Times = {
+					[0] = { 15, 50 },  -- Head
+					[1] = { 8, 28 },   -- Neck
+					[2] = { 6, 20 },   -- Upper Chest
+					[3] = { 4, 15 },   -- Lower Chest
+					[4] = { 3, 8 },    -- Upper Arms
+					[5] = { 2, 6 },    -- Lower Arms
+					[6] = { 1, 4 },    -- Hands
+					[7] = { 3, 8 },    -- Upper Legs
+					[8] = { 2, 6 },    -- Lower Legs
+					[9] = { 1, 4 }     -- Unknown/Feet
+				}
+			},
+			Damage = {
+				Enabled = true,
+				Odds = 1,
+				Amounts = {
+					[0] = 100,         -- Head (Lethal)
+					[1] = 40,          -- Neck
+					[2] = 32,          -- Upper Chest
+					[3] = 28,          -- Lower Chest
+					[4] = 22,          -- Upper Arms
+					[5] = 20,          -- Lower Arms
+					[6] = 16,          -- Hands
+					[7] = 24,          -- Upper Legs
+					[8] = 21,          -- Lower Legs
+					[9] = 17           -- Unknown/Feet
+				},
+			},
+			Ragdoll = {
+				Enabled = true,
+				Odds = 8,           -- Lower odds than .45c as the lighter bullet imparts less momentum
+				Times = {
+					[0] = { 450, 1300 }, -- Head
+					[1] = { 350, 1100 }, -- Neck
+					[2] = { 300, 1000 }, -- Upper Chest
+					[3] = { 250, 900 },  -- Lower Chest
+					[4] = { 200, 700 },  -- Upper Arms
+					[5] = { 150, 600 },  -- Lower Arms
+					[6] = { 100, 400 },  -- Hands
+					[7] = { 250, 800 },  -- Upper Legs
+					[8] = { 200, 700 },  -- Lower Legs
+					[9] = { 150, 500 }   -- Unknown/Feet
+				}
+			},
+			Shock = {
+				Enabled = true,
+				Odds = 30,          -- Higher chance due to the high-velocity nature of the round
+				Intensity = 0.40    -- More intense shock
+			},
+			TBI = {
+				Enabled = true,
+				Odds = 45,          -- Higher odds due to the "shock" effect of the high-velocity round
+				Times = {
+					[0] = 45,          -- Head
+					[1] = 25,          -- Neck
+					[2] = 18,          -- Upper Chest
+					[3] = 15,          -- Lower Chest
+					[4] = 10,          -- Upper Arms
+					[5] = 8,           -- Lower Arms
+					[6] = 5,           -- Hands
+					[7] = 10,          -- Upper Legs
+					[8] = 8,           -- Lower Legs
+					[9] = 5            -- Unknown/Feet
+				},
+			},
+			TunnelVision = {
+				Enabled = true,
+				Times = {
+					[0] = { 2000, 6500 }, -- Head
+					[1] = { 1700, 5500 }, -- Neck
+					[2] = { 1400, 4500 }, -- Upper Chest
+					[3] = { 1200, 4000 }, -- Lower Chest
+					[4] = { 900, 3500 },  -- Upper Arms
+					[5] = { 700, 3000 },  -- Lower Arms
+					[6] = { 600, 2500 },  -- Hands
+					[7] = { 1000, 3700 }, -- Upper Legs
+					[8] = { 800, 3300 },  -- Lower Legs
+					[9] = { 700, 2700 }   -- Unknown/Feet
+				}
+			}
+		}
+    },
 
     ["556-GSW"] = { -- Common rifle round (AR-15 platform). Higher velocity, fragmentation potential.
         EffectSettings = {

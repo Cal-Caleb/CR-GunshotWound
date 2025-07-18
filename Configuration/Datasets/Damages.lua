@@ -1803,5 +1803,154 @@ Damages = {
             CanPenetrate = true,
             IsDeepPen = true,
         }
-    }
+    },
+	
+	[`WEAPON_M6IC`] = { -- Assuming a modern intermediate cartridge rifle (like 5.56mm)
+        Wound = "556-GSW",
+        Flags = { HasImpact = true, CanPenetrate = true, IsDeepPen = true }
+    },
+    [`WEAPON_FM1_M16A4`] = { -- M16A4 uses 5.56x45mm
+        Wound = "556-GSW",
+        Flags = { HasImpact = true, CanPenetrate = true, IsDeepPen = true }
+    },
+    [`WEAPON_VICTUSXMR`] = { -- Often depicted as a .50 Caliber sniper rifle
+        Wound = "50c-GSW",
+        Flags = { HasImpact = true, CanPenetrate = true, IsDeepPen = true }
+    },
+    [`WEAPON_GLOCK20`] = { -- Glock 20 uses 10mm Auto, closest powerful pistol round is .45
+        Wound = "45c-GSW", -- Using 45c as a stand-in for powerful pistol rounds > 9mm
+        Flags = { HasImpact = true, CanPenetrate = true, IsDeepPen = false }
+    },
+    [`WEAPON_GLOCK19GEN4`] = { -- Glock 19 uses 9x19mm
+        Wound = "9MM-GSW",
+        Flags = { HasImpact = true, CanPenetrate = true, IsDeepPen = false }
+    },
+    [`WEAPON_AKM`] = { -- AKM uses 7.62x39mm
+        Wound = "762-GSW",
+        Flags = { HasImpact = true, CanPenetrate = true, IsDeepPen = true }
+    },
+    [`WEAPON_MDR`] = { -- Desert Tech MDR often in 5.56mm or 7.62mm, assuming 5.56mm
+        Wound = "556-GSW",
+        Flags = { HasImpact = true, CanPenetrate = true, IsDeepPen = true }
+    },
+    [`WEAPON_MDR2`] = { -- Assuming this variant is the 7.62mm version of the MDR
+        Wound = "762-GSW",
+        Flags = { HasImpact = true, CanPenetrate = true, IsDeepPen = true }
+    },
+    [`WEAPON_SR25`] = { -- SR-25 uses 7.62x51mm
+        Wound = "762-GSW",
+        Flags = { HasImpact = true, CanPenetrate = true, IsDeepPen = true }
+    },
+    [`WEAPON_P226`] = { -- SIG P226 commonly uses 9x19mm
+        Wound = "9MM-GSW",
+        Flags = { HasImpact = true, CanPenetrate = true, IsDeepPen = false }
+    },
+    [`WEAPON_MP5SDFM`] = { -- MP5SD uses 9x19mm (often subsonic)
+        Wound = "9MM-GSW",
+        Flags = { HasImpact = true, CanPenetrate = true, IsDeepPen = false }
+    },
+    [`WEAPON_M4`] = { -- M4 Carbine uses 5.56x45mm
+        Wound = "556-GSW",
+        Flags = { HasImpact = true, CanPenetrate = true, IsDeepPen = true }
+    },
+    [`WEAPON_MINIUZI`] = { -- Mini Uzi commonly uses 9x19mm
+        Wound = "9MM-GSW",
+        Flags = { HasImpact = true, CanPenetrate = true, IsDeepPen = false }
+    },
+    [`WEAPON_P320a`] = { -- SIG P320, assuming 9x19mm variant for 'a'
+        Wound = "9MM-GSW",
+        Flags = { HasImpact = true, CanPenetrate = true, IsDeepPen = false }
+    },
+    [`WEAPON_P320b`] = { -- SIG P320, assuming .45 ACP variant for 'b'
+        Wound = "45c-GSW",
+        Flags = { HasImpact = true, CanPenetrate = true, IsDeepPen = false }
+    },
+    [`WEAPON_M4A1FM`] = { -- M4A1 uses 5.56x45mm
+        Wound = "556-GSW",
+        Flags = { HasImpact = true, CanPenetrate = true, IsDeepPen = true }
+    },
+    [`WEAPON_M870`] = { -- Remington 870 is typically a 12 Gauge Shotgun
+        Wound = "12g-GSW",
+        Flags = { HasImpact = true, CanPenetrate = true, IsDeepPen = false } -- Shotgun penetration varies, often less than rifles
+    },
+    [`weapon_dd11_b`] = { -- Assuming Daniel Defense AR-15 variant (5.56mm)
+        Wound = "556-GSW",
+        Flags = { HasImpact = true, CanPenetrate = true, IsDeepPen = true }
+    },
+    [`weapon_dd11_od`] = { -- Assuming Daniel Defense AR-15 variant (5.56mm)
+        Wound = "556-GSW",
+        Flags = { HasImpact = true, CanPenetrate = true, IsDeepPen = true }
+    },
+    [`weapon_dd11_c`] = { -- Assuming Daniel Defense AR-15 variant (5.56mm)
+        Wound = "556-GSW",
+        Flags = { HasImpact = true, CanPenetrate = true, IsDeepPen = true }
+    },
+    [`weapon_dd14_b`] = { -- Assuming Daniel Defense AR-15 variant (5.56mm)
+        Wound = "556-GSW",
+        Flags = { HasImpact = true, CanPenetrate = true, IsDeepPen = true }
+    },
+    [`weapon_dd14_od`] = { -- Assuming Daniel Defense AR-15 variant (5.56mm)
+        Wound = "556-GSW",
+        Flags = { HasImpact = true, CanPenetrate = true, IsDeepPen = true }
+    },
+    [`weapon_dd14_c`] = { -- Assuming Daniel Defense AR-15 variant (5.56mm)
+        Wound = "556-GSW",
+        Flags = { HasImpact = true, CanPenetrate = true, IsDeepPen = true }
+    },
+    [`weapon_dd16_b`] = { -- Assuming Daniel Defense AR-15 variant (5.56mm)
+        Wound = "556-GSW",
+        Flags = { HasImpact = true, CanPenetrate = true, IsDeepPen = true }
+    },
+    [`weapon_dd16_od`] = { -- Assuming Daniel Defense AR-15 variant (5.56mm)
+        Wound = "556-GSW",
+        Flags = { HasImpact = true, CanPenetrate = true, IsDeepPen = true }
+    },
+    [`weapon_dd16_c`] = { -- Assuming Daniel Defense AR-15 variant (5.56mm)
+        Wound = "556-GSW",
+        Flags = { HasImpact = true, CanPenetrate = true, IsDeepPen = true }
+    },
+    [`WEAPON_GLOCK19`] = { -- Glock 19 uses 9x19mm
+        Wound = "9MM-GSW",
+        Flags = { HasImpact = true, CanPenetrate = true, IsDeepPen = false }
+    },
+	[`WEAPON_2011`] = { -- Glock 19 uses 9x19mm
+        Wound = "9MM-GSW",
+        Flags = { HasImpact = true, CanPenetrate = true, IsDeepPen = false }
+    },
+    [`WEAPON_FN509`] = { -- FN 509 uses 9x19mm
+        Wound = "9MM-GSW",
+        Flags = { HasImpact = true, CanPenetrate = true, IsDeepPen = false }
+    },
+    [`WEAPON_FM42`] = { -- Assuming AR-platform rifle (5.56mm) due to naming convention similarities
+        Wound = "556-GSW",
+        Flags = { HasImpact = true, CanPenetrate = true, IsDeepPen = true }
+    },
+    [`WEAPON_FM41`] = { -- Assuming AR-platform rifle (5.56mm) due to naming convention similarities
+        Wound = "556-GSW",
+        Flags = { HasImpact = true, CanPenetrate = true, IsDeepPen = true }
+    },
+	[`WEAPON_FM1_HK416`] = { -- Assuming AR-platform rifle (5.56mm) due to naming convention similarities
+        Wound = "556-GSW",
+        Flags = { HasImpact = true, CanPenetrate = true, IsDeepPen = true }
+    },
+	[`WEAPON_FM2_HK416`] = { -- Assuming AR-platform rifle (5.56mm) due to naming convention similarities
+        Wound = "556-GSW",
+        Flags = { HasImpact = true, CanPenetrate = true, IsDeepPen = true }
+    },
+	[`WEAPON_FM1_M4A1SMR`] = { -- Assuming AR-platform rifle (5.56mm) due to naming convention similarities
+        Wound = "556-GSW",
+        Flags = { HasImpact = true, CanPenetrate = true, IsDeepPen = true }
+    },
+	[`WEAPON_FM2_M4A1SMR`] = { -- Assuming AR-platform rifle (5.56mm) due to naming convention similarities
+        Wound = "556-GSW",
+        Flags = { HasImpact = true, CanPenetrate = true, IsDeepPen = true }
+    },
+	[`WEAPON_M110`] = { -- Assuming AR-platform rifle (5.56mm) due to naming convention similarities
+        Wound = "762-GSW",
+        Flags = { HasImpact = true, CanPenetrate = true, IsDeepPen = true }
+    },
+	[`WEAPON_FIVESEVEN`] = { -- Assuming AR-platform rifle (5.56mm) due to naming convention similarities
+        Wound = "57-GSW",
+        Flags = { HasImpact = true, CanPenetrate = true, IsDeepPen = true }
+    },
 }
