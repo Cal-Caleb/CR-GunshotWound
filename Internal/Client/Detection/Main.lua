@@ -86,6 +86,8 @@ function NewHit(damagedEntity, perpetratorEntity, damageHash, ImpactCoords)
     if BoneGroups[Bones[hitBone].BoneGroup] == nil then
         error("Bone Group " .. Bones[hitBone].BoneGroup .. " is unknown to the BoneGroups Dataset")
     end
+	
+	local shooterCoords = GetEntityCoords(perpetratorEntity)
 
     -- Setup Hit Data --
     local hitData = {
@@ -94,6 +96,8 @@ function NewHit(damagedEntity, perpetratorEntity, damageHash, ImpactCoords)
         Shooter = perpetratorEntity,
         Distance = GetDistanceBetweenEntities(perpetratorEntity, damagedEntity),
         LocalHitCoords = nil,
+		LocalShooterCoords = GetOffsetFromEntityGivenWorldCoords(damagedEntity, shooterCoords[1],
+                    shooterCoords[2], shooterCoords[3]),
         DamageHash = damageHash,
         --AngelOfAttack = nil,
         TimeOfHit = GetGameTimer(),
@@ -164,7 +168,7 @@ AddEventHandler('gameEventTriggered', function(name, args)
     end
 end)
 
-local DelayedShooters = {}
+--[[local DelayedShooters = {}
 AddEventHandler('CEventGunShot', function(_, shooter, _)
     if GetGameTimer() > (DelayedShooters[shooter] or 0) then
         local found, impactCoords = GetPedLastWeaponImpactCoord(shooter)
@@ -193,4 +197,4 @@ AddEventHandler('CEventGunShot', function(_, shooter, _)
             end
         end
     end
-end)
+end)]]

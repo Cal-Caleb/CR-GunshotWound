@@ -124,6 +124,7 @@ Armors = {
                 [180] = ArmorGroups[10],  -- vMenu Num
                 [181] = ArmorGroups[10],  -- vMenu Num
                 [183] = ArmorGroups[8],  -- vMenu Num
+                [184] = ArmorGroups[12],  -- vMenu Num
                 [185] = ArmorGroups[10],  -- vMenu Num
             },
             Female = {
@@ -135,7 +136,13 @@ Armors = {
         [0] = {                       -- GetPedPropIndex
             Male = {
                 [253] = ArmorGroups[4], -- vMenu Num
-                [214] = ArmorGroups[4]
+                [248] = ArmorGroups[4], -- vMenu Num
+                [214] = ArmorGroups[4],
+                [215] = ArmorGroups[4],
+                [216] = ArmorGroups[4],
+                [217] = ArmorGroups[4],
+                [218] = ArmorGroups[4],
+                [219] = ArmorGroups[4],
             },
             Female = {
                 [1] = ArmorGroups[0] -- vMenu Num

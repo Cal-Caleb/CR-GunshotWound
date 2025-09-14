@@ -23,11 +23,11 @@ Config = {
     Effects = {
         Blackout = {
             RequiresHeadHit = true,
-            ShouldDisableControls = true,
-            ShouldHaveAuditoryEffects = true,
+            ShouldDisableControls = false,
+            ShouldHaveAuditoryEffects = false,
 
             ScreenOverlay = {
-                RGBA = { 0, 0, 0, 255 }
+                RGBA = { 0, 0, 0, 100 }
             }
         },
 
@@ -41,7 +41,7 @@ Config = {
             WoundFrequency = 10,            -- Wait time (ms) per wound for an entity
             DarkenAsBloodLevelsFall = true, -- Enable screen darkening for the player
             MuffleAudio = true,             -- Enable audio muffling for the player
-            ApplyVisualEffects = false,     -- Enable Animpostfx/Timecycle effects for the player
+            ApplyVisualEffects = false,      -- Enable Animpostfx/Timecycle effects for the player
             ApplyMovementPenalty = true,    -- Enable movement speed reduction for the player
 
             -- Blood Loss Thresholds (Percentages of DefaultBloodLevels)
@@ -138,42 +138,7 @@ Config = {
             AlphaChange = 20,                     -- Alpha to add upon call, Higher Values = Quicker Darken.
             BlackoutDisableControls = true,       -- Disable Controls if the player blacks out from this effect.
             BlackoutEnableAuditoryEffects = true, -- Enable Audio Effects if the player blacks out from this effect.
-        },
-
-        Respiratory = {
-            SprintAggravation = 0.02,                              -- extra escalation ticks while sprinting
-            Timecycle = { Name = "MP_job_load", Intensity = 0.35 } -- subtle dyspnea vibe for local player
-        },
-
-        CardiacArrest = {
-            TimeToDeathMS = 45000, -- CPR/AED window
-            BlackoutPlayer = true,
-            DisableControls = true,
-            AuditoryMode = 2, -- muffle while down
-            PlayTone = false
-        },
-
-        Pain = {
-            TickMS = 1000,
-            DecayPerTick = 1,
-            PlayerShake = true,
-            TCThreshold = 65,
-            Timecycle = { Name = "hud_def_blur_switch", Intensity = 0.20 }
-        },
-
-        Tinnitus = {
-            UseAudioMode = 1, -- light muffle
-            ExplosionChanceBoost = 0.4,
-            AudioDropouts = true,
-            PlayRing = true
-        },
-        
-        Hypothermia = {
-            BaseMinutes = 10,
-            DefaultAmbientF = 50,
-            ArrestPerTick = 0.002,
-            Timecycle = { Name = "hud_def_blur", Intensity = 0.25 }
-        },
+        }
     },
 
     -- Misc Settings

@@ -9,12 +9,12 @@ function DoConcussionToPed(p1, WoundData, BoneGroup)
     local ConcussionTime = CalculateConcussionTime(WoundData, BoneGroup)
     local EndTime = GetGameTimer() + ConcussionTime
 
-    local anim = 'move_m@injured'
+    --[[local anim = 'move_m@injured'
     RequestAnimSet(anim)
     repeat
         Wait(0)
     until(HasAnimSetLoaded(anim))
-    SetPedMovementClipset(p1, anim, 1.0)
+    SetPedMovementClipset(p1, anim, 1.0)]]
 
     if p1 == PlayerPedId() then
         ShakeGameplayCam('DRUNK_SHAKE', 0.45)

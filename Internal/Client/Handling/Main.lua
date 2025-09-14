@@ -1,9 +1,19 @@
+local TimeBetweenHitsMasterTable = {}
+
 ---Initiate Wound Handler to Trigger Effects
 ---@param hitData table Wound Data
 function InitWoundHandler(hitData)
+	if hitData.DamageData.timeBetweenDamages then
+		local timeout = TimeBetweenHitsMasterTable[hitData.Entity]?[hitData.DamageHash] or 0
+		if GetGameTimer() < timeout then
+			return
+		else
+			TimeBetweenHitsMasterTable[hitData.Entity][hitData.DamageHash] = GetGameTimer() + hitData.DamageData.timeBetweenDamages
+		end
+	end
     --print("\n\nNew Hit!")
 
-    local isArmorActive = IsArmorActive(hitData.ArmorData, hitData.BoneGroup, hitData.DamageData.Wound) ~= 1.0
+    local isArmorActive = IsArmorActive(hitData.Entity, hitData.ArmorData, hitData.BoneGroup, hitData.DamageData.Wound)
     local specialAmmo = GetAmmoData(hitData.Shooter, hitData.DamageHash)
     local effectsTriggered = {
         Blackout = false,
@@ -51,8 +61,8 @@ function InitWoundHandler(hitData)
     local bleedoutWoundData = hitData.WoundData.EffectSettings.Bleedout
 
     if bleedoutWoundData and bleedoutWoundData.Enabled and math.random(1, bleedoutWoundData.Odds) == 1 and not isArmorActive then
-        DoBleedoutToPed(hitData.Entity, bleedoutWoundData, hitData.BoneGroup, hitData.LocalHitCoords, isArmorActive)
-        effectsTriggered.Bleedout = true
+        local bleedId = DoBleedoutToPed(hitData.Entity, bleedoutWoundData, hitData.BoneGroup, hitData.LocalHitCoords, isArmorActive)
+        effectsTriggered.Bleedout = bleedId
         --print("Bleedout Triggered")
     end
 
@@ -79,7 +89,7 @@ function InitWoundHandler(hitData)
 
     if damageWoundData and damageWoundData.Enabled and math.random(1, damageWoundData.Odds) == 1 then
         DoDamageToPed(hitData.Entity, damageWoundData, hitData.ArmorData, hitData.BoneGroup, hitData.DamageData.Wound,
-            specialAmmo, isArmorActive, hitData.Distance)
+            specialAmmo, isArmorActive, hitData.Distance, hitData)
         effectsTriggered.Damage = true
         --print("Damage Triggered")
     end
@@ -95,7 +105,7 @@ function InitWoundHandler(hitData)
     local ragdollWoundData = hitData.WoundData.EffectSettings.Ragdoll
 
     if ragdollWoundData and ragdollWoundData.Enabled and (math.random(1, ragdollWoundData.Odds) == 1 or hitData.BoneData.InstaRagdoll) then
-        DoRagdollToPed(hitData.Entity, ragdollWoundData, hitData.BoneGroup, hitData.ArmorData, hitData.DamageData.Wound)
+        DoRagdollToPed(hitData.Entity, ragdollWoundData, hitData.BoneGroup, hitData.ArmorData, hitData.DamageData.Wound, isArmorActive)
         effectsTriggered.Ragdoll = true
         --print("Ragdoll Triggered")
     end

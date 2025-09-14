@@ -264,15 +264,6 @@ end
 
 function GetArmorData(Entity)
     local returnTable = {}
-
-    for i,_ in pairs(BoneGroups) do
-        returnTable[i] = {}
-
-        for i2,_ in pairs(Wounds) do
-            returnTable[i][i2] = {1.0, 1.0}
-        end
-    end
-
     local entityModel = GetEntityModel(Entity)
     local isEntityFreemode = false
     local isEntityMale = true
@@ -295,7 +286,9 @@ function GetArmorData(Entity)
 
                     if protectionTable ~= nil then
                         for woundName, value in pairs(protectionTable) do
-                            if value and value[1] > returnTable[boneGroup][woundName][1] then
+							if not returnTable[boneGroup] then returnTable[boneGroup] = {} end
+							if not returnTable[boneGroup][woundName] then returnTable[boneGroup][woundName] = {} end
+                            if value and value[1] > (returnTable[boneGroup][woundName][1] or 0) then
                                 returnTable[boneGroup][woundName] = value
                                 --print("1Found Armor for Bone Group #" .. tostring(boneGroup) .. ", and Wound " .. tostring(woundName) .. ". Divider: " .. tostring(value[1]))
                             end
@@ -319,7 +312,9 @@ function GetArmorData(Entity)
 
                     if protectionTable ~= nil then
                         for woundName, value in pairs(protectionTable) do
-                            if value and value[1] > returnTable[boneGroup][woundName][1] then
+							if not returnTable[boneGroup] then returnTable[boneGroup] = {} end
+							if not returnTable[boneGroup][woundName] then returnTable[boneGroup][woundName] = {} end
+                            if value and value[1] > (returnTable[boneGroup][woundName][1] or 0) then
                                 returnTable[boneGroup][woundName] = value
                                 --print("2Found Armor for Bone Group #" .. tostring(boneGroup) .. ", and Wound " .. tostring(woundName) .. ". Divider: " .. tostring(value[1]))
                             end
@@ -350,17 +345,25 @@ function GetArmorData(Entity)
     return returnTable
 end
 
-function IsArmorActive(ArmorData, BoneGroup, WoundName)
+function IsArmorActive(Entity, ArmorData, BoneGroup, WoundName)
     if ArmorData and ArmorData[BoneGroup] and ArmorData[BoneGroup][WoundName] then
-        return ArmorData[BoneGroup][WoundName][1]
+		if GetPedArmour(Entity) > 0 then
+			return ArmorData[BoneGroup][WoundName]
+		else
+			return false
+		end
     else
         return false
     end
 end
 
-function IsArmorActive_Ragdoll(ArmorData, BoneGroup, WoundName)
+function IsArmorActive_Ragdoll(Entity, ArmorData, BoneGroup, WoundName)
     if ArmorData and ArmorData[BoneGroup] and ArmorData[BoneGroup][WoundName] then
-        return ArmorData[BoneGroup][WoundName][2]
+		if GetPedArmour(Entity) > 0 then
+			return ArmorData[BoneGroup][WoundName][2]
+		else
+			return false
+		end
     else
         return false
     end
@@ -371,10 +374,11 @@ function GetAmmoData(shooterEntity, damageHash)
 end
 
 local currentScreenOverlay = nil
+
 function SetScreenOverlay(r, g, b, a, duration)
     if currentScreenOverlay ~= nil then
         local currentRGB = currentScreenOverlay.RGB
-        if r > currentRGB[1] and g > currentRGB[2] and b > currentRGB[3] and a > currentRGB[4] then
+        if r > currentRGB.x and g > currentRGB.y and b > currentRGB.z and a > currentRGB.w then
             return
         end
     end
@@ -393,11 +397,15 @@ Citizen.CreateThread(function()
             local RGB = currentScreenOverlay.RGB
             local endTime = currentScreenOverlay.EndTime
 
-            if GetGameTimer() >= endTime then currentScreenOverlay = nil else
-                DrawRect(0.0, 0.0, 5.0, 5.0, RGB[1], RGB[2], RGB[3], RGB[4]) end
+            if GetGameTimer() >= endTime then
+                currentScreenOverlay = nil
+            else
+                DrawRect(0.5, 0.5, 1.0, 1.0, RGB.x, RGB.y, RGB.z, RGB.w)
+            end
         end
     end
 end)
+
 
 function NormalizeVector(vec)
     local length = math.sqrt(vec.x^2 + vec.y^2 + vec.z^2)

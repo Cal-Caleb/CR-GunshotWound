@@ -20,14 +20,25 @@ local function CalculateDamageAmount(woundData, boneGroup, armorMulti, ammoData,
     return damage + 1
 end
 
-function DoDamageToPed(ped, woundData, armorData, boneGroup, woundName, ammoData, armorActive, firingDistance)
-    local armorMulti = IsArmorActive(armorData, boneGroup, woundName)
-    local damageAmount = math.floor(CalculateDamageAmount(woundData, boneGroup, armorMulti, ammoData, firingDistance))
+function DoDamageToPed(ped, woundData, armorData, boneGroup, woundName, ammoData, armorActive, firingDistance, hitData)
+	local armorForDamage
+	
+	if type(armorActive) == "table" then
+		armorForDamage = armorActive[1]
+	else
+		armorForDamage = 1.0
+	end
+	
+    local damageAmount = math.floor(CalculateDamageAmount(woundData, boneGroup, armorForDamage, ammoData, firingDistance))
 
-    --print("Damage Amount being Applied: " .. damageAmount)
+    print("Damage Amount being Applied: " .. damageAmount, armorForDamage, armorForDamage ~= 1.0)
 
-    if armorActive then
+    if armorForDamage ~= 1.0 then
         ApplyDamageToPed(ped, damageAmount, true)
+		
+		if GetPedArmour(ped) <= 0 then
+			InitWoundHandler(hitData)
+		end
     else
         ApplyDamageToPed(ped, damageAmount, false)
     end

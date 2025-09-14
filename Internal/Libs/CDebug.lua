@@ -526,7 +526,7 @@ end
 RegisterCommand("gd", function(source, args, rawCommand)
     -- 1. Master Debug Switch Check
     if not Config.System.DebugMode then
-        print("hi")
+        --print("hi")
         ColoredPrint("Debugging is disabled in the config.", "red")
         return
     end

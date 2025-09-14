@@ -11,6 +11,8 @@ local TActivePlayerEffects = { -- Track persistent effects applied to the player
     IsBlackedOut = false,
     CurrentEffectLevel = 0 -- Track the highest level of effects currently applied
 }
+local LastWoundId = 0
+local WoundArchieve = {}
 
 local function calculate_darkness_alpha(bloodLevel, maxBlood)
     local alpha = 0 -- Default to no darkness
@@ -75,17 +77,17 @@ local function GetHoleInformation(WoundData, BoneGroup, ArmorActive)
     if WoundArteryOdds and WoundArteryOdds > 0 and WoundData.ArtieralDivider and WoundData.ArtieralDivider > 0 and math.random(1, WoundArteryOdds) == 1 then
         WoundBleedDelay = math.max(1, math.floor(WoundBleedDelay / WoundData.ArtieralDivider)) -- Ensure delay doesn't go below 1
         WoundIsArtery = true
-        print("Artery hit detected.")
+        --print("Artery hit detected.")
     end
 
     -- Check for internal wound (especially with armor)
     if ArmorActive then
         if WoundInternalOdds and WoundInternalOdds > 0 and math.random(1, WoundInternalOdds) == 1 then
             WoundIsInternal = true
-            print("Internal wound detected (armor active).")
+            --print("Internal wound detected (armor active).")
         else
             -- Armor stopped external bleeding
-            print("Bleeding stopped by armor (not internal).")
+            --print("Bleeding stopped by armor (not internal).")
             return nil, 0, false, false
         end
     end
@@ -103,10 +105,6 @@ local function CreateNewBleedingWound(bleedingEntity, WData, BoneGroup, VPos, ar
     if not DoesEntityExist(bleedingEntity) then
         warn("Attempted to create bleeding wound for non-existent entity: " .. tostring(bleedingEntity))
         return
-    end
-    if IsEntityDead(bleedingEntity) then
-        print("Attempted to create bleeding wound for dead entity: " .. tostring(bleedingEntity))
-        return -- Don't add wounds to already dead peds
     end
 
     local BDelay, BAmount, WIsArtery, WIsInternal = GetHoleInformation(WData, BoneGroup, armorActive)
@@ -126,10 +124,13 @@ local function CreateNewBleedingWound(bleedingEntity, WData, BoneGroup, VPos, ar
             LastEffectCheckTime = GetGameTimer(),
             CurrentEffectLevel = 0 -- Initialize effect level tracking
         }
-        print("Initialized bleeding tracking for entity: " .. bleedingEntity)
+        --print("Initialized bleeding tracking for entity: " .. bleedingEntity)
     end
 
     local entityData = TBleedingEntities[bleedingEntity]
+	local woundId = LastWoundId + 1
+	
+	LastWoundId = woundId
 
     -- Add the new wound
     local newWound = {
@@ -141,12 +142,23 @@ local function CreateNewBleedingWound(bleedingEntity, WData, BoneGroup, VPos, ar
         IsArtery = WIsArtery,
         NextBleedTime = GetGameTimer() + BDelay, -- Schedule the first bleed tick
     }
-    table.insert(entityData.Wounds, newWound)
-    print("Added new wound to entity " ..
+	
+	WoundArchieve[woundId] = newWound
+	
+	if IsEntityDead(bleedingEntity) then
+        --print("Attempted to create bleeding wound for dead entity: " .. tostring(bleedingEntity))
+        return woundId -- Don't add wounds to already dead peds
+    end
+	
+	entityData.Wounds[woundId] = newWound
+	
+    --[[print("Added new wound to entity " ..
         bleedingEntity ..
         ". Delay: " ..
         BDelay ..
-        ", Amount: " .. BAmount .. ", Artery: " .. tostring(WIsArtery) .. ", Internal: " .. tostring(WIsInternal))
+        ", Amount: " .. BAmount .. ", Artery: " .. tostring(WIsArtery) .. ", Internal: " .. tostring(WIsInternal))]]
+		
+	return woundId
 end
 
 --- Public function to apply bleedout to a ped.
@@ -156,7 +168,8 @@ end
 --- @param lhc vector3 Last Hit Coordinates.
 --- @param armorActive boolean Whether the ped had armor active.
 function DoBleedoutToPed(ped, woundData, boneGroup, lhc, armorActive)
-    CreateNewBleedingWound(ped, woundData, boneGroup, lhc, armorActive)
+    local woundId = CreateNewBleedingWound(ped, woundData, boneGroup, lhc, armorActive)
+	return woundId
 end
 
 --[[ =================================================================
@@ -263,11 +276,11 @@ local function ApplyBleedoutEffects(entity, bloodLevel, maxBlood)
         if isPlayer then
             -- Walkstyle (Apply only if changed)
             if settings.Walkstyle and TActivePlayerEffects.Walkstyle ~= settings.Walkstyle then
-                print("Setting walkstyle to: " .. settings.Walkstyle)
+                --print("Setting walkstyle to: " .. settings.Walkstyle)
                 SetPedMovementClipset(entity, settings.Walkstyle, 0.25)
                 TActivePlayerEffects.Walkstyle = settings.Walkstyle
             elseif not settings.Walkstyle and TActivePlayerEffects.Walkstyle then
-                print("Resetting walkstyle")
+                --print("Resetting walkstyle")
                 ResetPedMovementClipset(entity, 0.25)
                 TActivePlayerEffects.Walkstyle = nil
             end
@@ -288,7 +301,7 @@ local function ApplyBleedoutEffects(entity, bloodLevel, maxBlood)
                 -- Apply new effect
                 if settings.VisualEffect and settings.VisualEffect.Name then
                     if not TActivePlayerEffects.VisualEffect or TActivePlayerEffects.VisualEffect.Name ~= settings.VisualEffect.Name then
-                        print("Applying visual effect: " .. settings.VisualEffect.Name)
+                        --print("Applying visual effect: " .. settings.VisualEffect.Name)
                         AnimpostfxPlay(settings.VisualEffect.Name, settings.VisualEffect.Duration or 0,
                             settings.VisualEffect.Looped or false)
                         TActivePlayerEffects.VisualEffect = {
@@ -308,8 +321,8 @@ local function ApplyBleedoutEffects(entity, bloodLevel, maxBlood)
             if BEConfig.ApplyVisualEffects then
                 if settings.Timecycle and settings.Timecycle.Name then
                     if TActivePlayerEffects.Timecycle ~= settings.Timecycle.Name then
-                        print("Setting timecycle: " ..
-                            settings.Timecycle.Name .. " Intensity: " .. (settings.Timecycle.Intensity or 1.0))
+                        --print("Setting timecycle: " ..
+                            --settings.Timecycle.Name .. " Intensity: " .. (settings.Timecycle.Intensity or 1.0))
                         if TActivePlayerEffects.Timecycle then -- Clear previous if different
                             ClearTimecycleModifier()
                         end
@@ -320,7 +333,7 @@ local function ApplyBleedoutEffects(entity, bloodLevel, maxBlood)
                         SetTimecycleModifierStrength(settings.Timecycle.Intensity or 1.0)
                     end
                 elseif TActivePlayerEffects.Timecycle then -- No timecycle for this level, clear previous
-                    print("Clearing timecycle")
+                    --print("Clearing timecycle")
                     ClearTimecycleModifier()
                     TActivePlayerEffects.Timecycle = nil
                 end
@@ -330,7 +343,7 @@ local function ApplyBleedoutEffects(entity, bloodLevel, maxBlood)
             if BEConfig.MuffleAudio then
                 local targetAudioMode = settings.AudioEffect and settings.AudioEffect.Mode or 0
                 if TActivePlayerEffects.AudioMode ~= targetAudioMode then
-                    print("Setting audio effect mode: " .. targetAudioMode)
+                    --print("Setting audio effect mode: " .. targetAudioMode)
                     SetAudioSpecialEffectMode(targetAudioMode)
                     -- Add fade time if needed: SetAudioSpecialEffectModeTransition(targetAudioMode, settings.AudioEffect.FadeTime or 1000) -- Native might not exist, check docs
                     TActivePlayerEffects.AudioMode = targetAudioMode
@@ -353,7 +366,7 @@ local function ApplyBleedoutEffects(entity, bloodLevel, maxBlood)
             if BEConfig.ApplyMovementPenalty then
                 local penalty = settings.MovementPenalty or 1.0
                 if TActivePlayerEffects.MovementPenalty ~= penalty then
-                    print("Setting movement penalty: " .. penalty)
+                    --print("Setting movement penalty: " .. penalty)
                     SetPedMoveRateOverride(entity, penalty)
                     TActivePlayerEffects.MovementPenalty = penalty
                 end
@@ -361,13 +374,13 @@ local function ApplyBleedoutEffects(entity, bloodLevel, maxBlood)
 
             -- Blackout Handling (Level 4 specific example)
             if targetEffectLevel == 4 and not TActivePlayerEffects.IsBlackedOut then
-                print("Player entering blackout state")
+                --print("Player entering blackout state")
                 TActivePlayerEffects.IsBlackedOut = true
                 DisableAllControlActions(0) -- Disable controls
                 -- Force ragdoll immediately for blackout effect
                 SetPedToRagdoll(entity, 10000, 10000, 0, true, true, true)
             elseif targetEffectLevel < 4 and TActivePlayerEffects.IsBlackedOut then
-                print("Player recovering from blackout state")
+                --print("Player recovering from blackout state")
                 TActivePlayerEffects.IsBlackedOut = false
                 EnableAllControlActions(0) -- Re-enable controls
             end
@@ -377,7 +390,7 @@ local function ApplyBleedoutEffects(entity, bloodLevel, maxBlood)
                 -- printic to play looping or intermittent sounds (e.g., heartbeat, tinnitus)
                 -- This usually requires custom sound events triggered towards the server or using PlaySoundFrontend
                 -- Example: PlaySoundFrontend(-1, settings.Sound.Name, "HUD_FRONTEND_DEFAULT_SOUNDSET", true)
-                print("Placeholder: Play sound " .. settings.Sound.Name)
+                --print("Placeholder: Play sound " .. settings.Sound.Name)
             end
         else -- Apply simplified effects to NPCs
             -- Walkstyle
@@ -394,7 +407,7 @@ local function ApplyBleedoutEffects(entity, bloodLevel, maxBlood)
         if settings.Ragdoll and settings.Ragdoll.Should and settings.Ragdoll.Chance and settings.Ragdoll.Chance > 0 then
             if math.random(1, settings.Ragdoll.Chance) == 1 then
                 local ragdollTime = math.random(settings.Ragdoll.MinTime or 500, settings.Ragdoll.MaxTime or 2000)
-                print("Triggering ragdoll for entity " .. entity .. " for " .. ragdollTime .. "ms")
+                --print("Triggering ragdoll for entity " .. entity .. " for " .. ragdollTime .. "ms")
                 if DoesEntityExist(entity) and not IsEntityDead(entity) and not IsPedRagdoll(entity) then
                     SetPedToRagdoll(entity, ragdollTime, ragdollTime, 0, false, false, false) -- Use non-lethal ragdoll options
                 end
@@ -414,7 +427,7 @@ local function ApplyBleedoutEffects(entity, bloodLevel, maxBlood)
                         attempts = attempts + 1
                     end
                     if HasAnimDictLoaded(animDict) then
-                        print("Triggering stumble animation for entity " .. entity)
+                        --print("Triggering stumble animation for entity " .. entity)
                         TaskPlayAnim(entity, animDict, animName, 8.0, -8.0, -1, 0, 0, false, false, false)
                     else
                         warn("Failed to load stumble animation dict: " .. animDict)
@@ -444,7 +457,7 @@ CLib:onReady(function()
 
             -- Check if Dead (Handle death outside the wound loop for clarity)
             if IsEntityDead(entity) then
-                print("Entity " .. entity .. " died. Scheduling for removal.")
+                --print("Entity " .. entity .. " died. Scheduling for removal.")
                 table.insert(entitiesToRemove, entity)
                 if entity == PlayerPedId() then ResetPlayerEffects(entity) end -- Clean up player effects on death
                 goto ProcessNextEntity
@@ -516,7 +529,7 @@ CLib:onReady(function()
 
             -- Check if entity has no more wounds
             if #EBleed.Wounds <= 0 then
-                print("Entity " .. entity .. " has no more active wounds. Scheduling for removal.")
+                --print("Entity " .. entity .. " has no more active wounds. Scheduling for removal.")
                 table.insert(entitiesToRemove, entity)
                 if entity == PlayerPedId() then ResetPlayerEffects(entity) end -- Reset effects if player healed fully
             end
@@ -528,7 +541,7 @@ CLib:onReady(function()
         if #entitiesToRemove > 0 then
             for _, entity in ipairs(entitiesToRemove) do
                 if TBleedingEntities[entity] then
-                    print("Removing entity " .. entity .. " from bleedout tracking.")
+                    --print("Removing entity " .. entity .. " from bleedout tracking.")
                     TBleedingEntities[entity] = nil
                     -- Ensure player effects are reset if the player entity is removed for any reason
                     if entity == PlayerPedId() then
@@ -546,7 +559,7 @@ end)
 
 -- Syncing Thread (Decals & State)
 Citizen.CreateThread(function()
-    print("Synchronization thread started.")
+    --print("Synchronization thread started.")
     while true do
         Wait(500) -- Sync frequency (adjust as needed)
 
@@ -620,7 +633,7 @@ end
 --- @param entity number The entity handle (ped).
 function ClearEntityBleedingWounds(entity)
     if TBleedingEntities[entity] then
-        print("Clearing all bleeding wounds for entity " .. entity)
+        --print("Clearing all bleeding wounds for entity " .. entity)
         TBleedingEntities[entity] = nil -- Remove from tracking
 
         -- Reset effects if it's the player
@@ -636,7 +649,7 @@ function ClearEntityBleedingWounds(entity)
         -- SetState(entity, "NormalBleeds", 0)
         -- SetState(entity, "BloodLevels", BEConfig.DefaultBloodLevels) -- Reset blood level state
     else
-        print("Attempted to clear wounds for untracked entity: " .. entity)
+        --print("Attempted to clear wounds for untracked entity: " .. entity)
     end
 end
 
@@ -645,13 +658,17 @@ end
 function ClearOldestBleedingWound(entity) -- Renamed for clarity
     local entityData = TBleedingEntities[entity]
     if entityData and #entityData.Wounds > 0 then
-        print("Removing oldest wound for entity " .. entity)
+        --print("Removing oldest wound for entity " .. entity)
         table.remove(entityData.Wounds, 1) -- Remove the first (oldest) wound
 
         -- If no wounds remain, clear the entity entirely
         if #entityData.Wounds == 0 then
-            print("No wounds remaining for entity " .. entity .. ", clearing tracking.")
+            --print("No wounds remaining for entity " .. entity .. ", clearing tracking.")
             ClearEntityBleedingWounds(entity) -- Use the full cleanup function
         end
     end
+end
+
+function GetWoundFromArchieve(woundId)
+	return WoundArchieve[woundId]
 end
