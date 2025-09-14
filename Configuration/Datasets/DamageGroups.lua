@@ -121,7 +121,53 @@ Wounds = {
                     [8] = { 2000, 6000 }, -- Lower Legs
                     [9] = { 1500, 5000 } -- Unknown/Feet
                 }
-            }
+            },
+            Respiratory = {
+                Enabled = true,
+                PneumothoraxChance = {
+                    [BoneGroups.Neck.Id] = 0.05,
+                    [BoneGroups.UpperThorax.Id] = 0.12,
+                    [BoneGroups.LowerThorax.Id] = 0.08,
+                    Default = 0.0
+                },
+                DurationSeconds = {
+                    [BoneGroups.UpperThorax.Id] = { 25, 70 },
+                    [BoneGroups.LowerThorax.Id] = { 20, 50 },
+                    Default = { 15, 25 }
+                },
+                MoveRate = { [BoneGroups.UpperThorax.Id] = 0.85, Default = 0.9 },
+                GaspEveryMS = { [BoneGroups.UpperThorax.Id] = 2600, Default = 3200 },
+                EscalateArrestChance = { [BoneGroups.UpperThorax.Id] = 0.004, Default = 0.0 }
+            },
+
+            CardiacArrest = {
+                Enabled = true,
+                -- electrical dysrhythmias: higher around chest/neck
+                Chance = {
+                    [BoneGroups.UpperThorax.Id] = 0.10,
+                    [BoneGroups.LowerThorax.Id] = 0.06,
+                    [BoneGroups.Neck.Id]        = 0.07,
+                    Default                     = 0.01
+                }
+            },
+
+            Pain = {
+                Enabled = true,
+                PainAdd = {
+                    [BoneGroups.Hand.Id or BoneGroups.Wrist_Hand.Id] = 10,
+                    [BoneGroups.Forearm.Id] = 12,
+                    [BoneGroups.UpperArm.Id] = 14,
+                    [BoneGroups.UpperThorax.Id] = 16,
+                    [BoneGroups.LowerThorax.Id] = 14,
+                    Default = 8
+                }
+            },
+
+            Tinnitus = {
+                Enabled = true,
+                Chance = { [BoneGroups.Head.Id] = 0.25, Default = 0.10 },
+                DurationMS = { [BoneGroups.Head.Id] = { 8000, 12000 }, Default = { 5000, 9000 } }
+            },
         }
     },
 

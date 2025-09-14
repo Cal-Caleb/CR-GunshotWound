@@ -1,318 +1,137 @@
---[[
-    By Default, the bone groups are as follows;
-    0 for Head
-    1 for Neck
-    2 for Upper Chest
-    3 for Lower Chest
-    4 for Upper Arms
-    5 for Lower Arms
-    6 for Hands
-    7 for Upper Legs
-    8 for Lower Legs
-    9 for Unknown
-
-    you may change these, or add new ones.
-]]
-
 Bones = {
-    [0] = { -- "SKEL_ROOT"
-        BoneGroup = 3
-    },
-    [11816] = { -- "SKEL_Pelvis"
-        BoneGroup = 3
-    },
-    [58271] = { -- "SKEL_L_Thigh"
-        BoneGroup = 7
-    },
-    [63931] = { -- "SKEL_L_Calf"
-        BoneGroup = 8
-    },
-    [14201] = { -- "SKEL_L_Foot"
-        BoneGroup = 8
-    },
-    [2108] = { -- "SKEL_L_Toe0"
-        BoneGroup = 8
-    },
-    [65245] = { -- "IK_L_Foot"
-        BoneGroup = 8
-    },
-    [57717] = { -- "PH_L_Foot"
-        BoneGroup = 8
-    },
-    [46078] = { -- "MH_L_Knee"
-        BoneGroup = 7
-    },
-    [51826] = { -- "SKEL_R_Thigh"
-        BoneGroup = 7
-    },
-    [36864] = { -- "SKEL_R_Calf"
-        BoneGroup = 8
-    },
-    [52301] = { -- "SKEL_R_Foot"
-        BoneGroup = 8
-    },
-    [20781] = { -- "SKEL_R_Toe0"
-        BoneGroup = 8
-    },
-    [35502] = { -- "IK_R_Foot"
-        BoneGroup = 8
-    },
-    [24806] = { -- "PH_R_Foot"
-        BoneGroup = 8
-    },
-    [16335] = { -- "MH_R_Knee"
-        BoneGroup = 8
-    },
-    [23639] = { -- "RB_L_ThighRoll"
-        BoneGroup = 7
-    },
-    [6442] = { -- "RB_R_ThighRoll"
-        BoneGroup = 7
-    },
-    [57597] = { -- "SKEL_Spine_Root"
-        BoneGroup = 3
-    },
-    [23553] = { -- "SKEL_Spine0"
-        BoneGroup = 3
-    },
-    [24816] = { -- "SKEL_Spine1"
-        BoneGroup = 2
-    },
-    [24817] = { -- "SKEL_Spine2"
-        BoneGroup = 2
-    },
-    [24818] = { -- "SKEL_Spine3"
-        BoneGroup = 2
-    },
-    [64729] = { -- "SKEL_L_Clavicle"
-        BoneGroup = 4
-    },
-    [45509] = { -- "SKEL_L_UpperArm"
-        BoneGroup = 4
-    },
-    [61163] = { -- "SKEL_L_Forearm"
-        BoneGroup = 5
-    },
-    [18905] = { -- "SKEL_L_Hand"
-        BoneGroup = 6
-    },
-    [26610] = { -- "SKEL_L_Finger00"
-        BoneGroup = 6
-    },
-    [4089] = { -- "SKEL_L_Finger01"
-        BoneGroup = 6
-    },
-    [4090] = { -- "SKEL_L_Finger02"
-        BoneGroup = 6
-    },
-    [26611] = { -- "SKEL_L_Finger10"
-        BoneGroup = 6
-    },
-    [4169] = { -- "SKEL_L_Finger11"
-        BoneGroup = 6
-    },
-    [4170] = { -- "SKEL_L_Finger12"
-        BoneGroup = 6
-    },
-    [26612] = { -- "SKEL_L_Finger20"
-        BoneGroup = 6
-    },
-    [4185] = { -- "SKEL_L_Finger21"
-        BoneGroup = 6
-    },
-    [4186] = { -- "SKEL_L_Finger22"
-        BoneGroup = 6
-    },
-    [26613] = { -- "SKEL_L_Finger30"
-        BoneGroup = 6
-    },
-    [4137] = { -- "SKEL_L_Finger31"
-        BoneGroup = 6
-    },
-    [4138] = { -- "SKEL_L_Finger32"
-        BoneGroup = 6
-    },
-    [26614] = { -- "SKEL_L_Finger40"
-        BoneGroup = 6
-    },
-    [4153] = { -- "SKEL_L_Finger41"
-        BoneGroup = 6
-    },
-    [4154] = { -- "SKEL_L_Finger42"
-        BoneGroup = 6
-    },
-    [60309] = { -- "PH_L_Hand"
-        BoneGroup = 6
-    },
-    [36029] = { -- "IK_L_Hand"
-        BoneGroup = 6
-    },
-    [61007] = { -- "RB_L_ForeArmRoll"
-        BoneGroup = 5
-    },
-    [5232] = { -- "RB_L_ArmRoll"
-        BoneGroup = 4
-    },
-    [22711] = { -- "MH_L_Elbow"
-        BoneGroup = 5
-    },
-    [10706] = { -- "SKEL_R_Clavicle"
-        BoneGroup = 4
-    },
-    [40269] = { -- "SKEL_R_UpperArm"
-        BoneGroup = 4
-    },
-    [28252] = { -- "SKEL_R_Forearm"
-        BoneGroup = 5
-    },
-    [57005] = { -- "SKEL_R_Hand"
-        BoneGroup = 6
-    },
-    [58866] = { -- "SKEL_R_Finger00"
-        BoneGroup = 6
-    },
-    [64016] = { -- "SKEL_R_Finger01"
-        BoneGroup = 6
-    },
-    [64017] = { -- "SKEL_R_Finger02"
-        BoneGroup = 6
-    },
-    [58867] = { -- "SKEL_R_Finger10"
-        BoneGroup = 6
-    },
-    [64096] = { -- "SKEL_R_Finger11"
-        BoneGroup = 6
-    },
-    [64097] = { -- "SKEL_R_Finger12"
-        BoneGroup = 6
-    },
-    [58868] = { -- "SKEL_R_Finger20"
-        BoneGroup = 6
-    },
-    [64112] = { -- "SKEL_R_Finger21"
-        BoneGroup = 6
-    },
-    [64113] = { -- "SKEL_R_Finger22"
-        BoneGroup = 6
-    },
-    [58869] = { -- "SKEL_R_Finger30"
-        BoneGroup = 6
-    },
-    [64064] = { -- "SKEL_R_Finger31"
-        BoneGroup = 6
-    },
-    [64065] = { -- "SKEL_R_Finger32"
-        BoneGroup = 6
-    },
-    [58870] = { -- "SKEL_R_Finger40"
-        BoneGroup = 6
-    },
-    [64080] = { -- "SKEL_R_Finger41"
-        BoneGroup = 6
-    },
-    [64081] = { -- "SKEL_R_Finger42"
-        BoneGroup = 6
-    },
-    [28422] = { -- "PH_R_Hand"
-        BoneGroup = 6
-    },
-    [6286] = { -- "IK_R_Hand"
-        BoneGroup = 6
-    },
-    [43810] = { -- "RB_R_ForeArmRoll"
-        BoneGroup = 6
-    },
-    [37119] = { -- "RB_R_ArmRoll"
-        BoneGroup = 4
-    },
-    [2992] = { -- "MH_R_Elbow"
-        BoneGroup = 5
-    },
-    [39317] = { -- "SKEL_Neck_1"
-        BoneGroup = 1
-    },
-    [31086] = { -- "SKEL_Head"
-        BoneGroup = 0
-    },
-    [12844] = { -- "IK_Head"
-        BoneGroup = 0
-    },
-    [65068] = { -- "FACIAL_facialRoot"
-        BoneGroup = 0
-    },
-    [58331] = { -- "FB_L_Brow_Out_000"
-        BoneGroup = 0
-    },
-    [45750] = { -- "FB_L_Lid_Upper_000"
-        BoneGroup = 0
-    },
-    [25260] = { -- "FB_L_Eye_000"
-        BoneGroup = 0
-    },
-    [21550] = { -- "FB_L_CheekBone_000"
-        BoneGroup = 0
-    },
-    [29868] = { -- "FB_L_Lip_Corner_000"
-        BoneGroup = 0
-    },
-    [43536] = { -- "FB_R_Lid_Upper_000"
-        BoneGroup = 0
-    },
-    [27474] = { -- "FB_R_Eye_000"
-        BoneGroup = 0
-    },
-    [19336] = { -- "FB_R_CheekBone_000"
-        BoneGroup = 0
-    },
-    [1356] = { -- "FB_R_Brow_Out_000"
-        BoneGroup = 0
-    },
-    [11174] = { -- "FB_R_Lip_Corner_000"
-        BoneGroup = 0
-    },
-    [37193] = { -- "FB_Brow_Centre_000"
-        BoneGroup = 0
-    },
-    [20178] = { -- "FB_UpperLipRoot_000"
-        BoneGroup = 0
-    },
-    [61839] = { -- "FB_UpperLip_000"
-        BoneGroup = 0
-    },
-    [20279] = { -- "FB_L_Lip_Top_000"
-        BoneGroup = 0
-    },
-    [17719] = { -- "FB_R_Lip_Top_000"
-        BoneGroup = 0
-    },
-    [46240] = { -- "FB_Jaw_000"
-        BoneGroup = 0
-    },
-    [17188] = { -- "FB_LowerLipRoot_000"
-        BoneGroup = 0
-    },
-    [20623] = { -- "FB_LowerLip_000"
-        BoneGroup = 0
-    },
-    [47419] = { -- "FB_L_Lip_Bot_000"
-        BoneGroup = 0
-    },
-    [49979] = { -- "FB_R_Lip_Bot_000"
-        BoneGroup = 0
-    },
-    [47495] = { -- "FB_Tongue_000"
-        BoneGroup = 0
-    },
-    [35731] = { -- "RB_Neck_1"
-        BoneGroup = 1
-    },
-    [56604] = { -- "IK_Root"
-        BoneGroup = 2
-    },
-    [17916] = { -- "UNK ANIMAL BONE"
-        BoneGroup = 3
-    },
-    [842] = { -- "UNK ANIMAL BONE"
-        BoneGroup = 3
-    }
+    -- =========================
+    -- Root / Pelvis / Spine
+    -- =========================
+    [0]     = { BoneGroup = BoneGroups.Pelvis_Lumbar, Laterality = "M" }, -- SKEL_ROOT
+    [11816] = { BoneGroup = BoneGroups.Pelvis_Lumbar, Laterality = "M" }, -- SKEL_Pelvis
+    [57597] = { BoneGroup = BoneGroups.Pelvis_Lumbar, Laterality = "M" }, -- SKEL_Spine_Root
+    [23553] = { BoneGroup = BoneGroups.Abdomen, Laterality = "M" },       -- SKEL_Spine0
+    [24816] = { BoneGroup = BoneGroups.LowerThorax, Laterality = "M" },   -- SKEL_Spine1
+    [24817] = { BoneGroup = BoneGroups.UpperThorax, Laterality = "M" },   -- SKEL_Spine2
+    [24818] = { BoneGroup = BoneGroups.UpperThorax, Laterality = "M" },   -- SKEL_Spine3
+
+    -- =========================
+    -- Neck / Head
+    -- =========================
+    [39317] = { BoneGroup = BoneGroups.Neck, Laterality = "M" }, -- SKEL_Neck_1
+    [35731] = { BoneGroup = BoneGroups.Neck, Laterality = "M" }, -- RB_Neck_1 (aux neck)
+    [31086] = { BoneGroup = BoneGroups.Head, Laterality = "M" }, -- SKEL_Head
+    [12844] = { BoneGroup = BoneGroups.Head, Laterality = "M" }, -- IK_Head
+    [65068] = { BoneGroup = BoneGroups.Head, Laterality = "M" }, -- FACIAL_facialRoot
+    [37193] = { BoneGroup = BoneGroups.Head, Laterality = "M" }, -- FB_Brow_Centre_000
+    [20178] = { BoneGroup = BoneGroups.Head, Laterality = "M" }, -- FB_UpperLipRoot_000
+    [61839] = { BoneGroup = BoneGroups.Head, Laterality = "M" }, -- FB_UpperLip_000
+    [46240] = { BoneGroup = BoneGroups.Head, Laterality = "M" }, -- FB_Jaw_000
+    [17188] = { BoneGroup = BoneGroups.Head, Laterality = "M" }, -- FB_LowerLipRoot_000
+    [20623] = { BoneGroup = BoneGroups.Head, Laterality = "M" }, -- FB_LowerLip_000
+    [47495] = { BoneGroup = BoneGroups.Head, Laterality = "M" }, -- FB_Tongue_000
+
+    -- Left facial
+    [58331] = { BoneGroup = BoneGroups.Head, Laterality = "L" }, -- FB_L_Brow_Out_000
+    [45750] = { BoneGroup = BoneGroups.Head, Laterality = "L" }, -- FB_L_Lid_Upper_000
+    [25260] = { BoneGroup = BoneGroups.Head, Laterality = "L" }, -- FB_L_Eye_000
+    [21550] = { BoneGroup = BoneGroups.Head, Laterality = "L" }, -- FB_L_CheekBone_000
+    [29868] = { BoneGroup = BoneGroups.Head, Laterality = "L" }, -- FB_L_Lip_Corner_000
+    [20279] = { BoneGroup = BoneGroups.Head, Laterality = "L" }, -- FB_L_Lip_Top_000
+    [47419] = { BoneGroup = BoneGroups.Head, Laterality = "L" }, -- FB_L_Lip_Bot_000
+
+    -- Right facial
+    [1356]  = { BoneGroup = BoneGroups.Head, Laterality = "R" }, -- FB_R_Brow_Out_000
+    [43536] = { BoneGroup = BoneGroups.Head, Laterality = "R" }, -- FB_R_Lid_Upper_000
+    [27474] = { BoneGroup = BoneGroups.Head, Laterality = "R" }, -- FB_R_Eye_000
+    [19336] = { BoneGroup = BoneGroups.Head, Laterality = "R" }, -- FB_R_CheekBone_000
+    [11174] = { BoneGroup = BoneGroups.Head, Laterality = "R" }, -- FB_R_Lip_Corner_000
+    [17719] = { BoneGroup = BoneGroups.Head, Laterality = "R" }, -- FB_R_Lip_Top_000
+    [49979] = { BoneGroup = BoneGroups.Head, Laterality = "R" }, -- FB_R_Lip_Bot_000
+
+    -- =========================
+    -- Left Arm (Shoulder → Hand)
+    -- =========================
+    [64729] = { BoneGroup = BoneGroups.Shoulder_Clavicle, Laterality = "L" }, -- SKEL_L_Clavicle
+    [45509] = { BoneGroup = BoneGroups.UpperArm, Laterality = "L" },          -- SKEL_L_UpperArm
+    [61163] = { BoneGroup = BoneGroups.Forearm, Laterality = "L" },           -- SKEL_L_Forearm
+    [18905] = { BoneGroup = BoneGroups.Wrist_Hand, Laterality = "L" },        -- SKEL_L_Hand
+    [60309] = { BoneGroup = BoneGroups.Wrist_Hand, Laterality = "L" },        -- PH_L_Hand
+    [36029] = { BoneGroup = BoneGroups.Wrist_Hand, Laterality = "L" },        -- IK_L_Hand
+    [61007] = { BoneGroup = BoneGroups.Forearm, Laterality = "L" },           -- RB_L_ForeArmRoll
+    [5232]  = { BoneGroup = BoneGroups.UpperArm, Laterality = "L" },          -- RB_L_ArmRoll
+    [22711] = { BoneGroup = BoneGroups.Forearm, Laterality = "L" },           -- MH_L_Elbow
+
+    -- Left Fingers (all → Wrist_Hand)
+    [26610] = { BoneGroup = BoneGroups.Wrist_Hand, Laterality = "L" }, -- SKEL_L_Finger00
+    [4089]  = { BoneGroup = BoneGroups.Wrist_Hand, Laterality = "L" }, -- SKEL_L_Finger01
+    [4090]  = { BoneGroup = BoneGroups.Wrist_Hand, Laterality = "L" }, -- SKEL_L_Finger02
+    [26611] = { BoneGroup = BoneGroups.Wrist_Hand, Laterality = "L" }, -- SKEL_L_Finger10
+    [4169]  = { BoneGroup = BoneGroups.Wrist_Hand, Laterality = "L" }, -- SKEL_L_Finger11
+    [4170]  = { BoneGroup = BoneGroups.Wrist_Hand, Laterality = "L" }, -- SKEL_L_Finger12
+    [26612] = { BoneGroup = BoneGroups.Wrist_Hand, Laterality = "L" }, -- SKEL_L_Finger20
+    [4185]  = { BoneGroup = BoneGroups.Wrist_Hand, Laterality = "L" }, -- SKEL_L_Finger21
+    [4186]  = { BoneGroup = BoneGroups.Wrist_Hand, Laterality = "L" }, -- SKEL_L_Finger22
+    [26613] = { BoneGroup = BoneGroups.Wrist_Hand, Laterality = "L" }, -- SKEL_L_Finger30
+    [4137]  = { BoneGroup = BoneGroups.Wrist_Hand, Laterality = "L" }, -- SKEL_L_Finger31
+    [4138]  = { BoneGroup = BoneGroups.Wrist_Hand, Laterality = "L" }, -- SKEL_L_Finger32
+    [26614] = { BoneGroup = BoneGroups.Wrist_Hand, Laterality = "L" }, -- SKEL_L_Finger40
+    [4153]  = { BoneGroup = BoneGroups.Wrist_Hand, Laterality = "L" }, -- SKEL_L_Finger41
+    [4154]  = { BoneGroup = BoneGroups.Wrist_Hand, Laterality = "L" }, -- SKEL_L_Finger42
+
+    -- =========================
+    -- Right Arm (Shoulder → Hand)
+    -- =========================
+    [10706] = { BoneGroup = BoneGroups.Shoulder_Clavicle, Laterality = "R" }, -- SKEL_R_Clavicle
+    [40269] = { BoneGroup = BoneGroups.UpperArm, Laterality = "R" },          -- SKEL_R_UpperArm
+    [28252] = { BoneGroup = BoneGroups.Forearm, Laterality = "R" },           -- SKEL_R_Forearm
+    [57005] = { BoneGroup = BoneGroups.Wrist_Hand, Laterality = "R" },        -- SKEL_R_Hand
+    [28422] = { BoneGroup = BoneGroups.Wrist_Hand, Laterality = "R" },        -- PH_R_Hand
+    [6286]  = { BoneGroup = BoneGroups.Wrist_Hand, Laterality = "R" },        -- IK_R_Hand
+    [43810] = { BoneGroup = BoneGroups.Forearm, Laterality = "R" },           -- RB_R_ForeArmRoll
+    [37119] = { BoneGroup = BoneGroups.UpperArm, Laterality = "R" },          -- RB_R_ArmRoll
+    [2992]  = { BoneGroup = BoneGroups.Forearm, Laterality = "R" },           -- MH_R_Elbow
+
+    -- Right Fingers (all → Wrist_Hand)
+    [58866] = { BoneGroup = BoneGroups.Wrist_Hand, Laterality = "R" }, -- SKEL_R_Finger00
+    [64016] = { BoneGroup = BoneGroups.Wrist_Hand, Laterality = "R" }, -- SKEL_R_Finger01
+    [64017] = { BoneGroup = BoneGroups.Wrist_Hand, Laterality = "R" }, -- SKEL_R_Finger02
+    [58867] = { BoneGroup = BoneGroups.Wrist_Hand, Laterality = "R" }, -- SKEL_R_Finger10
+    [64096] = { BoneGroup = BoneGroups.Wrist_Hand, Laterality = "R" }, -- SKEL_R_Finger11
+    [64097] = { BoneGroup = BoneGroups.Wrist_Hand, Laterality = "R" }, -- SKEL_R_Finger12
+    [58868] = { BoneGroup = BoneGroups.Wrist_Hand, Laterality = "R" }, -- SKEL_R_Finger20
+    [64112] = { BoneGroup = BoneGroups.Wrist_Hand, Laterality = "R" }, -- SKEL_R_Finger21
+    [64113] = { BoneGroup = BoneGroups.Wrist_Hand, Laterality = "R" }, -- SKEL_R_Finger22
+    [58869] = { BoneGroup = BoneGroups.Wrist_Hand, Laterality = "R" }, -- SKEL_R_Finger30
+    [64064] = { BoneGroup = BoneGroups.Wrist_Hand, Laterality = "R" }, -- SKEL_R_Finger31
+    [64065] = { BoneGroup = BoneGroups.Wrist_Hand, Laterality = "R" }, -- SKEL_R_Finger32
+    [58870] = { BoneGroup = BoneGroups.Wrist_Hand, Laterality = "R" }, -- SKEL_R_Finger40
+    [64080] = { BoneGroup = BoneGroups.Wrist_Hand, Laterality = "R" }, -- SKEL_R_Finger41
+    [64081] = { BoneGroup = BoneGroups.Wrist_Hand, Laterality = "R" }, -- SKEL_R_Finger42
+
+    -- =========================
+    -- Left Leg (Thigh → Foot)
+    -- =========================
+    [58271] = { BoneGroup = BoneGroups.UpperLeg, Laterality = "L" },   -- SKEL_L_Thigh
+    [46078] = { BoneGroup = BoneGroups.Knee, Laterality = "L" },       -- MH_L_Knee
+    [63931] = { BoneGroup = BoneGroups.LowerLeg, Laterality = "L" },   -- SKEL_L_Calf
+    [14201] = { BoneGroup = BoneGroups.Ankle_Foot, Laterality = "L" }, -- SKEL_L_Foot
+    [2108]  = { BoneGroup = BoneGroups.Ankle_Foot, Laterality = "L" }, -- SKEL_L_Toe0
+    [65245] = { BoneGroup = BoneGroups.Ankle_Foot, Laterality = "L" }, -- IK_L_Foot
+    [57717] = { BoneGroup = BoneGroups.Ankle_Foot, Laterality = "L" }, -- PH_L_Foot
+    [23639] = { BoneGroup = BoneGroups.UpperLeg, Laterality = "L" },   -- RB_L_ThighRoll
+
+    -- =========================
+    -- Right Leg (Thigh → Foot)
+    -- =========================
+    [51826] = { BoneGroup = BoneGroups.UpperLeg, Laterality = "R" },   -- SKEL_R_Thigh
+    [16335] = { BoneGroup = BoneGroups.Knee, Laterality = "R" },       -- MH_R_Knee
+    [36864] = { BoneGroup = BoneGroups.LowerLeg, Laterality = "R" },   -- SKEL_R_Calf
+    [52301] = { BoneGroup = BoneGroups.Ankle_Foot, Laterality = "R" }, -- SKEL_R_Foot
+    [20781] = { BoneGroup = BoneGroups.Ankle_Foot, Laterality = "R" }, -- SKEL_R_Toe0
+    [35502] = { BoneGroup = BoneGroups.Ankle_Foot, Laterality = "R" }, -- IK_R_Foot
+    [24806] = { BoneGroup = BoneGroups.Ankle_Foot, Laterality = "R" }, -- PH_R_Foot
+    [6442]  = { BoneGroup = BoneGroups.UpperLeg, Laterality = "R" },   -- RB_R_ThighRoll
+
+    -- =========================
+    -- Misc / IK root / Unknown placeholders
+    -- =========================
+    [56604] = { BoneGroup = BoneGroups.LowerThorax, Laterality = "M" },   -- IK_Root (kept near lower/upper torso center)
+    [17916] = { BoneGroup = BoneGroups.Pelvis_Lumbar, Laterality = "M" }, -- UNK ANIMAL BONE (mapped to pelvic region as safe default)
+    [842]   = { BoneGroup = BoneGroups.Pelvis_Lumbar, Laterality = "M" }, -- UNK ANIMAL BONE (same rationale)
 }
