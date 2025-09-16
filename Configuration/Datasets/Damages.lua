@@ -1,4 +1,5 @@
 ---@diagnostic disable: err-nonstandard-symbol
+-- TODO Support firearms having multiple calibers, players being able to swap
 Damages = {
     --==============================
     -- BLUNT: very light / misc

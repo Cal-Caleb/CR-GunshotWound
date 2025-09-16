@@ -1,23 +1,8 @@
 ---@diagnostic disable: undefined-doc-name
 
-
----Get the Attack Angle between 2 Entities
----@param damagedEntity Entity
----@param impactCoords vector3
----@return number AngleOfAttack
-local function GetAngleOfAttack(damagedEntity, impactCoords)
-    local damagedEntityPos = GetEntityCoords(damagedEntity)
-    local attackVector = math.normalize(impactCoords - damagedEntityPos)
-
-    local forwardVector = GetEntityForwardVector(damagedEntity)
-    local angleOfAttack = math.dot(attackVector, forwardVector)
-
-    return angleOfAttack
-end
-
 ---Gets the Distance between 2 entities using vector math.
----@param p1 Entity Entity #1
----@param p2 Entity Entity #2
+---@param p1 integer Entity #1
+---@param p2 integer Entity #2
 ---@return integer distance
 local function GetDistanceBetweenEntities(p1, p2)
     local coords1 = GetEntityCoords(p1)
@@ -28,7 +13,7 @@ local function GetDistanceBetweenEntities(p1, p2)
 end
 
 ---Returns if the entity is a valid perpetrator
----@param p1 Entity Entity
+---@param p1 integer Entity
 ---@return boolean valid
 local function GetIsDamagedEntityValid(p1)
     local isAPlayer = IsPedAPlayer(p1)
@@ -48,8 +33,8 @@ local function GetIsDamagedEntityValid(p1)
 end
 
 ---Starts Handling Process for a New Hit
----@param damagedEntity Entity Entity that was damaged
----@param perpetratorEntity Entity Entity that caused the damage
+---@param damagedEntity integer Entity that was damaged
+---@param perpetratorEntity integer Entity that caused the damage
 ---@param damageHash integer Damage Hash that was used
 function NewHit(damagedEntity, perpetratorEntity, damageHash, ImpactCoords)
     -- Verify Damage Hash
@@ -69,12 +54,6 @@ function NewHit(damagedEntity, perpetratorEntity, damageHash, ImpactCoords)
         warn("Ped belongs to another player, or isn't a ped.")
         return
     end
-
-    -- Verify perpetratorEntity
-    --[[if not DoesEntityExist(perpetratorEntity) or IsEntityDead(perpetratorEntity) then
-        warn("Shooter Entity doesn't exist or is dead.")
-        return
-    end]]
 
     -- Get Hit Bone
     local _, hitBone = GetPedLastDamageBone(damagedEntity)
@@ -163,38 +142,6 @@ AddEventHandler('gameEventTriggered', function(name, args)
             damageHash = args[5]
         end
 
-        --print("Detected a hit")
         NewHit(damagedEntity, shooterPed, damageHash)
     end
 end)
-
---[[local DelayedShooters = {}
-AddEventHandler('CEventGunShot', function(_, shooter, _)
-    if GetGameTimer() > (DelayedShooters[shooter] or 0) then
-        local found, impactCoords = GetPedLastWeaponImpactCoord(shooter)
-
-        if found == 1 then
-            local weaponEntity = GetCurrentPedWeaponEntityIndex(shooter)
-            local shooterCoords = GetWorldPositionOfEntityBone(weaponEntity,
-                GetEntityBoneIndexByName(weaponEntity, "gun_muzzle"))
-            local _, weapon = GetCurrentPedWeapon(shooter)
-
-            DelayedShooters[shooter] = GetGameTimer() + GetWeaponTimeBetweenShots(weapon)
-
-            local rayCastId = StartShapeTestLosProbe(shooterCoords[1], shooterCoords[2], shooterCoords[3],
-                impactCoords[1], impactCoords[2], impactCoords[3],
-                8, shooter, 0)
-            local status, hit, _, _, entityHit
-
-            repeat
-                Wait(0)
-                status, hit, _, _, entityHit = GetShapeTestResult(rayCastId)
-            until status == 0 or status == 2
-
-            if hit == 1 and entityHit ~= 0 and IsEntityDead(entityHit) then
-                --print("Detected a death hit")
-                NewHit(entityHit, shooter, weapon, impactCoords)
-            end
-        end
-    end
-end)]]
