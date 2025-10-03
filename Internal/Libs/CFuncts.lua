@@ -330,7 +330,9 @@ function GetArmorData(Entity)
         for boneGroup, protectionTable in pairs(pedArmorData) do
             if protectionTable ~= nil then
                 for woundName, value in pairs(protectionTable) do
-                    if value and value[1] > returnTable[boneGroup][woundName][1] then
+                    if not returnTable[boneGroup] then returnTable[boneGroup] = {} end
+                    if not returnTable[boneGroup][woundName] then returnTable[boneGroup][woundName] = {} end
+                    if value and value[1] > (returnTable[boneGroup][woundName][1] or 0) then
                         returnTable[boneGroup][woundName] = value
                         isAnyArmourApplied = true
                         --print("3Found Armor for Bone Group #" .. tostring(boneGroup) .. ", and Wound " .. tostring(woundName) .. ". Divider: " .. tostring(value[1]))
@@ -340,13 +342,15 @@ function GetArmorData(Entity)
         end
     end
 
-    if isAnyArmourApplied == true and GetPedArmour(Entity) > 0 then
+    if isAnyArmourApplied == false and GetPedArmour(Entity) > 0 then
         local ArmorData = ConcealoedArmorGroup.ProtectsAgainst
 
         for boneGroup, protectionTable in pairs(ArmorData) do
             if protectionTable ~= nil then
                 for woundName, value in pairs(protectionTable) do
-                    if value and value[1] > returnTable[boneGroup][woundName][1] then
+                    if not returnTable[boneGroup] then returnTable[boneGroup] = {} end
+                    if not returnTable[boneGroup][woundName] then returnTable[boneGroup][woundName] = {} end
+                    if value and value[1] > (returnTable[boneGroup][woundName][1] or 0) then
                         returnTable[boneGroup][woundName] = value
                         --isAnyArmourApplied = true
                         --print("3Found Armor for Bone Group #" .. tostring(boneGroup) .. ", and Wound " .. tostring(woundName) .. ". Divider: " .. tostring(value[1]))
