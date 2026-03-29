@@ -7,6 +7,17 @@
 
 local DebugAuthenticated = false
 
+-- Admin heal event (triggered server-side by /gswheal)
+RegisterNetEvent("GSW:AdminHeal")
+AddEventHandler("GSW:AdminHeal", function()
+    local ped = PlayerPedId()
+    GSW.RemoveVitals(ped)
+    GSW.ClearWoundRecord(ped)
+    GSW.ResetAllFX()
+    GSW.TerminateThreadsByEntity(ped, "admin_heal")
+    GSW.Notify("~g~You have been healed by an admin")
+end)
+
 -- Debug command: /gd [subcommand] [args...]
 RegisterCommand("gd", function(_, args)
     local sys = Config.System or {}
