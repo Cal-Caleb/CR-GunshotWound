@@ -1,0 +1,1593 @@
+# ============================================================================
+# CR-GunshotWound | Weapon Configuration
+# ============================================================================
+# Maps GTA V weapon/damage hashes to wound types defined in wounds.yaml.
+# The system uses joaat hashing - weapon names are automatically hashed.
+#
+# Properties:
+#   wound     - Primary wound type (references wounds.yaml)
+#   name      - Human-readable weapon name
+#   has_impact    - Whether to track impact coordinates
+#   can_penetrate - Whether the projectile can penetrate the body
+#   is_deep_pen   - Deep penetration capability (rifles, etc.)
+#   time_between  - (Optional) Minimum ms between damage ticks (for fire, gas, etc.)
+#
+# Note: In the old system, weapons had multiple wound types in a Wounds array.
+# The new system uses only the first/primary wound type. The wound's properties
+# in wounds.yaml determine all damage characteristics.
+# ============================================================================
+
+# --- Blunt: Very Light / Misc ---
+WEAPON_UNARMED:
+  wound: "minor-blunt"
+  name: "Unarmed"
+  has_impact: true
+  can_penetrate: false
+  is_deep_pen: false
+
+WEAPON_SNOWBALL:
+  wound: "minor-blunt"
+  name: "Snowball"
+  has_impact: true
+  can_penetrate: false
+  is_deep_pen: false
+
+WEAPON_GARBAGEBAG:
+  wound: "minor-blunt"
+  name: "Garbage Bag"
+  has_impact: true
+  can_penetrate: false
+  is_deep_pen: false
+
+SNOWBALL:
+  wound: "minor-blunt"
+  name: "Snowball (Hash)"
+  has_impact: true
+  can_penetrate: false
+  is_deep_pen: false
+
+# --- Blunt: Medium ---
+WEAPON_NIGHTSTICK:
+  wound: "mid-blunt"
+  name: "Nightstick"
+  has_impact: true
+  can_penetrate: false
+  is_deep_pen: false
+
+WEAPON_GOLFCLUB:
+  wound: "mid-blunt"
+  name: "Golf Club"
+  has_impact: true
+  can_penetrate: false
+  is_deep_pen: false
+
+WEAPON_POOLCUE:
+  wound: "mid-blunt"
+  name: "Pool Cue"
+  has_impact: true
+  can_penetrate: false
+  is_deep_pen: false
+
+WEAPON_BRIEFCASE:
+  wound: "mid-blunt"
+  name: "Briefcase"
+  has_impact: true
+  can_penetrate: false
+  is_deep_pen: false
+
+WEAPON_BRIEFCASE_02:
+  wound: "mid-blunt"
+  name: "Briefcase 02"
+  has_impact: true
+  can_penetrate: false
+  is_deep_pen: false
+
+WEAPON_BALL:
+  wound: "mid-blunt"
+  name: "Ball"
+  has_impact: true
+  can_penetrate: false
+  is_deep_pen: false
+
+# --- Blunt: Heavy / Vehicular ---
+WEAPON_HAMMER:
+  wound: "heavy-blunt"
+  name: "Hammer"
+  has_impact: true
+  can_penetrate: false
+  is_deep_pen: false
+
+WEAPON_BAT:
+  wound: "heavy-blunt"
+  name: "Baseball Bat"
+  has_impact: true
+  can_penetrate: false
+  is_deep_pen: false
+
+WEAPON_KNUCKLE:
+  wound: "heavy-blunt"
+  name: "Knuckle Dusters"
+  has_impact: true
+  can_penetrate: false
+  is_deep_pen: false
+
+WEAPON_WRENCH:
+  wound: "heavy-blunt"
+  name: "Wrench"
+  has_impact: true
+  can_penetrate: false
+  is_deep_pen: false
+
+WEAPON_CROWBAR:
+  wound: "heavy-blunt"
+  name: "Crowbar"
+  has_impact: true
+  can_penetrate: false
+  is_deep_pen: false
+
+WEAPON_FALL:
+  wound: "mid-blunt"
+  name: "Fall Damage"
+  has_impact: true
+  can_penetrate: false
+  is_deep_pen: false
+
+WEAPON_HIT_BY_WATER_CANNON:
+  wound: "heavy-blunt"
+  name: "Hit by Water Cannon"
+  has_impact: true
+  can_penetrate: false
+  is_deep_pen: false
+
+WEAPON_RAMMED_BY_CAR:
+  wound: "heavy-blunt"
+  name: "Rammed by Car"
+  has_impact: true
+  can_penetrate: false
+  is_deep_pen: false
+
+WEAPON_RUN_OVER_BY_CAR:
+  wound: "heavy-blunt"
+  name: "Run Over by Car"
+  has_impact: true
+  can_penetrate: false
+  is_deep_pen: false
+
+VEHICLE_WEAPON_WATER_CANNON:
+  wound: "heavy-blunt"
+  name: "Vehicle Water Cannon"
+  has_impact: true
+  can_penetrate: false
+  is_deep_pen: false
+
+DIR_WATER_HYDRANT:
+  wound: "heavy-blunt"
+  name: "Water Hydrant"
+  has_impact: true
+  can_penetrate: false
+  is_deep_pen: false
+
+# --- Sharp: Small / Edged ---
+WEAPON_KNIFE:
+  wound: "mid-sharp"
+  name: "Knife"
+  has_impact: true
+  can_penetrate: true
+  is_deep_pen: false
+
+WEAPON_ANIMAL:
+  wound: "minor-sharp"
+  name: "Animal Attack"
+  has_impact: true
+  can_penetrate: true
+  is_deep_pen: false
+
+WEAPON_COUGAR:
+  wound: "minor-sharp"
+  name: "Cougar Attack"
+  has_impact: true
+  can_penetrate: true
+  is_deep_pen: false
+
+WEAPON_BOTTLE:
+  wound: "minor-sharp"
+  name: "Broken Bottle"
+  has_impact: true
+  can_penetrate: true
+  is_deep_pen: false
+
+WEAPON_DAGGER:
+  wound: "minor-sharp"
+  name: "Dagger"
+  has_impact: true
+  can_penetrate: true
+  is_deep_pen: false
+
+WEAPON_SWITCHBLADE:
+  wound: "minor-sharp"
+  name: "Switchblade"
+  has_impact: true
+  can_penetrate: true
+  is_deep_pen: false
+
+# --- Sharp: Heavy / Chopping ---
+WEAPON_BATTLEAXE:
+  wound: "mid-sharp"
+  name: "Battle Axe"
+  has_impact: true
+  can_penetrate: true
+  is_deep_pen: false
+
+WEAPON_HATCHET:
+  wound: "mid-sharp"
+  name: "Hatchet"
+  has_impact: true
+  can_penetrate: true
+  is_deep_pen: false
+
+WEAPON_MACHETE:
+  wound: "mid-sharp"
+  name: "Machete"
+  has_impact: true
+  can_penetrate: true
+  is_deep_pen: false
+
+VEHICLE_WEAPON_ROTORS:
+  wound: "mid-sharp"
+  name: "Vehicle Rotors"
+  has_impact: true
+  can_penetrate: true
+  is_deep_pen: false
+
+# --- Explosives: Small ---
+WEAPON_GRENADELAUNCHER:
+  wound: "small-explosive"
+  name: "Grenade Launcher"
+  has_impact: true
+  can_penetrate: true
+  is_deep_pen: false
+
+WEAPON_GRENADE:
+  wound: "small-explosive"
+  name: "Grenade"
+  has_impact: true
+  can_penetrate: true
+  is_deep_pen: false
+
+WEAPON_STICKYBOMB:
+  wound: "small-explosive"
+  name: "Sticky Bomb"
+  has_impact: true
+  can_penetrate: true
+  is_deep_pen: false
+
+WEAPON_FIREWORK:
+  wound: "small-explosive"
+  name: "Firework Launcher"
+  has_impact: true
+  can_penetrate: true
+  is_deep_pen: false
+
+FIREWORK:
+  wound: "small-explosive"
+  name: "Firework (Hash)"
+  has_impact: true
+  can_penetrate: true
+  is_deep_pen: false
+
+WEAPON_PROXMINE:
+  wound: "small-explosive"
+  name: "Proximity Mine"
+  has_impact: true
+  can_penetrate: true
+  is_deep_pen: false
+
+WEAPON_COMPACTLAUNCHER:
+  wound: "small-explosive"
+  name: "Compact Launcher"
+  has_impact: true
+  can_penetrate: true
+  is_deep_pen: false
+
+WEAPON_PIPEBOMB:
+  wound: "small-explosive"
+  name: "Pipe Bomb"
+  has_impact: true
+  can_penetrate: true
+  is_deep_pen: false
+
+GRENADE:
+  wound: "small-explosive"
+  name: "Grenade (Hash)"
+  has_impact: true
+  can_penetrate: true
+  is_deep_pen: false
+
+GRENADELAUNCHER:
+  wound: "small-explosive"
+  name: "Grenade Launcher (Hash)"
+  has_impact: true
+  can_penetrate: true
+  is_deep_pen: false
+
+STICKYBOMB:
+  wound: "small-explosive"
+  name: "Sticky Bomb (Hash)"
+  has_impact: true
+  can_penetrate: true
+  is_deep_pen: false
+
+# --- Explosives: Large / Anti-Vehicle ---
+WEAPON_RPG:
+  wound: "large-explosive"
+  name: "RPG"
+  has_impact: true
+  can_penetrate: true
+  is_deep_pen: true
+
+WEAPON_PASSENGER_ROCKET:
+  wound: "large-explosive"
+  name: "Passenger Rocket"
+  has_impact: true
+  can_penetrate: true
+  is_deep_pen: true
+
+WEAPON_AIRSTRIKE_ROCKET:
+  wound: "large-explosive"
+  name: "Airstrike Rocket"
+  has_impact: true
+  can_penetrate: true
+  is_deep_pen: true
+
+WEAPON_STINGER:
+  wound: "large-explosive"
+  name: "Stinger"
+  has_impact: true
+  can_penetrate: true
+  is_deep_pen: true
+
+WEAPON_VEHICLE_ROCKET:
+  wound: "large-explosive"
+  name: "Vehicle Rocket"
+  has_impact: true
+  can_penetrate: true
+  is_deep_pen: true
+
+WEAPON_EXPLOSION:
+  wound: "large-explosive"
+  name: "Explosion"
+  has_impact: true
+  can_penetrate: true
+  is_deep_pen: true
+
+WEAPON_HOMINGLAUNCHER:
+  wound: "large-explosive"
+  name: "Homing Launcher"
+  has_impact: true
+  can_penetrate: true
+  is_deep_pen: true
+
+WEAPON_RAILGUN:
+  wound: "large-explosive"
+  name: "Railgun"
+  has_impact: true
+  can_penetrate: true
+  is_deep_pen: true
+
+WEAPON_AIR_DEFENCE_GUN:
+  wound: "large-explosive"
+  name: "Air Defence Gun"
+  has_impact: true
+  can_penetrate: true
+  is_deep_pen: true
+
+VEHICLE_WEAPON_TANK:
+  wound: "large-explosive"
+  name: "Tank Cannon"
+  has_impact: true
+  can_penetrate: true
+  is_deep_pen: true
+
+VEHICLE_WEAPON_SPACE_ROCKET:
+  wound: "large-explosive"
+  name: "Space Rocket"
+  has_impact: true
+  can_penetrate: true
+  is_deep_pen: true
+
+VEHICLE_WEAPON_PLANE_ROCKET:
+  wound: "large-explosive"
+  name: "Plane Rocket"
+  has_impact: true
+  can_penetrate: true
+  is_deep_pen: true
+
+VEHICLE_WEAPON_PLAYER_HUNTER:
+  wound: "large-explosive"
+  name: "Player Hunter"
+  has_impact: true
+  can_penetrate: true
+  is_deep_pen: true
+
+ROCKET:
+  wound: "large-explosive"
+  name: "Rocket (Hash)"
+  has_impact: true
+  can_penetrate: true
+  is_deep_pen: true
+
+TANKSHELL:
+  wound: "large-explosive"
+  name: "Tank Shell (Hash)"
+  has_impact: true
+  can_penetrate: true
+  is_deep_pen: true
+
+HI_OCTANE:
+  wound: "large-explosive"
+  name: "Hi-Octane Explosion"
+  has_impact: true
+  can_penetrate: true
+  is_deep_pen: true
+
+CAR:
+  wound: "large-explosive"
+  name: "Car Explosion"
+  has_impact: true
+  can_penetrate: true
+  is_deep_pen: true
+
+PLANE:
+  wound: "large-explosive"
+  name: "Plane Explosion"
+  has_impact: true
+  can_penetrate: true
+  is_deep_pen: true
+
+PETROL_PUMP:
+  wound: "large-explosive"
+  name: "Petrol Pump Explosion"
+  has_impact: true
+  can_penetrate: true
+  is_deep_pen: true
+
+BIKE:
+  wound: "large-explosive"
+  name: "Bike Explosion"
+  has_impact: true
+  can_penetrate: true
+  is_deep_pen: true
+
+BOAT:
+  wound: "large-explosive"
+  name: "Boat Explosion"
+  has_impact: true
+  can_penetrate: true
+  is_deep_pen: true
+
+SHIP_DESTROY:
+  wound: "large-explosive"
+  name: "Ship Destruction"
+  has_impact: true
+  can_penetrate: true
+  is_deep_pen: true
+
+TRUCK:
+  wound: "large-explosive"
+  name: "Truck Explosion"
+  has_impact: true
+  can_penetrate: true
+  is_deep_pen: true
+
+TRAIN:
+  wound: "large-explosive"
+  name: "Train Explosion"
+  has_impact: true
+  can_penetrate: true
+  is_deep_pen: true
+
+BARREL:
+  wound: "large-explosive"
+  name: "Barrel Explosion"
+  has_impact: true
+  can_penetrate: true
+  is_deep_pen: true
+
+PROPANE:
+  wound: "large-explosive"
+  name: "Propane Explosion"
+  has_impact: true
+  can_penetrate: true
+  is_deep_pen: true
+
+BLIMP:
+  wound: "large-explosive"
+  name: "Blimp Explosion"
+  has_impact: true
+  can_penetrate: true
+  is_deep_pen: true
+
+TANKER:
+  wound: "large-explosive"
+  name: "Tanker Explosion"
+  has_impact: true
+  can_penetrate: true
+  is_deep_pen: true
+
+PLANE_ROCKET:
+  wound: "large-explosive"
+  name: "Plane Rocket (Hash)"
+  has_impact: true
+  can_penetrate: true
+  is_deep_pen: true
+
+GAS_TANK:
+  wound: "large-explosive"
+  name: "Gas Tank Explosion"
+  has_impact: true
+  can_penetrate: true
+  is_deep_pen: true
+
+GAS_CANISTER:
+  wound: "large-explosive"
+  name: "Gas Canister Explosion"
+  has_impact: true
+  can_penetrate: true
+  is_deep_pen: true
+
+PROXMINE:
+  wound: "large-explosive"
+  name: "Proximity Mine (Hash)"
+  has_impact: true
+  can_penetrate: true
+  is_deep_pen: true
+
+VALKYRIE_CANNON:
+  wound: "large-explosive"
+  name: "Valkyrie Cannon"
+  has_impact: true
+  can_penetrate: true
+  is_deep_pen: true
+
+# --- Fire / Heat (tick-based; throttled) ---
+WEAPON_MOLOTOV:
+  wound: "minor-sharp"
+  name: "Molotov Cocktail"
+  has_impact: true
+  can_penetrate: false
+  is_deep_pen: false
+  time_between: 500
+
+WEAPON_FLARE:
+  wound: "minor-sharp"
+  name: "Flare"
+  has_impact: true
+  can_penetrate: false
+  is_deep_pen: false
+  time_between: 500
+
+WEAPON_FLAREGUN:
+  wound: "minor-sharp"
+  name: "Flare Gun"
+  has_impact: true
+  can_penetrate: false
+  is_deep_pen: false
+  time_between: 500
+
+MOLOTOV:
+  wound: "minor-sharp"
+  name: "Molotov (Hash)"
+  has_impact: true
+  can_penetrate: false
+  is_deep_pen: false
+  time_between: 500
+
+FLARE:
+  wound: "minor-sharp"
+  name: "Flare (Hash)"
+  has_impact: true
+  can_penetrate: false
+  is_deep_pen: false
+  time_between: 500
+
+DIR_STEAM:
+  wound: "minor-sharp"
+  name: "Steam"
+  has_impact: true
+  can_penetrate: false
+  is_deep_pen: false
+  time_between: 500
+
+WEAPON_FIRE:
+  wound: "mid-sharp"
+  name: "Fire"
+  has_impact: true
+  can_penetrate: false
+  is_deep_pen: false
+  time_between: 500
+
+DIR_FLAME:
+  wound: "mid-sharp"
+  name: "Flame"
+  has_impact: true
+  can_penetrate: false
+  is_deep_pen: false
+  time_between: 500
+
+DIR_FLAME_EXPLODE:
+  wound: "mid-sharp"
+  name: "Flame Explosion"
+  has_impact: true
+  can_penetrate: false
+  is_deep_pen: false
+  time_between: 500
+
+# --- Gas / Smoke (tick-based; throttled) ---
+WEAPON_GRENADELAUNCHER_SMOKE:
+  wound: "minor-blunt"
+  name: "Smoke Grenade Launcher"
+  has_impact: true
+  can_penetrate: false
+  is_deep_pen: false
+  time_between: 750
+
+WEAPON_SMOKEGRENADE:
+  wound: "minor-blunt"
+  name: "Smoke Grenade"
+  has_impact: true
+  can_penetrate: false
+  is_deep_pen: false
+  time_between: 750
+
+WEAPON_BZGAS:
+  wound: "minor-blunt"
+  name: "BZ Gas"
+  has_impact: true
+  can_penetrate: false
+  is_deep_pen: false
+  time_between: 750
+
+DIR_GAS_CANISTER:
+  wound: "minor-blunt"
+  name: "Gas Canister"
+  has_impact: true
+  can_penetrate: false
+  is_deep_pen: false
+  time_between: 750
+
+SMOKEGRENADELAUNCHER:
+  wound: "minor-blunt"
+  name: "Smoke Grenade Launcher (Hash)"
+  has_impact: true
+  can_penetrate: false
+  is_deep_pen: false
+  time_between: 750
+
+SMOKEGRENADE:
+  wound: "minor-blunt"
+  name: "Smoke Grenade (Hash)"
+  has_impact: true
+  can_penetrate: false
+  is_deep_pen: false
+  time_between: 750
+
+BZGAS:
+  wound: "minor-blunt"
+  name: "BZ Gas (Hash)"
+  has_impact: true
+  can_penetrate: false
+  is_deep_pen: false
+  time_between: 750
+
+# --- Other Hazards ---
+WEAPON_BARBED_WIRE:
+  wound: "minor-sharp"
+  name: "Barbed Wire"
+  has_impact: true
+  can_penetrate: false
+  is_deep_pen: false
+
+# --- Electrical (tick-based; throttled) ---
+WEAPON_STUNGUN:
+  wound: "electrical"
+  name: "Stun Gun"
+  has_impact: true
+  can_penetrate: false
+  is_deep_pen: false
+  time_between: 1000
+
+WEAPON_ELECTRIC_FENCE:
+  wound: "electrical"
+  name: "Electric Fence"
+  has_impact: true
+  can_penetrate: false
+  is_deep_pen: false
+  time_between: 1000
+
+# --- Handguns / SMGs: 9x19mm Class ---
+WEAPON_PISTOL:
+  wound: "9MM-GSW"
+  name: "Pistol"
+  has_impact: true
+  can_penetrate: true
+  is_deep_pen: false
+
+WEAPON_PISTOL_MK2:
+  wound: "9MM-GSW"
+  name: "Pistol Mk II"
+  has_impact: true
+  can_penetrate: true
+  is_deep_pen: false
+
+WEAPON_COMBATPISTOL:
+  wound: "9MM-GSW"
+  name: "Combat Pistol"
+  has_impact: true
+  can_penetrate: true
+  is_deep_pen: false
+
+WEAPON_APPISTOL:
+  wound: "9MM-GSW"
+  name: "AP Pistol"
+  has_impact: true
+  can_penetrate: true
+  is_deep_pen: false
+
+WEAPON_COMBATPDW:
+  wound: "9MM-GSW"
+  name: "Combat PDW"
+  has_impact: true
+  can_penetrate: true
+  is_deep_pen: false
+
+WEAPON_SNSPISTOL:
+  wound: "9MM-GSW"
+  name: "SNS Pistol"
+  has_impact: true
+  can_penetrate: true
+  is_deep_pen: false
+
+WEAPON_SNSPISTOL_MK2:
+  wound: "9MM-GSW"
+  name: "SNS Pistol Mk II"
+  has_impact: true
+  can_penetrate: true
+  is_deep_pen: false
+
+WEAPON_MACHINEPISTOL:
+  wound: "9MM-GSW"
+  name: "Machine Pistol"
+  has_impact: true
+  can_penetrate: true
+  is_deep_pen: false
+
+WEAPON_MICROSMG:
+  wound: "9MM-GSW"
+  name: "Micro SMG"
+  has_impact: true
+  can_penetrate: true
+  is_deep_pen: false
+
+WEAPON_SMG:
+  wound: "9MM-GSW"
+  name: "SMG"
+  has_impact: true
+  can_penetrate: true
+  is_deep_pen: false
+
+WEAPON_SMG_MK2:
+  wound: "9MM-GSW"
+  name: "SMG Mk II"
+  has_impact: true
+  can_penetrate: true
+  is_deep_pen: false
+
+WEAPON_VINTAGEPISTOL:
+  wound: "9MM-GSW"
+  name: "Vintage Pistol"
+  has_impact: true
+  can_penetrate: true
+  is_deep_pen: false
+
+WEAPON_CERAMICPISTOL:
+  wound: "9MM-GSW"
+  name: "Ceramic Pistol"
+  has_impact: true
+  can_penetrate: true
+  is_deep_pen: false
+
+WEAPON_MINISMG:
+  wound: "9MM-GSW"
+  name: "Mini SMG"
+  has_impact: true
+  can_penetrate: true
+  is_deep_pen: false
+
+WEAPON_ASSAULTSMG:
+  wound: "9MM-GSW"
+  name: "Assault SMG"
+  has_impact: true
+  can_penetrate: true
+  is_deep_pen: false
+
+# Community/custom 9mm-class
+WEAPON_GLOCK19:
+  wound: "9MM-GSW"
+  name: "Glock 19"
+  has_impact: true
+  can_penetrate: true
+  is_deep_pen: false
+
+WEAPON_GLOCK19GEN4:
+  wound: "9MM-GSW"
+  name: "Glock 19 Gen4"
+  has_impact: true
+  can_penetrate: true
+  is_deep_pen: false
+
+WEAPON_2011:
+  wound: "9MM-GSW"
+  name: "2011"
+  has_impact: true
+  can_penetrate: true
+  is_deep_pen: false
+
+WEAPON_FN509:
+  wound: "9MM-GSW"
+  name: "FN 509"
+  has_impact: true
+  can_penetrate: true
+  is_deep_pen: false
+
+WEAPON_P226:
+  wound: "9MM-GSW"
+  name: "P226"
+  has_impact: true
+  can_penetrate: true
+  is_deep_pen: false
+
+WEAPON_MP5SDFM:
+  wound: "9MM-GSW"
+  name: "MP5SD"
+  has_impact: true
+  can_penetrate: true
+  is_deep_pen: false
+
+WEAPON_MINIUZI:
+  wound: "9MM-GSW"
+  name: "Mini Uzi"
+  has_impact: true
+  can_penetrate: true
+  is_deep_pen: false
+
+WEAPON_P320a:
+  wound: "9MM-GSW"
+  name: "P320 (9mm)"
+  has_impact: true
+  can_penetrate: true
+  is_deep_pen: false
+
+# --- Handguns: .45 ACP Class ---
+WEAPON_HEAVYPISTOL:
+  wound: "45c-GSW"
+  name: "Heavy Pistol"
+  has_impact: true
+  can_penetrate: true
+  is_deep_pen: false
+
+WEAPON_MARKSMANPISTOL:
+  wound: "45c-GSW"
+  name: "Marksman Pistol"
+  has_impact: true
+  can_penetrate: true
+  is_deep_pen: false
+
+WEAPON_GUSENBERG:
+  wound: "45c-GSW"
+  name: "Gusenberg Sweeper"
+  has_impact: true
+  can_penetrate: true
+  is_deep_pen: false
+
+WEAPON_NAVYREVOLVER:
+  wound: "45c-GSW"
+  name: "Navy Revolver"
+  has_impact: true
+  can_penetrate: true
+  is_deep_pen: false
+
+WEAPON_DOUBLEACTION:
+  wound: "45c-GSW"
+  name: "Double-Action Revolver"
+  has_impact: true
+  can_penetrate: true
+  is_deep_pen: false
+
+WEAPON_REVOLVER:
+  wound: "45c-GSW"
+  name: "Revolver"
+  has_impact: true
+  can_penetrate: true
+  is_deep_pen: false
+
+WEAPON_REVOLVER_MK2:
+  wound: "45c-GSW"
+  name: "Revolver Mk II"
+  has_impact: true
+  can_penetrate: true
+  is_deep_pen: false
+
+WEAPON_P320b:
+  wound: "45c-GSW"
+  name: "P320 (.45)"
+  has_impact: true
+  can_penetrate: true
+  is_deep_pen: false
+
+# --- Handguns: 10mm Auto ---
+WEAPON_GLOCK20:
+  wound: "10MM-GSW"
+  name: "Glock 20"
+  has_impact: true
+  can_penetrate: true
+  is_deep_pen: true
+
+# --- PDW / Pistol: 5.7x28mm ---
+WEAPON_FIVESEVEN:
+  wound: "57-GSW"
+  name: "FN Five-seveN"
+  has_impact: true
+  can_penetrate: true
+  is_deep_pen: true
+
+# --- Shotguns: 12 Gauge ---
+WEAPON_PUMPSHOTGUN:
+  wound: "12g-GSW"
+  name: "Pump Shotgun"
+  has_impact: true
+  can_penetrate: true
+  is_deep_pen: false
+
+WEAPON_PUMPSHOTGUN_MK2:
+  wound: "12g-GSW"
+  name: "Pump Shotgun Mk II"
+  has_impact: true
+  can_penetrate: true
+  is_deep_pen: false
+
+WEAPON_BULLPUPSHOTGUN:
+  wound: "12g-GSW"
+  name: "Bullpup Shotgun"
+  has_impact: true
+  can_penetrate: true
+  is_deep_pen: false
+
+WEAPON_SAWNOFFSHOTGUN:
+  wound: "12g-GSW"
+  name: "Sawed-Off Shotgun"
+  has_impact: true
+  can_penetrate: true
+  is_deep_pen: false
+
+WEAPON_DBSHOTGUN:
+  wound: "12g-GSW"
+  name: "Double Barrel Shotgun"
+  has_impact: true
+  can_penetrate: true
+  is_deep_pen: false
+
+WEAPON_COMBATSHOTGUN:
+  wound: "12g-GSW"
+  name: "Combat Shotgun"
+  has_impact: true
+  can_penetrate: true
+  is_deep_pen: false
+
+WEAPON_ASSAULTSHOTGUN:
+  wound: "12g-GSW"
+  name: "Assault Shotgun"
+  has_impact: true
+  can_penetrate: true
+  is_deep_pen: false
+
+WEAPON_AUTOSHOTGUN:
+  wound: "12g-GSW"
+  name: "Auto Shotgun"
+  has_impact: true
+  can_penetrate: true
+  is_deep_pen: false
+
+WEAPON_HEAVYSHOTGUN:
+  wound: "12g-GSW"
+  name: "Heavy Shotgun"
+  has_impact: true
+  can_penetrate: true
+  is_deep_pen: false
+
+WEAPON_MUSKET:
+  wound: "12g-GSW"
+  name: "Musket"
+  has_impact: true
+  can_penetrate: true
+  is_deep_pen: false
+
+# Custom 12g
+WEAPON_M870:
+  wound: "12g-GSW"
+  name: "Remington 870"
+  has_impact: true
+  can_penetrate: true
+  is_deep_pen: false
+
+# --- Rifles: 5.56x45mm / Intermediate ---
+WEAPON_CARBINERIFLE:
+  wound: "556-GSW"
+  name: "Carbine Rifle"
+  has_impact: true
+  can_penetrate: true
+  is_deep_pen: true
+
+WEAPON_CARBINERIFLE_MK2:
+  wound: "556-GSW"
+  name: "Carbine Rifle Mk II"
+  has_impact: true
+  can_penetrate: true
+  is_deep_pen: true
+
+WEAPON_SPECIALCARBINE:
+  wound: "556-GSW"
+  name: "Special Carbine"
+  has_impact: true
+  can_penetrate: true
+  is_deep_pen: true
+
+WEAPON_SPECIALCARBINE_MK2:
+  wound: "556-GSW"
+  name: "Special Carbine Mk II"
+  has_impact: true
+  can_penetrate: true
+  is_deep_pen: true
+
+WEAPON_ADVANCEDRIFLE:
+  wound: "556-GSW"
+  name: "Advanced Rifle"
+  has_impact: true
+  can_penetrate: true
+  is_deep_pen: true
+
+WEAPON_TACTICALRIFLE:
+  wound: "556-GSW"
+  name: "Tactical Rifle"
+  has_impact: true
+  can_penetrate: true
+  is_deep_pen: true
+
+WEAPON_MILITARYRIFLE:
+  wound: "556-GSW"
+  name: "Military Rifle"
+  has_impact: true
+  can_penetrate: true
+  is_deep_pen: true
+
+WEAPON_BULLPUPRIFLE_MK2:
+  wound: "556-GSW"
+  name: "Bullpup Rifle Mk II"
+  has_impact: true
+  can_penetrate: true
+  is_deep_pen: true
+
+WEAPON_PRECISIONRIFLE:
+  wound: "556-GSW"
+  name: "Precision Rifle"
+  has_impact: true
+  can_penetrate: true
+  is_deep_pen: true
+
+# Custom 5.56 rifles
+WEAPON_M6IC:
+  wound: "556-GSW"
+  name: "M6IC"
+  has_impact: true
+  can_penetrate: true
+  is_deep_pen: true
+
+WEAPON_FM1_M16A4:
+  wound: "556-GSW"
+  name: "M16A4"
+  has_impact: true
+  can_penetrate: true
+  is_deep_pen: true
+
+WEAPON_M4:
+  wound: "556-GSW"
+  name: "M4"
+  has_impact: true
+  can_penetrate: true
+  is_deep_pen: true
+
+WEAPON_M4A1FM:
+  wound: "556-GSW"
+  name: "M4A1"
+  has_impact: true
+  can_penetrate: true
+  is_deep_pen: true
+
+weapon_dd11_b:
+  wound: "556-GSW"
+  name: "DD11 (Black)"
+  has_impact: true
+  can_penetrate: true
+  is_deep_pen: true
+
+weapon_dd11_od:
+  wound: "556-GSW"
+  name: "DD11 (OD)"
+  has_impact: true
+  can_penetrate: true
+  is_deep_pen: true
+
+weapon_dd11_c:
+  wound: "556-GSW"
+  name: "DD11 (Camo)"
+  has_impact: true
+  can_penetrate: true
+  is_deep_pen: true
+
+weapon_dd14_b:
+  wound: "556-GSW"
+  name: "DD14 (Black)"
+  has_impact: true
+  can_penetrate: true
+  is_deep_pen: true
+
+weapon_dd14_od:
+  wound: "556-GSW"
+  name: "DD14 (OD)"
+  has_impact: true
+  can_penetrate: true
+  is_deep_pen: true
+
+weapon_dd14_c:
+  wound: "556-GSW"
+  name: "DD14 (Camo)"
+  has_impact: true
+  can_penetrate: true
+  is_deep_pen: true
+
+weapon_dd16_b:
+  wound: "556-GSW"
+  name: "DD16 (Black)"
+  has_impact: true
+  can_penetrate: true
+  is_deep_pen: true
+
+weapon_dd16_od:
+  wound: "556-GSW"
+  name: "DD16 (OD)"
+  has_impact: true
+  can_penetrate: true
+  is_deep_pen: true
+
+weapon_dd16_c:
+  wound: "556-GSW"
+  name: "DD16 (Camo)"
+  has_impact: true
+  can_penetrate: true
+  is_deep_pen: true
+
+WEAPON_FM1_HK416:
+  wound: "556-GSW"
+  name: "HK416 (Variant 1)"
+  has_impact: true
+  can_penetrate: true
+  is_deep_pen: true
+
+WEAPON_FM2_HK416:
+  wound: "556-GSW"
+  name: "HK416 (Variant 2)"
+  has_impact: true
+  can_penetrate: true
+  is_deep_pen: true
+
+WEAPON_FM1_M4A1SMR:
+  wound: "556-GSW"
+  name: "M4A1 SMR (Variant 1)"
+  has_impact: true
+  can_penetrate: true
+  is_deep_pen: true
+
+WEAPON_FM2_M4A1SMR:
+  wound: "556-GSW"
+  name: "M4A1 SMR (Variant 2)"
+  has_impact: true
+  can_penetrate: true
+  is_deep_pen: true
+
+# --- Rifles / LMGs: 7.62x39 / 7.62x51 Class ---
+WEAPON_ASSAULTRIFLE:
+  wound: "762-GSW"
+  name: "Assault Rifle"
+  has_impact: true
+  can_penetrate: true
+  is_deep_pen: true
+
+WEAPON_ASSAULTRIFLE_MK2:
+  wound: "762-GSW"
+  name: "Assault Rifle Mk II"
+  has_impact: true
+  can_penetrate: true
+  is_deep_pen: true
+
+WEAPON_COMPACTRIFLE:
+  wound: "762-GSW"
+  name: "Compact Rifle"
+  has_impact: true
+  can_penetrate: true
+  is_deep_pen: true
+
+WEAPON_HEAVYRIFLE:
+  wound: "762-GSW"
+  name: "Heavy Rifle"
+  has_impact: true
+  can_penetrate: true
+  is_deep_pen: true
+
+WEAPON_BULLPUPRIFLE:
+  wound: "762-GSW"
+  name: "Bullpup Rifle"
+  has_impact: true
+  can_penetrate: true
+  is_deep_pen: true
+
+WEAPON_MARKSMANRIFLE:
+  wound: "762-GSW"
+  name: "Marksman Rifle"
+  has_impact: true
+  can_penetrate: true
+  is_deep_pen: true
+
+WEAPON_MARKSMANRIFLE_MK2:
+  wound: "762-GSW"
+  name: "Marksman Rifle Mk II"
+  has_impact: true
+  can_penetrate: true
+  is_deep_pen: true
+
+WEAPON_MINIGUN:
+  wound: "762-GSW"
+  name: "Minigun"
+  has_impact: true
+  can_penetrate: true
+  is_deep_pen: true
+
+WEAPON_MG:
+  wound: "762-GSW"
+  name: "MG"
+  has_impact: true
+  can_penetrate: true
+  is_deep_pen: true
+
+WEAPON_COMBATMG:
+  wound: "762-GSW"
+  name: "Combat MG"
+  has_impact: true
+  can_penetrate: true
+  is_deep_pen: true
+
+WEAPON_COMBATMG_MK2:
+  wound: "762-GSW"
+  name: "Combat MG Mk II"
+  has_impact: true
+  can_penetrate: true
+  is_deep_pen: true
+
+WEAPON_SNIPERRIFLE:
+  wound: "762-GSW"
+  name: "Sniper Rifle"
+  has_impact: true
+  can_penetrate: true
+  is_deep_pen: true
+
+# Custom 7.62 rifles
+WEAPON_AKM:
+  wound: "762-GSW"
+  name: "AKM"
+  has_impact: true
+  can_penetrate: true
+  is_deep_pen: true
+
+WEAPON_SR25:
+  wound: "762-GSW"
+  name: "SR-25"
+  has_impact: true
+  can_penetrate: true
+  is_deep_pen: true
+
+WEAPON_M110:
+  wound: "762-GSW"
+  name: "M110"
+  has_impact: true
+  can_penetrate: true
+  is_deep_pen: true
+
+WEAPON_MDR2:
+  wound: "762-GSW"
+  name: "MDR (7.62)"
+  has_impact: true
+  can_penetrate: true
+  is_deep_pen: true
+
+# --- .50 Caliber: Pistol (.50 AE) ---
+WEAPON_PISTOL50:
+  wound: "50AE-GSW"
+  name: "Pistol .50"
+  has_impact: true
+  can_penetrate: true
+  is_deep_pen: true
+
+# --- .50 Caliber: Heavy Sniper (.50 BMG / AMR) ---
+WEAPON_HEAVYSNIPER:
+  wound: "50BMG-GSW"
+  name: "Heavy Sniper"
+  has_impact: true
+  can_penetrate: true
+  is_deep_pen: true
+
+WEAPON_HEAVYSNIPER_MK2:
+  wound: "50BMG-GSW"
+  name: "Heavy Sniper Mk II"
+  has_impact: true
+  can_penetrate: true
+  is_deep_pen: true
+
+WEAPON_REMOTESNIPER:
+  wound: "50BMG-GSW"
+  name: "Remote Sniper"
+  has_impact: true
+  can_penetrate: true
+  is_deep_pen: true
+
+# --- Misc / Remaining Customs ---
+WEAPON_VICTUSXMR:
+  wound: "50BMG-GSW"
+  name: "Victus XMR"
+  has_impact: true
+  can_penetrate: true
+  is_deep_pen: true
+
+# MDR (5.56 variant)
+WEAPON_MDR:
+  wound: "556-GSW"
+  name: "MDR (5.56)"
+  has_impact: true
+  can_penetrate: true
+  is_deep_pen: true
+
+# SIG Spear LT (5.56 / 300 BLK)
+WEAPON_FM1_SPEARLT:
+  wound: "556-GSW"
+  name: "SIG Spear LT (Variant 1)"
+  has_impact: true
+  can_penetrate: true
+  is_deep_pen: true
+
+WEAPON_FM2_SPEARLT:
+  wound: "556-GSW"
+  name: "SIG Spear LT (Variant 2)"
+  has_impact: true
+  can_penetrate: true
+  is_deep_pen: true
+
+WEAPON_FM3_SPEARLT:
+  wound: "556-GSW"
+  name: "SIG Spear LT (Variant 3)"
+  has_impact: true
+  can_penetrate: true
+  is_deep_pen: true
+
+WEAPON_FM4_SPEARLT:
+  wound: "556-GSW"
+  name: "SIG Spear LT (Variant 4)"
+  has_impact: true
+  can_penetrate: true
+  is_deep_pen: true
+
+WEAPON_FM5_SPEARLT:
+  wound: "556-GSW"
+  name: "SIG Spear LT (Variant 5)"
+  has_impact: true
+  can_penetrate: true
+  is_deep_pen: true
+
+WEAPON_FM6_SPEARLT:
+  wound: "556-GSW"
+  name: "SIG Spear LT (Variant 6)"
+  has_impact: true
+  can_penetrate: true
+  is_deep_pen: true
+
+# SIG MCX Spear (.277 Fury / 6.8x51)
+WEAPON_MCXSPEAR:
+  wound: "277FURY-GSW"
+  name: "SIG MCX Spear"
+  has_impact: true
+  can_penetrate: true
+  is_deep_pen: true
+
+# Remington 700 (.308 Win / 7.62 NATO)
+WEAPON_FM1_REMINGTON700:
+  wound: "762-GSW"
+  name: "Remington 700 (Variant 1)"
+  has_impact: true
+  can_penetrate: true
+  is_deep_pen: true
+
+WEAPON_FM2_REMINGTON700:
+  wound: "762-GSW"
+  name: "Remington 700 (Variant 2)"
+  has_impact: true
+  can_penetrate: true
+  is_deep_pen: true
+
+WEAPON_FM3_REMINGTON700:
+  wound: "762-GSW"
+  name: "Remington 700 (Variant 3)"
+  has_impact: true
+  can_penetrate: true
+  is_deep_pen: true
+
+WEAPON_FM4_REMINGTON700:
+  wound: "762-GSW"
+  name: "Remington 700 (Variant 4)"
+  has_impact: true
+  can_penetrate: true
+  is_deep_pen: true
+
+# Mossberg 590 / Benelli M4 Super 90 (12g)
+WEAPON_590:
+  wound: "12g-GSW"
+  name: "Mossberg 590"
+  has_impact: true
+  can_penetrate: true
+  is_deep_pen: false
+
+WEAPON_2S:
+  wound: "12g-GSW"
+  name: "Benelli M4 Super 90"
+  has_impact: true
+  can_penetrate: true
+  is_deep_pen: false
+
+# Kriss Vector / UMP45 (.45 ACP class)
+WEAPON_KVR:
+  wound: "45c-GSW"
+  name: "Kriss Vector"
+  has_impact: true
+  can_penetrate: true
+  is_deep_pen: false
+
+WEAPON_AGC:
+  wound: "45c-GSW"
+  name: "UMP45"
+  has_impact: true
+  can_penetrate: true
+  is_deep_pen: false
+
+# Barrett MRAD (.338 Lapua Magnum)
+WEAPON_TACTICALSNIPER:
+  wound: "338LM-GSW"
+  name: "Barrett MRAD (Black)"
+  has_impact: true
+  can_penetrate: true
+  is_deep_pen: true
+
+WEAPON_TACTICALSNIPER_FDE:
+  wound: "338LM-GSW"
+  name: "Barrett MRAD (FDE)"
+  has_impact: true
+  can_penetrate: true
+  is_deep_pen: true
+
+WEAPON_TACTICALSNIPER_TANODIZED:
+  wound: "338LM-GSW"
+  name: "Barrett MRAD (Tan)"
+  has_impact: true
+  can_penetrate: true
+  is_deep_pen: true
+
+# Dan Wesson 715 (.357 Magnum)
+WEAPON_MREVOLVER:
+  wound: "357MAG-GSW"
+  name: "Dan Wesson 715 (Silver)"
+  has_impact: true
+  can_penetrate: true
+  is_deep_pen: true
+
+WEAPON_MREVOLVER2:
+  wound: "357MAG-GSW"
+  name: "Dan Wesson 715 (Black)"
+  has_impact: true
+  can_penetrate: true
+  is_deep_pen: true
+
+# SIG MCX Virtus (.300 BLK)
+WEAPON_VIRTUS_1:
+  wound: "300BLK-GSW"
+  name: "SIG MCX Virtus (Variant 1)"
+  has_impact: true
+  can_penetrate: true
+  is_deep_pen: true
+
+WEAPON_VIRTUS_2:
+  wound: "300BLK-GSW"
+  name: "SIG MCX Virtus (Variant 2)"
+  has_impact: true
+  can_penetrate: true
+  is_deep_pen: true
+
+WEAPON_VIRTUS_3:
+  wound: "300BLK-GSW"
+  name: "SIG MCX Virtus (Variant 3)"
+  has_impact: true
+  can_penetrate: true
+  is_deep_pen: true
+
+WEAPON_VIRTUS_4:
+  wound: "300BLK-GSW"
+  name: "SIG MCX Virtus (Variant 4)"
+  has_impact: true
+  can_penetrate: true
+  is_deep_pen: true
+
+# Remington 700 PSR (.300 Win Mag)
+WEAPON_PMR:
+  wound: "300WM-GSW"
+  name: "Remington 700 PSR"
+  has_impact: true
+  can_penetrate: true
+  is_deep_pen: true
+
+# AA-12 (12g)
+WEAPON_BK12:
+  wound: "12g-GSW"
+  name: "AA-12"
+  has_impact: true
+  can_penetrate: true
+  is_deep_pen: false
+
+WEAPON_BK12_SHORTY:
+  wound: "12g-GSW"
+  name: "AA-12 Shorty"
+  has_impact: true
+  can_penetrate: true
+  is_deep_pen: false
+
+# Glock 17 (9mm)
+WEAPON_X17M:
+  wound: "9MM-GSW"
+  name: "Glock 17"
+  has_impact: true
+  can_penetrate: true
+  is_deep_pen: false
+
+WEAPON_X17MS:
+  wound: "9MM-GSW"
+  name: "Glock 17 (Auto Sear)"
+  has_impact: true
+  can_penetrate: true
+  is_deep_pen: false
+
+# CMMG Mutant (7.62x39)
+WEAPON_MUTANT_LONG:
+  wound: "762-GSW"
+  name: "CMMG Mutant (Long)"
+  has_impact: true
+  can_penetrate: true
+  is_deep_pen: true
+
+WEAPON_MUTANT_SHORT:
+  wound: "762-GSW"
+  name: "CMMG Mutant (Short)"
+  has_impact: true
+  can_penetrate: true
+  is_deep_pen: true

@@ -1,0 +1,115 @@
+# ============================================================================
+# CR-GunshotWound | Special Ammunition Configuration
+# ============================================================================
+# Defines special ammunition types and their modifiers.
+# When a weapon uses non-standard ammo, these modifiers apply.
+#
+# Properties:
+#   name              - Human-readable ammo name
+#   damage_multiplier - Multiplier to base wound damage (1.0 = normal)
+#   avoid_all_armor   - If true, completely bypasses armor protection
+# ============================================================================
+
+# --- Rifle Ammo ---
+AMMO_RIFLE_ARMORPIERCING:
+  name: "Rifle Armor Piercing"
+  damage_multiplier: 1.25
+  avoid_all_armor: true
+
+AMMO_RIFLE_FMJ:
+  name: "Rifle FMJ"
+  damage_multiplier: 1.5
+
+AMMO_RIFLE_INCENDIARY:
+  name: "Rifle Incendiary"
+  damage_multiplier: 1.0
+
+AMMO_RIFLE_TRACER:
+  name: "Rifle Tracer"
+  damage_multiplier: 1.0
+
+# --- Sniper Ammo ---
+AMMO_SNIPER_ARMORPIERCING:
+  name: "Sniper Armor Piercing"
+  damage_multiplier: 1.25
+  avoid_all_armor: true
+
+AMMO_SNIPER_EXPLOSIVE:
+  name: "Sniper Explosive"
+  damage_multiplier: 5.0
+
+AMMO_SNIPER_INCENDIARY:
+  name: "Sniper Incendiary"
+  damage_multiplier: 1.0
+
+AMMO_SNIPER_HOLLOWPOINT:
+  name: "Sniper Hollow Point"
+  damage_multiplier: 2.0
+
+# --- Pistol Ammo ---
+AMMO_PISTOL_ARMORPIERCING:
+  name: "Pistol Armor Piercing"
+  damage_multiplier: 1.25
+  avoid_all_armor: true
+
+AMMO_PISTOL_FMJ:
+  name: "Pistol FMJ"
+  damage_multiplier: 1.5
+
+AMMO_PISTOL_INCENDIARY:
+  name: "Pistol Incendiary"
+  damage_multiplier: 1.0
+
+AMMO_PISTOL_HOLLOWPOINT:
+  name: "Pistol Hollow Point"
+  damage_multiplier: 2.0
+
+# --- MG Ammo ---
+AMMO_MG_ARMORPIERCING:
+  name: "MG Armor Piercing"
+  damage_multiplier: 1.25
+  avoid_all_armor: true
+
+AMMO_MG_FMJ:
+  name: "MG FMJ"
+  damage_multiplier: 1.5
+
+AMMO_MG_INCENDIARY:
+  name: "MG Incendiary"
+  damage_multiplier: 1.0
+
+AMMO_MG_TRACER:
+  name: "MG Tracer"
+  damage_multiplier: 1.0
+
+# --- SMG Ammo ---
+AMMO_SMG_ARMORPIERCING:
+  name: "SMG Armor Piercing"
+  damage_multiplier: 1.25
+  avoid_all_armor: true
+
+AMMO_SMG_FMJ:
+  name: "SMG FMJ"
+  damage_multiplier: 1.5
+
+AMMO_SMG_INCENDIARY:
+  name: "SMG Incendiary"
+  damage_multiplier: 1.0
+
+AMMO_SMG_HOLLOWPOINT:
+  name: "SMG Hollow Point"
+  damage_multiplier: 2.0
+
+# --- Shotgun Ammo ---
+AMMO_SHOTGUN_ARMORPIERCING:
+  name: "Shotgun Armor Piercing"
+  damage_multiplier: 1.25
+  avoid_all_armor: true
+
+AMMO_SHOTGUN_HOLLOWPOINT:
+  name: "Shotgun Hollow Point"
+  damage_multiplier: 2.0
+
+AMMO_SHOTGUN_EXPLOSIVE:
+  name: "Shotgun Explosive"
+  damage_multiplier: 3.0

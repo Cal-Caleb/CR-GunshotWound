@@ -1,0 +1,324 @@
+# ============================================================================
+# CR-GunshotWound | Body Zone Penetration Matrix
+# ============================================================================
+# Defines tissue properties for each body zone at different penetration depths.
+# Used to calculate wound severity, organ damage, bleeding, and fractures.
+#
+# Structure: zone_id -> sides -> penetration_levels -> properties
+#
+# Sides: front, right, back, left (0-3 internally)
+# Penetration Levels: 0=None, 1=Graze, 2=Soft tissue, 3=Through bone, 4=Over-penetration
+#
+# Properties:
+#   pd  - Projectile Density (0.0-1.0, resistance to bullet passage)
+#   ad  - Artery Density (0.0-1.0, major artery presence)
+#   bd  - Bone Density (0.0-1.0, structural bone density)
+#   od  - Organ Density (0.0-1.0, vital organ presence)
+#   ot  - Organ Type (0=None, 1=Brain, 2=Eyes, 3=Airway, 4=Heart/Lungs,
+#                      5=Abdominal, 6=Pelvis, 7=Major Vessels, 8=Muscle)
+#   fat - Is Fatal (true/false)
+#   bf  - Bone Fracture type (0=None, 1=Skull, 2=Face, 3=C-Spine, 4=Rib,
+#                              5=T/L-Spine, 6=Clavicle, 7=Humerus,
+#                              8=Radius/Ulna, 9=Hand, 10=Finger, 11=Femur,
+#                              12=Tibia/Fibula, 13=Foot, 14=Toe)
+# ============================================================================
+
+# Zone 0: Head (Skull / Brain)
+0:
+  name: "Head (Skull/Brain)"
+  is_head: true
+  insta_ragdoll: true
+  front:
+    0: { pd: 0.80, ad: 0.35, bd: 0.95, od: 0.95, ot: 1, fat: false, bf: 0 }
+    1: { pd: 0.82, ad: 0.35, bd: 0.95, od: 0.95, ot: 1, fat: false, bf: 0 }
+    2: { pd: 0.85, ad: 0.35, bd: 0.95, od: 0.95, ot: 1, fat: false, bf: 0 }
+    3: { pd: 0.88, ad: 0.35, bd: 0.95, od: 0.95, ot: 1, fat: true,  bf: 1 }
+    4: { pd: 0.90, ad: 0.35, bd: 0.95, od: 0.95, ot: 1, fat: true,  bf: 1 }
+  right:
+    0: { pd: 0.82, ad: 0.35, bd: 0.95, od: 0.95, ot: 1, fat: false, bf: 0 }
+    1: { pd: 0.84, ad: 0.35, bd: 0.95, od: 0.95, ot: 1, fat: false, bf: 0 }
+    2: { pd: 0.86, ad: 0.35, bd: 0.95, od: 0.95, ot: 1, fat: false, bf: 0 }
+    3: { pd: 0.89, ad: 0.35, bd: 0.95, od: 0.95, ot: 1, fat: true,  bf: 1 }
+    4: { pd: 0.91, ad: 0.35, bd: 0.95, od: 0.95, ot: 1, fat: true,  bf: 1 }
+  back:
+    0: { pd: 0.78, ad: 0.30, bd: 0.90, od: 0.95, ot: 1, fat: false, bf: 0 }
+    1: { pd: 0.80, ad: 0.30, bd: 0.90, od: 0.95, ot: 1, fat: false, bf: 0 }
+    2: { pd: 0.83, ad: 0.30, bd: 0.90, od: 0.95, ot: 1, fat: false, bf: 0 }
+    3: { pd: 0.87, ad: 0.30, bd: 0.90, od: 0.95, ot: 1, fat: true,  bf: 1 }
+    4: { pd: 0.90, ad: 0.30, bd: 0.90, od: 0.95, ot: 1, fat: true,  bf: 1 }
+  left:
+    0: { pd: 0.82, ad: 0.35, bd: 0.95, od: 0.95, ot: 1, fat: false, bf: 0 }
+    1: { pd: 0.84, ad: 0.35, bd: 0.95, od: 0.95, ot: 1, fat: false, bf: 0 }
+    2: { pd: 0.86, ad: 0.35, bd: 0.95, od: 0.95, ot: 1, fat: false, bf: 0 }
+    3: { pd: 0.89, ad: 0.35, bd: 0.95, od: 0.95, ot: 1, fat: true,  bf: 1 }
+    4: { pd: 0.91, ad: 0.35, bd: 0.95, od: 0.95, ot: 1, fat: true,  bf: 1 }
+
+# Zone 1: Neck
+1:
+  name: "Neck"
+  is_head: false
+  insta_ragdoll: true
+  front:
+    0: { pd: 0.30, ad: 0.80, bd: 0.40, od: 0.70, ot: 3, fat: false, bf: 0 }
+    1: { pd: 0.35, ad: 0.80, bd: 0.40, od: 0.70, ot: 3, fat: false, bf: 0 }
+    2: { pd: 0.40, ad: 0.80, bd: 0.40, od: 0.70, ot: 3, fat: true,  bf: 0 }
+    3: { pd: 0.50, ad: 0.80, bd: 0.40, od: 0.70, ot: 3, fat: true,  bf: 3 }
+    4: { pd: 0.55, ad: 0.80, bd: 0.40, od: 0.70, ot: 3, fat: true,  bf: 3 }
+  right:
+    0: { pd: 0.28, ad: 0.85, bd: 0.35, od: 0.65, ot: 7, fat: false, bf: 0 }
+    1: { pd: 0.33, ad: 0.85, bd: 0.35, od: 0.65, ot: 7, fat: false, bf: 0 }
+    2: { pd: 0.38, ad: 0.85, bd: 0.35, od: 0.65, ot: 7, fat: true,  bf: 0 }
+    3: { pd: 0.48, ad: 0.85, bd: 0.35, od: 0.65, ot: 7, fat: true,  bf: 3 }
+    4: { pd: 0.53, ad: 0.85, bd: 0.35, od: 0.65, ot: 7, fat: true,  bf: 3 }
+  back:
+    0: { pd: 0.35, ad: 0.60, bd: 0.50, od: 0.60, ot: 3, fat: false, bf: 0 }
+    1: { pd: 0.40, ad: 0.60, bd: 0.50, od: 0.60, ot: 3, fat: false, bf: 0 }
+    2: { pd: 0.45, ad: 0.60, bd: 0.50, od: 0.60, ot: 3, fat: true,  bf: 3 }
+    3: { pd: 0.55, ad: 0.60, bd: 0.50, od: 0.60, ot: 3, fat: true,  bf: 3 }
+    4: { pd: 0.60, ad: 0.60, bd: 0.50, od: 0.60, ot: 3, fat: true,  bf: 3 }
+  left:
+    0: { pd: 0.28, ad: 0.85, bd: 0.35, od: 0.65, ot: 7, fat: false, bf: 0 }
+    1: { pd: 0.33, ad: 0.85, bd: 0.35, od: 0.65, ot: 7, fat: false, bf: 0 }
+    2: { pd: 0.38, ad: 0.85, bd: 0.35, od: 0.65, ot: 7, fat: true,  bf: 0 }
+    3: { pd: 0.48, ad: 0.85, bd: 0.35, od: 0.65, ot: 7, fat: true,  bf: 3 }
+    4: { pd: 0.53, ad: 0.85, bd: 0.35, od: 0.65, ot: 7, fat: true,  bf: 3 }
+
+# Zone 2: Upper Chest (Heart, Lungs, Upper Spine)
+2:
+  name: "Upper Chest"
+  is_head: false
+  insta_ragdoll: false
+  front:
+    0: { pd: 0.50, ad: 0.50, bd: 0.60, od: 0.80, ot: 4, fat: false, bf: 0 }
+    1: { pd: 0.55, ad: 0.50, bd: 0.60, od: 0.80, ot: 4, fat: false, bf: 0 }
+    2: { pd: 0.60, ad: 0.50, bd: 0.60, od: 0.80, ot: 4, fat: false, bf: 4 }
+    3: { pd: 0.70, ad: 0.50, bd: 0.60, od: 0.80, ot: 4, fat: true,  bf: 4 }
+    4: { pd: 0.75, ad: 0.50, bd: 0.60, od: 0.80, ot: 4, fat: true,  bf: 4 }
+  right:
+    0: { pd: 0.45, ad: 0.40, bd: 0.50, od: 0.70, ot: 4, fat: false, bf: 0 }
+    1: { pd: 0.50, ad: 0.40, bd: 0.50, od: 0.70, ot: 4, fat: false, bf: 0 }
+    2: { pd: 0.55, ad: 0.40, bd: 0.50, od: 0.70, ot: 4, fat: false, bf: 4 }
+    3: { pd: 0.65, ad: 0.40, bd: 0.50, od: 0.70, ot: 4, fat: true,  bf: 4 }
+    4: { pd: 0.70, ad: 0.40, bd: 0.50, od: 0.70, ot: 4, fat: true,  bf: 4 }
+  back:
+    0: { pd: 0.55, ad: 0.45, bd: 0.70, od: 0.75, ot: 4, fat: false, bf: 0 }
+    1: { pd: 0.60, ad: 0.45, bd: 0.70, od: 0.75, ot: 4, fat: false, bf: 0 }
+    2: { pd: 0.65, ad: 0.45, bd: 0.70, od: 0.75, ot: 4, fat: false, bf: 5 }
+    3: { pd: 0.75, ad: 0.45, bd: 0.70, od: 0.75, ot: 4, fat: true,  bf: 5 }
+    4: { pd: 0.80, ad: 0.45, bd: 0.70, od: 0.75, ot: 4, fat: true,  bf: 5 }
+  left:
+    0: { pd: 0.48, ad: 0.55, bd: 0.50, od: 0.75, ot: 4, fat: false, bf: 0 }
+    1: { pd: 0.53, ad: 0.55, bd: 0.50, od: 0.75, ot: 4, fat: false, bf: 0 }
+    2: { pd: 0.58, ad: 0.55, bd: 0.50, od: 0.75, ot: 4, fat: false, bf: 4 }
+    3: { pd: 0.68, ad: 0.55, bd: 0.50, od: 0.75, ot: 4, fat: true,  bf: 4 }
+    4: { pd: 0.73, ad: 0.55, bd: 0.50, od: 0.75, ot: 4, fat: true,  bf: 4 }
+
+# Zone 3: Lower Chest / Abdomen (Liver, Spleen, Kidneys, Intestines)
+3:
+  name: "Lower Chest / Abdomen"
+  is_head: false
+  insta_ragdoll: false
+  front:
+    0: { pd: 0.30, ad: 0.40, bd: 0.30, od: 0.70, ot: 5, fat: false, bf: 0 }
+    1: { pd: 0.35, ad: 0.40, bd: 0.30, od: 0.70, ot: 5, fat: false, bf: 0 }
+    2: { pd: 0.40, ad: 0.40, bd: 0.30, od: 0.70, ot: 5, fat: false, bf: 0 }
+    3: { pd: 0.55, ad: 0.40, bd: 0.30, od: 0.70, ot: 5, fat: true,  bf: 5 }
+    4: { pd: 0.60, ad: 0.40, bd: 0.30, od: 0.70, ot: 5, fat: true,  bf: 5 }
+  right:
+    0: { pd: 0.28, ad: 0.35, bd: 0.25, od: 0.65, ot: 5, fat: false, bf: 0 }
+    1: { pd: 0.33, ad: 0.35, bd: 0.25, od: 0.65, ot: 5, fat: false, bf: 0 }
+    2: { pd: 0.38, ad: 0.35, bd: 0.25, od: 0.65, ot: 5, fat: false, bf: 0 }
+    3: { pd: 0.50, ad: 0.35, bd: 0.25, od: 0.65, ot: 5, fat: true,  bf: 0 }
+    4: { pd: 0.55, ad: 0.35, bd: 0.25, od: 0.65, ot: 5, fat: true,  bf: 0 }
+  back:
+    0: { pd: 0.35, ad: 0.45, bd: 0.40, od: 0.60, ot: 5, fat: false, bf: 0 }
+    1: { pd: 0.40, ad: 0.45, bd: 0.40, od: 0.60, ot: 5, fat: false, bf: 0 }
+    2: { pd: 0.45, ad: 0.45, bd: 0.40, od: 0.60, ot: 5, fat: false, bf: 5 }
+    3: { pd: 0.58, ad: 0.45, bd: 0.40, od: 0.60, ot: 5, fat: true,  bf: 5 }
+    4: { pd: 0.63, ad: 0.45, bd: 0.40, od: 0.60, ot: 5, fat: true,  bf: 5 }
+  left:
+    0: { pd: 0.28, ad: 0.35, bd: 0.25, od: 0.65, ot: 5, fat: false, bf: 0 }
+    1: { pd: 0.33, ad: 0.35, bd: 0.25, od: 0.65, ot: 5, fat: false, bf: 0 }
+    2: { pd: 0.38, ad: 0.35, bd: 0.25, od: 0.65, ot: 5, fat: false, bf: 0 }
+    3: { pd: 0.50, ad: 0.35, bd: 0.25, od: 0.65, ot: 5, fat: true,  bf: 0 }
+    4: { pd: 0.55, ad: 0.35, bd: 0.25, od: 0.65, ot: 5, fat: true,  bf: 0 }
+
+# Zone 4: Upper Arms (Shoulder to Elbow)
+4:
+  name: "Upper Arms"
+  is_head: false
+  insta_ragdoll: false
+  front:
+    0: { pd: 0.20, ad: 0.25, bd: 0.50, od: 0.10, ot: 8, fat: false, bf: 0 }
+    1: { pd: 0.25, ad: 0.25, bd: 0.50, od: 0.10, ot: 8, fat: false, bf: 0 }
+    2: { pd: 0.30, ad: 0.25, bd: 0.50, od: 0.10, ot: 8, fat: false, bf: 7 }
+    3: { pd: 0.40, ad: 0.25, bd: 0.50, od: 0.10, ot: 8, fat: false, bf: 7 }
+    4: { pd: 0.45, ad: 0.25, bd: 0.50, od: 0.10, ot: 8, fat: false, bf: 7 }
+  right:
+    0: { pd: 0.18, ad: 0.30, bd: 0.45, od: 0.10, ot: 7, fat: false, bf: 0 }
+    1: { pd: 0.23, ad: 0.30, bd: 0.45, od: 0.10, ot: 7, fat: false, bf: 0 }
+    2: { pd: 0.28, ad: 0.30, bd: 0.45, od: 0.10, ot: 7, fat: false, bf: 7 }
+    3: { pd: 0.38, ad: 0.30, bd: 0.45, od: 0.10, ot: 7, fat: false, bf: 7 }
+    4: { pd: 0.43, ad: 0.30, bd: 0.45, od: 0.10, ot: 7, fat: false, bf: 7 }
+  back:
+    0: { pd: 0.20, ad: 0.20, bd: 0.50, od: 0.10, ot: 8, fat: false, bf: 0 }
+    1: { pd: 0.25, ad: 0.20, bd: 0.50, od: 0.10, ot: 8, fat: false, bf: 0 }
+    2: { pd: 0.30, ad: 0.20, bd: 0.50, od: 0.10, ot: 8, fat: false, bf: 7 }
+    3: { pd: 0.40, ad: 0.20, bd: 0.50, od: 0.10, ot: 8, fat: false, bf: 7 }
+    4: { pd: 0.45, ad: 0.20, bd: 0.50, od: 0.10, ot: 8, fat: false, bf: 7 }
+  left:
+    0: { pd: 0.18, ad: 0.30, bd: 0.45, od: 0.10, ot: 7, fat: false, bf: 0 }
+    1: { pd: 0.23, ad: 0.30, bd: 0.45, od: 0.10, ot: 7, fat: false, bf: 0 }
+    2: { pd: 0.28, ad: 0.30, bd: 0.45, od: 0.10, ot: 7, fat: false, bf: 7 }
+    3: { pd: 0.38, ad: 0.30, bd: 0.45, od: 0.10, ot: 7, fat: false, bf: 7 }
+    4: { pd: 0.43, ad: 0.30, bd: 0.45, od: 0.10, ot: 7, fat: false, bf: 7 }
+
+# Zone 5: Lower Arms (Elbow to Wrist)
+5:
+  name: "Lower Arms"
+  is_head: false
+  insta_ragdoll: false
+  front:
+    0: { pd: 0.15, ad: 0.15, bd: 0.45, od: 0.05, ot: 8, fat: false, bf: 0 }
+    1: { pd: 0.20, ad: 0.15, bd: 0.45, od: 0.05, ot: 8, fat: false, bf: 0 }
+    2: { pd: 0.25, ad: 0.15, bd: 0.45, od: 0.05, ot: 8, fat: false, bf: 8 }
+    3: { pd: 0.35, ad: 0.15, bd: 0.45, od: 0.05, ot: 8, fat: false, bf: 8 }
+    4: { pd: 0.40, ad: 0.15, bd: 0.45, od: 0.05, ot: 8, fat: false, bf: 8 }
+  right:
+    0: { pd: 0.15, ad: 0.15, bd: 0.45, od: 0.05, ot: 8, fat: false, bf: 0 }
+    1: { pd: 0.20, ad: 0.15, bd: 0.45, od: 0.05, ot: 8, fat: false, bf: 0 }
+    2: { pd: 0.25, ad: 0.15, bd: 0.45, od: 0.05, ot: 8, fat: false, bf: 8 }
+    3: { pd: 0.35, ad: 0.15, bd: 0.45, od: 0.05, ot: 8, fat: false, bf: 8 }
+    4: { pd: 0.40, ad: 0.15, bd: 0.45, od: 0.05, ot: 8, fat: false, bf: 8 }
+  back:
+    0: { pd: 0.15, ad: 0.15, bd: 0.45, od: 0.05, ot: 8, fat: false, bf: 0 }
+    1: { pd: 0.20, ad: 0.15, bd: 0.45, od: 0.05, ot: 8, fat: false, bf: 0 }
+    2: { pd: 0.25, ad: 0.15, bd: 0.45, od: 0.05, ot: 8, fat: false, bf: 8 }
+    3: { pd: 0.35, ad: 0.15, bd: 0.45, od: 0.05, ot: 8, fat: false, bf: 8 }
+    4: { pd: 0.40, ad: 0.15, bd: 0.45, od: 0.05, ot: 8, fat: false, bf: 8 }
+  left:
+    0: { pd: 0.15, ad: 0.15, bd: 0.45, od: 0.05, ot: 8, fat: false, bf: 0 }
+    1: { pd: 0.20, ad: 0.15, bd: 0.45, od: 0.05, ot: 8, fat: false, bf: 0 }
+    2: { pd: 0.25, ad: 0.15, bd: 0.45, od: 0.05, ot: 8, fat: false, bf: 8 }
+    3: { pd: 0.35, ad: 0.15, bd: 0.45, od: 0.05, ot: 8, fat: false, bf: 8 }
+    4: { pd: 0.40, ad: 0.15, bd: 0.45, od: 0.05, ot: 8, fat: false, bf: 8 }
+
+# Zone 6: Hands
+6:
+  name: "Hands"
+  is_head: false
+  insta_ragdoll: false
+  front:
+    0: { pd: 0.10, ad: 0.10, bd: 0.35, od: 0.02, ot: 0, fat: false, bf: 0 }
+    1: { pd: 0.15, ad: 0.10, bd: 0.35, od: 0.02, ot: 0, fat: false, bf: 0 }
+    2: { pd: 0.20, ad: 0.10, bd: 0.35, od: 0.02, ot: 0, fat: false, bf: 9 }
+    3: { pd: 0.30, ad: 0.10, bd: 0.35, od: 0.02, ot: 0, fat: false, bf: 9 }
+    4: { pd: 0.35, ad: 0.10, bd: 0.35, od: 0.02, ot: 0, fat: false, bf: 9 }
+  right:
+    0: { pd: 0.10, ad: 0.10, bd: 0.35, od: 0.02, ot: 0, fat: false, bf: 0 }
+    1: { pd: 0.15, ad: 0.10, bd: 0.35, od: 0.02, ot: 0, fat: false, bf: 0 }
+    2: { pd: 0.20, ad: 0.10, bd: 0.35, od: 0.02, ot: 0, fat: false, bf: 9 }
+    3: { pd: 0.30, ad: 0.10, bd: 0.35, od: 0.02, ot: 0, fat: false, bf: 9 }
+    4: { pd: 0.35, ad: 0.10, bd: 0.35, od: 0.02, ot: 0, fat: false, bf: 9 }
+  back:
+    0: { pd: 0.10, ad: 0.10, bd: 0.35, od: 0.02, ot: 0, fat: false, bf: 0 }
+    1: { pd: 0.15, ad: 0.10, bd: 0.35, od: 0.02, ot: 0, fat: false, bf: 0 }
+    2: { pd: 0.20, ad: 0.10, bd: 0.35, od: 0.02, ot: 0, fat: false, bf: 9 }
+    3: { pd: 0.30, ad: 0.10, bd: 0.35, od: 0.02, ot: 0, fat: false, bf: 9 }
+    4: { pd: 0.35, ad: 0.10, bd: 0.35, od: 0.02, ot: 0, fat: false, bf: 9 }
+  left:
+    0: { pd: 0.10, ad: 0.10, bd: 0.35, od: 0.02, ot: 0, fat: false, bf: 0 }
+    1: { pd: 0.15, ad: 0.10, bd: 0.35, od: 0.02, ot: 0, fat: false, bf: 0 }
+    2: { pd: 0.20, ad: 0.10, bd: 0.35, od: 0.02, ot: 0, fat: false, bf: 9 }
+    3: { pd: 0.30, ad: 0.10, bd: 0.35, od: 0.02, ot: 0, fat: false, bf: 9 }
+    4: { pd: 0.35, ad: 0.10, bd: 0.35, od: 0.02, ot: 0, fat: false, bf: 9 }
+
+# Zone 7: Upper Legs (Thigh / Femoral artery)
+7:
+  name: "Upper Legs"
+  is_head: false
+  insta_ragdoll: false
+  front:
+    0: { pd: 0.35, ad: 0.50, bd: 0.70, od: 0.15, ot: 7, fat: false, bf: 0 }
+    1: { pd: 0.40, ad: 0.50, bd: 0.70, od: 0.15, ot: 7, fat: false, bf: 0 }
+    2: { pd: 0.45, ad: 0.50, bd: 0.70, od: 0.15, ot: 7, fat: false, bf: 11 }
+    3: { pd: 0.55, ad: 0.50, bd: 0.70, od: 0.15, ot: 7, fat: false, bf: 11 }
+    4: { pd: 0.60, ad: 0.50, bd: 0.70, od: 0.15, ot: 7, fat: false, bf: 11 }
+  right:
+    0: { pd: 0.30, ad: 0.55, bd: 0.65, od: 0.10, ot: 7, fat: false, bf: 0 }
+    1: { pd: 0.35, ad: 0.55, bd: 0.65, od: 0.10, ot: 7, fat: false, bf: 0 }
+    2: { pd: 0.40, ad: 0.55, bd: 0.65, od: 0.10, ot: 7, fat: false, bf: 11 }
+    3: { pd: 0.50, ad: 0.55, bd: 0.65, od: 0.10, ot: 7, fat: false, bf: 11 }
+    4: { pd: 0.55, ad: 0.55, bd: 0.65, od: 0.10, ot: 7, fat: false, bf: 11 }
+  back:
+    0: { pd: 0.35, ad: 0.45, bd: 0.70, od: 0.15, ot: 8, fat: false, bf: 0 }
+    1: { pd: 0.40, ad: 0.45, bd: 0.70, od: 0.15, ot: 8, fat: false, bf: 0 }
+    2: { pd: 0.45, ad: 0.45, bd: 0.70, od: 0.15, ot: 8, fat: false, bf: 11 }
+    3: { pd: 0.55, ad: 0.45, bd: 0.70, od: 0.15, ot: 8, fat: false, bf: 11 }
+    4: { pd: 0.60, ad: 0.45, bd: 0.70, od: 0.15, ot: 8, fat: false, bf: 11 }
+  left:
+    0: { pd: 0.30, ad: 0.55, bd: 0.65, od: 0.10, ot: 7, fat: false, bf: 0 }
+    1: { pd: 0.35, ad: 0.55, bd: 0.65, od: 0.10, ot: 7, fat: false, bf: 0 }
+    2: { pd: 0.40, ad: 0.55, bd: 0.65, od: 0.10, ot: 7, fat: false, bf: 11 }
+    3: { pd: 0.50, ad: 0.55, bd: 0.65, od: 0.10, ot: 7, fat: false, bf: 11 }
+    4: { pd: 0.55, ad: 0.55, bd: 0.65, od: 0.10, ot: 7, fat: false, bf: 11 }
+
+# Zone 8: Lower Legs (Calf / Tibia / Fibula)
+8:
+  name: "Lower Legs"
+  is_head: false
+  insta_ragdoll: false
+  front:
+    0: { pd: 0.25, ad: 0.20, bd: 0.55, od: 0.05, ot: 8, fat: false, bf: 0 }
+    1: { pd: 0.30, ad: 0.20, bd: 0.55, od: 0.05, ot: 8, fat: false, bf: 0 }
+    2: { pd: 0.35, ad: 0.20, bd: 0.55, od: 0.05, ot: 8, fat: false, bf: 12 }
+    3: { pd: 0.45, ad: 0.20, bd: 0.55, od: 0.05, ot: 8, fat: false, bf: 12 }
+    4: { pd: 0.50, ad: 0.20, bd: 0.55, od: 0.05, ot: 8, fat: false, bf: 12 }
+  right:
+    0: { pd: 0.25, ad: 0.20, bd: 0.55, od: 0.05, ot: 8, fat: false, bf: 0 }
+    1: { pd: 0.30, ad: 0.20, bd: 0.55, od: 0.05, ot: 8, fat: false, bf: 0 }
+    2: { pd: 0.35, ad: 0.20, bd: 0.55, od: 0.05, ot: 8, fat: false, bf: 12 }
+    3: { pd: 0.45, ad: 0.20, bd: 0.55, od: 0.05, ot: 8, fat: false, bf: 12 }
+    4: { pd: 0.50, ad: 0.20, bd: 0.55, od: 0.05, ot: 8, fat: false, bf: 12 }
+  back:
+    0: { pd: 0.25, ad: 0.25, bd: 0.55, od: 0.05, ot: 8, fat: false, bf: 0 }
+    1: { pd: 0.30, ad: 0.25, bd: 0.55, od: 0.05, ot: 8, fat: false, bf: 0 }
+    2: { pd: 0.35, ad: 0.25, bd: 0.55, od: 0.05, ot: 8, fat: false, bf: 12 }
+    3: { pd: 0.45, ad: 0.25, bd: 0.55, od: 0.05, ot: 8, fat: false, bf: 12 }
+    4: { pd: 0.50, ad: 0.25, bd: 0.55, od: 0.05, ot: 8, fat: false, bf: 12 }
+  left:
+    0: { pd: 0.25, ad: 0.20, bd: 0.55, od: 0.05, ot: 8, fat: false, bf: 0 }
+    1: { pd: 0.30, ad: 0.20, bd: 0.55, od: 0.05, ot: 8, fat: false, bf: 0 }
+    2: { pd: 0.35, ad: 0.20, bd: 0.55, od: 0.05, ot: 8, fat: false, bf: 12 }
+    3: { pd: 0.45, ad: 0.20, bd: 0.55, od: 0.05, ot: 8, fat: false, bf: 12 }
+    4: { pd: 0.50, ad: 0.20, bd: 0.55, od: 0.05, ot: 8, fat: false, bf: 12 }
+
+# Zone 9: Feet
+9:
+  name: "Feet"
+  is_head: false
+  insta_ragdoll: false
+  front:
+    0: { pd: 0.10, ad: 0.08, bd: 0.30, od: 0.02, ot: 0, fat: false, bf: 0 }
+    1: { pd: 0.15, ad: 0.08, bd: 0.30, od: 0.02, ot: 0, fat: false, bf: 0 }
+    2: { pd: 0.20, ad: 0.08, bd: 0.30, od: 0.02, ot: 0, fat: false, bf: 13 }
+    3: { pd: 0.30, ad: 0.08, bd: 0.30, od: 0.02, ot: 0, fat: false, bf: 13 }
+    4: { pd: 0.35, ad: 0.08, bd: 0.30, od: 0.02, ot: 0, fat: false, bf: 13 }
+  right:
+    0: { pd: 0.10, ad: 0.08, bd: 0.30, od: 0.02, ot: 0, fat: false, bf: 0 }
+    1: { pd: 0.15, ad: 0.08, bd: 0.30, od: 0.02, ot: 0, fat: false, bf: 0 }
+    2: { pd: 0.20, ad: 0.08, bd: 0.30, od: 0.02, ot: 0, fat: false, bf: 13 }
+    3: { pd: 0.30, ad: 0.08, bd: 0.30, od: 0.02, ot: 0, fat: false, bf: 13 }
+    4: { pd: 0.35, ad: 0.08, bd: 0.30, od: 0.02, ot: 0, fat: false, bf: 13 }
+  back:
+    0: { pd: 0.10, ad: 0.08, bd: 0.30, od: 0.02, ot: 0, fat: false, bf: 0 }
+    1: { pd: 0.15, ad: 0.08, bd: 0.30, od: 0.02, ot: 0, fat: false, bf: 0 }
+    2: { pd: 0.20, ad: 0.08, bd: 0.30, od: 0.02, ot: 0, fat: false, bf: 13 }
+    3: { pd: 0.30, ad: 0.08, bd: 0.30, od: 0.02, ot: 0, fat: false, bf: 13 }
+    4: { pd: 0.35, ad: 0.08, bd: 0.30, od: 0.02, ot: 0, fat: false, bf: 13 }
+  left:
+    0: { pd: 0.10, ad: 0.08, bd: 0.30, od: 0.02, ot: 0, fat: false, bf: 0 }
+    1: { pd: 0.15, ad: 0.08, bd: 0.30, od: 0.02, ot: 0, fat: false, bf: 0 }
+    2: { pd: 0.20, ad: 0.08, bd: 0.30, od: 0.02, ot: 0, fat: false, bf: 13 }
+    3: { pd: 0.30, ad: 0.08, bd: 0.30, od: 0.02, ot: 0, fat: false, bf: 13 }
+    4: { pd: 0.35, ad: 0.08, bd: 0.30, od: 0.02, ot: 0, fat: false, bf: 13 }

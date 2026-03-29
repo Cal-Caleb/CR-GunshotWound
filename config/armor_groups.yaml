@@ -1,0 +1,343 @@
+# ============================================================================
+# CR-GunshotWound | Armor Groups Configuration
+# ============================================================================
+# Defines armor protection levels. Each group represents protective equipment.
+#
+# Protection values per wound type:
+#   damage_multi    - Damage reduction multiplier (higher = more protection)
+#                     1.0 = no protection, 3.0 = good, 6.0 = excellent
+#   fragment_chance - 1 in X chance of armor-piercing fragmentation (0 = none)
+#
+# Zone Reference:
+#   0 = Head, 1 = Neck, 2 = Upper Chest, 3 = Lower Chest
+#   4 = Upper Arms, 5 = Lower Arms, 6 = Hands
+#   7 = Upper Legs, 8 = Lower Legs, 9 = Feet
+# ============================================================================
+
+# ---------------------------------------------------------------------------
+# SECTION I: HELMETS
+# ---------------------------------------------------------------------------
+
+0:
+  name: "Vintage Infantry Helmet"
+  description: "Basic steel helmet, no ballistic rating"
+  protects:
+    0:  # Head
+      minor-blunt: [1.0, 0]
+
+1:
+  name: "Tactical Bump Helmet"
+  description: "Impact-only bump helmet"
+  protects:
+    0:  # Head
+      minor-blunt:     [2.6, 0.2]
+      mid-blunt:       [2.0, 0.4]
+      small-explosive: [1.6, 1.0]
+
+2:
+  name: "Standard Ballistic Helmet"
+  description: "Level IIIA ballistic helmet, stops pistols and buckshot"
+  protects:
+    0:  # Head
+      mid-blunt:       [3.0, 0.4]
+      small-explosive: [2.2, 0.7]
+      large-explosive: [1.2, 1.0]
+      12g-GSW:         [3.0, 1.1]
+      9MM-GSW:         [4.0, 0.9]
+      45c-GSW:         [3.6, 1.0]
+      10MM-GSW:        [3.2, 1.1]
+      357MAG-GSW:      [4.2, 0.95]
+      57-GSW:          [2.6, 1.3]
+
+3:
+  name: "Advanced Cut Helmet"
+  description: "Modern IIIA high-cut helmet"
+  protects:
+    0:  # Head
+      mid-blunt:       [3.2, 0.4]
+      small-explosive: [2.4, 0.7]
+      large-explosive: [1.25, 1.0]
+      12g-GSW:         [3.2, 1.1]
+      9MM-GSW:         [4.2, 0.9]
+      45c-GSW:         [3.8, 1.0]
+      10MM-GSW:        [3.4, 1.1]
+      357MAG-GSW:      [4.5, 0.95]
+      57-GSW:          [2.8, 1.3]
+
+4:
+  name: "Heavy Combat Helmet"
+  description: "Strong IIIA combat helmet"
+  protects:
+    0:  # Head
+      mid-blunt:       [3.8, 0.3]
+      small-explosive: [2.8, 0.5]
+      large-explosive: [1.4, 1.0]
+      12g-GSW:         [3.4, 0.9]
+      9MM-GSW:         [4.6, 0.7]
+      45c-GSW:         [4.1, 0.8]
+      10MM-GSW:        [3.6, 0.9]
+      357MAG-GSW:      [4.8, 0.8]
+      57-GSW:          [3.0, 1.1]
+
+5:
+  name: "Heavy Assault Helmet w/ Visor"
+  description: "Best IIIA coverage with face shield, not rifle rated"
+  protects:
+    0:  # Head
+      heavy-blunt:     [4.2, 0.5]
+      minor-sharp:     [5.0, 0.1]
+      small-explosive: [3.2, 0.3]
+      large-explosive: [1.5, 1.0]
+      12g-GSW:         [4.5, 0.15]
+      9MM-GSW:         [5.2, 0.10]
+      45c-GSW:         [4.8, 0.10]
+      10MM-GSW:        [4.2, 0.12]
+      357MAG-GSW:      [5.2, 0.11]
+      57-GSW:          [3.4, 0.20]
+
+# ---------------------------------------------------------------------------
+# SECTION II: VESTS, CARRIERS, & BODY ARMOR
+# ---------------------------------------------------------------------------
+
+6:
+  name: "Stab-Proof Vest"
+  description: "Anti-blade only, no ballistic protection"
+  protects:
+    2:  # Upper Chest
+      minor-blunt: [2.6, 0.4]
+      mid-blunt:   [2.0, 0.6]
+      minor-sharp: [5.0, 0.1]
+      mid-sharp:   [4.2, 0.2]
+    3:  # Lower Chest
+      minor-blunt: [2.6, 0.4]
+      mid-blunt:   [2.0, 0.6]
+      minor-sharp: [5.0, 0.1]
+      mid-sharp:   [4.2, 0.2]
+
+7:
+  name: "Light Concealable Vest"
+  description: "Level II concealable vest, pistols only"
+  protects:
+    2:  # Upper Chest
+      9MM-GSW:    [2.2, 1.2]
+      45c-GSW:    [2.0, 1.3]
+      10MM-GSW:   [1.7, 1.4]
+      357MAG-GSW: [1.8, 1.25]
+    3:  # Lower Chest
+      9MM-GSW:    [2.2, 1.2]
+      45c-GSW:    [2.0, 1.3]
+      10MM-GSW:   [1.7, 1.4]
+      357MAG-GSW: [1.8, 1.25]
+
+8:
+  name: "Standard Overt Soft Armor"
+  description: "Level IIIA overt vest, stops pistols, buckshot, and conservative 5.7"
+  protects:
+    2:  # Upper Chest
+      small-explosive: [2.6, 0.8]
+      12g-GSW:         [2.6, 1.0]
+      9MM-GSW:         [2.8, 0.8]
+      45c-GSW:         [2.6, 0.9]
+      10MM-GSW:        [2.4, 1.0]
+      357MAG-GSW:      [2.5, 0.85]
+      57-GSW:          [2.2, 1.2]
+    3:  # Lower Chest
+      small-explosive: [2.6, 0.8]
+      12g-GSW:         [2.6, 1.0]
+      9MM-GSW:         [2.8, 0.8]
+      45c-GSW:         [2.6, 0.9]
+      10MM-GSW:        [2.4, 1.0]
+      357MAG-GSW:      [2.4, 0.85]
+      57-GSW:          [2.2, 1.2]
+
+9:
+  name: "Chest Rig w/ Front Plate"
+  description: "Level III steel front plate only, stops rifle ball threats"
+  protects:
+    2:  # Upper Chest
+      9MM-GSW:    [4.0, 0.1]
+      45c-GSW:    [4.0, 0.1]
+      10MM-GSW:   [3.6, 0.12]
+      357MAG-GSW: [4.0, 0.1]
+      12g-GSW:    [3.4, 0.1]
+      57-GSW:     [3.2, 0.15]
+      50AE-GSW:   [2.6, 0.8]
+      556-GSW:    [3.6, 2.2]
+      300BLK-GSW: [3.5, 2.3]
+      762-GSW:    [3.2, 2.5]
+
+10:
+  name: "Slick Plate Carrier"
+  description: "Lightweight Level III+ plates, no .50 BMG protection"
+  protects:
+    2:  # Upper Chest
+      9MM-GSW:    [5.0, 0.0]
+      45c-GSW:    [5.0, 0.0]
+      10MM-GSW:   [4.5, 0.05]
+      357MAG-GSW: [5.0, 0.0]
+      12g-GSW:    [4.4, 0.0]
+      57-GSW:     [4.0, 0.10]
+      50AE-GSW:   [3.0, 0.7]
+      556-GSW:    [4.2, 1.7]
+      300BLK-GSW: [4.0, 1.8]
+      762-GSW:    [3.8, 1.9]
+    3:  # Lower Chest
+      9MM-GSW:    [5.0, 0.0]
+      45c-GSW:    [5.0, 0.0]
+      10MM-GSW:   [4.5, 0.05]
+      357MAG-GSW: [5.0, 0.0]
+      12g-GSW:    [4.4, 0.0]
+      57-GSW:     [4.0, 0.10]
+      50AE-GSW:   [3.0, 0.7]
+      556-GSW:    [4.2, 1.7]
+      300BLK-GSW: [4.0, 1.8]
+      762-GSW:    [3.8, 1.9]
+
+11:
+  name: "Tactical Plate Carrier"
+  description: "Level III steel plate carrier, no magnum rifle protection"
+  protects:
+    2:  # Upper Chest
+      9MM-GSW:    [4.6, 0.1]
+      45c-GSW:    [4.6, 0.1]
+      10MM-GSW:   [4.2, 0.12]
+      357MAG-GSW: [4.6, 0.1]
+      12g-GSW:    [4.0, 0.1]
+      57-GSW:     [3.6, 0.20]
+      50AE-GSW:   [2.8, 0.8]
+      556-GSW:    [4.0, 2.1]
+      300BLK-GSW: [3.8, 2.2]
+      762-GSW:    [3.5, 2.4]
+    3:  # Lower Chest
+      9MM-GSW:    [4.6, 0.1]
+      45c-GSW:    [4.6, 0.1]
+      10MM-GSW:   [4.2, 0.12]
+      357MAG-GSW: [4.6, 0.1]
+      12g-GSW:    [4.0, 0.1]
+      57-GSW:     [3.6, 0.20]
+      50AE-GSW:   [2.8, 0.8]
+      556-GSW:    [4.0, 2.1]
+      300BLK-GSW: [3.8, 2.2]
+      762-GSW:    [3.5, 2.4]
+
+12:
+  name: "Advanced Plate Carrier"
+  description: "Level IV ceramic plates, adds .277 Fury protection"
+  protects:
+    2:  # Upper Chest
+      heavy-blunt:     [5.2, 0.0]
+      mid-sharp:       [5.2, 0.0]
+      small-explosive: [4.4, 0.1]
+      large-explosive: [1.8, 0.9]
+      9MM-GSW:         [6.0, 0.0]
+      45c-GSW:         [6.0, 0.0]
+      10MM-GSW:        [5.4, 0.05]
+      357MAG-GSW:      [6.0, 0.0]
+      12g-GSW:         [5.2, 0.0]
+      57-GSW:          [4.8, 0.05]
+      50AE-GSW:        [3.2, 0.6]
+      556-GSW:         [5.0, 1.5]
+      300BLK-GSW:      [4.8, 1.6]
+      762-GSW:         [4.5, 1.7]
+      277FURY-GSW:     [3.8, 1.9]
+    3:  # Lower Chest
+      heavy-blunt:     [5.2, 0.0]
+      mid-sharp:       [5.2, 0.0]
+      small-explosive: [4.4, 0.1]
+      large-explosive: [1.8, 0.9]
+      9MM-GSW:         [6.0, 0.0]
+      45c-GSW:         [6.0, 0.0]
+      10MM-GSW:        [5.4, 0.05]
+      357MAG-GSW:      [6.0, 0.0]
+      12g-GSW:         [5.2, 0.0]
+      57-GSW:          [4.8, 0.05]
+      50AE-GSW:        [3.2, 0.6]
+      556-GSW:         [5.0, 1.5]
+      300BLK-GSW:      [4.8, 1.6]
+      762-GSW:         [4.5, 1.7]
+      277FURY-GSW:     [3.8, 1.9]
+
+13:
+  name: "Heavy Assault Armor"
+  description: "Level IV plates with full IIIA soft armor coverage"
+  protects:
+    1:  # Neck (soft IIIA)
+      small-explosive: [2.6, 0.8]
+      12g-GSW:         [2.6, 1.0]
+      9MM-GSW:         [2.8, 0.8]
+      45c-GSW:         [2.6, 0.9]
+      10MM-GSW:        [2.4, 1.0]
+      357MAG-GSW:      [2.5, 0.9]
+    2:  # Upper Chest (hard Level IV plates)
+      heavy-blunt:     [5.2, 0.0]
+      mid-sharp:       [5.2, 0.0]
+      small-explosive: [4.4, 0.1]
+      9MM-GSW:         [6.2, 0.0]
+      45c-GSW:         [6.2, 0.0]
+      10MM-GSW:        [5.6, 0.05]
+      357MAG-GSW:      [6.4, 0.0]
+      12g-GSW:         [5.4, 0.0]
+      57-GSW:          [5.0, 0.08]
+      50AE-GSW:        [3.2, 0.6]
+      556-GSW:         [5.0, 1.5]
+      300BLK-GSW:      [4.8, 1.6]
+      762-GSW:         [4.5, 1.7]
+      277FURY-GSW:     [3.8, 1.9]
+    3:  # Lower Chest (soft IIIA)
+      small-explosive: [2.6, 0.8]
+      12g-GSW:         [2.6, 1.0]
+      9MM-GSW:         [2.8, 0.8]
+      45c-GSW:         [2.6, 0.9]
+      10MM-GSW:        [2.4, 1.0]
+      357MAG-GSW:      [2.4, 0.9]
+    4:  # Upper Arms (soft IIIA)
+      small-explosive: [2.6, 0.8]
+      9MM-GSW:         [2.8, 0.8]
+      45c-GSW:         [2.6, 0.9]
+      10MM-GSW:        [2.4, 1.0]
+      357MAG-GSW:      [2.4, 0.9]
+    5:  # Lower Arms (soft IIIA)
+      small-explosive: [2.6, 0.8]
+      9MM-GSW:         [2.8, 0.8]
+      45c-GSW:         [2.6, 0.9]
+      10MM-GSW:        [2.4, 1.0]
+      357MAG-GSW:      [2.4, 0.9]
+
+14:
+  name: "EOD Suit"
+  description: "Blast-focused explosive ordnance disposal suit, no ballistic guarantees"
+  protects:
+    0:  # Head
+      heavy-blunt:     [5.0, 0.1]
+      small-explosive: [5.6, 0.0]
+      large-explosive: [2.6, 0.2]
+    1:  # Neck
+      heavy-blunt:     [5.0, 0.1]
+      small-explosive: [5.6, 0.0]
+      large-explosive: [2.6, 0.2]
+    2:  # Upper Chest
+      heavy-blunt:     [5.0, 0.1]
+      mid-sharp:       [4.4, 0.1]
+      small-explosive: [5.6, 0.0]
+      large-explosive: [2.6, 0.2]
+    3:  # Lower Chest
+      heavy-blunt:     [5.0, 0.1]
+      mid-sharp:       [4.4, 0.1]
+      small-explosive: [5.6, 0.0]
+      large-explosive: [2.6, 0.2]
+    4:  # Upper Arms
+      heavy-blunt:     [5.0, 0.1]
+      small-explosive: [5.6, 0.0]
+      large-explosive: [2.6, 0.2]
+    5:  # Lower Arms
+      heavy-blunt:     [5.0, 0.1]
+      small-explosive: [5.6, 0.0]
+      large-explosive: [2.6, 0.2]
+    6:  # Hands
+      heavy-blunt:     [5.0, 0.1]
+      small-explosive: [5.6, 0.0]
+      large-explosive: [2.6, 0.2]
+    7:  # Upper Legs
+      heavy-blunt:     [5.0, 0.1]
+      small-explosive: [5.6, 0.0]
+      large-explosive: [2.6, 0.2]
