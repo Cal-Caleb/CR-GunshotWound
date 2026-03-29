@@ -3,19 +3,28 @@ games { "gta5" }
 lua54 "yes"
 
 author "Caleb B."
-description "An Advanced Wounding System"
-version "BRANCH: RELEASE | VERSION: 10.0.26"
+description "Realistic Wounding & Medical System"
+version "11.0.0"
 
 shared_scripts {
-    'Configuration/**/*.lua',
+    'lib/yaml.lua',
+    'lib/config_loader.lua',
+    'lib/math_ext.lua',
+    'lib/utils.lua',
 }
+
 client_scripts {
-    'Internal/Libs/**/*.lua',
-    'Internal/Client/**/*.lua',
+    'client/lib/*.lua',
+    'client/core/*.lua',
+    'client/effects/*.lua',
+    'client/medical/*.lua',
+    'client/misc/*.lua',
 }
+
 server_scripts {
-    'Internal/Server/**/*.lua',
+    'server/*.lua',
 }
+
 escrow_ignore {
-    'Configuration/**/*.lua',
+    'config/**/*.yaml',
 }

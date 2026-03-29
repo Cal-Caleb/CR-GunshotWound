@@ -1,0 +1,99 @@
+# ============================================================================
+# CR-GunshotWound | Settings Configuration
+# ============================================================================
+# This file controls the core settings for the wounding and medical system.
+# All values can be customized to fit your server's needs.
+#
+# IMPORTANT: This is one of two customer-facing config files. The rest of
+# the resource is encrypted via FiveM Escrow. If you need to tune injury
+# effects, blood loss tiers, pain, shock, etc., see effects.yaml instead.
+# ============================================================================
+
+
+# ----------------------------------------------------------------------------
+# Framework Integration
+# ----------------------------------------------------------------------------
+# Configure how CR-GunshotWound connects to your server framework.
+# Supports QBCore, ESX, and other frameworks that expose a core object.
+framework:
+  enabled: true                     # Set to false for standalone (no framework)
+  resource_name: "qb-core"          # Name of your framework resource
+  core_export: "GetCoreObject"      # Export function to retrieve the core object
+
+
+# ----------------------------------------------------------------------------
+# System Settings
+# ----------------------------------------------------------------------------
+# General system-level options for debugging and NPC behavior.
+system:
+  debug_mode: false                 # Enable debug commands (/gd) for testing
+  debug_password: "imabear827"      # Password required for the debug console
+  make_injured_peds_persistent: false  # Keep injured NPCs loaded in the world
+                                       # WARNING: may impact performance if many
+                                       # NPCs are injured simultaneously
+  ped_interaction_distance: 2.0     # Max distance (meters) to interact with
+                                    # injured peds for triage/treatment
+
+
+# ----------------------------------------------------------------------------
+# Blood Trail Settings
+# ----------------------------------------------------------------------------
+# Blood decals left on the ground by bleeding players/NPCs.
+# These are synced across clients for all players to see.
+blood_trails:
+  enabled: true                     # Toggle blood trails on/off
+  removal_time: 1800000             # Time in ms before blood decals fade
+                                    # Default: 1800000 (30 minutes)
+  sync_interval: 500                # How often (ms) decal positions sync to
+                                    # the server. Lower = more accurate but
+                                    # higher network usage
+  decal_scale_min: 0.25             # Minimum blood decal size (randomized)
+  decal_scale_max: 0.75             # Maximum blood decal size (randomized)
+
+
+# ----------------------------------------------------------------------------
+# Medical System Settings
+# ----------------------------------------------------------------------------
+# Controls how treatments and medical items work.
+medical:
+  item_mode: "framework"            # "framework" = use inventory items from
+                                    #   your framework (bandages, kits, etc.)
+                                    # "standalone" = cooldown-based, no items
+                                    #   needed (good for servers without inventory)
+  treatment_distance: 2.0           # Max distance (meters) to treat another player
+  self_treatment_enabled: true      # Allow players to treat themselves
+                                    # (where applicable -- some treatments like
+                                    # CPR always require another player)
+  progress_bar: true                # Show a progress bar during treatments
+
+
+# ----------------------------------------------------------------------------
+# Weapon & Health Overrides
+# ----------------------------------------------------------------------------
+# These settings replace GTA's default damage and healing systems with the
+# custom wounding system. Disable at your own risk -- the injury system
+# expects to be the sole authority over player health.
+misc:
+  disable_default_weapon_damage: true   # Override GTA weapon damage with
+                                        # the custom wounding system
+  disable_health_regen: true            # Disable GTA's automatic health
+                                        # regeneration over time
+
+
+# ----------------------------------------------------------------------------
+# Analytics (Optional Telemetry)
+# ----------------------------------------------------------------------------
+# Anonymous usage telemetry to help improve the resource.
+# No personal or server-identifying data is ever collected.
+analytics:
+  enabled: false                    # Opt-in only -- disabled by default
+  interval: 10                      # Seconds between analytics reports
+
+
+# ----------------------------------------------------------------------------
+# Localization
+# ----------------------------------------------------------------------------
+# Language for all player-facing notifications and UI text.
+# Available languages are defined in the locales/ folder.
+localization:
+  active: "english"                 # Language file to use (without extension)
