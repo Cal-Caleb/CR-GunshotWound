@@ -184,7 +184,84 @@
 49979: { group: 0 }
 47495: { group: 0 }
 
-# --- Animal / Unknown Bones ---
-# These map to the torso as a fallback
-17916: { group: 3 }
-842:   { group: 3 }
+# --- Animal Bones ---
+# GTA V animal skeletons use different bone IDs than human peds.
+# Animals are mapped to the closest human zone equivalent:
+#   Head (0), Neck (1), Torso (2-3), Front Legs (4-5), Hind Legs (7-8), Paws/Hooves (9)
+
+# Animal Head
+17916:
+  group: 0
+  name: "SKEL_Head (Animal)"
+
+# Animal Spine / Torso
+842:
+  group: 3
+  name: "SKEL_Spine_Root (Animal)"
+27922:
+  group: 2
+  name: "SKEL_Spine2 (Animal)"
+24815:
+  group: 2
+  name: "SKEL_Spine3 (Animal)"
+
+# Animal Neck
+39317:
+  group: 1
+  name: "SKEL_Neck (shared human/animal)"
+
+# Animal Pelvis / Hips
+11816:
+  group: 3
+  name: "SKEL_Pelvis (shared human/animal)"
+
+# Animal Front Legs (mapped to upper/lower arms)
+# These are common across quadruped models
+55120:
+  group: 4
+  name: "SKEL_L_UpperArm (Animal Front Left)"
+53675:
+  group: 5
+  name: "SKEL_L_Forearm (Animal Front Left)"
+45109:
+  group: 4
+  name: "SKEL_R_UpperArm (Animal Front Right)"
+13065:
+  group: 5
+  name: "SKEL_R_Forearm (Animal Front Right)"
+
+# Animal Hind Legs (mapped to upper/lower legs)
+43312:
+  group: 7
+  name: "SKEL_L_Thigh (Animal Hind Left)"
+47085:
+  group: 8
+  name: "SKEL_L_Calf (Animal Hind Left)"
+56448:
+  group: 7
+  name: "SKEL_R_Thigh (Animal Hind Right)"
+10746:
+  group: 8
+  name: "SKEL_R_Calf (Animal Hind Right)"
+
+# Animal Paws / Hooves
+50675:
+  group: 9
+  name: "SKEL_L_Foot (Animal)"
+54187:
+  group: 9
+  name: "SKEL_R_Foot (Animal)"
+
+# Animal Tail (low-damage zone, map to lower torso)
+30438:
+  group: 3
+  name: "SKEL_Tail (Animal)"
+
+# Animal Jaw / Mouth
+35069:
+  group: 0
+  name: "SKEL_Jaw (Animal)"
+
+# --- Catch-all for Unknown Bones ---
+# Any bone not explicitly mapped defaults to torso (zone 3).
+# The detection system handles this in code as a fallback.
