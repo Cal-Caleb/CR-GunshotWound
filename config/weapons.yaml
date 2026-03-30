@@ -551,7 +551,7 @@ VALKYRIE_CANNON:
 
 # --- Fire / Heat (tick-based; throttled) ---
 WEAPON_MOLOTOV:
-  wound: "minor-sharp"
+  wound: "moderate-burn"
   name: "Molotov Cocktail"
   has_impact: true
   can_penetrate: false
@@ -559,7 +559,7 @@ WEAPON_MOLOTOV:
   time_between: 500
 
 WEAPON_FLARE:
-  wound: "minor-sharp"
+  wound: "minor-burn"
   name: "Flare"
   has_impact: true
   can_penetrate: false
@@ -567,7 +567,7 @@ WEAPON_FLARE:
   time_between: 500
 
 WEAPON_FLAREGUN:
-  wound: "minor-sharp"
+  wound: "minor-burn"
   name: "Flare Gun"
   has_impact: true
   can_penetrate: false
@@ -575,7 +575,7 @@ WEAPON_FLAREGUN:
   time_between: 500
 
 MOLOTOV:
-  wound: "minor-sharp"
+  wound: "moderate-burn"
   name: "Molotov (Hash)"
   has_impact: true
   can_penetrate: false
@@ -583,7 +583,7 @@ MOLOTOV:
   time_between: 500
 
 FLARE:
-  wound: "minor-sharp"
+  wound: "minor-burn"
   name: "Flare (Hash)"
   has_impact: true
   can_penetrate: false
@@ -591,7 +591,7 @@ FLARE:
   time_between: 500
 
 DIR_STEAM:
-  wound: "minor-sharp"
+  wound: "minor-burn"
   name: "Steam"
   has_impact: true
   can_penetrate: false
@@ -599,7 +599,7 @@ DIR_STEAM:
   time_between: 500
 
 WEAPON_FIRE:
-  wound: "mid-sharp"
+  wound: "severe-burn"
   name: "Fire"
   has_impact: true
   can_penetrate: false
@@ -607,7 +607,7 @@ WEAPON_FIRE:
   time_between: 500
 
 DIR_FLAME:
-  wound: "mid-sharp"
+  wound: "severe-burn"
   name: "Flame"
   has_impact: true
   can_penetrate: false
@@ -615,7 +615,7 @@ DIR_FLAME:
   time_between: 500
 
 DIR_FLAME_EXPLODE:
-  wound: "mid-sharp"
+  wound: "severe-burn"
   name: "Flame Explosion"
   has_impact: true
   can_penetrate: false
@@ -640,7 +640,7 @@ WEAPON_SMOKEGRENADE:
   time_between: 750
 
 WEAPON_BZGAS:
-  wound: "minor-blunt"
+  wound: "gas-inhalation"
   name: "BZ Gas"
   has_impact: true
   can_penetrate: false
@@ -648,7 +648,7 @@ WEAPON_BZGAS:
   time_between: 750
 
 DIR_GAS_CANISTER:
-  wound: "minor-blunt"
+  wound: "gas-inhalation"
   name: "Gas Canister"
   has_impact: true
   can_penetrate: false
