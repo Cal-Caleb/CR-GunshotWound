@@ -209,6 +209,10 @@ function GSW.ReduceBleeding(entity, zone, effectiveness)
     local bleeds = GSW.GetBleeds(entity)
     for uid, bleed in pairs(bleeds) do
         if bleed.zone == zone and not bleed.internal then
+            -- Store original rate for wound re-opening mechanic
+            if not bleed.original_rate then
+                bleed.original_rate = bleed.rate
+            end
             bleed.rate = bleed.rate * (1.0 - effectiveness)
             if bleed.rate < 0.5 then
                 GSW.RemoveBleed(entity, uid)
