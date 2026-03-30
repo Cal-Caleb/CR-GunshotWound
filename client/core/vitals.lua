@@ -228,6 +228,34 @@ local function UpdateVitals(entity, vitals, dt)
         vitals.diastolic_bp = math.lerp(baseDia * 0.85, 15, factor)
     end
 
+    -- === RESPIRATORY RATE ===
+    -- Calculated BEFORE SpO2 so respiratory depression can affect oxygenation
+    local baseRR = (cfg.defaults and cfg.defaults.respiratory_rate) or 16
+    local targetRR = baseRR
+
+    -- Pain increases respiratory rate (hyperventilation)
+    if vitals.pain > 20 then
+        targetRR = targetRR + (vitals.pain - 20) * 0.2
+    end
+
+    -- Blood loss drives compensatory tachypnea
+    if bloodPercent < 0.7 then
+        targetRR = targetRR + (0.7 - bloodPercent) * 30
+    end
+
+    -- Pneumothorax paradoxically increases rate (trying to compensate)
+    if vitals.has_pneumothorax then
+        targetRR = targetRR + vitals.pneumothorax_severity * 10
+    end
+
+    -- Opioid-induced respiratory depression (set externally by morphine side effect)
+    -- resp_rate may be pulled down by _StartRespiratoryDepression — don't fight it
+    if vitals.respiratory_rate and vitals.respiratory_rate < 12 then
+        targetRR = math.min(targetRR, vitals.respiratory_rate + 1)
+    end
+
+    vitals.respiratory_rate = math.lerp(vitals.respiratory_rate or baseRR, math.clamp(targetRR, 4, 40), math.min(1.0, dt * 1.5))
+
     -- === SpO2 ===
     local baseSpO2 = (cfg.defaults and cfg.defaults.spo2) or 99
     local targetSpO2 = baseSpO2
@@ -244,7 +272,52 @@ local function UpdateVitals(entity, vitals, dt)
         targetSpO2 = targetSpO2 - (0.5 - bloodPercent) * 40
     end
 
+    -- Low respiratory rate drops SpO2 (hypoventilation from opioids etc.)
+    if vitals.respiratory_rate < 10 then
+        local rrDeficit = (10 - vitals.respiratory_rate) / 10
+        targetSpO2 = targetSpO2 - rrDeficit * 15
+    end
+
     vitals.spo2 = math.clamp(math.lerp(vitals.spo2, targetSpO2, dt * 0.5), 0, 100)
+
+    -- === BODY TEMPERATURE ===
+    -- Hemorrhagic hypothermia: blood loss causes progressive hypothermia
+    -- Part of the "lethal triad" (hypothermia + acidosis + coagulopathy)
+    local baseTemp = (cfg.defaults and cfg.defaults.body_temp) or 37.0
+    local targetTemp = baseTemp
+
+    -- Blood loss causes hypothermia (less circulating warm blood)
+    if bloodPercent < 0.8 then
+        local deficit = 0.8 - bloodPercent
+        targetTemp = targetTemp - deficit * 5.0  -- Up to 4°C drop at 0% blood
+    end
+
+    -- Infection/sepsis causes fever (set externally by infection.lua)
+    -- body_temp may be elevated by infection — we don't override upward here
+    if vitals.body_temp > baseTemp then
+        -- Fever from infection — let it persist, slow natural cooling
+        targetTemp = math.max(targetTemp, vitals.body_temp - 0.02 * dt)
+    end
+
+    -- Shock causes hypothermia (poor peripheral perfusion)
+    if vitals.shock_stage >= 3 then
+        targetTemp = targetTemp - (vitals.shock_stage - 2) * 0.5
+    end
+
+    vitals.body_temp = math.lerp(vitals.body_temp or baseTemp, math.clamp(targetTemp, 32.0, 42.0), math.min(1.0, dt * 0.3))
+
+    -- Hypothermia worsens cardiac risk
+    if vitals.body_temp < 35.0 then
+        local hypothermiaFactor = (35.0 - vitals.body_temp) / 3.0  -- 0-1 scale over 35→32°C
+        -- Hypothermia makes heart rate erratic and slows it
+        vitals.heart_rate = vitals.heart_rate - hypothermiaFactor * 10 * dt
+        -- Increases cardiac arrest risk (handled by arrest check on next tick)
+        if vitals.body_temp < 33.0 and not vitals.in_cardiac_arrest then
+            if math.random() < hypothermiaFactor * 0.002 then
+                GSW.TriggerCardiacArrest(entity)
+            end
+        end
+    end
 
     -- === PAIN DECAY ===
     local painCfg = Config.Effects and Config.Effects.pain or {}
