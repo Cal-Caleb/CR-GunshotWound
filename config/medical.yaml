@@ -402,3 +402,191 @@ treatments:
         restore_amount: 500         # Restores 500 mL of volume
         restore_rate: 5             # Delivered at 5 mL per second
     side_effects: []
+
+  # --------------------------------------------------------------------------
+  # MORPHINE AUTOINJECTOR
+  # --------------------------------------------------------------------------
+  # Military-grade morphine autoinjector for severe pain management.
+  # Far more effective than oral painkillers but carries serious risks:
+  # respiratory depression (breathing slows) and reduced consciousness.
+  # The patient may become drowsy or fall unconscious if given too many doses.
+  #
+  # In real TCCC (Tactical Combat Casualty Care), morphine is administered
+  # as a 10mg IM injection, with a 10-minute wait between doses. We model
+  # this with a longer cooldown and stronger side effects than painkillers.
+  #
+  # WARNING: Giving morphine to a patient in hemorrhagic shock can be
+  # fatal -- the respiratory depression compounds with hypoxia. The system
+  # models this: SpO2 will drop faster if morphine is given during shock.
+  # --------------------------------------------------------------------------
+  morphine:
+    display_name: "Morphine Autoinjector"
+    description: "Inject morphine for severe pain relief. Risk of respiratory depression."
+    application_time: 3000          # 3 seconds (autoinjector to thigh)
+    can_self_apply: true            # Autoinjectors are designed for self-use
+    item_name: "morphine"
+    cooldown: 600000                # 10 minutes between doses (prevent overdose)
+    treats:
+      - condition: "pain"
+        max_severity: 1.0
+        effectiveness: 0.7          # Reduces pain by 70 points (very strong)
+        duration: 900000            # Effect lasts 15 minutes (900,000 ms)
+    side_effects:
+      - type: "respiratory_depression"
+        magnitude: 0.15             # 15% reduction in respiratory function
+        duration: 900000            # Lasts as long as pain relief
+      - type: "consciousness_reduction"
+        magnitude: 10               # -10 consciousness points
+        duration: 300000            # Drowsiness for 5 minutes
+
+  # --------------------------------------------------------------------------
+  # HEMOSTATIC GAUZE (QuikClot / Celox)
+  # --------------------------------------------------------------------------
+  # Combat gauze impregnated with a hemostatic agent (kaolin clay or
+  # chitosan) that accelerates blood clotting on contact. More effective
+  # than a standard bandage for moderate-to-severe wounds, including
+  # arterial bleeds that a regular bandage cannot control.
+  #
+  # In TCCC, hemostatic gauze is packed directly into the wound cavity and
+  # held under pressure for 3 minutes. This is modeled with a longer
+  # application time than a bandage but much higher effectiveness.
+  #
+  # Can be self-applied but is difficult and painful -- adds pain on use.
+  # --------------------------------------------------------------------------
+  hemostatic_gauze:
+    display_name: "Hemostatic Gauze"
+    description: "Pack a wound with clotting agent to stop severe bleeding including arterial."
+    application_time: 8000          # 8 seconds (packing + direct pressure)
+    can_self_apply: true
+    applicable_zones: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9]  # All zones
+    item_name: "hemostatic_gauze"
+    cooldown: 10000                 # 10 seconds
+    treats:
+      - condition: "external_bleeding"
+        max_severity: 1.0           # Effective on ALL severities including arterial
+        effectiveness: 0.95         # 95% bleed reduction (near-total)
+    side_effects:
+      - type: "pain"
+        magnitude: 20               # Packing gauze into a wound hurts
+
+  # --------------------------------------------------------------------------
+  # NASOPHARYNGEAL AIRWAY (NPA)
+  # --------------------------------------------------------------------------
+  # A flexible rubber tube inserted through the nostril into the
+  # nasopharynx to maintain an open airway. Used when a patient is
+  # semiconscious or unconscious and their airway may be obstructed
+  # by the tongue or swelling.
+  #
+  # The NPA improves oxygen saturation (SpO2) by ensuring air can reach
+  # the lungs. It does NOT treat pneumothorax (that requires a chest seal)
+  # but it helps with airway compromise from head/neck trauma.
+  #
+  # Cannot self-apply: requires another person to insert properly.
+  # Contraindicated for suspected skull base fractures (head zone 0).
+  # --------------------------------------------------------------------------
+  npa:
+    display_name: "Nasopharyngeal Airway"
+    description: "Insert an NPA tube to maintain airway patency in an unconscious patient."
+    application_time: 5000          # 5 seconds (lubricate and insert)
+    can_self_apply: false
+    applicable_zones: [0, 1]        # Inserted via nose (head/neck zone)
+    item_name: "npa"
+    cooldown: 60000                 # 60 seconds
+    treats:
+      - condition: "pneumothorax"
+        max_severity: 0.3           # Only helps mild airway issues, not lung collapse
+        effectiveness: 0.5
+      - condition: "unconsciousness"
+        max_severity: 0.5           # Helps airway, indirectly helps consciousness
+        effectiveness: 0.3
+        consciousness_boost: 10     # Slight consciousness improvement from better O2
+    side_effects:
+      - type: "pain"
+        magnitude: 10               # Insertion is uncomfortable
+
+  # --------------------------------------------------------------------------
+  # ISRAELI BANDAGE (Emergency Bandage)
+  # --------------------------------------------------------------------------
+  # Military-grade pressure dressing with an integrated pressure bar and
+  # closure bar. Significantly more effective than a standard bandage due
+  # to the built-in direct pressure mechanism. The standard of care in
+  # TCCC for extremity and junctional hemorrhage.
+  #
+  # Works on ALL zones including torso (unlike a tourniquet). The pressure
+  # bar allows application of focused pressure over the wound, making it
+  # effective against moderate-severity bleeding that a regular bandage
+  # cannot control.
+  # --------------------------------------------------------------------------
+  israeli_bandage:
+    display_name: "Israeli Bandage"
+    description: "Apply a pressure dressing with built-in pressure bar for superior bleed control."
+    application_time: 6000          # 6 seconds (wrap, tighten, secure)
+    can_self_apply: true
+    applicable_zones: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9]  # All zones
+    item_name: "israeli_bandage"
+    cooldown: 8000                  # 8 seconds
+    treats:
+      - condition: "external_bleeding"
+        max_severity: 0.85          # Better than bandage, not quite hemostatic gauze
+        effectiveness: 0.9          # 90% bleed reduction
+    side_effects: []
+
+  # --------------------------------------------------------------------------
+  # BURN DRESSING
+  # --------------------------------------------------------------------------
+  # Sterile gel-impregnated dressing specifically designed for thermal
+  # burns. Cools the burn surface, prevents contamination, and reduces
+  # pain on contact. Standard treatment for first and second-degree burns.
+  #
+  # Third-degree burns (full-thickness) require hospital care but the
+  # dressing still provides pain relief and contamination prevention.
+  #
+  # Can self-apply: just place it over the burn area.
+  # --------------------------------------------------------------------------
+  burn_dressing:
+    display_name: "Burn Dressing"
+    description: "Apply a cooling gel dressing to treat burns and reduce burn pain."
+    application_time: 4000          # 4 seconds
+    can_self_apply: true
+    applicable_zones: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9]  # All zones
+    item_name: "burn_dressing"
+    cooldown: 15000                 # 15 seconds
+    treats:
+      - condition: "external_bleeding"
+        max_severity: 0.3           # Minor bleed control (burns don't bleed much)
+        effectiveness: 0.5
+      - condition: "pain"
+        max_severity: 1.0
+        effectiveness: 0.3          # Reduces pain by 30 points
+        duration: 600000            # Pain relief for 10 minutes
+    side_effects: []
+
+  # --------------------------------------------------------------------------
+  # TRANEXAMIC ACID (TXA)
+  # --------------------------------------------------------------------------
+  # An antifibrinolytic drug given IV that prevents blood clots from
+  # breaking down. Standard in TCCC for any casualty with significant
+  # hemorrhage. Does NOT stop active bleeding on its own, but makes
+  # clots more stable so other treatments (bandages, gauze) hold better.
+  #
+  # In real medicine, TXA is given as a 1g IV bolus within 3 hours of
+  # injury. We model this as a systemic treatment that reduces overall
+  # bleed rates by 20% for 15 minutes.
+  #
+  # Cannot self-apply: requires IV access.
+  # --------------------------------------------------------------------------
+  txa:
+    display_name: "Tranexamic Acid (TXA)"
+    description: "Administer IV TXA to stabilize blood clots and slow all active bleeding."
+    application_time: 6000          # 6 seconds (draw up + slow IV push)
+    can_self_apply: false
+    item_name: "txa"
+    cooldown: 900000                # 15 minutes (one dose per casualty)
+    treats:
+      - condition: "external_bleeding"
+        max_severity: 1.0
+        effectiveness: 0.2          # 20% global bleed rate reduction
+      - condition: "internal_bleeding"
+        max_severity: 1.0
+        effectiveness: 0.2          # Also helps internal bleeding
+    side_effects: []
