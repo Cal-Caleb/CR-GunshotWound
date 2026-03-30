@@ -46,12 +46,33 @@ local function CreateDefaultVitals()
     }
 end
 
+--- Create vitals scaled for a specific entity (animals get different values)
+---@param entity number
+---@return table
+local function CreateVitalsForEntity(entity)
+    local vitals = CreateDefaultVitals()
+
+    -- Scale vitals for animals if the function exists
+    if GSW.GetEntityVitalScaling then
+        local scaledBlood, scaledHR = GSW.GetEntityVitalScaling(entity)
+        if scaledBlood then
+            vitals.blood_volume = scaledBlood
+            vitals.max_blood = scaledBlood
+        end
+        if scaledHR then
+            vitals.heart_rate = scaledHR
+        end
+    end
+
+    return vitals
+end
+
 --- Get or create vitals for an entity
 ---@param entity number Ped handle
 ---@return table vitals
 function GSW.GetVitals(entity)
     if not TrackedEntities[entity] then
-        TrackedEntities[entity] = CreateDefaultVitals()
+        TrackedEntities[entity] = CreateVitalsForEntity(entity)
     end
     return TrackedEntities[entity]
 end
