@@ -124,6 +124,22 @@ function GSW._HasCondition(entity, condition, zone)
         return vitals and vitals.consciousness < 40 or false
     elseif condition == "organ_damage" then
         return #GSW.GetOrganDamage(entity) > 0
+    elseif condition == "infection" then
+        if GSW.GetInfectionStage then
+            local stage = GSW.GetInfectionStage(entity)
+            return stage ~= nil and stage ~= "clean"
+        end
+    elseif condition == "burn" then
+        -- Check for any wound flagged as burn
+        local record = GSW.GetWoundRecord and GSW.GetWoundRecord(entity) or nil
+        if record then
+            for _, w in ipairs(record.wounds) do
+                if w.is_burn then return true end
+            end
+        end
+    elseif condition == "hypothermia" then
+        local vitals = GSW.HasVitals(entity) and GSW.GetVitals(entity) or nil
+        return vitals and vitals.body_temp < 35.0 or false
     end
     return false
 end
@@ -340,6 +356,26 @@ function GSW._ApplyTreatmentEffects(key, treatment, target, zone)
             if treat.consciousness_boost then
                 GSW.BoostConsciousness(target, treat.consciousness_boost)
             end
+
+        elseif condition == "infection" then
+            -- Antibiotics: clear early-stage infection
+            if GSW.ClearInfection then
+                local stage = GSW.GetInfectionStage and GSW.GetInfectionStage(target)
+                -- Only clear if not full sepsis (sepsis needs surgery + IV antibiotics)
+                if stage and stage ~= "sepsis" then
+                    GSW.ClearInfection(target)
+                elseif stage == "sepsis" then
+                    -- Partial improvement — slow sepsis progression
+                    local vitals = GSW.GetVitals(target)
+                    vitals.pain = math.max(0, vitals.pain - 10)
+                end
+            end
+
+        elseif condition == "hypothermia" then
+            -- Survival blanket: gradual rewarming
+            local tempRestore = treat.temp_restore or 2.0
+            local duration = treat.duration or 600000
+            GSW._StartRewarming(target, tempRestore, duration)
         end
     end
 
@@ -410,6 +446,28 @@ function GSW._StartRespiratoryDepression(entity, magnitude, duration)
         vitals.spo2 = math.max(85, (vitals.spo2 or 99) - reduction)
         -- Also slightly reduce respiratory rate
         vitals.resp_rate = math.max(8, (vitals.resp_rate or 16) - reduction * 0.5)
+    end, {}, {
+        ThreadEntity = entity,
+        TerminateOnDeath = true,
+        TerminateOnDespawn = true,
+    })
+end
+
+--- Gradual rewarming from survival blanket
+---@param entity number
+---@param totalDegrees number Degrees C to restore
+---@param duration number Duration in ms
+function GSW._StartRewarming(entity, totalDegrees, duration)
+    local endTime = GetGameTimer() + duration
+    local tickRate = 5000  -- every 5 seconds
+
+    GSW.NewThread(tickRate, function()
+        if GetGameTimer() >= endTime then return "done" end
+        if not DoesEntityExist(entity) or IsEntityDead(entity) then return "entity_gone" end
+
+        local vitals = GSW.GetVitals(entity)
+        local increment = totalDegrees * (tickRate / duration)
+        vitals.body_temp = math.min(37.0, (vitals.body_temp or 37.0) + increment)
     end, {}, {
         ThreadEntity = entity,
         TerminateOnDeath = true,

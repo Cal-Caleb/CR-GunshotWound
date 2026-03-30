@@ -590,3 +590,52 @@ treatments:
         max_severity: 1.0
         effectiveness: 0.2          # Also helps internal bleeding
     side_effects: []
+
+  # --------------------------------------------------------------------------
+  # ORAL ANTIBIOTICS (Moxifloxacin / "Combat Pill Pack")
+  # --------------------------------------------------------------------------
+  # Broad-spectrum fluoroquinolone antibiotic issued in TCCC "combat pill
+  # packs" to prevent wound infection. Effective against gram-positive and
+  # gram-negative bacteria. In the field, given as a single 400mg oral dose
+  # as early as possible after wounding.
+  #
+  # Clears contamination and early-stage local infection. Cannot reverse
+  # late-stage sepsis (that requires IV antibiotics + surgical debridement).
+  #
+  # Can self-apply: it's a pill.
+  # --------------------------------------------------------------------------
+  antibiotics:
+    display_name: "Antibiotics (Moxifloxacin)"
+    description: "Take oral antibiotics to prevent or treat wound infection."
+    application_time: 2000          # 2 seconds (swallow a pill)
+    can_self_apply: true
+    item_name: "antibiotics"
+    cooldown: 1800000               # 30 minutes (one dose)
+    treats:
+      - condition: "infection"
+        max_severity: 0.7           # Clears contamination + local infection, NOT sepsis
+        effectiveness: 0.9          # 90% effective at clearing early infection
+    side_effects: []
+
+  # --------------------------------------------------------------------------
+  # HYPOTHERMIA BLANKET (Blizzard Survival Blanket)
+  # --------------------------------------------------------------------------
+  # Reflective polyethylene blanket that prevents further heat loss in
+  # hemorrhagic casualties. Part of the "lethal triad" prevention in TCCC
+  # (hypothermia + acidosis + coagulopathy). Does not actively warm, but
+  # slows heat loss enough for the body to stabilize.
+  # --------------------------------------------------------------------------
+  hypothermia_blanket:
+    display_name: "Survival Blanket"
+    description: "Wrap patient in a reflective blanket to prevent hypothermic death."
+    application_time: 3000          # 3 seconds (unfold and wrap)
+    can_self_apply: true
+    item_name: "survival_blanket"
+    cooldown: 60000                 # 60 seconds
+    treats:
+      - condition: "hypothermia"
+        max_severity: 1.0
+        effectiveness: 0.6          # Raises body temp gradually
+        temp_restore: 2.0           # Degrees to restore over duration
+        duration: 600000            # 10 minutes of warming
+    side_effects: []

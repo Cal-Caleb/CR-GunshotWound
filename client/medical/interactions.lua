@@ -16,8 +16,8 @@ local TREATMENT_ORDER = {
     "tourniquet", "chest_seal", "splint",
     "painkillers", "morphine", "burn_dressing",
     "epinephrine", "npa", "txa",
-    "blood_bag", "saline",
-    "surgical_kit",
+    "blood_bag", "saline", "antibiotics",
+    "hypothermia_blanket", "surgical_kit",
     "defibrillator", "cpr",
 }
 
