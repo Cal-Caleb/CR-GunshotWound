@@ -21,304 +21,399 @@
 #                              5=T/L-Spine, 6=Clavicle, 7=Humerus,
 #                              8=Radius/Ulna, 9=Hand, 10=Finger, 11=Femur,
 #                              12=Tibia/Fibula, 13=Foot, 14=Toe)
+#
+# ============================================================================
+# ANATOMICAL NOTES
+# ============================================================================
+# Each side is differentiated based on real anatomy:
+#
+# HEAD: Front face has sinuses/eyes (ot=2), sides have temporal bone (thinner),
+#       back has thick occipital bone. Brain (ot=1) at deeper penetration.
+#
+# NECK: Front has trachea/larynx (airway ot=3), sides have carotid/jugular
+#       (high ad, ot=7 major vessels), back has cervical spine (high bd).
+#
+# UPPER CHEST: Front has sternum + heart/lungs. Left side has heart (higher
+#       ad/od), right side has right lung (slightly less critical). Back has
+#       thoracic spine and scapulae (higher bd, lower od).
+#
+# ABDOMEN: Front has less bony protection. Right side has liver (very
+#       vascular). Left side has spleen (bleeds heavily). Back has kidneys
+#       and lumbar spine.
+#
+# UPPER ARMS: Front has bicep + brachial artery. Inside (medial) mapped to
+#       right/left has neurovascular bundle. Back has tricep (muscle).
+#
+# THIGHS: Front has quadriceps. Medial (inner) has femoral artery/vein
+#       (highest ad in extremities). Back has sciatic nerve + hamstrings.
 # ============================================================================
 
 # Zone 0: Head (Skull / Brain)
+# Front = face (eyes, sinuses, thinner bone), Back = occipital (thickest skull bone)
+# Sides = temporal (thinnest skull bone, middle meningeal artery)
 0:
   name: "Head (Skull/Brain)"
   is_head: true
   insta_ragdoll: true
   front:
-    0: { pd: 0.80, ad: 0.35, bd: 0.95, od: 0.95, ot: 1, fat: false, bf: 0 }
-    1: { pd: 0.82, ad: 0.35, bd: 0.95, od: 0.95, ot: 1, fat: false, bf: 0 }
-    2: { pd: 0.85, ad: 0.35, bd: 0.95, od: 0.95, ot: 1, fat: false, bf: 0 }
-    3: { pd: 0.88, ad: 0.35, bd: 0.95, od: 0.95, ot: 1, fat: true,  bf: 1 }
-    4: { pd: 0.90, ad: 0.35, bd: 0.95, od: 0.95, ot: 1, fat: true,  bf: 1 }
+    # Face: sinuses, orbits, maxilla — thinner bone, eyes vulnerable
+    0: { pd: 0.65, ad: 0.25, bd: 0.60, od: 0.80, ot: 2, fat: false, bf: 0 }
+    1: { pd: 0.70, ad: 0.30, bd: 0.65, od: 0.85, ot: 2, fat: false, bf: 2 }
+    2: { pd: 0.75, ad: 0.35, bd: 0.70, od: 0.90, ot: 1, fat: false, bf: 2 }
+    3: { pd: 0.85, ad: 0.40, bd: 0.80, od: 0.95, ot: 1, fat: true,  bf: 1 }
+    4: { pd: 0.90, ad: 0.40, bd: 0.80, od: 0.98, ot: 1, fat: true,  bf: 1 }
   right:
-    0: { pd: 0.82, ad: 0.35, bd: 0.95, od: 0.95, ot: 1, fat: false, bf: 0 }
-    1: { pd: 0.84, ad: 0.35, bd: 0.95, od: 0.95, ot: 1, fat: false, bf: 0 }
-    2: { pd: 0.86, ad: 0.35, bd: 0.95, od: 0.95, ot: 1, fat: false, bf: 0 }
-    3: { pd: 0.89, ad: 0.35, bd: 0.95, od: 0.95, ot: 1, fat: true,  bf: 1 }
-    4: { pd: 0.91, ad: 0.35, bd: 0.95, od: 0.95, ot: 1, fat: true,  bf: 1 }
+    # Temporal: thinnest skull bone, middle meningeal artery behind it
+    0: { pd: 0.60, ad: 0.45, bd: 0.50, od: 0.85, ot: 1, fat: false, bf: 0 }
+    1: { pd: 0.65, ad: 0.50, bd: 0.55, od: 0.90, ot: 1, fat: false, bf: 1 }
+    2: { pd: 0.72, ad: 0.55, bd: 0.55, od: 0.95, ot: 1, fat: true,  bf: 1 }
+    3: { pd: 0.85, ad: 0.55, bd: 0.55, od: 0.98, ot: 1, fat: true,  bf: 1 }
+    4: { pd: 0.90, ad: 0.55, bd: 0.55, od: 0.98, ot: 1, fat: true,  bf: 1 }
   back:
-    0: { pd: 0.78, ad: 0.30, bd: 0.90, od: 0.95, ot: 1, fat: false, bf: 0 }
-    1: { pd: 0.80, ad: 0.30, bd: 0.90, od: 0.95, ot: 1, fat: false, bf: 0 }
-    2: { pd: 0.83, ad: 0.30, bd: 0.90, od: 0.95, ot: 1, fat: false, bf: 0 }
-    3: { pd: 0.87, ad: 0.30, bd: 0.90, od: 0.95, ot: 1, fat: true,  bf: 1 }
-    4: { pd: 0.90, ad: 0.30, bd: 0.90, od: 0.95, ot: 1, fat: true,  bf: 1 }
+    # Occipital: thickest skull bone, brainstem deep inside
+    0: { pd: 0.85, ad: 0.20, bd: 0.95, od: 0.70, ot: 8, fat: false, bf: 0 }
+    1: { pd: 0.88, ad: 0.20, bd: 0.95, od: 0.75, ot: 8, fat: false, bf: 0 }
+    2: { pd: 0.90, ad: 0.25, bd: 0.95, od: 0.85, ot: 1, fat: false, bf: 1 }
+    3: { pd: 0.92, ad: 0.30, bd: 0.95, od: 0.95, ot: 1, fat: true,  bf: 1 }
+    4: { pd: 0.95, ad: 0.30, bd: 0.95, od: 0.98, ot: 1, fat: true,  bf: 1 }
   left:
-    0: { pd: 0.82, ad: 0.35, bd: 0.95, od: 0.95, ot: 1, fat: false, bf: 0 }
-    1: { pd: 0.84, ad: 0.35, bd: 0.95, od: 0.95, ot: 1, fat: false, bf: 0 }
-    2: { pd: 0.86, ad: 0.35, bd: 0.95, od: 0.95, ot: 1, fat: false, bf: 0 }
-    3: { pd: 0.89, ad: 0.35, bd: 0.95, od: 0.95, ot: 1, fat: true,  bf: 1 }
-    4: { pd: 0.91, ad: 0.35, bd: 0.95, od: 0.95, ot: 1, fat: true,  bf: 1 }
+    # Temporal (mirrored): same as right
+    0: { pd: 0.60, ad: 0.45, bd: 0.50, od: 0.85, ot: 1, fat: false, bf: 0 }
+    1: { pd: 0.65, ad: 0.50, bd: 0.55, od: 0.90, ot: 1, fat: false, bf: 1 }
+    2: { pd: 0.72, ad: 0.55, bd: 0.55, od: 0.95, ot: 1, fat: true,  bf: 1 }
+    3: { pd: 0.85, ad: 0.55, bd: 0.55, od: 0.98, ot: 1, fat: true,  bf: 1 }
+    4: { pd: 0.90, ad: 0.55, bd: 0.55, od: 0.98, ot: 1, fat: true,  bf: 1 }
 
 # Zone 1: Neck
+# Front = trachea/larynx (airway), Sides = carotid/jugular (massive vessels),
+# Back = cervical spine (C-spine fracture risk, spinal cord)
 1:
   name: "Neck"
   is_head: false
   insta_ragdoll: true
   front:
-    0: { pd: 0.30, ad: 0.80, bd: 0.40, od: 0.70, ot: 3, fat: false, bf: 0 }
-    1: { pd: 0.35, ad: 0.80, bd: 0.40, od: 0.70, ot: 3, fat: false, bf: 0 }
-    2: { pd: 0.40, ad: 0.80, bd: 0.40, od: 0.70, ot: 3, fat: true,  bf: 0 }
-    3: { pd: 0.50, ad: 0.80, bd: 0.40, od: 0.70, ot: 3, fat: true,  bf: 3 }
-    4: { pd: 0.55, ad: 0.80, bd: 0.40, od: 0.70, ot: 3, fat: true,  bf: 3 }
+    # Anterior: trachea, larynx, thyroid, esophagus — airway compromise
+    0: { pd: 0.25, ad: 0.50, bd: 0.20, od: 0.75, ot: 3, fat: false, bf: 0 }
+    1: { pd: 0.30, ad: 0.60, bd: 0.25, od: 0.80, ot: 3, fat: false, bf: 0 }
+    2: { pd: 0.35, ad: 0.70, bd: 0.30, od: 0.85, ot: 3, fat: true,  bf: 0 }
+    3: { pd: 0.45, ad: 0.75, bd: 0.35, od: 0.90, ot: 3, fat: true,  bf: 3 }
+    4: { pd: 0.50, ad: 0.80, bd: 0.35, od: 0.90, ot: 3, fat: true,  bf: 3 }
   right:
-    0: { pd: 0.28, ad: 0.85, bd: 0.35, od: 0.65, ot: 7, fat: false, bf: 0 }
-    1: { pd: 0.33, ad: 0.85, bd: 0.35, od: 0.65, ot: 7, fat: false, bf: 0 }
-    2: { pd: 0.38, ad: 0.85, bd: 0.35, od: 0.65, ot: 7, fat: true,  bf: 0 }
-    3: { pd: 0.48, ad: 0.85, bd: 0.35, od: 0.65, ot: 7, fat: true,  bf: 3 }
-    4: { pd: 0.53, ad: 0.85, bd: 0.35, od: 0.65, ot: 7, fat: true,  bf: 3 }
+    # Lateral: carotid artery, internal jugular vein — catastrophic hemorrhage
+    0: { pd: 0.22, ad: 0.90, bd: 0.15, od: 0.60, ot: 7, fat: false, bf: 0 }
+    1: { pd: 0.28, ad: 0.92, bd: 0.20, od: 0.65, ot: 7, fat: true,  bf: 0 }
+    2: { pd: 0.35, ad: 0.95, bd: 0.25, od: 0.70, ot: 7, fat: true,  bf: 0 }
+    3: { pd: 0.45, ad: 0.95, bd: 0.30, od: 0.75, ot: 7, fat: true,  bf: 3 }
+    4: { pd: 0.50, ad: 0.95, bd: 0.30, od: 0.75, ot: 7, fat: true,  bf: 3 }
   back:
-    0: { pd: 0.35, ad: 0.60, bd: 0.50, od: 0.60, ot: 3, fat: false, bf: 0 }
-    1: { pd: 0.40, ad: 0.60, bd: 0.50, od: 0.60, ot: 3, fat: false, bf: 0 }
-    2: { pd: 0.45, ad: 0.60, bd: 0.50, od: 0.60, ot: 3, fat: true,  bf: 3 }
-    3: { pd: 0.55, ad: 0.60, bd: 0.50, od: 0.60, ot: 3, fat: true,  bf: 3 }
-    4: { pd: 0.60, ad: 0.60, bd: 0.50, od: 0.60, ot: 3, fat: true,  bf: 3 }
+    # Posterior: cervical spine, vertebral arteries, spinal cord
+    0: { pd: 0.40, ad: 0.35, bd: 0.70, od: 0.50, ot: 8, fat: false, bf: 0 }
+    1: { pd: 0.45, ad: 0.40, bd: 0.75, od: 0.55, ot: 8, fat: false, bf: 0 }
+    2: { pd: 0.50, ad: 0.45, bd: 0.80, od: 0.70, ot: 3, fat: true,  bf: 3 }
+    3: { pd: 0.60, ad: 0.50, bd: 0.85, od: 0.85, ot: 3, fat: true,  bf: 3 }
+    4: { pd: 0.65, ad: 0.50, bd: 0.85, od: 0.85, ot: 3, fat: true,  bf: 3 }
   left:
-    0: { pd: 0.28, ad: 0.85, bd: 0.35, od: 0.65, ot: 7, fat: false, bf: 0 }
-    1: { pd: 0.33, ad: 0.85, bd: 0.35, od: 0.65, ot: 7, fat: false, bf: 0 }
-    2: { pd: 0.38, ad: 0.85, bd: 0.35, od: 0.65, ot: 7, fat: true,  bf: 0 }
-    3: { pd: 0.48, ad: 0.85, bd: 0.35, od: 0.65, ot: 7, fat: true,  bf: 3 }
-    4: { pd: 0.53, ad: 0.85, bd: 0.35, od: 0.65, ot: 7, fat: true,  bf: 3 }
+    # Lateral (mirrored): carotid/jugular
+    0: { pd: 0.22, ad: 0.90, bd: 0.15, od: 0.60, ot: 7, fat: false, bf: 0 }
+    1: { pd: 0.28, ad: 0.92, bd: 0.20, od: 0.65, ot: 7, fat: true,  bf: 0 }
+    2: { pd: 0.35, ad: 0.95, bd: 0.25, od: 0.70, ot: 7, fat: true,  bf: 0 }
+    3: { pd: 0.45, ad: 0.95, bd: 0.30, od: 0.75, ot: 7, fat: true,  bf: 3 }
+    4: { pd: 0.50, ad: 0.95, bd: 0.30, od: 0.75, ot: 7, fat: true,  bf: 3 }
 
 # Zone 2: Upper Chest (Heart, Lungs, Upper Spine)
+# Front = sternum, heart (left-of-center), lungs
+# Left = heart is predominantly left — higher ad/od, higher fatality
+# Right = right lung, less critical than left
+# Back = scapulae, thoracic spine — high bone density, harder to penetrate
 2:
   name: "Upper Chest"
   is_head: false
   insta_ragdoll: false
   front:
-    0: { pd: 0.50, ad: 0.50, bd: 0.60, od: 0.80, ot: 4, fat: false, bf: 0 }
-    1: { pd: 0.55, ad: 0.50, bd: 0.60, od: 0.80, ot: 4, fat: false, bf: 0 }
-    2: { pd: 0.60, ad: 0.50, bd: 0.60, od: 0.80, ot: 4, fat: false, bf: 4 }
-    3: { pd: 0.70, ad: 0.50, bd: 0.60, od: 0.80, ot: 4, fat: true,  bf: 4 }
-    4: { pd: 0.75, ad: 0.50, bd: 0.60, od: 0.80, ot: 4, fat: true,  bf: 4 }
+    # Sternum, heart behind it, bilateral lungs
+    0: { pd: 0.55, ad: 0.45, bd: 0.65, od: 0.75, ot: 4, fat: false, bf: 0 }
+    1: { pd: 0.60, ad: 0.50, bd: 0.65, od: 0.80, ot: 4, fat: false, bf: 4 }
+    2: { pd: 0.65, ad: 0.55, bd: 0.65, od: 0.85, ot: 4, fat: false, bf: 4 }
+    3: { pd: 0.75, ad: 0.60, bd: 0.65, od: 0.90, ot: 4, fat: true,  bf: 4 }
+    4: { pd: 0.80, ad: 0.65, bd: 0.65, od: 0.90, ot: 4, fat: true,  bf: 4 }
   right:
-    0: { pd: 0.45, ad: 0.40, bd: 0.50, od: 0.70, ot: 4, fat: false, bf: 0 }
-    1: { pd: 0.50, ad: 0.40, bd: 0.50, od: 0.70, ot: 4, fat: false, bf: 0 }
-    2: { pd: 0.55, ad: 0.40, bd: 0.50, od: 0.70, ot: 4, fat: false, bf: 4 }
-    3: { pd: 0.65, ad: 0.40, bd: 0.50, od: 0.70, ot: 4, fat: true,  bf: 4 }
-    4: { pd: 0.70, ad: 0.40, bd: 0.50, od: 0.70, ot: 4, fat: true,  bf: 4 }
+    # Right lung, right ribs — no heart on this side
+    0: { pd: 0.40, ad: 0.30, bd: 0.50, od: 0.65, ot: 4, fat: false, bf: 0 }
+    1: { pd: 0.45, ad: 0.35, bd: 0.55, od: 0.70, ot: 4, fat: false, bf: 4 }
+    2: { pd: 0.50, ad: 0.35, bd: 0.55, od: 0.75, ot: 4, fat: false, bf: 4 }
+    3: { pd: 0.60, ad: 0.40, bd: 0.55, od: 0.80, ot: 4, fat: true,  bf: 4 }
+    4: { pd: 0.65, ad: 0.40, bd: 0.55, od: 0.80, ot: 4, fat: true,  bf: 4 }
   back:
-    0: { pd: 0.55, ad: 0.45, bd: 0.70, od: 0.75, ot: 4, fat: false, bf: 0 }
-    1: { pd: 0.60, ad: 0.45, bd: 0.70, od: 0.75, ot: 4, fat: false, bf: 0 }
-    2: { pd: 0.65, ad: 0.45, bd: 0.70, od: 0.75, ot: 4, fat: false, bf: 5 }
-    3: { pd: 0.75, ad: 0.45, bd: 0.70, od: 0.75, ot: 4, fat: true,  bf: 5 }
-    4: { pd: 0.80, ad: 0.45, bd: 0.70, od: 0.75, ot: 4, fat: true,  bf: 5 }
+    # Scapulae + thoracic spine + posterior ribs — very bony, spinal cord risk
+    0: { pd: 0.65, ad: 0.30, bd: 0.80, od: 0.55, ot: 8, fat: false, bf: 0 }
+    1: { pd: 0.70, ad: 0.35, bd: 0.82, od: 0.60, ot: 8, fat: false, bf: 4 }
+    2: { pd: 0.75, ad: 0.40, bd: 0.85, od: 0.70, ot: 4, fat: false, bf: 5 }
+    3: { pd: 0.82, ad: 0.45, bd: 0.85, od: 0.80, ot: 4, fat: true,  bf: 5 }
+    4: { pd: 0.85, ad: 0.45, bd: 0.85, od: 0.80, ot: 4, fat: true,  bf: 5 }
   left:
-    0: { pd: 0.48, ad: 0.55, bd: 0.50, od: 0.75, ot: 4, fat: false, bf: 0 }
-    1: { pd: 0.53, ad: 0.55, bd: 0.50, od: 0.75, ot: 4, fat: false, bf: 0 }
-    2: { pd: 0.58, ad: 0.55, bd: 0.50, od: 0.75, ot: 4, fat: false, bf: 4 }
-    3: { pd: 0.68, ad: 0.55, bd: 0.50, od: 0.75, ot: 4, fat: true,  bf: 4 }
-    4: { pd: 0.73, ad: 0.55, bd: 0.50, od: 0.75, ot: 4, fat: true,  bf: 4 }
+    # LEFT SIDE = HEART SIDE — highest cardiac risk in all of chest
+    0: { pd: 0.45, ad: 0.60, bd: 0.50, od: 0.80, ot: 4, fat: false, bf: 0 }
+    1: { pd: 0.50, ad: 0.65, bd: 0.55, od: 0.85, ot: 4, fat: false, bf: 4 }
+    2: { pd: 0.58, ad: 0.70, bd: 0.55, od: 0.90, ot: 4, fat: true,  bf: 4 }
+    3: { pd: 0.68, ad: 0.75, bd: 0.55, od: 0.95, ot: 4, fat: true,  bf: 4 }
+    4: { pd: 0.75, ad: 0.80, bd: 0.55, od: 0.95, ot: 4, fat: true,  bf: 4 }
 
-# Zone 3: Lower Chest / Abdomen (Liver, Spleen, Kidneys, Intestines)
+# Zone 3: Lower Chest / Abdomen (Liver, Spleen, Kidneys, Intestines, Aorta)
+# Front = little bony protection, bowel/mesentery
+# Right = liver (highly vascular, bleeds heavily)
+# Left = spleen (ruptures easily, heavy hemorrhage)
+# Back = kidneys, lumbar spine, retroperitoneal aorta
 3:
   name: "Lower Chest / Abdomen"
   is_head: false
   insta_ragdoll: false
   front:
-    0: { pd: 0.30, ad: 0.40, bd: 0.30, od: 0.70, ot: 5, fat: false, bf: 0 }
-    1: { pd: 0.35, ad: 0.40, bd: 0.30, od: 0.70, ot: 5, fat: false, bf: 0 }
-    2: { pd: 0.40, ad: 0.40, bd: 0.30, od: 0.70, ot: 5, fat: false, bf: 0 }
-    3: { pd: 0.55, ad: 0.40, bd: 0.30, od: 0.70, ot: 5, fat: true,  bf: 5 }
-    4: { pd: 0.60, ad: 0.40, bd: 0.30, od: 0.70, ot: 5, fat: true,  bf: 5 }
+    # Anterior abdomen: bowel, mesentery, inferior vena cava
+    0: { pd: 0.25, ad: 0.30, bd: 0.15, od: 0.60, ot: 5, fat: false, bf: 0 }
+    1: { pd: 0.30, ad: 0.35, bd: 0.15, od: 0.65, ot: 5, fat: false, bf: 0 }
+    2: { pd: 0.35, ad: 0.40, bd: 0.20, od: 0.70, ot: 5, fat: false, bf: 0 }
+    3: { pd: 0.48, ad: 0.50, bd: 0.25, od: 0.80, ot: 5, fat: true,  bf: 0 }
+    4: { pd: 0.55, ad: 0.55, bd: 0.25, od: 0.85, ot: 5, fat: true,  bf: 0 }
   right:
-    0: { pd: 0.28, ad: 0.35, bd: 0.25, od: 0.65, ot: 5, fat: false, bf: 0 }
-    1: { pd: 0.33, ad: 0.35, bd: 0.25, od: 0.65, ot: 5, fat: false, bf: 0 }
-    2: { pd: 0.38, ad: 0.35, bd: 0.25, od: 0.65, ot: 5, fat: false, bf: 0 }
-    3: { pd: 0.50, ad: 0.35, bd: 0.25, od: 0.65, ot: 5, fat: true,  bf: 0 }
-    4: { pd: 0.55, ad: 0.35, bd: 0.25, od: 0.65, ot: 5, fat: true,  bf: 0 }
+    # RIGHT = LIVER — most vascular solid organ, heavy hemorrhage
+    0: { pd: 0.30, ad: 0.50, bd: 0.25, od: 0.75, ot: 5, fat: false, bf: 0 }
+    1: { pd: 0.35, ad: 0.55, bd: 0.30, od: 0.80, ot: 5, fat: false, bf: 0 }
+    2: { pd: 0.40, ad: 0.60, bd: 0.30, od: 0.85, ot: 5, fat: false, bf: 4 }
+    3: { pd: 0.52, ad: 0.70, bd: 0.35, od: 0.90, ot: 5, fat: true,  bf: 4 }
+    4: { pd: 0.58, ad: 0.75, bd: 0.35, od: 0.90, ot: 5, fat: true,  bf: 4 }
   back:
-    0: { pd: 0.35, ad: 0.45, bd: 0.40, od: 0.60, ot: 5, fat: false, bf: 0 }
-    1: { pd: 0.40, ad: 0.45, bd: 0.40, od: 0.60, ot: 5, fat: false, bf: 0 }
-    2: { pd: 0.45, ad: 0.45, bd: 0.40, od: 0.60, ot: 5, fat: false, bf: 5 }
-    3: { pd: 0.58, ad: 0.45, bd: 0.40, od: 0.60, ot: 5, fat: true,  bf: 5 }
-    4: { pd: 0.63, ad: 0.45, bd: 0.40, od: 0.60, ot: 5, fat: true,  bf: 5 }
+    # Posterior: kidneys (retroperitoneal), lumbar spine, abdominal aorta
+    0: { pd: 0.40, ad: 0.45, bd: 0.50, od: 0.55, ot: 5, fat: false, bf: 0 }
+    1: { pd: 0.45, ad: 0.50, bd: 0.55, od: 0.60, ot: 5, fat: false, bf: 0 }
+    2: { pd: 0.50, ad: 0.55, bd: 0.60, od: 0.70, ot: 5, fat: false, bf: 5 }
+    3: { pd: 0.62, ad: 0.65, bd: 0.65, od: 0.80, ot: 7, fat: true,  bf: 5 }
+    4: { pd: 0.68, ad: 0.70, bd: 0.65, od: 0.85, ot: 7, fat: true,  bf: 5 }
   left:
-    0: { pd: 0.28, ad: 0.35, bd: 0.25, od: 0.65, ot: 5, fat: false, bf: 0 }
-    1: { pd: 0.33, ad: 0.35, bd: 0.25, od: 0.65, ot: 5, fat: false, bf: 0 }
-    2: { pd: 0.38, ad: 0.35, bd: 0.25, od: 0.65, ot: 5, fat: false, bf: 0 }
-    3: { pd: 0.50, ad: 0.35, bd: 0.25, od: 0.65, ot: 5, fat: true,  bf: 0 }
-    4: { pd: 0.55, ad: 0.35, bd: 0.25, od: 0.65, ot: 5, fat: true,  bf: 0 }
+    # LEFT = SPLEEN — ruptures easily, capsule tears = massive bleeding
+    0: { pd: 0.28, ad: 0.55, bd: 0.20, od: 0.70, ot: 5, fat: false, bf: 0 }
+    1: { pd: 0.33, ad: 0.60, bd: 0.25, od: 0.75, ot: 5, fat: false, bf: 0 }
+    2: { pd: 0.38, ad: 0.65, bd: 0.25, od: 0.80, ot: 5, fat: false, bf: 4 }
+    3: { pd: 0.50, ad: 0.75, bd: 0.30, od: 0.88, ot: 5, fat: true,  bf: 4 }
+    4: { pd: 0.56, ad: 0.80, bd: 0.30, od: 0.90, ot: 5, fat: true,  bf: 4 }
 
 # Zone 4: Upper Arms (Shoulder to Elbow)
+# Front = bicep, brachial artery runs medially
+# Medial (right/left) = brachial artery and vein, median nerve
+# Back = tricep, lower vascular density
 4:
   name: "Upper Arms"
   is_head: false
   insta_ragdoll: false
   front:
-    0: { pd: 0.20, ad: 0.25, bd: 0.50, od: 0.10, ot: 8, fat: false, bf: 0 }
-    1: { pd: 0.25, ad: 0.25, bd: 0.50, od: 0.10, ot: 8, fat: false, bf: 0 }
-    2: { pd: 0.30, ad: 0.25, bd: 0.50, od: 0.10, ot: 8, fat: false, bf: 7 }
-    3: { pd: 0.40, ad: 0.25, bd: 0.50, od: 0.10, ot: 8, fat: false, bf: 7 }
-    4: { pd: 0.45, ad: 0.25, bd: 0.50, od: 0.10, ot: 8, fat: false, bf: 7 }
+    # Anterior: bicep, brachial artery deep
+    0: { pd: 0.20, ad: 0.25, bd: 0.45, od: 0.10, ot: 8, fat: false, bf: 0 }
+    1: { pd: 0.25, ad: 0.30, bd: 0.50, od: 0.15, ot: 8, fat: false, bf: 0 }
+    2: { pd: 0.30, ad: 0.35, bd: 0.55, od: 0.15, ot: 8, fat: false, bf: 7 }
+    3: { pd: 0.40, ad: 0.40, bd: 0.60, od: 0.20, ot: 8, fat: false, bf: 7 }
+    4: { pd: 0.45, ad: 0.40, bd: 0.60, od: 0.20, ot: 8, fat: false, bf: 7 }
   right:
-    0: { pd: 0.18, ad: 0.30, bd: 0.45, od: 0.10, ot: 7, fat: false, bf: 0 }
-    1: { pd: 0.23, ad: 0.30, bd: 0.45, od: 0.10, ot: 7, fat: false, bf: 0 }
-    2: { pd: 0.28, ad: 0.30, bd: 0.45, od: 0.10, ot: 7, fat: false, bf: 7 }
-    3: { pd: 0.38, ad: 0.30, bd: 0.45, od: 0.10, ot: 7, fat: false, bf: 7 }
-    4: { pd: 0.43, ad: 0.30, bd: 0.45, od: 0.10, ot: 7, fat: false, bf: 7 }
+    # Medial: brachial artery/vein, neurovascular bundle exposed
+    0: { pd: 0.18, ad: 0.45, bd: 0.35, od: 0.15, ot: 7, fat: false, bf: 0 }
+    1: { pd: 0.22, ad: 0.50, bd: 0.40, od: 0.15, ot: 7, fat: false, bf: 0 }
+    2: { pd: 0.28, ad: 0.55, bd: 0.45, od: 0.20, ot: 7, fat: false, bf: 7 }
+    3: { pd: 0.38, ad: 0.60, bd: 0.50, od: 0.20, ot: 7, fat: false, bf: 7 }
+    4: { pd: 0.43, ad: 0.60, bd: 0.50, od: 0.20, ot: 7, fat: false, bf: 7 }
   back:
-    0: { pd: 0.20, ad: 0.20, bd: 0.50, od: 0.10, ot: 8, fat: false, bf: 0 }
-    1: { pd: 0.25, ad: 0.20, bd: 0.50, od: 0.10, ot: 8, fat: false, bf: 0 }
-    2: { pd: 0.30, ad: 0.20, bd: 0.50, od: 0.10, ot: 8, fat: false, bf: 7 }
-    3: { pd: 0.40, ad: 0.20, bd: 0.50, od: 0.10, ot: 8, fat: false, bf: 7 }
-    4: { pd: 0.45, ad: 0.20, bd: 0.50, od: 0.10, ot: 8, fat: false, bf: 7 }
+    # Posterior: tricep, less vascular, humerus accessible
+    0: { pd: 0.22, ad: 0.15, bd: 0.50, od: 0.08, ot: 8, fat: false, bf: 0 }
+    1: { pd: 0.27, ad: 0.18, bd: 0.55, od: 0.10, ot: 8, fat: false, bf: 0 }
+    2: { pd: 0.32, ad: 0.20, bd: 0.60, od: 0.10, ot: 8, fat: false, bf: 7 }
+    3: { pd: 0.42, ad: 0.22, bd: 0.65, od: 0.12, ot: 8, fat: false, bf: 7 }
+    4: { pd: 0.47, ad: 0.22, bd: 0.65, od: 0.12, ot: 8, fat: false, bf: 7 }
   left:
-    0: { pd: 0.18, ad: 0.30, bd: 0.45, od: 0.10, ot: 7, fat: false, bf: 0 }
-    1: { pd: 0.23, ad: 0.30, bd: 0.45, od: 0.10, ot: 7, fat: false, bf: 0 }
-    2: { pd: 0.28, ad: 0.30, bd: 0.45, od: 0.10, ot: 7, fat: false, bf: 7 }
-    3: { pd: 0.38, ad: 0.30, bd: 0.45, od: 0.10, ot: 7, fat: false, bf: 7 }
-    4: { pd: 0.43, ad: 0.30, bd: 0.45, od: 0.10, ot: 7, fat: false, bf: 7 }
+    # Medial (mirrored)
+    0: { pd: 0.18, ad: 0.45, bd: 0.35, od: 0.15, ot: 7, fat: false, bf: 0 }
+    1: { pd: 0.22, ad: 0.50, bd: 0.40, od: 0.15, ot: 7, fat: false, bf: 0 }
+    2: { pd: 0.28, ad: 0.55, bd: 0.45, od: 0.20, ot: 7, fat: false, bf: 7 }
+    3: { pd: 0.38, ad: 0.60, bd: 0.50, od: 0.20, ot: 7, fat: false, bf: 7 }
+    4: { pd: 0.43, ad: 0.60, bd: 0.50, od: 0.20, ot: 7, fat: false, bf: 7 }
 
 # Zone 5: Lower Arms (Elbow to Wrist)
+# Two parallel bones (radius + ulna), radial/ulnar arteries
+# Front (volar/palmar) = arteries closer to surface
+# Back (dorsal) = extensor tendons, less vascular
 5:
   name: "Lower Arms"
   is_head: false
   insta_ragdoll: false
   front:
-    0: { pd: 0.15, ad: 0.15, bd: 0.45, od: 0.05, ot: 8, fat: false, bf: 0 }
-    1: { pd: 0.20, ad: 0.15, bd: 0.45, od: 0.05, ot: 8, fat: false, bf: 0 }
-    2: { pd: 0.25, ad: 0.15, bd: 0.45, od: 0.05, ot: 8, fat: false, bf: 8 }
-    3: { pd: 0.35, ad: 0.15, bd: 0.45, od: 0.05, ot: 8, fat: false, bf: 8 }
-    4: { pd: 0.40, ad: 0.15, bd: 0.45, od: 0.05, ot: 8, fat: false, bf: 8 }
+    # Volar: radial + ulnar arteries, flexor tendons
+    0: { pd: 0.15, ad: 0.25, bd: 0.40, od: 0.05, ot: 8, fat: false, bf: 0 }
+    1: { pd: 0.20, ad: 0.30, bd: 0.45, od: 0.08, ot: 8, fat: false, bf: 0 }
+    2: { pd: 0.25, ad: 0.35, bd: 0.50, od: 0.08, ot: 8, fat: false, bf: 8 }
+    3: { pd: 0.35, ad: 0.40, bd: 0.55, od: 0.10, ot: 8, fat: false, bf: 8 }
+    4: { pd: 0.40, ad: 0.40, bd: 0.55, od: 0.10, ot: 8, fat: false, bf: 8 }
   right:
-    0: { pd: 0.15, ad: 0.15, bd: 0.45, od: 0.05, ot: 8, fat: false, bf: 0 }
-    1: { pd: 0.20, ad: 0.15, bd: 0.45, od: 0.05, ot: 8, fat: false, bf: 0 }
-    2: { pd: 0.25, ad: 0.15, bd: 0.45, od: 0.05, ot: 8, fat: false, bf: 8 }
-    3: { pd: 0.35, ad: 0.15, bd: 0.45, od: 0.05, ot: 8, fat: false, bf: 8 }
-    4: { pd: 0.40, ad: 0.15, bd: 0.45, od: 0.05, ot: 8, fat: false, bf: 8 }
+    # Lateral (radial side): radial artery at wrist
+    0: { pd: 0.14, ad: 0.20, bd: 0.42, od: 0.05, ot: 8, fat: false, bf: 0 }
+    1: { pd: 0.19, ad: 0.25, bd: 0.45, od: 0.05, ot: 8, fat: false, bf: 0 }
+    2: { pd: 0.24, ad: 0.28, bd: 0.48, od: 0.05, ot: 8, fat: false, bf: 8 }
+    3: { pd: 0.34, ad: 0.30, bd: 0.52, od: 0.08, ot: 8, fat: false, bf: 8 }
+    4: { pd: 0.39, ad: 0.30, bd: 0.52, od: 0.08, ot: 8, fat: false, bf: 8 }
   back:
-    0: { pd: 0.15, ad: 0.15, bd: 0.45, od: 0.05, ot: 8, fat: false, bf: 0 }
-    1: { pd: 0.20, ad: 0.15, bd: 0.45, od: 0.05, ot: 8, fat: false, bf: 0 }
-    2: { pd: 0.25, ad: 0.15, bd: 0.45, od: 0.05, ot: 8, fat: false, bf: 8 }
-    3: { pd: 0.35, ad: 0.15, bd: 0.45, od: 0.05, ot: 8, fat: false, bf: 8 }
-    4: { pd: 0.40, ad: 0.15, bd: 0.45, od: 0.05, ot: 8, fat: false, bf: 8 }
+    # Dorsal: extensor tendons, less vascular
+    0: { pd: 0.14, ad: 0.10, bd: 0.45, od: 0.03, ot: 8, fat: false, bf: 0 }
+    1: { pd: 0.18, ad: 0.12, bd: 0.48, od: 0.05, ot: 8, fat: false, bf: 0 }
+    2: { pd: 0.22, ad: 0.15, bd: 0.50, od: 0.05, ot: 8, fat: false, bf: 8 }
+    3: { pd: 0.32, ad: 0.18, bd: 0.55, od: 0.05, ot: 8, fat: false, bf: 8 }
+    4: { pd: 0.38, ad: 0.18, bd: 0.55, od: 0.05, ot: 8, fat: false, bf: 8 }
   left:
-    0: { pd: 0.15, ad: 0.15, bd: 0.45, od: 0.05, ot: 8, fat: false, bf: 0 }
-    1: { pd: 0.20, ad: 0.15, bd: 0.45, od: 0.05, ot: 8, fat: false, bf: 0 }
-    2: { pd: 0.25, ad: 0.15, bd: 0.45, od: 0.05, ot: 8, fat: false, bf: 8 }
-    3: { pd: 0.35, ad: 0.15, bd: 0.45, od: 0.05, ot: 8, fat: false, bf: 8 }
-    4: { pd: 0.40, ad: 0.15, bd: 0.45, od: 0.05, ot: 8, fat: false, bf: 8 }
+    # Medial (ulnar side): ulnar artery and nerve
+    0: { pd: 0.14, ad: 0.22, bd: 0.42, od: 0.05, ot: 8, fat: false, bf: 0 }
+    1: { pd: 0.19, ad: 0.28, bd: 0.45, od: 0.05, ot: 8, fat: false, bf: 0 }
+    2: { pd: 0.24, ad: 0.32, bd: 0.48, od: 0.05, ot: 8, fat: false, bf: 8 }
+    3: { pd: 0.34, ad: 0.35, bd: 0.52, od: 0.08, ot: 8, fat: false, bf: 8 }
+    4: { pd: 0.39, ad: 0.35, bd: 0.52, od: 0.08, ot: 8, fat: false, bf: 8 }
 
 # Zone 6: Hands
+# Mostly small bones (metacarpals, phalanges), digital arteries
+# Palm has superficial/deep palmar arches — more vascular than dorsum
 6:
   name: "Hands"
   is_head: false
   insta_ragdoll: false
   front:
-    0: { pd: 0.10, ad: 0.10, bd: 0.35, od: 0.02, ot: 0, fat: false, bf: 0 }
-    1: { pd: 0.15, ad: 0.10, bd: 0.35, od: 0.02, ot: 0, fat: false, bf: 0 }
-    2: { pd: 0.20, ad: 0.10, bd: 0.35, od: 0.02, ot: 0, fat: false, bf: 9 }
-    3: { pd: 0.30, ad: 0.10, bd: 0.35, od: 0.02, ot: 0, fat: false, bf: 9 }
-    4: { pd: 0.35, ad: 0.10, bd: 0.35, od: 0.02, ot: 0, fat: false, bf: 9 }
+    # Palm: palmar arches, flexor tendons, median nerve
+    0: { pd: 0.10, ad: 0.18, bd: 0.30, od: 0.03, ot: 0, fat: false, bf: 0 }
+    1: { pd: 0.14, ad: 0.22, bd: 0.35, od: 0.03, ot: 0, fat: false, bf: 10 }
+    2: { pd: 0.18, ad: 0.25, bd: 0.38, od: 0.05, ot: 0, fat: false, bf: 9 }
+    3: { pd: 0.28, ad: 0.28, bd: 0.42, od: 0.05, ot: 0, fat: false, bf: 9 }
+    4: { pd: 0.33, ad: 0.28, bd: 0.42, od: 0.05, ot: 0, fat: false, bf: 9 }
   right:
-    0: { pd: 0.10, ad: 0.10, bd: 0.35, od: 0.02, ot: 0, fat: false, bf: 0 }
-    1: { pd: 0.15, ad: 0.10, bd: 0.35, od: 0.02, ot: 0, fat: false, bf: 0 }
-    2: { pd: 0.20, ad: 0.10, bd: 0.35, od: 0.02, ot: 0, fat: false, bf: 9 }
-    3: { pd: 0.30, ad: 0.10, bd: 0.35, od: 0.02, ot: 0, fat: false, bf: 9 }
-    4: { pd: 0.35, ad: 0.10, bd: 0.35, od: 0.02, ot: 0, fat: false, bf: 9 }
+    0: { pd: 0.08, ad: 0.10, bd: 0.28, od: 0.02, ot: 0, fat: false, bf: 0 }
+    1: { pd: 0.12, ad: 0.12, bd: 0.32, od: 0.02, ot: 0, fat: false, bf: 10 }
+    2: { pd: 0.16, ad: 0.15, bd: 0.35, od: 0.03, ot: 0, fat: false, bf: 9 }
+    3: { pd: 0.26, ad: 0.18, bd: 0.38, od: 0.03, ot: 0, fat: false, bf: 9 }
+    4: { pd: 0.30, ad: 0.18, bd: 0.38, od: 0.03, ot: 0, fat: false, bf: 9 }
   back:
-    0: { pd: 0.10, ad: 0.10, bd: 0.35, od: 0.02, ot: 0, fat: false, bf: 0 }
-    1: { pd: 0.15, ad: 0.10, bd: 0.35, od: 0.02, ot: 0, fat: false, bf: 0 }
-    2: { pd: 0.20, ad: 0.10, bd: 0.35, od: 0.02, ot: 0, fat: false, bf: 9 }
-    3: { pd: 0.30, ad: 0.10, bd: 0.35, od: 0.02, ot: 0, fat: false, bf: 9 }
-    4: { pd: 0.35, ad: 0.10, bd: 0.35, od: 0.02, ot: 0, fat: false, bf: 9 }
+    # Dorsum: extensor tendons over metacarpals, dorsal venous network
+    0: { pd: 0.08, ad: 0.08, bd: 0.32, od: 0.02, ot: 0, fat: false, bf: 0 }
+    1: { pd: 0.12, ad: 0.10, bd: 0.35, od: 0.02, ot: 0, fat: false, bf: 10 }
+    2: { pd: 0.16, ad: 0.12, bd: 0.38, od: 0.02, ot: 0, fat: false, bf: 9 }
+    3: { pd: 0.26, ad: 0.15, bd: 0.42, od: 0.03, ot: 0, fat: false, bf: 9 }
+    4: { pd: 0.30, ad: 0.15, bd: 0.42, od: 0.03, ot: 0, fat: false, bf: 9 }
   left:
-    0: { pd: 0.10, ad: 0.10, bd: 0.35, od: 0.02, ot: 0, fat: false, bf: 0 }
-    1: { pd: 0.15, ad: 0.10, bd: 0.35, od: 0.02, ot: 0, fat: false, bf: 0 }
-    2: { pd: 0.20, ad: 0.10, bd: 0.35, od: 0.02, ot: 0, fat: false, bf: 9 }
-    3: { pd: 0.30, ad: 0.10, bd: 0.35, od: 0.02, ot: 0, fat: false, bf: 9 }
-    4: { pd: 0.35, ad: 0.10, bd: 0.35, od: 0.02, ot: 0, fat: false, bf: 9 }
+    0: { pd: 0.08, ad: 0.10, bd: 0.28, od: 0.02, ot: 0, fat: false, bf: 0 }
+    1: { pd: 0.12, ad: 0.12, bd: 0.32, od: 0.02, ot: 0, fat: false, bf: 10 }
+    2: { pd: 0.16, ad: 0.15, bd: 0.35, od: 0.03, ot: 0, fat: false, bf: 9 }
+    3: { pd: 0.26, ad: 0.18, bd: 0.38, od: 0.03, ot: 0, fat: false, bf: 9 }
+    4: { pd: 0.30, ad: 0.18, bd: 0.38, od: 0.03, ot: 0, fat: false, bf: 9 }
 
 # Zone 7: Upper Legs (Thigh / Femoral artery)
+# THE most dangerous extremity zone due to femoral artery
+# Front = quadriceps, femoral artery/vein in femoral triangle
+# Medial = femoral artery most superficial (inguinal crease)
+# Back = hamstrings, sciatic nerve, profunda femoris
+# Femur = strongest bone in body, high bd
 7:
   name: "Upper Legs"
   is_head: false
   insta_ragdoll: false
   front:
-    0: { pd: 0.35, ad: 0.50, bd: 0.70, od: 0.15, ot: 7, fat: false, bf: 0 }
-    1: { pd: 0.40, ad: 0.50, bd: 0.70, od: 0.15, ot: 7, fat: false, bf: 0 }
-    2: { pd: 0.45, ad: 0.50, bd: 0.70, od: 0.15, ot: 7, fat: false, bf: 11 }
-    3: { pd: 0.55, ad: 0.50, bd: 0.70, od: 0.15, ot: 7, fat: false, bf: 11 }
-    4: { pd: 0.60, ad: 0.50, bd: 0.70, od: 0.15, ot: 7, fat: false, bf: 11 }
+    # Anterior: quadriceps, femoral artery in femoral triangle
+    0: { pd: 0.35, ad: 0.45, bd: 0.65, od: 0.15, ot: 7, fat: false, bf: 0 }
+    1: { pd: 0.40, ad: 0.50, bd: 0.70, od: 0.18, ot: 7, fat: false, bf: 0 }
+    2: { pd: 0.45, ad: 0.55, bd: 0.75, od: 0.20, ot: 7, fat: false, bf: 11 }
+    3: { pd: 0.55, ad: 0.60, bd: 0.80, od: 0.22, ot: 7, fat: false, bf: 11 }
+    4: { pd: 0.60, ad: 0.65, bd: 0.80, od: 0.22, ot: 7, fat: false, bf: 11 }
   right:
-    0: { pd: 0.30, ad: 0.55, bd: 0.65, od: 0.10, ot: 7, fat: false, bf: 0 }
-    1: { pd: 0.35, ad: 0.55, bd: 0.65, od: 0.10, ot: 7, fat: false, bf: 0 }
-    2: { pd: 0.40, ad: 0.55, bd: 0.65, od: 0.10, ot: 7, fat: false, bf: 11 }
-    3: { pd: 0.50, ad: 0.55, bd: 0.65, od: 0.10, ot: 7, fat: false, bf: 11 }
-    4: { pd: 0.55, ad: 0.55, bd: 0.65, od: 0.10, ot: 7, fat: false, bf: 11 }
+    # Lateral: vastus lateralis, IT band — least vascular aspect
+    0: { pd: 0.30, ad: 0.25, bd: 0.60, od: 0.08, ot: 8, fat: false, bf: 0 }
+    1: { pd: 0.35, ad: 0.28, bd: 0.65, od: 0.10, ot: 8, fat: false, bf: 0 }
+    2: { pd: 0.40, ad: 0.30, bd: 0.70, od: 0.12, ot: 8, fat: false, bf: 11 }
+    3: { pd: 0.50, ad: 0.35, bd: 0.75, od: 0.15, ot: 8, fat: false, bf: 11 }
+    4: { pd: 0.55, ad: 0.35, bd: 0.75, od: 0.15, ot: 8, fat: false, bf: 11 }
   back:
-    0: { pd: 0.35, ad: 0.45, bd: 0.70, od: 0.15, ot: 8, fat: false, bf: 0 }
-    1: { pd: 0.40, ad: 0.45, bd: 0.70, od: 0.15, ot: 8, fat: false, bf: 0 }
-    2: { pd: 0.45, ad: 0.45, bd: 0.70, od: 0.15, ot: 8, fat: false, bf: 11 }
-    3: { pd: 0.55, ad: 0.45, bd: 0.70, od: 0.15, ot: 8, fat: false, bf: 11 }
-    4: { pd: 0.60, ad: 0.45, bd: 0.70, od: 0.15, ot: 8, fat: false, bf: 11 }
+    # Posterior: hamstrings, sciatic nerve, profunda femoris artery (deep)
+    0: { pd: 0.35, ad: 0.35, bd: 0.65, od: 0.12, ot: 8, fat: false, bf: 0 }
+    1: { pd: 0.40, ad: 0.40, bd: 0.70, od: 0.15, ot: 8, fat: false, bf: 0 }
+    2: { pd: 0.45, ad: 0.45, bd: 0.75, od: 0.18, ot: 8, fat: false, bf: 11 }
+    3: { pd: 0.55, ad: 0.50, bd: 0.80, od: 0.20, ot: 8, fat: false, bf: 11 }
+    4: { pd: 0.60, ad: 0.55, bd: 0.80, od: 0.20, ot: 8, fat: false, bf: 11 }
   left:
-    0: { pd: 0.30, ad: 0.55, bd: 0.65, od: 0.10, ot: 7, fat: false, bf: 0 }
-    1: { pd: 0.35, ad: 0.55, bd: 0.65, od: 0.10, ot: 7, fat: false, bf: 0 }
-    2: { pd: 0.40, ad: 0.55, bd: 0.65, od: 0.10, ot: 7, fat: false, bf: 11 }
-    3: { pd: 0.50, ad: 0.55, bd: 0.65, od: 0.10, ot: 7, fat: false, bf: 11 }
-    4: { pd: 0.55, ad: 0.55, bd: 0.65, od: 0.10, ot: 7, fat: false, bf: 11 }
+    # Medial: FEMORAL ARTERY MOST SUPERFICIAL — exsanguination in minutes
+    0: { pd: 0.28, ad: 0.65, bd: 0.55, od: 0.15, ot: 7, fat: false, bf: 0 }
+    1: { pd: 0.33, ad: 0.70, bd: 0.60, od: 0.18, ot: 7, fat: false, bf: 0 }
+    2: { pd: 0.38, ad: 0.78, bd: 0.65, od: 0.20, ot: 7, fat: false, bf: 11 }
+    3: { pd: 0.48, ad: 0.85, bd: 0.70, od: 0.22, ot: 7, fat: true,  bf: 11 }
+    4: { pd: 0.55, ad: 0.90, bd: 0.70, od: 0.22, ot: 7, fat: true,  bf: 11 }
 
 # Zone 8: Lower Legs (Calf / Tibia / Fibula)
+# Front = shin (tibia subcutaneous — no muscle protection)
+# Back = calf (gastrocnemius), popliteal artery behind knee
+# Sides = fibula (lateral), tibial shaft (medial)
 8:
   name: "Lower Legs"
   is_head: false
   insta_ragdoll: false
   front:
-    0: { pd: 0.25, ad: 0.20, bd: 0.55, od: 0.05, ot: 8, fat: false, bf: 0 }
-    1: { pd: 0.30, ad: 0.20, bd: 0.55, od: 0.05, ot: 8, fat: false, bf: 0 }
-    2: { pd: 0.35, ad: 0.20, bd: 0.55, od: 0.05, ot: 8, fat: false, bf: 12 }
-    3: { pd: 0.45, ad: 0.20, bd: 0.55, od: 0.05, ot: 8, fat: false, bf: 12 }
-    4: { pd: 0.50, ad: 0.20, bd: 0.55, od: 0.05, ot: 8, fat: false, bf: 12 }
+    # Anterior: shin — tibia directly under skin, very painful
+    0: { pd: 0.28, ad: 0.12, bd: 0.65, od: 0.03, ot: 8, fat: false, bf: 0 }
+    1: { pd: 0.32, ad: 0.15, bd: 0.68, od: 0.05, ot: 8, fat: false, bf: 12 }
+    2: { pd: 0.38, ad: 0.18, bd: 0.72, od: 0.05, ot: 8, fat: false, bf: 12 }
+    3: { pd: 0.48, ad: 0.20, bd: 0.78, od: 0.08, ot: 8, fat: false, bf: 12 }
+    4: { pd: 0.52, ad: 0.22, bd: 0.78, od: 0.08, ot: 8, fat: false, bf: 12 }
   right:
-    0: { pd: 0.25, ad: 0.20, bd: 0.55, od: 0.05, ot: 8, fat: false, bf: 0 }
-    1: { pd: 0.30, ad: 0.20, bd: 0.55, od: 0.05, ot: 8, fat: false, bf: 0 }
-    2: { pd: 0.35, ad: 0.20, bd: 0.55, od: 0.05, ot: 8, fat: false, bf: 12 }
-    3: { pd: 0.45, ad: 0.20, bd: 0.55, od: 0.05, ot: 8, fat: false, bf: 12 }
-    4: { pd: 0.50, ad: 0.20, bd: 0.55, od: 0.05, ot: 8, fat: false, bf: 12 }
+    # Lateral: fibula, peroneal artery
+    0: { pd: 0.22, ad: 0.15, bd: 0.50, od: 0.03, ot: 8, fat: false, bf: 0 }
+    1: { pd: 0.28, ad: 0.18, bd: 0.55, od: 0.05, ot: 8, fat: false, bf: 12 }
+    2: { pd: 0.32, ad: 0.20, bd: 0.58, od: 0.05, ot: 8, fat: false, bf: 12 }
+    3: { pd: 0.42, ad: 0.22, bd: 0.62, od: 0.08, ot: 8, fat: false, bf: 12 }
+    4: { pd: 0.48, ad: 0.25, bd: 0.62, od: 0.08, ot: 8, fat: false, bf: 12 }
   back:
-    0: { pd: 0.25, ad: 0.25, bd: 0.55, od: 0.05, ot: 8, fat: false, bf: 0 }
-    1: { pd: 0.30, ad: 0.25, bd: 0.55, od: 0.05, ot: 8, fat: false, bf: 0 }
-    2: { pd: 0.35, ad: 0.25, bd: 0.55, od: 0.05, ot: 8, fat: false, bf: 12 }
-    3: { pd: 0.45, ad: 0.25, bd: 0.55, od: 0.05, ot: 8, fat: false, bf: 12 }
-    4: { pd: 0.50, ad: 0.25, bd: 0.55, od: 0.05, ot: 8, fat: false, bf: 12 }
+    # Posterior: calf muscle, POPLITEAL ARTERY (behind knee = high bleed risk)
+    0: { pd: 0.25, ad: 0.35, bd: 0.50, od: 0.05, ot: 8, fat: false, bf: 0 }
+    1: { pd: 0.30, ad: 0.40, bd: 0.55, od: 0.08, ot: 8, fat: false, bf: 0 }
+    2: { pd: 0.35, ad: 0.45, bd: 0.58, od: 0.08, ot: 7, fat: false, bf: 12 }
+    3: { pd: 0.45, ad: 0.55, bd: 0.62, od: 0.10, ot: 7, fat: false, bf: 12 }
+    4: { pd: 0.50, ad: 0.60, bd: 0.62, od: 0.10, ot: 7, fat: false, bf: 12 }
   left:
-    0: { pd: 0.25, ad: 0.20, bd: 0.55, od: 0.05, ot: 8, fat: false, bf: 0 }
-    1: { pd: 0.30, ad: 0.20, bd: 0.55, od: 0.05, ot: 8, fat: false, bf: 0 }
-    2: { pd: 0.35, ad: 0.20, bd: 0.55, od: 0.05, ot: 8, fat: false, bf: 12 }
-    3: { pd: 0.45, ad: 0.20, bd: 0.55, od: 0.05, ot: 8, fat: false, bf: 12 }
-    4: { pd: 0.50, ad: 0.20, bd: 0.55, od: 0.05, ot: 8, fat: false, bf: 12 }
+    # Medial: tibial shaft, posterior tibial artery
+    0: { pd: 0.25, ad: 0.22, bd: 0.58, od: 0.03, ot: 8, fat: false, bf: 0 }
+    1: { pd: 0.30, ad: 0.25, bd: 0.62, od: 0.05, ot: 8, fat: false, bf: 12 }
+    2: { pd: 0.35, ad: 0.28, bd: 0.65, od: 0.05, ot: 8, fat: false, bf: 12 }
+    3: { pd: 0.45, ad: 0.32, bd: 0.70, od: 0.08, ot: 8, fat: false, bf: 12 }
+    4: { pd: 0.50, ad: 0.35, bd: 0.70, od: 0.08, ot: 8, fat: false, bf: 12 }
 
 # Zone 9: Feet
+# Mostly small bones (tarsals, metatarsals, phalanges)
+# Top (dorsal) = dorsalis pedis artery, extensor tendons
+# Bottom (plantar) = thick skin/fascia, plantar arteries deeper
+# Calcaneus (heel) = dense bone
 9:
   name: "Feet"
   is_head: false
   insta_ragdoll: false
   front:
-    0: { pd: 0.10, ad: 0.08, bd: 0.30, od: 0.02, ot: 0, fat: false, bf: 0 }
-    1: { pd: 0.15, ad: 0.08, bd: 0.30, od: 0.02, ot: 0, fat: false, bf: 0 }
-    2: { pd: 0.20, ad: 0.08, bd: 0.30, od: 0.02, ot: 0, fat: false, bf: 13 }
-    3: { pd: 0.30, ad: 0.08, bd: 0.30, od: 0.02, ot: 0, fat: false, bf: 13 }
-    4: { pd: 0.35, ad: 0.08, bd: 0.30, od: 0.02, ot: 0, fat: false, bf: 13 }
+    # Dorsal: dorsalis pedis artery, metatarsals
+    0: { pd: 0.10, ad: 0.15, bd: 0.30, od: 0.02, ot: 0, fat: false, bf: 0 }
+    1: { pd: 0.15, ad: 0.18, bd: 0.35, od: 0.02, ot: 0, fat: false, bf: 14 }
+    2: { pd: 0.20, ad: 0.20, bd: 0.38, od: 0.03, ot: 0, fat: false, bf: 13 }
+    3: { pd: 0.30, ad: 0.22, bd: 0.42, od: 0.03, ot: 0, fat: false, bf: 13 }
+    4: { pd: 0.35, ad: 0.22, bd: 0.42, od: 0.03, ot: 0, fat: false, bf: 13 }
   right:
-    0: { pd: 0.10, ad: 0.08, bd: 0.30, od: 0.02, ot: 0, fat: false, bf: 0 }
-    1: { pd: 0.15, ad: 0.08, bd: 0.30, od: 0.02, ot: 0, fat: false, bf: 0 }
-    2: { pd: 0.20, ad: 0.08, bd: 0.30, od: 0.02, ot: 0, fat: false, bf: 13 }
-    3: { pd: 0.30, ad: 0.08, bd: 0.30, od: 0.02, ot: 0, fat: false, bf: 13 }
-    4: { pd: 0.35, ad: 0.08, bd: 0.30, od: 0.02, ot: 0, fat: false, bf: 13 }
+    # Lateral: 5th metatarsal (common fracture site)
+    0: { pd: 0.08, ad: 0.08, bd: 0.28, od: 0.02, ot: 0, fat: false, bf: 0 }
+    1: { pd: 0.12, ad: 0.10, bd: 0.32, od: 0.02, ot: 0, fat: false, bf: 13 }
+    2: { pd: 0.18, ad: 0.12, bd: 0.35, od: 0.02, ot: 0, fat: false, bf: 13 }
+    3: { pd: 0.28, ad: 0.15, bd: 0.38, od: 0.03, ot: 0, fat: false, bf: 13 }
+    4: { pd: 0.32, ad: 0.15, bd: 0.38, od: 0.03, ot: 0, fat: false, bf: 13 }
   back:
-    0: { pd: 0.10, ad: 0.08, bd: 0.30, od: 0.02, ot: 0, fat: false, bf: 0 }
-    1: { pd: 0.15, ad: 0.08, bd: 0.30, od: 0.02, ot: 0, fat: false, bf: 0 }
-    2: { pd: 0.20, ad: 0.08, bd: 0.30, od: 0.02, ot: 0, fat: false, bf: 13 }
-    3: { pd: 0.30, ad: 0.08, bd: 0.30, od: 0.02, ot: 0, fat: false, bf: 13 }
-    4: { pd: 0.35, ad: 0.08, bd: 0.30, od: 0.02, ot: 0, fat: false, bf: 13 }
+    # Plantar/heel: thick plantar fascia, calcaneus
+    0: { pd: 0.15, ad: 0.10, bd: 0.40, od: 0.02, ot: 0, fat: false, bf: 0 }
+    1: { pd: 0.20, ad: 0.12, bd: 0.45, od: 0.02, ot: 0, fat: false, bf: 0 }
+    2: { pd: 0.25, ad: 0.15, bd: 0.50, od: 0.03, ot: 0, fat: false, bf: 13 }
+    3: { pd: 0.35, ad: 0.18, bd: 0.55, od: 0.03, ot: 0, fat: false, bf: 13 }
+    4: { pd: 0.40, ad: 0.18, bd: 0.55, od: 0.03, ot: 0, fat: false, bf: 13 }
   left:
-    0: { pd: 0.10, ad: 0.08, bd: 0.30, od: 0.02, ot: 0, fat: false, bf: 0 }
-    1: { pd: 0.15, ad: 0.08, bd: 0.30, od: 0.02, ot: 0, fat: false, bf: 0 }
-    2: { pd: 0.20, ad: 0.08, bd: 0.30, od: 0.02, ot: 0, fat: false, bf: 13 }
-    3: { pd: 0.30, ad: 0.08, bd: 0.30, od: 0.02, ot: 0, fat: false, bf: 13 }
-    4: { pd: 0.35, ad: 0.08, bd: 0.30, od: 0.02, ot: 0, fat: false, bf: 13 }
+    # Medial: medial malleolus area, posterior tibial artery at ankle
+    0: { pd: 0.10, ad: 0.12, bd: 0.30, od: 0.02, ot: 0, fat: false, bf: 0 }
+    1: { pd: 0.15, ad: 0.15, bd: 0.35, od: 0.02, ot: 0, fat: false, bf: 13 }
+    2: { pd: 0.20, ad: 0.18, bd: 0.38, od: 0.02, ot: 0, fat: false, bf: 13 }
+    3: { pd: 0.30, ad: 0.20, bd: 0.42, od: 0.03, ot: 0, fat: false, bf: 13 }
+    4: { pd: 0.35, ad: 0.22, bd: 0.42, od: 0.03, ot: 0, fat: false, bf: 13 }
