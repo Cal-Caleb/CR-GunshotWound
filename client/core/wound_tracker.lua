@@ -47,6 +47,7 @@ function GSW.LogWound(entity, hitData, woundResults)
         has_internal = woundResults.has_internal,
         fracture_count = #woundResults.fractures,
         organ_count = #woundResults.organs_hit,
+        is_burn = hitData.wound_data.is_burn or false,
     }
 
     -- Keep wound log from growing too large

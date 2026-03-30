@@ -12,7 +12,6 @@
 local SPRINT_REOPEN_CHECK_MS = 2000    -- How often to check while sprinting
 local FALL_REOPEN_CHANCE = 0.4         -- 40% chance to reopen on hard landing
 local SPRINT_REOPEN_BASE_CHANCE = 0.08 -- 8% chance per check while sprinting with wounds
-local MIN_BANDAGED_RATE = 0.05         -- Only reopen bleeds reduced below this rate
 
 --- Check if a bleed was bandaged (rate was reduced but not zero)
 ---@param bleed table Bleed data
@@ -20,8 +19,8 @@ local MIN_BANDAGED_RATE = 0.05         -- Only reopen bleeds reduced below this 
 local function IsBandagedBleed(bleed)
     if bleed.internal then return false end
     if bleed.rate <= 0 then return false end
-    -- A "bandaged" bleed is one whose rate is very low (was reduced by treatment)
-    return bleed.rate < MIN_BANDAGED_RATE and bleed.original_rate and bleed.rate < bleed.original_rate * 0.5
+    -- A "bandaged" bleed is flagged by ReduceBleeding when rate drops near zero
+    return bleed.bandaged == true and bleed.original_rate ~= nil
 end
 
 --- Attempt to re-open bandaged wounds on an entity

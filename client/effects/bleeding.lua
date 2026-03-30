@@ -214,8 +214,12 @@ function GSW.ReduceBleeding(entity, zone, effectiveness)
                 bleed.original_rate = bleed.rate
             end
             bleed.rate = bleed.rate * (1.0 - effectiveness)
-            if bleed.rate < 0.5 then
-                GSW.RemoveBleed(entity, uid)
+            -- Don't remove bandaged bleeds — keep them at near-zero so they
+            -- can be re-opened by sprinting/falls. The bleed loop skips
+            -- bleeds with rate < 0.01 anyway (negligible blood loss).
+            if bleed.rate < 0.01 then
+                bleed.rate = 0.005  -- Residual seepage, re-openable
+                bleed.bandaged = true
             end
         end
     end
