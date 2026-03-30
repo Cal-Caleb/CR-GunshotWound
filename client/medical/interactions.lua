@@ -12,8 +12,10 @@ local SelectedZone = nil
 
 -- Treatment categories for menu organization
 local TREATMENT_ORDER = {
-    "bandage", "tourniquet", "chest_seal", "splint",
-    "painkillers", "epinephrine",
+    "bandage", "israeli_bandage", "hemostatic_gauze",
+    "tourniquet", "chest_seal", "splint",
+    "painkillers", "morphine", "burn_dressing",
+    "epinephrine", "npa", "txa",
     "blood_bag", "saline",
     "surgical_kit",
     "defibrillator", "cpr",

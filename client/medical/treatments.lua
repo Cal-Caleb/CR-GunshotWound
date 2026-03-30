@@ -259,8 +259,16 @@ function GSW._ApplyTreatmentEffects(key, treatment, target, zone)
                     GSW.StopExternalBleeding(target, zone)
                     GSW.TrackTourniquet(target, zone)
                 end
-            elseif key == "bandage" or key == "chest_seal" then
-                -- Bandage/Chest seal: reduce bleed rate
+            elseif key == "txa" then
+                -- TXA: systemic - reduce ALL bleed rates by effectiveness %
+                local bleeds = GSW.GetBleeds(target)
+                for _, bleed in pairs(bleeds) do
+                    if not bleed.internal then
+                        bleed.rate = bleed.rate * (1.0 - effectiveness)
+                    end
+                end
+            else
+                -- Bandage, chest_seal, hemostatic_gauze, israeli_bandage, burn_dressing
                 if zone then
                     GSW.ReduceBleeding(target, zone, effectiveness)
                 else
@@ -280,7 +288,17 @@ function GSW._ApplyTreatmentEffects(key, treatment, target, zone)
             end
 
         elseif condition == "internal_bleeding" then
-            GSW.ReduceInternalBleeding(target, effectiveness)
+            if key == "txa" then
+                -- TXA: systemic internal bleed reduction
+                local bleeds = GSW.GetBleeds(target)
+                for _, bleed in pairs(bleeds) do
+                    if bleed.internal then
+                        bleed.rate = bleed.rate * (1.0 - effectiveness)
+                    end
+                end
+            else
+                GSW.ReduceInternalBleeding(target, effectiveness)
+            end
 
         elseif condition == "fracture" then
             if zone then
@@ -333,8 +351,22 @@ function GSW._ApplyTreatmentEffects(key, treatment, target, zone)
             elseif se.type == "heart_rate_increase" then
                 local vitals = GSW.GetVitals(target)
                 vitals.heart_rate = vitals.heart_rate + (se.magnitude or 0)
+            elseif se.type == "respiratory_depression" then
+                -- Reduce SpO2 over duration (morphine side effect)
+                local magnitude = se.magnitude or 0.1
+                local duration = se.duration or 300000
+                GSW._StartRespiratoryDepression(target, magnitude, duration)
+            elseif se.type == "consciousness_reduction" then
+                -- Immediate consciousness drop (sedation)
+                local vitals = GSW.GetVitals(target)
+                vitals.consciousness = math.max(0, vitals.consciousness - (se.magnitude or 0))
             end
         end
+    end
+
+    -- Clear infection if surgical kit used
+    if key == "surgical_kit" and GSW.ClearInfection then
+        GSW.ClearInfection(target)
     end
 end
 
@@ -352,6 +384,32 @@ function GSW._StartBloodRestoration(entity, totalAmount, rate)
         local amount = math.min(rate, remaining)
         GSW.ModifyBlood(entity, amount)
         remaining = remaining - amount
+    end, {}, {
+        ThreadEntity = entity,
+        TerminateOnDeath = true,
+        TerminateOnDespawn = true,
+    })
+end
+
+--- Respiratory depression from opioids (morphine)
+--- Gradually reduces SpO2 over the duration
+---@param entity number
+---@param magnitude number Fraction of SpO2 reduction (0.15 = 15%)
+---@param duration number Duration in ms
+function GSW._StartRespiratoryDepression(entity, magnitude, duration)
+    local endTime = GetGameTimer() + duration
+    local tickRate = 2000  -- every 2 seconds
+
+    GSW.NewThread(tickRate, function()
+        if GetGameTimer() >= endTime then return "done" end
+        if not DoesEntityExist(entity) or IsEntityDead(entity) then return "entity_gone" end
+
+        local vitals = GSW.GetVitals(entity)
+        -- Reduce SpO2 slightly each tick, proportional to magnitude
+        local reduction = magnitude * (tickRate / duration) * 100
+        vitals.spo2 = math.max(85, (vitals.spo2 or 99) - reduction)
+        -- Also slightly reduce respiratory rate
+        vitals.resp_rate = math.max(8, (vitals.resp_rate or 16) - reduction * 0.5)
     end, {}, {
         ThreadEntity = entity,
         TerminateOnDeath = true,
