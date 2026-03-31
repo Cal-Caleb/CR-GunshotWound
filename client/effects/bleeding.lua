@@ -251,3 +251,69 @@ function GSW.ReduceInternalBleeding(entity, effectiveness)
         end
     end
 end
+
+-- =========================================================================
+-- TOURNIQUET COMPLICATION MONITOR
+-- =========================================================================
+-- In TCCC, tourniquets are life-saving but time-limited. After ~2 hours,
+-- ischemic tissue begins dying. Pain escalates progressively. This creates
+-- urgency to convert the tourniquet to a pressure dressing or reach
+-- definitive care.
+--
+-- Timeline:
+--   0-30 min:  Mild ischemic pain, manageable
+--   30-90 min: Escalating pain, tingling (nerve compression)
+--   90+ min:   Severe pain, tissue damage warning
+--   120+ min:  Compartment syndrome risk — permanent damage notification
+-- =========================================================================
+local TQ_CHECK_INTERVAL = 10000  -- Check every 10 seconds
+local TQ_PAIN_START     = 30000  -- 30 seconds (scaled from real 30 min)
+local TQ_WARN_TIME      = 90000  -- 90 seconds (scaled from real 90 min)
+local TQ_DAMAGE_TIME    = 120000 -- 120 seconds (scaled from real 2 hours)
+
+-- Note: times are compressed from real-world for gameplay. Server owners
+-- can multiply these in settings.yaml via tourniquet_time_scale.
+
+GSW.OnReady(function()
+    Citizen.CreateThread(function()
+        while true do
+            Wait(TQ_CHECK_INTERVAL)
+
+            local ped = PlayerPedId()
+            if not DoesEntityExist(ped) or IsEntityDead(ped) then goto continue end
+            if not GSW.HasVitals(ped) then goto continue end
+
+            local record = GSW.GetWoundRecord(ped)
+            if not record then goto continue end
+
+            local timeScale = (Config.System and Config.System.tourniquet_time_scale) or 1.0
+            local now = GetGameTimer()
+
+            for zone, tq in pairs(record.tourniquets) do
+                local elapsed = (now - tq.time) * timeScale
+
+                if elapsed > TQ_DAMAGE_TIME then
+                    -- Compartment syndrome — warn player
+                    if not tq.damage_warned then
+                        GSW.Notify("~r~TOURNIQUET WARNING: " .. (GSW.ZoneNames[zone] or "limb") .. " — tissue damage imminent! Remove or convert.")
+                        tq.damage_warned = true
+                    end
+                    -- Escalating pain every check
+                    GSW.AddPain(ped, 8)
+                elseif elapsed > TQ_WARN_TIME then
+                    -- Severe ischemic pain
+                    if not tq.warn_notified then
+                        GSW.Notify("~o~Tourniquet on " .. (GSW.ZoneNames[zone] or "limb") .. " causing significant pain.")
+                        tq.warn_notified = true
+                    end
+                    GSW.AddPain(ped, 4)
+                elseif elapsed > TQ_PAIN_START then
+                    -- Mild ischemic pain ramp
+                    GSW.AddPain(ped, 1)
+                end
+            end
+
+            ::continue::
+        end
+    end)
+end)
