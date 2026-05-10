@@ -1,3 +1,10 @@
+--[[
+    TODO for V2
+
+    This now, per hit, internally handles the effects.
+    Effects are just tables containing data, no longer handle anything on their own
+]]
+
 local TimeBetweenHitsMasterTable = {}
 
 ---Initiate Wound Handler to Trigger Effects

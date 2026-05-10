@@ -396,7 +396,6 @@ function PlayerDebug:Cure()
         ClearPedTasksImmediately(playerPed)
         SetEntityHealth(playerPed, GetEntityMaxHealth(playerPed))
     end
-    ClearEntityWoundsTable(playerPed)
     ColoredPrint("Player cured and effects reset.", "green")
 end
 
@@ -523,12 +522,6 @@ end
 ---------------------------------------------------------------------------------------------
 --                            COMMAND REGISTRATION                                         --
 ---------------------------------------------------------------------------------------------
-
-RegisterCommand("clearwounds", function()
-    print("Clearing")
-    PlayerDebug:Cure()
-    print("Cleared")
-end)
 
 RegisterCommand("gd", function(source, args, rawCommand)
     -- 1. Master Debug Switch Check

@@ -7,10 +7,16 @@ ArmorGroups = {
     [0] = {
         Name = "Vintage Infantry Helmet",
         ProtectsAgainst = {
+            -- Indexed by BoneGroup
             [0] = {
-                ["minor-blunt"]     = { 3.0, 0.3 },
-                ["mid-blunt"]       = { 2.2, 0.5 },
-                ["small-explosive"] = { 1.8, 1.0 },
+                -- Indexed by DamageGroup
+                ["minor-blunt"] = {
+                    DamageMulti = 1.0,   -- Higher means more damage, lower means less damage
+                    FragmentChance = 0,  -- 1 in X odds of a round fragmenting on the armor
+                    NumOfFragments = {}, -- Min/Max random variation to how many fragments to spawn
+                    DamageGroup = "",     -- Name of the Fragmentation Damage Group
+                    AllowEffects = {},   -- Table of effect names (ex: "BoneFracture") to permit regardless of armor stopping the round
+                }
             },
         }
     },
@@ -78,7 +84,7 @@ ArmorGroups = {
                 ["9MM-GSW"]         = { 4.6, 0.7 },
                 ["45c-GSW"]         = { 4.1, 0.8 },
                 ["10MM-GSW"]        = { 3.6, 0.9 },
-                ["357MAG-GSW"]      = { 4.8, 0.8 },  -- ~4.2 hits
+                ["357MAG-GSW"]      = { 4.8, 0.8 }, -- ~4.2 hits
                 ["57-GSW"]          = { 3.0, 1.1 },
             },
         }
@@ -112,8 +118,8 @@ ArmorGroups = {
     [6] = {
         Name = "Stab-Proof Vest",
         ProtectsAgainst = {
-            [2] = { ["minor-blunt"] = {2.6, 0.4}, ["mid-blunt"] = {2.0, 0.6}, ["minor-sharp"] = {5.0, 0.1}, ["mid-sharp"] = {4.2, 0.2} },
-            [3] = { ["minor-blunt"] = {2.6, 0.4}, ["mid-blunt"] = {2.0, 0.6}, ["minor-sharp"] = {5.0, 0.1}, ["mid-sharp"] = {4.2, 0.2} },
+            [2] = { ["minor-blunt"] = { 2.6, 0.4 }, ["mid-blunt"] = { 2.0, 0.6 }, ["minor-sharp"] = { 5.0, 0.1 }, ["mid-sharp"] = { 4.2, 0.2 } },
+            [3] = { ["minor-blunt"] = { 2.6, 0.4 }, ["mid-blunt"] = { 2.0, 0.6 }, ["minor-sharp"] = { 5.0, 0.1 }, ["mid-sharp"] = { 4.2, 0.2 } },
         }
     },
 
@@ -122,7 +128,7 @@ ArmorGroups = {
         Name = "Light Concealable Vest",
         ProtectsAgainst = {
             [2] = {
-                ["9MM-GSW"]    = { 2.2, 1.2 },  -- target ~6–8 hits (assumes 9mm torso ~28–30)
+                ["9MM-GSW"]    = { 2.2, 1.2 }, -- target ~6–8 hits (assumes 9mm torso ~28–30)
                 ["45c-GSW"]    = { 2.0, 1.3 },
                 ["10MM-GSW"]   = { 1.7, 1.4 },
                 ["357MAG-GSW"] = { 1.8, 1.25 }, -- 36 torso → ~5 hits
@@ -142,8 +148,8 @@ ArmorGroups = {
         ProtectsAgainst = {
             [2] = {
                 ["small-explosive"] = { 2.6, 0.8 },
-                ["12g-GSW"]         = { 2.6, 1.0 },  -- buck
-                ["9MM-GSW"]         = { 2.8, 0.8 },  -- ~9–10 hits
+                ["12g-GSW"]         = { 2.6, 1.0 }, -- buck
+                ["9MM-GSW"]         = { 2.8, 0.8 }, -- ~9–10 hits
                 ["45c-GSW"]         = { 2.6, 0.9 },
                 ["10MM-GSW"]        = { 2.4, 1.0 },
                 ["357MAG-GSW"]      = { 2.5, 0.85 }, -- 36 torso → ~9 hits
@@ -167,18 +173,18 @@ ArmorGroups = {
         ProtectsAgainst = {
             [2] = {
                 -- pistols
-                ["9MM-GSW"]    = { 4.0,  0.1 },
-                ["45c-GSW"]    = { 4.0,  0.1 },
-                ["10MM-GSW"]   = { 3.6,  0.12 },
-                ["357MAG-GSW"] = { 4.0,  0.1 },
-                ["12g-GSW"]    = { 3.4,  0.1 },
-                ["57-GSW"]     = { 3.2,  0.15 },
-                ["50AE-GSW"]   = { 2.6,  0.8 },
+                ["9MM-GSW"]    = { 4.0, 0.1 },
+                ["45c-GSW"]    = { 4.0, 0.1 },
+                ["10MM-GSW"]   = { 3.6, 0.12 },
+                ["357MAG-GSW"] = { 4.0, 0.1 },
+                ["12g-GSW"]    = { 3.4, 0.1 },
+                ["57-GSW"]     = { 3.2, 0.15 },
+                ["50AE-GSW"]   = { 2.6, 0.8 },
 
                 -- rifle (Level III ball threats only)
-                ["556-GSW"]    = { 3.6,  2.2 },
-                ["300BLK-GSW"] = { 3.5,  2.3 }, -- 56 torso → ~6.2 hits
-                ["762-GSW"]    = { 3.2,  2.5 },
+                ["556-GSW"]    = { 3.6, 2.2 },
+                ["300BLK-GSW"] = { 3.5, 2.3 }, -- 56 torso → ~6.2 hits
+                ["762-GSW"]    = { 3.2, 2.5 },
 
                 -- no .277 Fury / magnum rifles / .50 BMG
             },
@@ -190,32 +196,32 @@ ArmorGroups = {
         Name = "Slick Plate Carrier",
         ProtectsAgainst = {
             [2] = {
-                ["9MM-GSW"]    = { 5.0,  0.0 },
-                ["45c-GSW"]    = { 5.0,  0.0 },
-                ["10MM-GSW"]   = { 4.5,  0.05 },
-                ["357MAG-GSW"] = { 5.0,  0.0 },
-                ["12g-GSW"]    = { 4.4,  0.0 },
-                ["57-GSW"]     = { 4.0,  0.10 },
-                ["50AE-GSW"]   = { 3.0,  0.7 },
+                ["9MM-GSW"]    = { 5.0, 0.0 },
+                ["45c-GSW"]    = { 5.0, 0.0 },
+                ["10MM-GSW"]   = { 4.5, 0.05 },
+                ["357MAG-GSW"] = { 5.0, 0.0 },
+                ["12g-GSW"]    = { 4.4, 0.0 },
+                ["57-GSW"]     = { 4.0, 0.10 },
+                ["50AE-GSW"]   = { 3.0, 0.7 },
 
-                ["556-GSW"]    = { 4.2,  1.7 },
-                ["300BLK-GSW"] = { 4.0,  1.8 }, -- 56 torso → ~7.1 hits
-                ["762-GSW"]    = { 3.8,  1.9 },
+                ["556-GSW"]    = { 4.2, 1.7 },
+                ["300BLK-GSW"] = { 4.0, 1.8 }, -- 56 torso → ~7.1 hits
+                ["762-GSW"]    = { 3.8, 1.9 },
 
                 -- no .277 Fury / magnum rifles / .50 BMG
             },
             [3] = {
-                ["9MM-GSW"]    = { 5.0,  0.0 },
-                ["45c-GSW"]    = { 5.0,  0.0 },
-                ["10MM-GSW"]   = { 4.5,  0.05 },
-                ["357MAG-GSW"] = { 5.0,  0.0 },
-                ["12g-GSW"]    = { 4.4,  0.0 },
-                ["57-GSW"]     = { 4.0,  0.10 },
-                ["50AE-GSW"]   = { 3.0,  0.7 },
+                ["9MM-GSW"]    = { 5.0, 0.0 },
+                ["45c-GSW"]    = { 5.0, 0.0 },
+                ["10MM-GSW"]   = { 4.5, 0.05 },
+                ["357MAG-GSW"] = { 5.0, 0.0 },
+                ["12g-GSW"]    = { 4.4, 0.0 },
+                ["57-GSW"]     = { 4.0, 0.10 },
+                ["50AE-GSW"]   = { 3.0, 0.7 },
 
-                ["556-GSW"]    = { 4.2,  1.7 },
-                ["300BLK-GSW"] = { 4.0,  1.8 },
-                ["762-GSW"]    = { 3.8,  1.9 },
+                ["556-GSW"]    = { 4.2, 1.7 },
+                ["300BLK-GSW"] = { 4.0, 1.8 },
+                ["762-GSW"]    = { 3.8, 1.9 },
             },
         }
     },
@@ -225,30 +231,30 @@ ArmorGroups = {
         Name = "Tactical Plate Carrier",
         ProtectsAgainst = {
             [2] = {
-                ["9MM-GSW"]    = { 4.6,  0.1 },
-                ["45c-GSW"]    = { 4.6,  0.1 },
-                ["10MM-GSW"]   = { 4.2,  0.12 },
-                ["357MAG-GSW"] = { 4.6,  0.1 },
-                ["12g-GSW"]    = { 4.0,  0.1 },
-                ["57-GSW"]     = { 3.6,  0.20 },
-                ["50AE-GSW"]   = { 2.8,  0.8 },
+                ["9MM-GSW"]    = { 4.6, 0.1 },
+                ["45c-GSW"]    = { 4.6, 0.1 },
+                ["10MM-GSW"]   = { 4.2, 0.12 },
+                ["357MAG-GSW"] = { 4.6, 0.1 },
+                ["12g-GSW"]    = { 4.0, 0.1 },
+                ["57-GSW"]     = { 3.6, 0.20 },
+                ["50AE-GSW"]   = { 2.8, 0.8 },
 
-                ["556-GSW"]    = { 4.0,  2.1 },
-                ["300BLK-GSW"] = { 3.8,  2.2 },
-                ["762-GSW"]    = { 3.5,  2.4 },
+                ["556-GSW"]    = { 4.0, 2.1 },
+                ["300BLK-GSW"] = { 3.8, 2.2 },
+                ["762-GSW"]    = { 3.5, 2.4 },
             },
             [3] = {
-                ["9MM-GSW"]    = { 4.6,  0.1 },
-                ["45c-GSW"]    = { 4.6,  0.1 },
-                ["10MM-GSW"]   = { 4.2,  0.12 },
-                ["357MAG-GSW"] = { 4.6,  0.1 },
-                ["12g-GSW"]    = { 4.0,  0.1 },
-                ["57-GSW"]     = { 3.6,  0.20 },
-                ["50AE-GSW"]   = { 2.8,  0.8 },
+                ["9MM-GSW"]    = { 4.6, 0.1 },
+                ["45c-GSW"]    = { 4.6, 0.1 },
+                ["10MM-GSW"]   = { 4.2, 0.12 },
+                ["357MAG-GSW"] = { 4.6, 0.1 },
+                ["12g-GSW"]    = { 4.0, 0.1 },
+                ["57-GSW"]     = { 3.6, 0.20 },
+                ["50AE-GSW"]   = { 2.8, 0.8 },
 
-                ["556-GSW"]    = { 4.0,  2.1 },
-                ["300BLK-GSW"] = { 3.8,  2.2 },
-                ["762-GSW"]    = { 3.5,  2.4 },
+                ["556-GSW"]    = { 4.0, 2.1 },
+                ["300BLK-GSW"] = { 3.8, 2.2 },
+                ["762-GSW"]    = { 3.5, 2.4 },
             },
         }
     },
@@ -263,18 +269,18 @@ ArmorGroups = {
                 ["small-explosive"] = { 4.4, 0.1 },
                 ["large-explosive"] = { 1.8, 0.9 },
 
-                ["9MM-GSW"]    = { 6.0,  0.0 },
-                ["45c-GSW"]    = { 6.0,  0.0 },
-                ["10MM-GSW"]   = { 5.4,  0.05 },
-                ["357MAG-GSW"] = { 6.0,  0.0 },
-                ["12g-GSW"]    = { 5.2,  0.0 },
-                ["57-GSW"]     = { 4.8,  0.05 },
-                ["50AE-GSW"]   = { 3.2,  0.6 },
+                ["9MM-GSW"]         = { 6.0, 0.0 },
+                ["45c-GSW"]         = { 6.0, 0.0 },
+                ["10MM-GSW"]        = { 5.4, 0.05 },
+                ["357MAG-GSW"]      = { 6.0, 0.0 },
+                ["12g-GSW"]         = { 5.2, 0.0 },
+                ["57-GSW"]          = { 4.8, 0.05 },
+                ["50AE-GSW"]        = { 3.2, 0.6 },
 
-                ["556-GSW"]    = { 5.0,  1.5 },
-                ["300BLK-GSW"] = { 4.8,  1.6 }, -- 56 torso → ~8.6 hits
-                ["762-GSW"]    = { 4.5,  1.7 },
-                ["277FURY-GSW"] = { 3.8,  1.9 }, -- 65 torso → ~5.9 hits
+                ["556-GSW"]         = { 5.0, 1.5 },
+                ["300BLK-GSW"]      = { 4.8, 1.6 }, -- 56 torso → ~8.6 hits
+                ["762-GSW"]         = { 4.5, 1.7 },
+                ["277FURY-GSW"]     = { 3.8, 1.9 }, -- 65 torso → ~5.9 hits
 
                 -- no .300 WM / .338 LM / .50 BMG
             },
@@ -284,18 +290,18 @@ ArmorGroups = {
                 ["small-explosive"] = { 4.4, 0.1 },
                 ["large-explosive"] = { 1.8, 0.9 },
 
-                ["9MM-GSW"]    = { 6.0,  0.0 },
-                ["45c-GSW"]    = { 6.0,  0.0 },
-                ["10MM-GSW"]   = { 5.4,  0.05 },
-                ["357MAG-GSW"] = { 6.0,  0.0 },
-                ["12g-GSW"]    = { 5.2,  0.0 },
-                ["57-GSW"]     = { 4.8,  0.05 },
-                ["50AE-GSW"]   = { 3.2,  0.6 },
+                ["9MM-GSW"]         = { 6.0, 0.0 },
+                ["45c-GSW"]         = { 6.0, 0.0 },
+                ["10MM-GSW"]        = { 5.4, 0.05 },
+                ["357MAG-GSW"]      = { 6.0, 0.0 },
+                ["12g-GSW"]         = { 5.2, 0.0 },
+                ["57-GSW"]          = { 4.8, 0.05 },
+                ["50AE-GSW"]        = { 3.2, 0.6 },
 
-                ["556-GSW"]    = { 5.0,  1.5 },
-                ["300BLK-GSW"] = { 4.8,  1.6 },
-                ["762-GSW"]    = { 4.5,  1.7 },
-                ["277FURY-GSW"] = { 3.8,  1.9 },
+                ["556-GSW"]         = { 5.0, 1.5 },
+                ["300BLK-GSW"]      = { 4.8, 1.6 },
+                ["762-GSW"]         = { 4.5, 1.7 },
+                ["277FURY-GSW"]     = { 3.8, 1.9 },
             },
         }
     },
@@ -317,18 +323,18 @@ ArmorGroups = {
                 ["mid-sharp"]       = { 5.2, 0.0 },
                 ["small-explosive"] = { 4.4, 0.1 },
 
-                ["9MM-GSW"]    = { 6.2,  0.0 },
-                ["45c-GSW"]    = { 6.2,  0.0 },
-                ["10MM-GSW"]   = { 5.6,  0.05 },
-                ["357MAG-GSW"] = { 6.4,  0.0 },
-                ["12g-GSW"]    = { 5.4,  0.0 },
-                ["57-GSW"]     = { 5.0,  0.08 },
-                ["50AE-GSW"]   = { 3.2,  0.6 },
+                ["9MM-GSW"]         = { 6.2, 0.0 },
+                ["45c-GSW"]         = { 6.2, 0.0 },
+                ["10MM-GSW"]        = { 5.6, 0.05 },
+                ["357MAG-GSW"]      = { 6.4, 0.0 },
+                ["12g-GSW"]         = { 5.4, 0.0 },
+                ["57-GSW"]          = { 5.0, 0.08 },
+                ["50AE-GSW"]        = { 3.2, 0.6 },
 
-                ["556-GSW"]    = { 5.0,  1.5 },
-                ["300BLK-GSW"] = { 4.8,  1.6 },
-                ["762-GSW"]    = { 4.5,  1.7 },
-                ["277FURY-GSW"] = { 3.8,  1.9 },
+                ["556-GSW"]         = { 5.0, 1.5 },
+                ["300BLK-GSW"]      = { 4.8, 1.6 },
+                ["762-GSW"]         = { 4.5, 1.7 },
+                ["277FURY-GSW"]     = { 3.8, 1.9 },
             },
             [3] = { -- Abdomen/Groin (soft IIIA)
                 ["small-explosive"] = { 2.6, 0.8 },
@@ -370,5 +376,3 @@ ArmorGroups = {
         }
     },
 }
-
-ConcealoedArmorGroup = ArmorGroups[7]
