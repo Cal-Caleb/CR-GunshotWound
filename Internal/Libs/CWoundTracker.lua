@@ -233,6 +233,11 @@ local function printConditionReportForPed(ped, wounds, titlePrefix)
     })
 end
 
+function ClearEntityWoundsTable(ped)
+    print("Clearing entity wounds, " .. ped)
+    WoundsByPed[ped] = {}
+end
+
 -- Command: show local player's wounds (grouped)
 RegisterCommand("wounds", function()
     local ped = PlayerPedId()

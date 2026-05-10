@@ -330,7 +330,7 @@ function GetArmorData(Entity)
         for boneGroup, protectionTable in pairs(pedArmorData) do
             if protectionTable ~= nil then
                 for woundName, value in pairs(protectionTable) do
-                    if not returnTable[boneGroup] then returnTable[boneGroup] = {} end
+					if not returnTable[boneGroup] then returnTable[boneGroup] = {} end
                     if not returnTable[boneGroup][woundName] then returnTable[boneGroup][woundName] = {} end
                     if value and value[1] > (returnTable[boneGroup][woundName][1] or 0) then
                         returnTable[boneGroup][woundName] = value
@@ -348,7 +348,7 @@ function GetArmorData(Entity)
         for boneGroup, protectionTable in pairs(ArmorData) do
             if protectionTable ~= nil then
                 for woundName, value in pairs(protectionTable) do
-                    if not returnTable[boneGroup] then returnTable[boneGroup] = {} end
+					if not returnTable[boneGroup] then returnTable[boneGroup] = {} end
                     if not returnTable[boneGroup][woundName] then returnTable[boneGroup][woundName] = {} end
                     if value and value[1] > (returnTable[boneGroup][woundName][1] or 0) then
                         returnTable[boneGroup][woundName] = value
