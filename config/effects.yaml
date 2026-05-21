@@ -1,0 +1,643 @@
+# ============================================================================
+# CR-GunshotWound | Effects Configuration
+# ============================================================================
+# Controls how injuries affect the player visually, physically, and medically.
+# All values are tunable to balance realism vs. gameplay.
+#
+# IMPORTANT: This is one of two customer-facing config files. The rest of
+# the resource is encrypted via FiveM Escrow. For core settings like
+# framework, debug, medical items, etc., see settings.yaml instead.
+#
+# UNITS REFERENCE:
+#   - Time values are in milliseconds (ms) unless noted otherwise
+#   - Blood volume is in milliliters (mL)
+#   - Temperatures are in Celsius
+#   - "chance" values are 1-in-X (e.g. chance: 20 means 1 in 20)
+#   - Penalties are multipliers (0.0 = disabled, 1.0 = normal, lower = worse)
+# ============================================================================
+
+
+# --------------------------------------------------------------------------
+# Blood Loss Effects
+# --------------------------------------------------------------------------
+# As blood volume drops, visual and physical effects intensify through 5
+# tiers. Blood volume starts at 5000 mL (configurable in the vitals section
+# below). Each tier applies cumulative effects on top of the previous tier.
+blood_loss:
+
+  # Screen darkening overlay as blood volume drops
+  screen_darken:
+    enabled: true
+    max_alpha: 200                  # Maximum darkness (0-255, 255 = full black)
+    onset_threshold: 0.80           # Start darkening below this % of max blood
+
+  # Tier activation thresholds (% of max blood volume)
+  # Effects trigger when blood drops BELOW this percentage.
+  thresholds:
+    tier_1: 0.90                    # Minor -- mild effects begin
+    tier_2: 0.70                    # Moderate -- noticeable impairment
+    tier_3: 0.50                    # Significant -- serious impairment
+    tier_4: 0.30                    # Severe -- near incapacitation
+    tier_5: 0.10                    # Critical -- death imminent
+
+  # ---- Per-Tier Effect Definitions ----
+  tiers:
+
+    # Tier 1: Minor blood loss (below 90%)
+    # Player feels slightly off. Subtle visual cues.
+    tier_1:
+      walkstyle: "move_m@injured"
+      camera_shake:
+        name: "DRUNK_SHAKE"
+        intensity: 0.05
+      movement_penalty: 0.95        # 95% of normal speed
+      stumble:
+        enabled: true
+        chance: 20                  # 1 in 20 chance per check
+      screen_darken_alpha: 30
+      ragdoll:
+        enabled: false
+
+    # Tier 2: Moderate blood loss (below 70%)
+    # Noticeable impairment. Occasional ragdolling begins.
+    tier_2:
+      walkstyle: "move_m@injured"
+      camera_shake:
+        name: "DRUNK_SHAKE"
+        intensity: 0.15
+      movement_penalty: 0.85        # 85% of normal speed
+      stumble:
+        enabled: true
+        chance: 10
+      screen_darken_alpha: 70
+      ragdoll:
+        enabled: true
+        chance: 20                  # 1 in 20 per check
+        min_time: 500               # Minimum ragdoll duration (ms)
+        max_time: 1500              # Maximum ragdoll duration (ms)
+      timecycle:
+        name: "CAMERA_BW"           # Black-and-white desaturation
+        intensity: 0.15
+
+    # Tier 3: Significant blood loss (below 50%)
+    # Serious impairment. Vision and hearing affected.
+    tier_3:
+      walkstyle: "move_m@injured"
+      camera_shake:
+        name: "HAND_SHAKE"
+        intensity: 0.3
+      movement_penalty: 0.65        # 65% of normal speed
+      stumble:
+        enabled: true
+        chance: 5
+      screen_darken_alpha: 120
+      ragdoll:
+        enabled: true
+        chance: 10
+        min_time: 1000
+        max_time: 3000
+      timecycle:
+        name: "CAMERA_BW"
+        intensity: 0.35
+      audio_muffle:
+        enabled: true
+        mode: 2                     # Audio muffling mode (1 = mild, 2 = heavy)
+
+    # Tier 4: Severe blood loss (below 30%)
+    # Near incapacitation. Intermittent blackouts begin.
+    tier_4:
+      walkstyle: "move_m@injured"
+      camera_shake:
+        name: "VIBRATION_SHAKE"
+        intensity: 0.5
+      movement_penalty: 0.40        # 40% of normal speed
+      stumble:
+        enabled: false              # Ragdoll takes over at this stage
+      screen_darken_alpha: 180
+      ragdoll:
+        enabled: true
+        chance: 4
+        min_time: 3000
+        max_time: 8000
+      timecycle:
+        name: "CAMERA_BW"
+        intensity: 0.6
+      audio_muffle:
+        enabled: true
+        mode: 2
+      blackout:
+        enabled: true               # Intermittent loss of consciousness
+        chance: 8                   # 1 in 8 per check
+        duration_min: 3000          # Shortest blackout (ms)
+        duration_max: 8000          # Longest blackout (ms)
+
+    # Tier 5: Critical blood loss (below 10%)
+    # Death imminent. Player is immobilized and unconscious.
+    tier_5:
+      walkstyle: null               # Cannot walk at all
+      camera_shake:
+        name: "DEATH_FAIL_IN_EFFECT_SHAKE"
+        intensity: 0.8
+      movement_penalty: 0.0         # Completely immobile
+      screen_darken_alpha: 240
+      ragdoll:
+        enabled: true
+        chance: 1                   # Always ragdolls (1 in 1)
+        min_time: 10000
+        max_time: 30000
+      timecycle:
+        name: "DeathFailNeutralIn"
+        intensity: 1.0
+      audio_muffle:
+        enabled: true
+        mode: 2
+      force_unconscious: true       # Player drops and stays down
+
+
+# --------------------------------------------------------------------------
+# Vital Signs Configuration
+# --------------------------------------------------------------------------
+# Defines baseline vital signs for a healthy player and how they respond
+# to injuries. These values drive the entire medical simulation.
+vitals:
+
+  # Starting values for a healthy player
+  defaults:
+    blood_volume: 5000              # mL -- average adult has ~5000 mL
+    heart_rate: 72                  # BPM -- normal resting heart rate
+    systolic_bp: 120                # mmHg -- top number of blood pressure
+    diastolic_bp: 80                # mmHg -- bottom number of blood pressure
+    spo2: 99                        # % oxygen saturation
+    respiratory_rate: 16            # Breaths per minute
+    body_temp: 37.0                 # Celsius (98.6 F)
+    pain: 0                         # 0-100 scale (0 = no pain)
+    consciousness: 100              # 0-100 scale (100 = fully alert)
+
+  # How frequently vitals are recalculated
+  update_interval: 100              # ms between vital sign updates
+
+  # Heart rate response to injury and stress
+  heart_rate:
+    pain_factor: 0.5                # HR increase per pain point
+                                    # (e.g. pain=60 adds 30 BPM)
+    blood_loss_compensation: true   # HR increases as blood volume drops
+                                    # (the body tries to compensate)
+    max_compensatory_hr: 180        # Maximum HR from blood loss compensation
+    arrest_threshold: 0.15          # Blood volume % at which cardiac arrest
+                                    # occurs (15% = ~750 mL remaining)
+
+  # Blood pressure calculation
+  blood_pressure:
+    # BP is derived from blood volume and heart rate.
+    # Decompensation = the body can no longer maintain BP.
+    decompensation_threshold: 0.40  # Blood % where BP starts crashing
+    critical_systolic: 60           # Systolic BP below this = organ failure risk
+
+  # Consciousness model
+  # Consciousness is primarily driven by cerebral perfusion (blood pressure).
+  consciousness:
+    bp_threshold_dazed: 90          # Systolic BP below this = dazed
+    bp_threshold_semiconscious: 70  # Below this = semiconscious
+    bp_threshold_unconscious: 50    # Below this = unconscious
+    # Pain spikes can cause brief fainting episodes
+    pain_spike_threshold: 80        # Pain above this can trigger fainting
+    pain_faint_chance: 15           # 1 in 15 chance per pain spike
+    # Natural recovery when vitals stabilize
+    recovery_rate: 0.5              # Consciousness points per second
+
+
+# --------------------------------------------------------------------------
+# Pain System
+# --------------------------------------------------------------------------
+# Pain accumulates from wounds and decays over time. Higher pain levels
+# cause increasingly severe gameplay effects.
+pain:
+
+  # Pain values added per wound type
+  wound_pain:
+    gsw: 35                         # Gunshot wound
+    stab: 25                        # Stab / laceration
+    blunt: 20                       # Blunt force trauma
+    burn: 30                        # Burns
+    fracture_bonus: 20              # Additional pain on top of wound if fractured
+    arterial_bonus: 10              # Additional pain for arterial bleeds
+
+  # Pain decay over time (natural tolerance)
+  decay_rate: 0.3                   # Points per second (without painkillers)
+  decay_delay: 10000                # ms after last wound before decay begins
+
+  # Pain effect thresholds (0-100 scale)
+  effects:
+    mild: 20                        # Mild -- subtle effects begin
+    moderate: 45                    # Moderate -- affects aim and movement
+    severe: 70                      # Severe -- major impairment
+    extreme: 90                     # Extreme -- risk of passing out
+
+  # ---- Effect settings per pain level ----
+
+  mild_effects:
+    camera_shake_intensity: 0.03
+    movement_penalty: 0.95          # 95% normal speed
+    aim_penalty: 0.1                # Weapon sway multiplier (higher = worse)
+
+  moderate_effects:
+    camera_shake_intensity: 0.1
+    movement_penalty: 0.80
+    aim_penalty: 0.3
+    vocalization:
+      enabled: true
+      chance: 30                    # 1 in 30 per check (grunts, groans)
+
+  severe_effects:
+    camera_shake_intensity: 0.25
+    movement_penalty: 0.60
+    aim_penalty: 0.6
+    vocalization:
+      enabled: true
+      chance: 10
+    stumble:
+      enabled: true
+      chance: 15                    # 1 in 15 per movement check
+
+  extreme_effects:
+    camera_shake_intensity: 0.4
+    movement_penalty: 0.35
+    aim_penalty: 0.9
+    faint_chance: 15                # 1 in 15 per check
+    vocalization:
+      enabled: true
+      chance: 5
+
+
+# --------------------------------------------------------------------------
+# Consciousness System
+# --------------------------------------------------------------------------
+# Defines the discrete consciousness levels and what happens at each.
+# Consciousness is a 0-100 scale driven by cerebral perfusion (blood
+# pressure), pain, and direct brain trauma.
+consciousness:
+  levels:
+
+    # Normal: fully alert and functional
+    normal:
+      min: 70
+      max: 100
+
+    # Dazed: disoriented, reduced capability
+    dazed:
+      min: 40
+      max: 69
+      camera_shake: 0.1
+      movement_penalty: 0.80
+      timecycle:
+        name: "FocusOut"
+        intensity: 0.3
+
+    # Semiconscious: barely functional, intermittent blackouts
+    semiconscious:
+      min: 20
+      max: 39
+      camera_shake: 0.3
+      movement_penalty: 0.40
+      cant_sprint: true             # Sprinting disabled
+      timecycle:
+        name: "CAMERA_BW"
+        intensity: 0.5
+      audio_muffle: true
+      intermittent_blackout:
+        enabled: true
+        chance: 8                   # 1 in 8 per check
+        duration_min: 2000          # ms
+        duration_max: 5000          # ms
+
+    # Unconscious: on the ground, screen blacked out, no controls
+    unconscious:
+      min: 1
+      max: 19
+      force_ragdoll: true           # Player drops to the ground
+      screen_black: true            # Full black screen
+      disable_controls: true        # All player input disabled
+      audio_muffle: true
+
+    # Dead: consciousness has reached zero
+    dead:
+      min: 0
+      max: 0
+
+
+# --------------------------------------------------------------------------
+# Hemorrhagic Shock
+# --------------------------------------------------------------------------
+# Shock stages are determined automatically based on cumulative blood loss.
+# As the body loses blood, it progresses through increasingly dangerous
+# stages of hemorrhagic shock.
+shock:
+  stages:
+
+    # Stage 1: Compensated (up to 15% blood loss, ~750 mL)
+    # The body is coping. Elevated heart rate, mild anxiety.
+    compensated:
+      blood_loss_min: 0.0           # 0% blood loss
+      blood_loss_max: 0.15          # Up to 15% blood loss
+      heart_rate_increase: 20       # BPM above baseline
+      anxiety: true                 # Subtle camera unease effect
+      timecycle:
+        name: "CAMERA_BW"
+        intensity: 0.05
+
+    # Stage 2: Mild (15-30% blood loss, ~750-1500 mL)
+    # Confusion sets in. Noticeable physical impairment.
+    mild:
+      blood_loss_min: 0.15
+      blood_loss_max: 0.30
+      heart_rate_increase: 40
+      confusion: true               # Periodic disorientation
+      timecycle:
+        name: "CAMERA_BW"
+        intensity: 0.15
+      movement_penalty: 0.85
+
+    # Stage 3: Moderate (30-40% blood loss, ~1500-2000 mL)
+    # Decompensation beginning. Skin pales, serious weakness.
+    moderate:
+      blood_loss_min: 0.30
+      blood_loss_max: 0.40
+      heart_rate_increase: 60
+      confusion: true
+      pale_skin: true               # Desaturation visual effect
+      timecycle:
+        name: "CAMERA_BW"
+        intensity: 0.4
+      movement_penalty: 0.60
+
+    # Stage 4: Severe / Decompensated (40%+ blood loss, >2000 mL)
+    # The body can no longer compensate. Lethal without intervention.
+    severe:
+      blood_loss_min: 0.40
+      blood_loss_max: 1.0
+      heart_rate_decrease: true     # HR drops as body decompensates
+      lethal_without_treatment: true
+      timecycle:
+        name: "CAMERA_BW"
+        intensity: 0.7
+      movement_penalty: 0.20
+      consciousness_drain: 2.0     # Consciousness points lost per second
+
+
+# --------------------------------------------------------------------------
+# Concussion / Traumatic Brain Injury
+# --------------------------------------------------------------------------
+# Concussions occur from head impacts and have three severity levels.
+# Duration is randomized within the given range. Effects persist for
+# the full duration and gradually fade.
+concussion:
+  requires_head_hit: true           # Only head impacts cause concussion
+
+  # Mild concussion
+  mild:
+    duration_min: 30000             # 30 seconds minimum
+    duration_max: 60000             # 60 seconds maximum
+    camera_shake: 0.1
+    movement_penalty: 0.90
+    consciousness_penalty: 5        # Immediate consciousness drop
+    pain_added: 15                  # Pain added on concussion
+
+  # Moderate concussion
+  moderate:
+    duration_min: 60000             # 1 minute minimum
+    duration_max: 180000            # 3 minutes maximum
+    camera_shake: 0.25
+    movement_penalty: 0.75
+    consciousness_penalty: 15
+    pain_added: 25
+    vision_blur:
+      enabled: true
+      intensity: 0.3               # Blur strength (0.0-1.0)
+
+  # Severe concussion
+  severe:
+    duration_min: 180000            # 3 minutes minimum
+    duration_max: 600000            # 10 minutes maximum
+    camera_shake: 0.4
+    movement_penalty: 0.50
+    consciousness_penalty: 35
+    pain_added: 40
+    vision_blur:
+      enabled: true
+      intensity: 0.6
+    seizure_risk:
+      enabled: true
+      chance: 50                    # 1 in 50 per check
+
+
+# --------------------------------------------------------------------------
+# Bone Fractures
+# --------------------------------------------------------------------------
+# Fracture effects depend on which bone group is hit. Fractures persist
+# until splinted or otherwise treated.
+fracture:
+
+  # Skull fracture
+  head:
+    consciousness_penalty: 25       # Large immediate consciousness drop
+    pain: 40
+    concussion_guaranteed: true     # Always causes concussion too
+
+  # Arm fracture (humerus, radius, ulna)
+  arm:
+    aim_sway_multiplier: 3.0        # Massive aim penalty
+    cant_use_two_handed: true       # Cannot use rifles, shotguns, etc.
+    pain: 30
+    walkstyle: null                 # No walkstyle change for arm fracture
+
+  # Leg fracture (femur, tibia, fibula)
+  leg:
+    cant_sprint: true               # Sprinting disabled
+    movement_penalty: 0.35          # 35% normal speed
+    fall_chance: 8                  # 1 in 8 per movement check
+    pain: 35
+    walkstyle: "move_m@injured"
+
+  # Spinal fracture (only from deep penetration trauma)
+  spine:
+    paralysis: true                 # Complete loss of leg function
+    pain: 50
+    movement_penalty: 0.0           # Cannot move at all
+
+  # Rib fracture
+  rib:
+    respiratory_penalty: 0.20       # 20% reduction in lung function
+    pain: 25
+    pain_on_sprint: 15              # Extra pain inflicted when sprinting
+    walkstyle: "move_m@injured"
+
+  # Hand fracture
+  hand:
+    aim_sway_multiplier: 2.0        # Significant aim penalty
+    pain: 15
+    drop_weapon_chance: 5           # 1 in 5 chance to drop weapon on fracture
+
+  # Foot fracture
+  foot:
+    movement_penalty: 0.50          # 50% normal speed
+    pain: 20
+    walkstyle: "move_m@injured"
+
+
+# --------------------------------------------------------------------------
+# Organ Damage Effects
+# --------------------------------------------------------------------------
+# Defines the consequences of damage to specific organ groups.
+# Each organ type has unique effects reflecting real medical outcomes.
+organ_damage:
+
+  # Brain (OrganType 1)
+  brain:
+    instant_consciousness_drop: 50  # Immediate consciousness reduction
+    lethal_at_penetration: 3        # Penetration level 3+ is instantly fatal
+    pain: 0                         # Brain tissue has no pain receptors
+
+  # Eyes / Sinuses (OrganType 2)
+  eyes:
+    vision_blur_intensity: 0.8      # Heavy vision blur
+    reduced_draw_distance: true     # Reduced render distance
+    pain: 20
+
+  # Airway / Neck Vessels (OrganType 3)
+  airway:
+    bleed_rate_multiplier: 3.0      # Neck bleeds very fast
+    respiratory_penalty: 0.50       # 50% lung function loss
+    pain: 30
+
+  # Heart / Lungs (OrganType 4)
+  heart_lungs:
+    pneumothorax_chance: 0.7        # 70% chance of collapsed lung
+    cardiac_damage_chance: 0.3      # 30% chance of direct cardiac damage
+    spo2_drain_rate: 2.0            # SpO2 % lost per second (pneumothorax)
+    pain: 35
+
+  # Abdominal Viscera (OrganType 5)
+  # Stomach, intestines, liver, kidneys, spleen
+  abdominal:
+    internal_bleed_rate: 8          # mL per second (internal hemorrhage)
+    pain: 30
+    infection_risk: 0.4             # 40% chance if untreated > 30 minutes
+
+  # Pelvis (OrganType 6)
+  pelvis:
+    internal_bleed_rate: 5          # mL per second
+    movement_penalty: 0.40          # 40% normal speed
+    pain: 35
+
+  # Major Vessels (OrganType 7)
+  # Aorta, vena cava, femoral artery, etc.
+  major_vessels:
+    bleed_rate_multiplier: 5.0      # Massive, life-threatening hemorrhage
+    pain: 20
+
+  # Muscle Tissue (OrganType 8)
+  muscle:
+    limb_function_penalty: 0.30     # 30% reduction in limb function
+    pain: 15
+
+
+# --------------------------------------------------------------------------
+# Respiratory System
+# --------------------------------------------------------------------------
+# SpO2 (oxygen saturation) drops when lung function is compromised.
+# Causes include pneumothorax, airway damage, and rib fractures.
+respiratory:
+
+  # Baseline SpO2 for a healthy player
+  normal_spo2: 99
+
+  # SpO2 thresholds -- effects trigger when SpO2 drops BELOW these values
+  mild_hypoxia: 94                  # Mild -- subtle impairment
+  moderate_hypoxia: 88              # Moderate -- confusion, weakness
+  severe_hypoxia: 80                # Severe -- unconsciousness risk
+  critical_hypoxia: 70              # Critical -- death imminent
+
+  # Effects at each hypoxia level
+  mild_effects:
+    screen_tint_alpha: 20           # Slight blue-ish tint overlay
+    movement_penalty: 0.95
+
+  moderate_effects:
+    screen_tint_alpha: 60
+    movement_penalty: 0.75
+    consciousness_drain: 0.5        # Points per second
+
+  severe_effects:
+    screen_tint_alpha: 120
+    movement_penalty: 0.40
+    consciousness_drain: 2.0
+    force_ragdoll_chance: 10        # 1 in 10 per check
+
+  critical_effects:
+    consciousness_drain: 5.0        # Rapid loss of consciousness
+
+
+# --------------------------------------------------------------------------
+# Cardiac System
+# --------------------------------------------------------------------------
+# Models cardiac arrest conditions and heart rate abnormalities.
+cardiac:
+
+  # Conditions that trigger cardiac arrest
+  arrest_triggers:
+    blood_volume_percent: 0.15      # Below 15% blood volume
+    spo2_percent: 65                # Below 65% oxygen saturation
+    direct_heart_damage: true       # Penetrating wound to the heart
+
+  # During cardiac arrest
+  arrest:
+    consciousness_drain: 10.0       # Very rapid consciousness loss
+    time_to_brain_death: 300000     # 5 minutes (300,000 ms) without CPR
+    cpr_sustain_time: 30000         # Each CPR cycle buys 30 seconds
+
+  # Heart rate zones (BPM)
+  zones:
+    bradycardia: 50                 # Below this = abnormally slow
+    normal_low: 60                  # Normal resting range lower bound
+    normal_high: 100                # Normal resting range upper bound
+    tachycardia: 150                # Above this = dangerously fast
+    fatal: 220                      # Above this = cardiac arrest
+
+
+# --------------------------------------------------------------------------
+# Ragdoll (Impact Knockdown)
+# --------------------------------------------------------------------------
+# Controls when and how players get knocked down by weapon impacts.
+# This is separate from blood-loss ragdolling (defined above).
+ragdoll:
+
+  # Minimum weapon penetrating_force required to cause ragdoll on impact
+  force_threshold: 3
+
+  # Base chance for ragdoll when threshold is met (1 in X)
+  base_chance: 8
+
+  # Headshots always cause ragdoll regardless of other settings
+  headshot_always: true
+
+  # Ragdoll duration range (ms)
+  min_duration: 500
+  max_duration: 3000
+
+  # Body armor reduces ragdoll duration by this multiplier
+  armor_duration_multiplier: 0.5    # 50% shorter ragdoll with armor
+
+  # Bone group modifiers
+  # These multiply the base_chance. Lower values = more likely to ragdoll.
+  # Example: base_chance 8 with modifier 2 = 1 in 16 effective chance.
+  bone_modifiers:
+    head: 1                         # Always ragdolls if threshold met
+    neck: 2
+    upper_chest: 3
+    lower_chest: 4
+    upper_arm: 6
+    lower_arm: 8
+    hand: 12
+    upper_leg: 3
+    lower_leg: 5
+    foot: 8

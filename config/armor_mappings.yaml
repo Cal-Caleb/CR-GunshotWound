@@ -1,0 +1,159 @@
+# ============================================================================
+# CR-GunshotWound | Armor Mappings Configuration
+# ============================================================================
+# Maps character appearance to armor groups.
+# Drawables = clothing components, Props = accessories (hats), Peds = NPC models
+#
+# concealed_default is used when a ped has GTA armor value > 0 but no
+# matching visible armor item.
+# ============================================================================
+
+concealed_default: 7  # Light Concealable Vest
+
+drawables:
+  8:  # Component 8: Undershirt/Accessories
+    male:
+      97: 4   # Heavy Combat Helmet
+    female:
+      1: 1    # Tactical Bump Helmet
+
+  9:  # Component 9: Body Armor
+    male:
+      1: 8    # Standard Overt Soft Armor
+      2: 8
+      3: 8
+      5: 8
+      6: 8
+      7: 8
+      8: 8
+      9: 8
+      11: 8
+      12: 8
+      15: 13  # Heavy Assault Armor
+      16: 13
+      17: 8
+      18: 8
+      19: 8
+      20: 8
+      21: 8
+      22: 8
+      23: 8
+      24: 8
+      25: 8
+      26: 8
+      27: 8
+      28: 8
+      72: 10  # Slick Plate Carrier
+      73: 10
+      74: 10
+      75: 10
+      76: 10
+      77: 10
+      78: 10
+      79: 8   # Standard Overt Soft Armor
+      80: 8
+      81: 8
+      82: 8
+      83: 8
+      84: 8
+      85: 10  # Slick Plate Carrier
+      86: 10
+      87: 10
+      88: 10
+      89: 8   # Standard Overt Soft Armor
+      90: 8
+      91: 8
+      92: 8
+      93: 8
+      94: 8
+      95: 8
+      96: 8
+      97: 8
+      98: 8
+      99: 10  # Slick Plate Carrier
+      100: 10
+      101: 10
+      102: 10
+      103: 10
+      104: 10
+      105: 10
+      106: 10
+      107: 10
+      108: 10
+      109: 10
+      110: 10
+      111: 10
+      112: 10
+      118: 8  # Standard Overt Soft Armor
+      119: 6  # Stab-Proof Vest
+      121: 8  # Standard Overt Soft Armor
+      122: 10 # Slick Plate Carrier
+      123: 10
+      125: 10
+      128: 6  # Stab-Proof Vest
+      129: 10 # Slick Plate Carrier
+      131: 10
+      132: 10
+      133: 10
+      134: 10
+      137: 8  # Standard Overt Soft Armor
+      139: 10 # Slick Plate Carrier
+      140: 10
+      141: 8  # Standard Overt Soft Armor
+      142: 10 # Slick Plate Carrier
+      143: 8  # Standard Overt Soft Armor
+      145: 8
+      146: 8
+      147: 8
+      148: 8
+      149: 8
+      150: 8
+      151: 10 # Slick Plate Carrier
+      152: 8  # Standard Overt Soft Armor
+      153: 8
+      160: 10 # Slick Plate Carrier
+      161: 10
+      162: 10
+      163: 10
+      164: 10
+      166: 6  # Stab-Proof Vest
+      167: 10 # Slick Plate Carrier
+      168: 10
+      169: 10
+      171: 10
+      173: 8  # Standard Overt Soft Armor
+      174: 10 # Slick Plate Carrier
+      175: 10
+      176: 10
+      177: 10
+      178: 10
+      179: 10
+      180: 10
+      181: 10
+      183: 8  # Standard Overt Soft Armor
+      184: 12 # Advanced Plate Carrier
+      185: 10 # Slick Plate Carrier
+    female:
+      1: 1    # Tactical Bump Helmet
+
+props:
+  0:  # Hat slot
+    male:
+      214: 4  # Heavy Combat Helmet
+      215: 4
+      216: 4
+      217: 4
+      218: 4
+      219: 4
+      248: 4
+      253: 4
+    female:
+      1: 0    # Vintage Infantry Helmet
+
+peds:
+  s_m_y_cop_01: 2       # Standard Ballistic Helmet
+  s_m_y_sheriff_01: 2   # Standard Ballistic Helmet
+  s_m_y_swat_01: 1      # Tactical Bump Helmet
+  s_m_y_marine_03: 1    # Tactical Bump Helmet
+  u_m_y_juggernaut_01: 6  # Stab-Proof Vest
+  u_m_y_juggernaut_02: 6  # Stab-Proof Vest

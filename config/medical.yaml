@@ -1,0 +1,641 @@
+# ============================================================================
+# CR-GunshotWound | Medical Treatments Configuration
+# ============================================================================
+#
+# This file defines every medical treatment available to players, including
+# application requirements, effects, side effects, and cooldowns. Each entry
+# maps to a treatment action that players or medics can perform in the field.
+#
+# All timing values are in MILLISECONDS unless otherwise noted.
+# All volume values are in MILLILITERS (mL).
+#
+# ----------------------------------------------------------------------------
+# Treatment Properties Reference
+# ----------------------------------------------------------------------------
+#
+#   display_name      - Human-readable name shown in the radial menu and HUD.
+#   description       - Tooltip text displayed when hovering over the treatment.
+#   application_time  - Time in ms the progress bar takes to complete.
+#   can_self_apply    - Whether a player can use this treatment on themselves.
+#                       If false, another player must apply it.
+#   applicable_zones  - List of bone group IDs this treatment works on.
+#                       Omit this field entirely to allow use on ALL zones.
+#   item_name         - The inventory item name from your framework (ox_inventory,
+#                       qb-inventory, etc.). Set to null if no item is consumed.
+#   cooldown          - Minimum time in ms before the same treatment can be
+#                       applied again to the SAME target player.
+#   treats            - List of medical conditions this treatment addresses.
+#                       The system checks these against the patient's active
+#                       conditions to determine if the treatment is applicable.
+#   side_effects      - Optional list of negative effects caused by the treatment.
+#                       Each entry has a type, magnitude, and duration.
+#   success_rate      - Percentage chance (0-100) the treatment succeeds.
+#                       Defaults to 100 if omitted.
+#   requires_consciousness - Whether the patient must be conscious. Defaults
+#                            to false if omitted.
+#
+# ----------------------------------------------------------------------------
+# Body Zone Reference (Bone Groups)
+# ----------------------------------------------------------------------------
+#
+#   0 = Head
+#   1 = Neck
+#   2 = Upper Chest
+#   3 = Lower Chest / Abdomen
+#   4 = Upper Arms (Left & Right)
+#   5 = Lower Arms (Left & Right)
+#   6 = Hands (Left & Right)
+#   7 = Upper Legs (Left & Right)
+#   8 = Lower Legs (Left & Right)
+#   9 = Feet (Left & Right)
+#
+# ----------------------------------------------------------------------------
+# Condition Types Reference
+# ----------------------------------------------------------------------------
+#
+#   external_bleeding   - Active bleeding from open wounds
+#   internal_bleeding   - Internal hemorrhaging not visible externally
+#   fracture            - Broken or cracked bones
+#   pneumothorax        - Collapsed lung from penetrating chest wound
+#   pain                - General pain level (0-100 scale)
+#   blood_loss          - Reduced blood volume (normal ~5000 mL)
+#   cardiac_arrest      - Heart has stopped beating
+#   unconsciousness     - Patient is unresponsive
+#   organ_damage        - Internal organ trauma (liver, kidney, spleen, etc.)
+#
+# ============================================================================
+
+
+treatments:
+
+  # --------------------------------------------------------------------------
+  # BANDAGE
+  # --------------------------------------------------------------------------
+  # Basic wound dressing for controlling external bleeding. Effective on minor
+  # to moderate wounds. Will NOT stop severe arterial bleeding -- use a
+  # tourniquet for that. Bandages can be self-applied under stress, making
+  # them every player's first line of defense.
+  #
+  # Limitations:
+  #   - Does not treat deep/severe bleeding (severity > 0.7)
+  #   - Does not address internal bleeding
+  #   - May need reapplication if the wound reopens from movement
+  # --------------------------------------------------------------------------
+  bandage:
+    display_name: "Bandage"
+    description: "Apply a bandage to stop minor and moderate external bleeding."
+    application_time: 5000          # 5 seconds
+    can_self_apply: true
+    item_name: "bandage"
+    cooldown: 5000                  # 5 seconds between applications
+    treats:
+      - condition: "external_bleeding"
+        max_severity: 0.7           # Only effective up to 70% bleed severity
+        effectiveness: 0.8          # Reduces bleeding rate by 80%
+    side_effects: []
+
+  # --------------------------------------------------------------------------
+  # TOURNIQUET
+  # --------------------------------------------------------------------------
+  # Emergency constriction band that completely stops ALL bleeding on a limb.
+  # Extremely effective but comes with serious tradeoffs -- the restricted
+  # blood flow causes increasing pain and will eventually cause tissue damage
+  # if left on too long. Must be removed within the time limit.
+  #
+  # IMPORTANT: Only works on limbs (bone groups 4-9). Cannot be applied to
+  # the head, neck, or torso. A tourniquet on the chest would be... unhelpful.
+  #
+  # Tissue Damage Timer:
+  #   After max_wear_duration (2 hours), the limb begins taking ischemic
+  #   damage. Medical personnel should replace the tourniquet with proper
+  #   wound care well before this limit.
+  # --------------------------------------------------------------------------
+  tourniquet:
+    display_name: "Tourniquet"
+    description: "Constrict a limb to stop all bleeding. Causes pain and has a time limit."
+    application_time: 3000          # 3 seconds
+    can_self_apply: true
+    applicable_zones: [4, 5, 6, 7, 8, 9]   # Limbs only
+    item_name: "tourniquet"
+    cooldown: 2000                  # 2 seconds (quick reapplication allowed)
+    treats:
+      - condition: "external_bleeding"
+        max_severity: 1.0           # Stops ALL bleeding regardless of severity
+        effectiveness: 1.0          # 100% effective -- full occlusion
+    side_effects:
+      - type: "pain"
+        magnitude: 15               # Adds 15 pain points on application
+        duration: null              # Lasts as long as tourniquet is applied
+      - type: "limb_timer"
+        max_wear_duration: 7200000  # 2 hours (7,200,000 ms) before tissue damage
+        damage_type: "ischemic"     # Tissue death from blood deprivation
+
+  # --------------------------------------------------------------------------
+  # CHEST SEAL
+  # --------------------------------------------------------------------------
+  # Adhesive occlusive dressing designed to seal penetrating chest wounds.
+  # Prevents air from entering the pleural cavity, which would collapse the
+  # lung (pneumothorax). Also treats existing pneumothorax by allowing
+  # trapped air to vent through a one-way valve.
+  #
+  # This is a critical trauma treatment. A player with an untreated chest
+  # wound will experience rapidly declining oxygen saturation and eventual
+  # respiratory failure.
+  #
+  # Requires another player to apply -- you cannot reliably seal your own
+  # chest wound under combat stress.
+  # --------------------------------------------------------------------------
+  chest_seal:
+    display_name: "Chest Seal"
+    description: "Seal a penetrating chest wound to prevent or treat a collapsed lung."
+    application_time: 4000          # 4 seconds
+    can_self_apply: false
+    applicable_zones: [2, 3]        # Upper Chest and Lower Chest/Abdomen only
+    item_name: "chest_seal"
+    cooldown: 10000                 # 10 seconds
+    treats:
+      - condition: "pneumothorax"
+        max_severity: 1.0
+        effectiveness: 0.9          # 90% effective at resolving pneumothorax
+      - condition: "external_bleeding"
+        max_severity: 0.5           # Helps with minor chest wound bleeding
+        effectiveness: 0.5          # Partial bleed control (not its main job)
+    side_effects: []
+
+  # --------------------------------------------------------------------------
+  # SPLINT
+  # --------------------------------------------------------------------------
+  # Rigid immobilization device for stabilizing fractured bones. Prevents
+  # further displacement of broken bone fragments and reduces pain from
+  # movement. Only applicable to limbs -- head, neck, and torso fractures
+  # require hospital-level care.
+  #
+  # A splinted limb still has reduced function (movement penalties) but the
+  # player can at least walk or hold a weapon without risking further injury.
+  #
+  # Cannot self-apply: properly setting a splint requires two hands and
+  # another person to hold the limb in position.
+  # --------------------------------------------------------------------------
+  splint:
+    display_name: "Splint"
+    description: "Immobilize a fractured limb to prevent further injury and reduce pain."
+    application_time: 8000          # 8 seconds
+    can_self_apply: false
+    applicable_zones: [4, 5, 6, 7, 8, 9]   # Limbs only
+    item_name: "splint"
+    cooldown: 30000                 # 30 seconds
+    treats:
+      - condition: "fracture"
+        max_severity: 1.0
+        effectiveness: 0.85         # 85% stabilization (full fix needs surgery)
+    side_effects: []
+
+  # --------------------------------------------------------------------------
+  # PAINKILLERS
+  # --------------------------------------------------------------------------
+  # Oral analgesic medication that reduces the patient's overall pain level.
+  # Takes effect almost immediately in gameplay terms. Pain reduction is
+  # temporary -- the underlying injuries still exist and will continue to
+  # generate pain after the effect wears off.
+  #
+  # Pain Scale: 0 (no pain) to 100 (maximum agony)
+  # At high pain levels (>70), players experience screen effects, aim sway,
+  # and movement penalties. Painkillers buy time to get proper treatment.
+  #
+  # Can self-apply: just swallow the pills.
+  # --------------------------------------------------------------------------
+  painkillers:
+    display_name: "Painkillers"
+    description: "Take pain medication to temporarily reduce pain for 10 minutes."
+    application_time: 2000          # 2 seconds
+    can_self_apply: true
+    # applicable_zones omitted -- works systemically, not on a specific zone
+    item_name: "painkillers"
+    cooldown: 60000                 # 60 seconds between doses (prevent spam)
+    treats:
+      - condition: "pain"
+        max_severity: 1.0
+        effectiveness: 0.4          # Reduces pain by 40 points (out of 100)
+        duration: 600000            # Effect lasts 10 minutes (600,000 ms)
+    side_effects: []
+
+  # --------------------------------------------------------------------------
+  # BLOOD BAG IV
+  # --------------------------------------------------------------------------
+  # Intravenous whole blood transfusion to restore lost blood volume. This is
+  # the most effective fluid resuscitation option available in the field.
+  # Requires IV access (needle + line), so another player must set it up.
+  #
+  # Normal blood volume is approximately 5000 mL. Patients become symptomatic
+  # below ~3500 mL and lose consciousness around ~2500 mL. Death occurs if
+  # volume drops below ~1500 mL.
+  #
+  # The blood is delivered gradually over time (not instant) to simulate
+  # realistic IV flow rates. The player must remain relatively still during
+  # the infusion for full effect.
+  # --------------------------------------------------------------------------
+  blood_bag:
+    display_name: "Blood Bag IV"
+    description: "Administer an IV blood transfusion to restore lost blood volume."
+    application_time: 10000         # 10 seconds to set up the IV line
+    can_self_apply: false
+    # applicable_zones omitted -- IV goes in the arm but affects whole body
+    item_name: "blood_bag"
+    cooldown: 30000                 # 30 seconds between bags
+    treats:
+      - condition: "blood_loss"
+        max_severity: 1.0
+        effectiveness: 1.0
+        restore_amount: 1000        # Restores 1000 mL of blood volume
+        restore_rate: 10            # Delivered at 10 mL per second
+    side_effects: []
+
+  # --------------------------------------------------------------------------
+  # EPINEPHRINE
+  # --------------------------------------------------------------------------
+  # Adrenaline injection used as a powerful stimulant. Rapidly boosts the
+  # patient's consciousness level and heart rate, useful for reviving players
+  # who are fading in and out of consciousness or who need an immediate
+  # performance boost in a critical situation.
+  #
+  # WARNING: Epinephrine is a short-term fix, not a cure. The underlying
+  # injuries must still be treated. When the effect wears off, the patient
+  # may crash hard if their wounds have not been addressed.
+  #
+  # Cannot self-apply: requires an intramuscular injection, typically to the
+  # thigh. Hard to do precisely when you are barely conscious.
+  # --------------------------------------------------------------------------
+  epinephrine:
+    display_name: "Epinephrine"
+    description: "Inject adrenaline to boost consciousness and heart rate temporarily."
+    application_time: 2000          # 2 seconds
+    can_self_apply: false
+    # applicable_zones omitted -- injected IM, systemic effect
+    item_name: "epinephrine"
+    cooldown: 120000                # 2 minutes between injections
+    treats:
+      - condition: "unconsciousness"
+        max_severity: 0.8           # Cannot revive deeply unconscious patients
+        effectiveness: 1.0
+        consciousness_boost: 30     # +30 consciousness points
+        duration: 120000            # Effect lasts 2 minutes (120,000 ms)
+    side_effects:
+      - type: "heart_rate_increase"
+        magnitude: 40               # +40 BPM
+        duration: 120000            # Lasts 2 minutes, matching the main effect
+
+  # --------------------------------------------------------------------------
+  # SURGICAL KIT
+  # --------------------------------------------------------------------------
+  # Advanced medical kit containing scalpels, hemostats, sutures, and other
+  # tools needed to perform field surgery. Used to repair internal bleeding
+  # and address minor organ damage that cannot be treated with external
+  # bandaging alone.
+  #
+  # This is a high-skill, time-consuming treatment. The long application time
+  # makes it risky to perform under fire. Best used in a secure location
+  # after the patient has been stabilized with other treatments first.
+  #
+  # Cannot self-apply: you absolutely cannot perform surgery on yourself.
+  # --------------------------------------------------------------------------
+  surgical_kit:
+    display_name: "Surgical Kit"
+    description: "Perform field surgery to repair internal bleeding and minor organ damage."
+    application_time: 15000         # 15 seconds -- this takes a while
+    can_self_apply: false
+    # applicable_zones omitted -- internal surgery can target any body region
+    item_name: "surgical_kit"
+    cooldown: 60000                 # 60 seconds between uses
+    treats:
+      - condition: "internal_bleeding"
+        max_severity: 1.0
+        effectiveness: 0.9          # 90% effective at stopping internal bleeds
+      - condition: "organ_damage"
+        max_severity: 0.5           # Only repairs MINOR organ damage
+        effectiveness: 0.6          # 60% repair -- serious damage needs hospital
+    side_effects: []
+
+  # --------------------------------------------------------------------------
+  # DEFIBRILLATOR
+  # --------------------------------------------------------------------------
+  # Automated External Defibrillator (AED) used to deliver an electrical
+  # shock to restore a normal heart rhythm during cardiac arrest. This is the
+  # primary tool for bringing back a patient whose heart has stopped.
+  #
+  # Success is NOT guaranteed. The 75% success rate reflects real-world AED
+  # performance -- some cardiac rhythms are not shockable. If the first
+  # attempt fails, CPR should be performed before trying again.
+  #
+  # The defibrillator is a high-value item. Use it wisely.
+  # --------------------------------------------------------------------------
+  defibrillator:
+    display_name: "Defibrillator"
+    description: "Deliver an electrical shock to restore heart rhythm during cardiac arrest."
+    application_time: 5000          # 5 seconds (analyze + charge + shock)
+    can_self_apply: false
+    applicable_zones: [2]           # Applied to the upper chest only
+    item_name: "defibrillator"
+    cooldown: 15000                 # 15 seconds between shock attempts
+    success_rate: 75                # 75% chance of successful defibrillation
+    treats:
+      - condition: "cardiac_arrest"
+        max_severity: 1.0
+        effectiveness: 1.0          # If it works, it fully restores rhythm
+    side_effects: []
+
+  # --------------------------------------------------------------------------
+  # CPR (Cardiopulmonary Resuscitation)
+  # --------------------------------------------------------------------------
+  # Manual chest compressions and rescue breathing to maintain minimal blood
+  # circulation and oxygen delivery while the heart is not beating. CPR does
+  # NOT restart the heart -- it buys time until a defibrillator or epinephrine
+  # can be used.
+  #
+  # CPR must be performed continuously. The 30-second duration represents one
+  # cycle of compressions. After the cycle ends, the rescuer can reassess and
+  # start another round or switch to a different treatment.
+  #
+  # No item required: CPR uses only your hands and knowledge.
+  # Cannot self-apply: for obvious reasons.
+  # --------------------------------------------------------------------------
+  cpr:
+    display_name: "CPR"
+    description: "Perform chest compressions to maintain circulation during cardiac arrest."
+    application_time: 30000         # 30 seconds per cycle of compressions
+    can_self_apply: false
+    applicable_zones: [2]           # Compressions on the upper chest
+    item_name: null                 # No item needed -- just your hands
+    cooldown: 2000                  # 2 seconds between cycles (reassess gap)
+    treats:
+      - condition: "cardiac_arrest"
+        max_severity: 1.0
+        effectiveness: 0.3          # Maintains ~30% of normal circulation
+        duration: 30000             # Effect lasts for the duration of the cycle
+    side_effects: []
+
+  # --------------------------------------------------------------------------
+  # SALINE IV
+  # --------------------------------------------------------------------------
+  # Intravenous saline (0.9% sodium chloride) solution for fluid
+  # resuscitation. Less effective than a blood bag because saline does not
+  # carry oxygen -- it only restores volume to maintain blood pressure.
+  # However, saline is far more common and does not require blood typing.
+  #
+  # Use saline when blood bags are unavailable or as a first-response fluid
+  # while waiting for proper blood products. In a pinch, two saline bags
+  # roughly equal one blood bag in volume restoration.
+  #
+  # Cannot self-apply: requires IV access setup by another player.
+  # --------------------------------------------------------------------------
+  saline:
+    display_name: "Saline IV"
+    description: "Administer an IV saline drip to partially restore lost blood volume."
+    application_time: 8000          # 8 seconds to set up the IV line
+    can_self_apply: false
+    # applicable_zones omitted -- systemic effect via IV
+    item_name: "saline_bag"
+    cooldown: 20000                 # 20 seconds between bags
+    treats:
+      - condition: "blood_loss"
+        max_severity: 1.0
+        effectiveness: 0.7          # 70% as effective as whole blood
+        restore_amount: 500         # Restores 500 mL of volume
+        restore_rate: 5             # Delivered at 5 mL per second
+    side_effects: []
+
+  # --------------------------------------------------------------------------
+  # MORPHINE AUTOINJECTOR
+  # --------------------------------------------------------------------------
+  # Military-grade morphine autoinjector for severe pain management.
+  # Far more effective than oral painkillers but carries serious risks:
+  # respiratory depression (breathing slows) and reduced consciousness.
+  # The patient may become drowsy or fall unconscious if given too many doses.
+  #
+  # In real TCCC (Tactical Combat Casualty Care), morphine is administered
+  # as a 10mg IM injection, with a 10-minute wait between doses. We model
+  # this with a longer cooldown and stronger side effects than painkillers.
+  #
+  # WARNING: Giving morphine to a patient in hemorrhagic shock can be
+  # fatal -- the respiratory depression compounds with hypoxia. The system
+  # models this: SpO2 will drop faster if morphine is given during shock.
+  # --------------------------------------------------------------------------
+  morphine:
+    display_name: "Morphine Autoinjector"
+    description: "Inject morphine for severe pain relief. Risk of respiratory depression."
+    application_time: 3000          # 3 seconds (autoinjector to thigh)
+    can_self_apply: true            # Autoinjectors are designed for self-use
+    item_name: "morphine"
+    cooldown: 600000                # 10 minutes between doses (prevent overdose)
+    treats:
+      - condition: "pain"
+        max_severity: 1.0
+        effectiveness: 0.7          # Reduces pain by 70 points (very strong)
+        duration: 900000            # Effect lasts 15 minutes (900,000 ms)
+    side_effects:
+      - type: "respiratory_depression"
+        magnitude: 0.15             # 15% reduction in respiratory function
+        duration: 900000            # Lasts as long as pain relief
+      - type: "consciousness_reduction"
+        magnitude: 10               # -10 consciousness points
+        duration: 300000            # Drowsiness for 5 minutes
+
+  # --------------------------------------------------------------------------
+  # HEMOSTATIC GAUZE (QuikClot / Celox)
+  # --------------------------------------------------------------------------
+  # Combat gauze impregnated with a hemostatic agent (kaolin clay or
+  # chitosan) that accelerates blood clotting on contact. More effective
+  # than a standard bandage for moderate-to-severe wounds, including
+  # arterial bleeds that a regular bandage cannot control.
+  #
+  # In TCCC, hemostatic gauze is packed directly into the wound cavity and
+  # held under pressure for 3 minutes. This is modeled with a longer
+  # application time than a bandage but much higher effectiveness.
+  #
+  # Can be self-applied but is difficult and painful -- adds pain on use.
+  # --------------------------------------------------------------------------
+  hemostatic_gauze:
+    display_name: "Hemostatic Gauze"
+    description: "Pack a wound with clotting agent to stop severe bleeding including arterial."
+    application_time: 8000          # 8 seconds (packing + direct pressure)
+    can_self_apply: true
+    applicable_zones: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9]  # All zones
+    item_name: "hemostatic_gauze"
+    cooldown: 10000                 # 10 seconds
+    treats:
+      - condition: "external_bleeding"
+        max_severity: 1.0           # Effective on ALL severities including arterial
+        effectiveness: 0.95         # 95% bleed reduction (near-total)
+    side_effects:
+      - type: "pain"
+        magnitude: 20               # Packing gauze into a wound hurts
+
+  # --------------------------------------------------------------------------
+  # NASOPHARYNGEAL AIRWAY (NPA)
+  # --------------------------------------------------------------------------
+  # A flexible rubber tube inserted through the nostril into the
+  # nasopharynx to maintain an open airway. Used when a patient is
+  # semiconscious or unconscious and their airway may be obstructed
+  # by the tongue or swelling.
+  #
+  # The NPA improves oxygen saturation (SpO2) by ensuring air can reach
+  # the lungs. It does NOT treat pneumothorax (that requires a chest seal)
+  # but it helps with airway compromise from head/neck trauma.
+  #
+  # Cannot self-apply: requires another person to insert properly.
+  # Contraindicated for suspected skull base fractures (head zone 0).
+  # --------------------------------------------------------------------------
+  npa:
+    display_name: "Nasopharyngeal Airway"
+    description: "Insert an NPA tube to maintain airway patency in an unconscious patient."
+    application_time: 5000          # 5 seconds (lubricate and insert)
+    can_self_apply: false
+    applicable_zones: [0, 1]        # Inserted via nose (head/neck zone)
+    item_name: "npa"
+    cooldown: 60000                 # 60 seconds
+    treats:
+      - condition: "pneumothorax"
+        max_severity: 0.3           # Only helps mild airway issues, not lung collapse
+        effectiveness: 0.5
+      - condition: "unconsciousness"
+        max_severity: 0.5           # Helps airway, indirectly helps consciousness
+        effectiveness: 0.3
+        consciousness_boost: 10     # Slight consciousness improvement from better O2
+    side_effects:
+      - type: "pain"
+        magnitude: 10               # Insertion is uncomfortable
+
+  # --------------------------------------------------------------------------
+  # ISRAELI BANDAGE (Emergency Bandage)
+  # --------------------------------------------------------------------------
+  # Military-grade pressure dressing with an integrated pressure bar and
+  # closure bar. Significantly more effective than a standard bandage due
+  # to the built-in direct pressure mechanism. The standard of care in
+  # TCCC for extremity and junctional hemorrhage.
+  #
+  # Works on ALL zones including torso (unlike a tourniquet). The pressure
+  # bar allows application of focused pressure over the wound, making it
+  # effective against moderate-severity bleeding that a regular bandage
+  # cannot control.
+  # --------------------------------------------------------------------------
+  israeli_bandage:
+    display_name: "Israeli Bandage"
+    description: "Apply a pressure dressing with built-in pressure bar for superior bleed control."
+    application_time: 6000          # 6 seconds (wrap, tighten, secure)
+    can_self_apply: true
+    applicable_zones: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9]  # All zones
+    item_name: "israeli_bandage"
+    cooldown: 8000                  # 8 seconds
+    treats:
+      - condition: "external_bleeding"
+        max_severity: 0.85          # Better than bandage, not quite hemostatic gauze
+        effectiveness: 0.9          # 90% bleed reduction
+    side_effects: []
+
+  # --------------------------------------------------------------------------
+  # BURN DRESSING
+  # --------------------------------------------------------------------------
+  # Sterile gel-impregnated dressing specifically designed for thermal
+  # burns. Cools the burn surface, prevents contamination, and reduces
+  # pain on contact. Standard treatment for first and second-degree burns.
+  #
+  # Third-degree burns (full-thickness) require hospital care but the
+  # dressing still provides pain relief and contamination prevention.
+  #
+  # Can self-apply: just place it over the burn area.
+  # --------------------------------------------------------------------------
+  burn_dressing:
+    display_name: "Burn Dressing"
+    description: "Apply a cooling gel dressing to treat burns and reduce burn pain."
+    application_time: 4000          # 4 seconds
+    can_self_apply: true
+    applicable_zones: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9]  # All zones
+    item_name: "burn_dressing"
+    cooldown: 15000                 # 15 seconds
+    treats:
+      - condition: "external_bleeding"
+        max_severity: 0.3           # Minor bleed control (burns don't bleed much)
+        effectiveness: 0.5
+      - condition: "pain"
+        max_severity: 1.0
+        effectiveness: 0.3          # Reduces pain by 30 points
+        duration: 600000            # Pain relief for 10 minutes
+    side_effects: []
+
+  # --------------------------------------------------------------------------
+  # TRANEXAMIC ACID (TXA)
+  # --------------------------------------------------------------------------
+  # An antifibrinolytic drug given IV that prevents blood clots from
+  # breaking down. Standard in TCCC for any casualty with significant
+  # hemorrhage. Does NOT stop active bleeding on its own, but makes
+  # clots more stable so other treatments (bandages, gauze) hold better.
+  #
+  # In real medicine, TXA is given as a 1g IV bolus within 3 hours of
+  # injury. We model this as a systemic treatment that reduces overall
+  # bleed rates by 20% for 15 minutes.
+  #
+  # Cannot self-apply: requires IV access.
+  # --------------------------------------------------------------------------
+  txa:
+    display_name: "Tranexamic Acid (TXA)"
+    description: "Administer IV TXA to stabilize blood clots and slow all active bleeding."
+    application_time: 6000          # 6 seconds (draw up + slow IV push)
+    can_self_apply: false
+    item_name: "txa"
+    cooldown: 900000                # 15 minutes (one dose per casualty)
+    treats:
+      - condition: "external_bleeding"
+        max_severity: 1.0
+        effectiveness: 0.2          # 20% global bleed rate reduction
+      - condition: "internal_bleeding"
+        max_severity: 1.0
+        effectiveness: 0.2          # Also helps internal bleeding
+    side_effects: []
+
+  # --------------------------------------------------------------------------
+  # ORAL ANTIBIOTICS (Moxifloxacin / "Combat Pill Pack")
+  # --------------------------------------------------------------------------
+  # Broad-spectrum fluoroquinolone antibiotic issued in TCCC "combat pill
+  # packs" to prevent wound infection. Effective against gram-positive and
+  # gram-negative bacteria. In the field, given as a single 400mg oral dose
+  # as early as possible after wounding.
+  #
+  # Clears contamination and early-stage local infection. Cannot reverse
+  # late-stage sepsis (that requires IV antibiotics + surgical debridement).
+  #
+  # Can self-apply: it's a pill.
+  # --------------------------------------------------------------------------
+  antibiotics:
+    display_name: "Antibiotics (Moxifloxacin)"
+    description: "Take oral antibiotics to prevent or treat wound infection."
+    application_time: 2000          # 2 seconds (swallow a pill)
+    can_self_apply: true
+    item_name: "antibiotics"
+    cooldown: 1800000               # 30 minutes (one dose)
+    treats:
+      - condition: "infection"
+        max_severity: 0.7           # Clears contamination + local infection, NOT sepsis
+        effectiveness: 0.9          # 90% effective at clearing early infection
+    side_effects: []
+
+  # --------------------------------------------------------------------------
+  # HYPOTHERMIA BLANKET (Blizzard Survival Blanket)
+  # --------------------------------------------------------------------------
+  # Reflective polyethylene blanket that prevents further heat loss in
+  # hemorrhagic casualties. Part of the "lethal triad" prevention in TCCC
+  # (hypothermia + acidosis + coagulopathy). Does not actively warm, but
+  # slows heat loss enough for the body to stabilize.
+  # --------------------------------------------------------------------------
+  hypothermia_blanket:
+    display_name: "Survival Blanket"
+    description: "Wrap patient in a reflective blanket to prevent hypothermic death."
+    application_time: 3000          # 3 seconds (unfold and wrap)
+    can_self_apply: true
+    item_name: "survival_blanket"
+    cooldown: 60000                 # 60 seconds
+    treats:
+      - condition: "hypothermia"
+        max_severity: 1.0
+        effectiveness: 0.6          # Raises body temp gradually
+        temp_restore: 2.0           # Degrees to restore over duration
+        duration: 600000            # 10 minutes of warming
+    side_effects: []

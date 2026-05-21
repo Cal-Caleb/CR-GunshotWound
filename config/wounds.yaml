@@ -1,0 +1,525 @@
+# ============================================================================
+# CR-GunshotWound | Wound Configuration
+# ============================================================================
+#
+# Defines all wound types (damage groups) and their ballistic properties.
+# Each wound type is referenced by weapons in weapons.yaml.
+#
+# PROPERTY REFERENCE:
+#   display_name         - Human-readable name shown in UI/medical reports
+#   penetrating_force    - How deep the projectile penetrates (0-10 scale)
+#   projectile_width     - Projectile diameter multiplier; higher = more likely
+#                          to hit arteries, organs, or bone
+#   number_of_wounds     - Wound count per hit. Use [min, max] for multi-pellet
+#                          loads (e.g. buckshot)
+#   pain                 - Base pain value (0-100 scale)
+#   bleed_rate           - Base bleed rate in mL/second
+#   arterial_chance      - 0.0-1.0 chance of arterial hit
+#   internal_bleed_chance- 0.0-1.0 chance of internal bleeding
+#   exit_wound_chance    - 0.0-1.0 chance of exit wound
+#   fragmentation_chance - 0.0-1.0 chance of fragmentation
+#   bone_group_modifiers - Per-zone damage multipliers (optional)
+#
+# BONE GROUP INDEX:
+#   0 = Head          5 = Lower Arms
+#   1 = Neck          6 = Hands
+#   2 = Upper Chest   7 = Upper Legs
+#   3 = Lower Chest   8 = Lower Legs
+#   4 = Upper Arms    9 = Feet / Unknown
+#
+# ============================================================================
+
+
+# ============================================================================
+# BURNS / THERMAL
+# ============================================================================
+# Burns are unique: they cause intense pain, minimal external bleeding,
+# but significant fluid loss through damaged skin. Severe burns can cause
+# hypothermia, infection, and airway compromise. Burns are classified by
+# depth: superficial (1st), partial-thickness (2nd), full-thickness (3rd).
+
+minor-burn:
+  display_name: "Superficial Burn (1st Degree)"
+  penetrating_force: 0
+  projectile_width: 5.0             # Wide area of damage
+  number_of_wounds: 1
+  pain: 25                          # Paradoxically, 1st degree hurts a lot
+  bleed_rate: 0                     # No bleeding from superficial burns
+  arterial_chance: 0.0
+  internal_bleed_chance: 0.0
+  exit_wound_chance: 0.0
+  fragmentation_chance: 0.0
+  is_burn: true                     # Flag for burn-specific treatment
+
+moderate-burn:
+  display_name: "Partial-Thickness Burn (2nd Degree)"
+  penetrating_force: 1
+  projectile_width: 6.0
+  number_of_wounds: [1, 3]          # Blistering creates multiple wound sites
+  pain: 50                          # Very painful (nerve endings intact)
+  bleed_rate: 3                     # Weeping from blisters
+  arterial_chance: 0.0
+  internal_bleed_chance: 0.0
+  exit_wound_chance: 0.0
+  fragmentation_chance: 0.0
+  is_burn: true
+  bone_group_modifiers:
+    0: 3.0   # Head -- airway risk
+    1: 2.5   # Neck -- airway risk
+
+severe-burn:
+  display_name: "Full-Thickness Burn (3rd Degree)"
+  penetrating_force: 2
+  projectile_width: 8.0
+  number_of_wounds: [2, 5]          # Large area of destruction
+  pain: 15                          # Less pain (nerve endings destroyed)
+  bleed_rate: 8                     # Weeping plasma, not blood
+  arterial_chance: 0.0
+  internal_bleed_chance: 0.05
+  exit_wound_chance: 0.0
+  fragmentation_chance: 0.0
+  is_burn: true
+  bone_group_modifiers:
+    0: 5.0   # Head -- extreme airway risk
+    1: 4.0   # Neck -- circumferential burn = airway obstruction
+    2: 2.0   # Chest -- circumferential burn = restricted breathing
+
+
+# ============================================================================
+# GAS / CHEMICAL
+# ============================================================================
+
+gas-inhalation:
+  display_name: "Toxic Gas Inhalation"
+  penetrating_force: 0
+  projectile_width: 1.0
+  number_of_wounds: 1
+  pain: 15
+  bleed_rate: 0
+  arterial_chance: 0.0
+  internal_bleed_chance: 0.0
+  exit_wound_chance: 0.0
+  fragmentation_chance: 0.0
+  bone_group_modifiers:
+    0: 3.0   # Head -- respiratory effects
+
+
+# ============================================================================
+# ELECTRICAL
+# ============================================================================
+
+electrical:
+  display_name: "Electrical Injury"
+  penetrating_force: 5
+  projectile_width: 1.0
+  number_of_wounds: 1
+  pain: 30
+  bleed_rate: 5
+  arterial_chance: 0.0
+  internal_bleed_chance: 0.0
+  exit_wound_chance: 0.0
+  fragmentation_chance: 0.0
+  bone_group_modifiers:
+    0: 10.0  # Head
+
+
+# ============================================================================
+# BLUNT FORCE TRAUMA
+# ============================================================================
+
+minor-blunt:
+  display_name: "Minor Blunt Force Trauma"
+  penetrating_force: 0
+  projectile_width: 3.0
+  number_of_wounds: 1
+  pain: 10
+  bleed_rate: 1
+  arterial_chance: 0.0
+  internal_bleed_chance: 0.02
+  exit_wound_chance: 0.0
+  fragmentation_chance: 0.0
+  bone_group_modifiers:
+    0: 5.0   # Head
+    1: 3.0   # Neck
+
+mid-blunt:
+  display_name: "Moderate Blunt Force Trauma"
+  penetrating_force: 1
+  projectile_width: 4.0
+  number_of_wounds: 1
+  pain: 35
+  bleed_rate: 3
+  arterial_chance: 0.02
+  internal_bleed_chance: 0.08
+  exit_wound_chance: 0.0
+  fragmentation_chance: 0.0
+  bone_group_modifiers:
+    0: 5.0   # Head
+    1: 3.5   # Neck
+    2: 1.5   # Upper Chest
+
+heavy-blunt:
+  display_name: "Severe Blunt Force Trauma"
+  penetrating_force: 2
+  projectile_width: 5.0
+  number_of_wounds: 1
+  pain: 65
+  bleed_rate: 8
+  arterial_chance: 0.05
+  internal_bleed_chance: 0.15
+  exit_wound_chance: 0.0
+  fragmentation_chance: 0.0
+  bone_group_modifiers:
+    0: 6.0   # Head
+    1: 4.5   # Neck
+    2: 2.0   # Upper Chest
+    3: 1.8   # Lower Chest
+
+
+# ============================================================================
+# SHARP TRAUMA
+# ============================================================================
+
+minor-sharp:
+  display_name: "Minor Incised Wound"
+  penetrating_force: 2
+  projectile_width: 0.3
+  number_of_wounds: 1
+  pain: 8
+  bleed_rate: 4
+  arterial_chance: 0.02
+  internal_bleed_chance: 0.02
+  exit_wound_chance: 0.0
+  fragmentation_chance: 0.0
+
+mid-sharp:
+  display_name: "Deep Laceration / Stab Wound"
+  penetrating_force: 4
+  projectile_width: 0.8
+  number_of_wounds: 1
+  pain: 40
+  bleed_rate: 12
+  arterial_chance: 0.08
+  internal_bleed_chance: 0.1
+  exit_wound_chance: 0.05
+  fragmentation_chance: 0.0
+  bone_group_modifiers:
+    1: 2.5   # Neck - major vessels
+    2: 1.5   # Upper Chest
+
+
+# ============================================================================
+# EXPLOSIVES
+# ============================================================================
+
+small-explosive:
+  display_name: "Small Explosive Blast Injury"
+  penetrating_force: 6
+  projectile_width: 8.0
+  number_of_wounds: [2, 6]
+  pain: 75
+  bleed_rate: 20
+  arterial_chance: 0.15
+  internal_bleed_chance: 0.25
+  exit_wound_chance: 0.1
+  fragmentation_chance: 0.4
+  bone_group_modifiers:
+    0: 7.0   # Head
+    1: 5.5   # Neck
+    2: 2.5   # Upper Chest
+    3: 2.0   # Lower Chest
+
+large-explosive:
+  display_name: "Large Explosive Blast Injury"
+  penetrating_force: 9
+  projectile_width: 12.0
+  number_of_wounds: [4, 10]
+  pain: 95
+  bleed_rate: 40
+  arterial_chance: 0.3
+  internal_bleed_chance: 0.5
+  exit_wound_chance: 0.2
+  fragmentation_chance: 0.6
+  bone_group_modifiers:
+    0: 10.0  # Head
+    1: 8.0   # Neck
+    2: 3.5   # Upper Chest
+    3: 3.0   # Lower Chest
+    4: 2.0   # Upper Arms
+    7: 2.0   # Upper Legs
+
+
+# ============================================================================
+# SHOTGUN (12 GAUGE)
+# ============================================================================
+
+12g-GSW:
+  display_name: "12-Gauge Buckshot Gunshot Wound"
+  penetrating_force: 5
+  projectile_width: 6.0           # Multiple pellets = wide spread
+  number_of_wounds: [6, 9]        # 00-buck typically has 8-9 pellets
+  pain: 80
+  bleed_rate: 25
+  arterial_chance: 0.2
+  internal_bleed_chance: 0.15
+  exit_wound_chance: 0.1
+  fragmentation_chance: 0.05
+  bone_group_modifiers:
+    0: 10.0  # Head - devastating
+    1: 6.0   # Neck
+    2: 2.5   # Upper Chest
+
+
+# ============================================================================
+# HANDGUN CALIBERS
+# ============================================================================
+
+# --- 9x19mm Parabellum ---------------------------------------------------
+
+9MM-GSW:
+  display_name: "9mm Gunshot Wound"
+  penetrating_force: 4
+  projectile_width: 0.9            # 9.01mm diameter
+  number_of_wounds: 1
+  pain: 25
+  bleed_rate: 8
+  arterial_chance: 0.07
+  internal_bleed_chance: 0.1
+  exit_wound_chance: 0.3           # FMJ over-penetrates frequently
+  fragmentation_chance: 0.02
+  bone_group_modifiers:
+    0: 5.0   # Head
+    1: 3.0   # Neck
+
+# --- .45 ACP --------------------------------------------------------------
+
+45c-GSW:
+  display_name: ".45 ACP Gunshot Wound"
+  penetrating_force: 4
+  projectile_width: 1.15           # 11.43mm - larger wound channel
+  number_of_wounds: 1
+  pain: 30
+  bleed_rate: 10
+  arterial_chance: 0.09
+  internal_bleed_chance: 0.12
+  exit_wound_chance: 0.2           # Subsonic, heavier slug = less over-pen
+  fragmentation_chance: 0.02
+  bone_group_modifiers:
+    0: 5.5   # Head
+    1: 3.5   # Neck
+
+# --- 10mm Auto ------------------------------------------------------------
+
+10MM-GSW:
+  display_name: "10mm Auto Gunshot Wound"
+  penetrating_force: 5
+  projectile_width: 1.0            # 10.16mm diameter
+  number_of_wounds: 1
+  pain: 32
+  bleed_rate: 11
+  arterial_chance: 0.1
+  internal_bleed_chance: 0.13
+  exit_wound_chance: 0.35
+  fragmentation_chance: 0.03
+  bone_group_modifiers:
+    0: 6.0   # Head
+    1: 3.5   # Neck
+
+# --- .357 Magnum ----------------------------------------------------------
+
+357MAG-GSW:
+  display_name: ".357 Magnum Gunshot Wound"
+  penetrating_force: 5
+  projectile_width: 0.9            # 9.07mm but higher velocity
+  number_of_wounds: 1
+  pain: 35
+  bleed_rate: 12
+  arterial_chance: 0.1
+  internal_bleed_chance: 0.12
+  exit_wound_chance: 0.45          # High velocity = frequent exit wounds
+  fragmentation_chance: 0.05
+  bone_group_modifiers:
+    0: 5.5   # Head
+    1: 3.5   # Neck
+
+# --- .50 Action Express ---------------------------------------------------
+
+50AE-GSW:
+  display_name: ".50 AE Gunshot Wound"
+  penetrating_force: 6
+  projectile_width: 1.3            # 12.7mm - massive permanent cavity
+  number_of_wounds: 1
+  pain: 55
+  bleed_rate: 18
+  arterial_chance: 0.15
+  internal_bleed_chance: 0.2
+  exit_wound_chance: 0.35
+  fragmentation_chance: 0.05
+  bone_group_modifiers:
+    0: 8.0   # Head
+    1: 5.0   # Neck
+    2: 1.8   # Upper Chest
+
+
+# ============================================================================
+# PDW / INTERMEDIATE CALIBERS
+# ============================================================================
+
+# --- 5.7x28mm (FN) -------------------------------------------------------
+
+57-GSW:
+  display_name: "5.7x28mm Gunshot Wound"
+  penetrating_force: 6             # Designed to defeat body armor
+  projectile_width: 0.6            # Small 5.7mm diameter
+  number_of_wounds: 1
+  pain: 22
+  bleed_rate: 7
+  arterial_chance: 0.06
+  internal_bleed_chance: 0.12
+  exit_wound_chance: 0.5           # Very high velocity, small mass
+  fragmentation_chance: 0.15       # SS190 tends to fragment/tumble
+  bone_group_modifiers:
+    0: 5.0   # Head
+    1: 3.0   # Neck
+
+
+# ============================================================================
+# RIFLE CALIBERS
+# ============================================================================
+
+# --- 5.56x45mm NATO (Intermediate) ---------------------------------------
+
+556-GSW:
+  display_name: "5.56x45mm Gunshot Wound"
+  penetrating_force: 7
+  projectile_width: 0.6            # 5.7mm diameter
+  number_of_wounds: 1
+  pain: 40
+  bleed_rate: 14
+  arterial_chance: 0.12
+  internal_bleed_chance: 0.18
+  exit_wound_chance: 0.45          # Velocity-dependent fragmentation/exit
+  fragmentation_chance: 0.35       # M193/M855 fragment above ~2700 fps
+  bone_group_modifiers:
+    0: 7.0   # Head
+    1: 4.5   # Neck
+    2: 1.8   # Upper Chest
+
+# --- .300 AAC Blackout ----------------------------------------------------
+
+300BLK-GSW:
+  display_name: ".300 AAC Blackout Gunshot Wound"
+  penetrating_force: 6
+  projectile_width: 0.8            # 7.62mm diameter, heavier slug
+  number_of_wounds: 1
+  pain: 42
+  bleed_rate: 15
+  arterial_chance: 0.12
+  internal_bleed_chance: 0.18
+  exit_wound_chance: 0.35
+  fragmentation_chance: 0.15       # Less fragmentation than 5.56
+  bone_group_modifiers:
+    0: 7.0   # Head
+    1: 4.5   # Neck
+    2: 2.0   # Upper Chest
+
+# --- .277 Fury (6.8x51mm SIG) -------------------------------------------
+
+277FURY-GSW:
+  display_name: ".277 Fury (6.8x51mm) Gunshot Wound"
+  penetrating_force: 8
+  projectile_width: 0.7            # 7.04mm diameter, extreme velocity
+  number_of_wounds: 1
+  pain: 48
+  bleed_rate: 17
+  arterial_chance: 0.14
+  internal_bleed_chance: 0.2
+  exit_wound_chance: 0.5
+  fragmentation_chance: 0.3
+  bone_group_modifiers:
+    0: 8.0   # Head
+    1: 5.0   # Neck
+    2: 2.0   # Upper Chest
+
+# --- 7.62mm (7.62x39 / 7.62x51 NATO) ------------------------------------
+
+762-GSW:
+  display_name: "7.62mm Gunshot Wound"
+  penetrating_force: 8
+  projectile_width: 0.8            # 7.85mm diameter
+  number_of_wounds: 1
+  pain: 50
+  bleed_rate: 18
+  arterial_chance: 0.15
+  internal_bleed_chance: 0.2
+  exit_wound_chance: 0.55          # High mass + velocity = reliable exit
+  fragmentation_chance: 0.2
+  bone_group_modifiers:
+    0: 8.5   # Head
+    1: 5.0   # Neck
+    2: 2.0   # Upper Chest
+    3: 1.8   # Lower Chest
+
+
+# ============================================================================
+# MAGNUM RIFLE / ANTI-MATERIEL CALIBERS
+# ============================================================================
+
+# --- .300 Winchester Magnum -----------------------------------------------
+
+300WM-GSW:
+  display_name: ".300 Winchester Magnum Gunshot Wound"
+  penetrating_force: 9
+  projectile_width: 0.8            # 7.82mm diameter, very high energy
+  number_of_wounds: 1
+  pain: 60
+  bleed_rate: 22
+  arterial_chance: 0.18
+  internal_bleed_chance: 0.25
+  exit_wound_chance: 0.6
+  fragmentation_chance: 0.2
+  bone_group_modifiers:
+    0: 9.0   # Head
+    1: 5.5   # Neck
+    2: 2.5   # Upper Chest
+    3: 2.0   # Lower Chest
+
+# --- .338 Lapua Magnum ----------------------------------------------------
+
+338LM-GSW:
+  display_name: ".338 Lapua Magnum Gunshot Wound"
+  penetrating_force: 9
+  projectile_width: 0.9            # 8.61mm diameter, extreme energy
+  number_of_wounds: 1
+  pain: 70
+  bleed_rate: 28
+  arterial_chance: 0.2
+  internal_bleed_chance: 0.3
+  exit_wound_chance: 0.65
+  fragmentation_chance: 0.15
+  bone_group_modifiers:
+    0: 9.5   # Head
+    1: 6.0   # Neck
+    2: 2.5   # Upper Chest
+    3: 2.2   # Lower Chest
+
+# --- .50 BMG (Anti-Materiel) ---------------------------------------------
+
+50BMG-GSW:
+  display_name: ".50 BMG Gunshot Wound"
+  penetrating_force: 10
+  projectile_width: 1.3            # 12.7mm diameter, catastrophic energy
+  number_of_wounds: 1
+  pain: 100
+  bleed_rate: 50
+  arterial_chance: 0.35
+  internal_bleed_chance: 0.5
+  exit_wound_chance: 0.8           # Almost always exits the body
+  fragmentation_chance: 0.2
+  bone_group_modifiers:
+    0: 10.0  # Head
+    1: 8.0   # Neck
+    2: 3.5   # Upper Chest
+    3: 3.0   # Lower Chest
+    4: 2.0   # Upper Arms
+    7: 2.0   # Upper Legs
